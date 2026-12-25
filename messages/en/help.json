@@ -12,8 +12,7 @@
   },
   "topic": {
     "notFound": "Topic not found",
-    "metaTitle": "How to Explain {title} to Kids - Practical Parent Guide with Examples",
-    "metaDescription": "Comprehensive parent guide: why {title} matters, how to teach it at home, common mistakes to avoid, and practical tips. Includes solved examples.",
+    "metaTitle": "How to Teach {title}: A Parent's Guide",
     "breadcrumb": {
       "home": "Home",
       "help": "Parent Guide"
@@ -29,7 +28,7 @@
     },
     "explanation": "Explanation:",
     "readyToPractice": "Ready to practice?",
-    "readyToPracticeDesc": "Now that you understand how to teach {title}, it's time to create custom worksheets",
+    "readyToPracticeDesc": "Now that you know how to explain it, make a custom worksheet or pick a ready one",
     "otherTopics": "Other topics",
     "allTopics": "All topics"
   }

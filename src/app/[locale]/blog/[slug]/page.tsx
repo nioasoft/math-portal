@@ -187,8 +187,8 @@ export async function generateMetadata(
     // Build the metadata object
     const metadata: Metadata = {
         title: locale === 'he'
-            ? `${post.title} | בלוג תרגול`
-            : `${post.title} | Tirgul Blog`,
+            ? `${post.title} | תרגול`
+            : `${post.title} | Tirgul`,
         description: post.excerpt,
         alternates: generateAlternates(`/blog/${slug}`, localeKey, alternateLocales),
         openGraph: {

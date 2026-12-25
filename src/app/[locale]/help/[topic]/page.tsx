@@ -5,7 +5,7 @@ import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { getHelpContentLocales, getHelpTopic, getHelpTopics, getHelpSlugs, hasLocalizedHelpContent } from '@/lib/content';
-import { defaultLocale, Locale } from '@/i18n/config';
+import type { Locale } from '@/i18n/config';
 import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, AlertTriangle, Lightbulb, CheckCircle, ExternalLink, GraduationCap } from 'lucide-react';
@@ -48,15 +48,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         };
     }
 
-    // Build the URL for the related generator hint
-    const baseUrl = 'https://www.tirgul.net';
-    const generatorPath = topic.relatedGeneratorHref;
-    const localePath = resolvedLocale !== defaultLocale ? `/${resolvedLocale}` : '';
-
-    // Use translated meta description for better SEO differentiation
-    // Help pages target informational intent ("how to explain/teach")
-    // while generators target transactional intent ("create/print worksheets")
-    const metaDescription = t('topic.metaDescription', { title: topic.title });
+    // Guides target informational intent; the generators target "create/print worksheets".
+    const metaDescription = topic.shortDescription;
     const title = t('topic.metaTitle', { title: topic.title });
 
     // A page is indexable only when it has localized content AND enough body text.
@@ -84,11 +77,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         robots: isIndexable ? undefined : {
             index: false,
             follow: true,
-        },
-        other: {
-            // Hint to search engines about the primary transactional page
-            // This helps avoid cannibalization by signaling relationship
-            'x-related-generator': `${baseUrl}${localePath}${generatorPath}`,
         },
     };
 }
@@ -294,7 +282,7 @@ export default async function HelpTopicPage({ params }: PageProps) {
                             <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white p-8 rounded-2xl shadow-xl shadow-emerald-200">
                                 <h3 className="text-2xl font-black mb-3">{t('topic.readyToPractice')}</h3>
                                 <p className="text-emerald-100 mb-6 text-lg">
-                                    {t('topic.readyToPracticeDesc', { title: topic.title })}
+                                    {t('topic.readyToPracticeDesc')}
                                 </p>
                                 <Link
                                     href={topic.relatedGeneratorHref}

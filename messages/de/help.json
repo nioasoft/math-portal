@@ -12,14 +12,13 @@
   },
   "topic": {
     "notFound": "Thema nicht gefunden",
-    "metaTitle": "{title} Kindern erklären - Praktischer Elternleitfaden mit Beispielen",
-    "metaDescription": "Umfassender Elternleitfaden: Warum {title} wichtig ist, wie man es zu Hause unterrichtet, häufige Kinderfehler und praktische Tipps. Inklusive gelöster Beispiele.",
+    "metaTitle": "{title} einfach erklärt: Ratgeber für Eltern",
     "breadcrumb": {
       "home": "Startseite",
       "help": "Elternleitfaden"
     },
     "backToAll": "Zurück zu allen Leitfäden",
-    "howToTeachTitle": "Wie man {title} unterrichtet",
+    "howToTeachTitle": "{title} erklären: So geht es zu Hause",
     "sections": {
       "whyImportant": "Warum ist das wichtig?",
       "howToTeach": "Wie unterrichtet man?",
@@ -29,7 +28,7 @@
     },
     "explanation": "Erklärung:",
     "readyToPractice": "Bereit zum Üben?",
-    "readyToPracticeDesc": "Jetzt, da Sie verstanden haben, wie man {title} unterrichtet, ist es Zeit, individuelle Arbeitsblätter zu erstellen",
+    "readyToPracticeDesc": "Sie wissen jetzt, wie Sie das Thema erklären. Erstellen Sie ein eigenes Arbeitsblatt oder wählen Sie ein fertiges",
     "otherTopics": "Weitere Themen",
     "allTopics": "Alle Themen"
   }

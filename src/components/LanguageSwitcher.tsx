@@ -1,9 +1,10 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { Link, usePathname } from '@/i18n/navigation';
+import Link from 'next/link';
+import { usePathname } from '@/i18n/navigation';
 import { locales, localeConfig, type Locale } from '@/i18n/config';
-import { toHreflang } from '@/lib/seo';
+import { getLocalizedPath, toHreflang } from '@/lib/seo';
 import { Globe, ChevronDown } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
@@ -77,8 +78,7 @@ export function LanguageSwitcher() {
         {locales.map((loc) => (
           <Link
             key={loc}
-            href={pathname}
-            locale={loc}
+            href={getLocalizedPath(pathname, loc)}
             hrefLang={toHreflang(loc)}
             lang={loc}
             prefetch={false}

@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { X } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/navigation';
+import Link from 'next/link';
+import { usePathname } from '@/i18n/navigation';
 import { localeConfig, locales, type Locale } from '@/i18n/config';
+import { getLocalizedPath } from '@/lib/seo';
 
 const DISMISSED_KEY = 'language_suggestion_dismissed';
 
@@ -66,8 +68,7 @@ export function LanguageSuggestion() {
       className="fixed inset-x-4 top-20 z-[60] mx-auto flex w-fit max-w-full items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-xl print:hidden"
     >
       <Link
-        href={pathname}
-        locale={suggested}
+        href={getLocalizedPath(pathname, suggested)}
         onClick={dismiss}
         className="inline-flex min-h-11 items-center rounded-lg bg-orange-700 px-4 py-2 text-sm font-bold text-white hover:bg-orange-800"
       >

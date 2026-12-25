@@ -77,6 +77,14 @@ export function generateAlternates(
 }
 
 /**
+ * Path of a page in another language, for links that switch language. The i18n
+ * `<Link locale>` writes /he/… for Hebrew, which only redirects to the bare path.
+ */
+export function getLocalizedPath(path: string, locale: Locale): string {
+  return getLocalizedUrl(path, locale).slice(BASE_URL.length);
+}
+
+/**
  * Gets the full URL for a given path and locale
  * @param path - The path (without locale prefix)
  * @param locale - The target locale

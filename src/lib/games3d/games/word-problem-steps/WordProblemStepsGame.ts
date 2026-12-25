@@ -118,14 +118,15 @@ export const wordProblemStepsGame: Game3D = {
       const g = blueprintCanvas.getContext('2d');
       if (!g) return;
       const { stepA, op1, stepB, op2, stepC, storyIndex } = state.problem;
+      const item = ctx.t(`wordProblemBar.item${storyIndex}`);
       const story = [
         ctx.t('wordProblemSteps.start', {
           name: ctx.t(`wordProblemBar.name${storyIndex}`),
           n: stepA,
-          item: ctx.t(`wordProblemBar.item${storyIndex}`),
+          item,
         }),
-        ctx.t(`wordProblemSteps.${op1}`, { n: stepB }),
-        ctx.t(`wordProblemSteps.${op2}`, { n: stepC }),
+        ctx.t(`wordProblemSteps.${op1}`, { n: stepB, item }),
+        ctx.t(`wordProblemSteps.${op2}`, { n: stepC, item }),
       ];
 
       g.clearRect(0, 0, 512, 320);

@@ -55,8 +55,8 @@ export default async function WorksheetPage({ params }: { params: Promise<{ loca
                 <section className="mt-14">
                     <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">{landing('catalogTitle')}</h2>
                     <p className="mb-6 mt-2 text-lg text-slate-700">{landing('catalogIntro')}</p>
-                    <WorksheetIndex locale={locale as Locale} source="worksheet_catalog" />
-                    <Link href="/multiplication-table" data-discovery-source="worksheet_catalog" data-discovery-target="times-tables" className="mt-6 inline-flex min-h-11 items-center font-bold text-orange-800 underline underline-offset-4">{tables.hub.name}</Link>
+                    <WorksheetIndex locale={locale as Locale} source="ready_worksheets" />
+                    <Link href="/multiplication-table" data-discovery-source="ready_worksheets" data-discovery-target="times-tables" className="mt-6 inline-flex min-h-11 items-center font-bold text-orange-800 underline underline-offset-4">{tables.hub.name}</Link>
                 </section>
                 <Link data-discovery-source="worksheet_catalog" data-discovery-target="parent-help" href="/help" className="mt-10 inline-flex items-center gap-2 text-emerald-800 underline"><BookOpen size={20} aria-hidden="true" />{t('controls.helpForParents')}</Link>
             </div>

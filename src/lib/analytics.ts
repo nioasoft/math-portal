@@ -100,9 +100,11 @@ export function trackGameComplete(params: GameCompleteParams): void {
     }
 }
 
+const DISCOVERY_SOURCES = ['header', 'footer', 'home', 'worksheet_catalog', 'ready_worksheets', 'worksheet', 'times-table', 'grade', 'game', 'quiz', 'play-hub', 'help', 'generator'];
+
 /** Measures intentional entry into an activity; existing consent controls still apply. */
 export function trackDiscoveryEvent(source: string, target: string): void {
-    if (!['header', 'footer', 'home', 'worksheet_catalog'].includes(source) || !/^[a-z0-9_-]{1,64}$/.test(target)) return;
+    if (!DISCOVERY_SOURCES.includes(source) || !/^[a-z0-9_-]{1,64}$/.test(target)) return;
     try {
         if (typeof window !== 'undefined' && isCategoryAllowed('analytics')) window.gtag?.('event', 'discover_activity', { source, target });
     } catch (error) {

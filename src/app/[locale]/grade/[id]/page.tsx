@@ -6,6 +6,8 @@ import { Link } from '@/i18n/navigation';
 import { ArrowLeft, GraduationCap, Sparkles, Gamepad2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ActivityCards } from '@/components/landing/ActivityCards';
+import type { WorkbookGrade } from '@/lib/landing/workbooks';
 import { MathText } from '@/components/landing/MathText';
 import { JsonLd } from '@/components/JsonLd';
 import { FaqSection, ItemList, LinkGrid, Prose, Section } from '@/components/landing/Landing';
@@ -125,6 +127,12 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
                 <div className="container-custom">
                     <Section title={tLanding('grade.ready')} className="!mt-0">
                         <LinkGrid source="grade" links={worksheetTopicsForGrade(gradeNum).map((topic) => ({ href: `/worksheet/${topic.slug}`, label: sheets[topic.slug].name }))} />
+                    </Section>
+                </div>
+
+                <div className="container-custom">
+                    <Section title={tLanding('activities.home.title')}>
+                        <ActivityCards locale={locale} source="grade" grade={gradeNum as WorkbookGrade} />
                     </Section>
                 </div>
 

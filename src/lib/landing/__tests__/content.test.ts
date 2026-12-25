@@ -4,6 +4,7 @@ import { locales, type Locale } from '@/i18n/config';
 import { countWords } from '@/lib/contentQuality';
 import { getMathNotation } from '@/lib/math-notation';
 import { getLandingCopy, type Faq } from '../content';
+import { PRINTABLE_SLUGS } from '../printables';
 import { PLAY_TOPIC_IDS, TIMES_TABLES } from '../hubs';
 import { WORKSHEET_SLUGS } from '../worksheets';
 
@@ -12,7 +13,7 @@ const selected = locales.filter((locale) => !process.env.LANDING_LOCALE || proce
 const GRADES = ['1', '2', '3', '4', '5', '6'];
 const SCRIPT: Record<Locale, RegExp> = { he: /[א-ת]/, ar: /[\u0600-\u06ff]/, ru: /[а-яё]/i, zh: /[\u4e00-\u9fff]/, en: /[a-z]/i, de: /[a-z]/i, es: /[a-z]/i };
 
-interface Entry { id: string; copy: Record<string, unknown> & { faqs: Faq[]; metaTitle?: string; metaDescription?: string }; words: number }
+interface Entry { id: string; copy: Record<string, unknown> & { faqs?: Faq[]; metaTitle?: string; metaDescription?: string }; words: number }
 
 const strings = (value: unknown): string[] =>
   typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -22,6 +23,7 @@ function entries(locale: Locale): Entry[] {
   const tables = getLandingCopy(locale, 'tables');
   const play = getLandingCopy(locale, 'play');
   const grades = getLandingCopy(locale, 'grades');
+  const { workbooks, printables, daily } = getLandingCopy(locale, 'activities');
   const make = (id: string, copy: unknown, words: number): Entry => {
     if (!copy) throw new Error(`${locale}: missing ${id}`);
     return { id, copy: copy as Entry['copy'], words };
@@ -34,6 +36,11 @@ function entries(locale: Locale): Entry[] {
     ...PLAY_TOPIC_IDS.map((id) => make(`play.topic.${id}`, play.topic[id], 130)),
     ...(['math', 'fractions', 'percentage'] as const).map((id) => make(`play.quiz.${id}`, play.quiz[id], 150)),
     ...GRADES.map((id) => make(`grades.${id}`, grades[id], 200)),
+    make('activities.hub.workbooks', workbooks.hub, 140),
+    ...GRADES.map((id) => make(`activities.workbook.${id}`, workbooks.grades[id], 80)),
+    make('activities.hub.printables', printables.hub, 110),
+    ...PRINTABLE_SLUGS.map((slug) => make(`activities.printable.${slug}`, printables.items[slug], 90)),
+    make('activities.hub.daily', daily, 130),
   ];
 }
 
@@ -44,6 +51,9 @@ const LISTS: Record<string, [string, number][]> = {
   'play.quiz': [['howToPlay', 3], ['skills', 3], ['faqs', 3]],
   play: [['faqs', 2]],
   grades: [['goals', 5], ['faqs', 3]],
+  'activities.hub': [['steps', 3], ['faqs', 2]],
+  'activities.printable': [['steps', 3]],
+  'activities.workbook': [],
 };
 
 /** Every plain `a op b = c` written in the copy, with the locale's separators normalised. */
@@ -104,7 +114,7 @@ describe.each(selected)('landing content: %s', (locale) => {
         if (owner && owner !== id) problems.push(`${id}: repeats ${owner}: "${value.slice(0, 50)}"`);
         seen.set(value, id);
       }
-      for (const faq of copy.faqs) {
+      for (const faq of copy.faqs ?? []) {
         const owner = seen.get(faq.a);
         if (owner) problems.push(`${id}: FAQ answer repeats ${owner}`);
         seen.set(faq.a, id);
@@ -113,7 +123,7 @@ describe.each(selected)('landing content: %s', (locale) => {
     expect(problems).toEqual([]);
   });
 
-  it('is reachable on disk only through the four expected files', () => {
-    expect(fs.readdirSync(`content/landing/${locale}`).sort()).toEqual(['grades.json', 'play.json', 'tables.json', 'worksheets.json']);
+  it('is reachable on disk only through the expected files', () => {
+    expect(fs.readdirSync(`content/landing/${locale}`).sort()).toEqual(['activities.json', 'grades.json', 'play.json', 'tables.json', 'worksheets.json']);
   });
 });

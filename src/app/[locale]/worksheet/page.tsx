@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/config';
 import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { ActivityCards } from '@/components/landing/ActivityCards';
 import { WorksheetIndex } from '@/components/landing/WorksheetIndex';
 import { getLandingCopy } from '@/lib/landing/content';
 import { WorksheetCatalog } from '@/components/worksheet/WorksheetCatalog';
@@ -51,6 +52,7 @@ export default async function WorksheetPage({ params }: { params: Promise<{ loca
                     </li>)}
                 </ol>
                 </details>
+                <div className="mb-10"><ActivityCards locale={locale as Locale} source="ready_worksheets" /></div>
                 <ExtraClientMessages locale={locale} paths={['worksheet']}><WorksheetCatalog /></ExtraClientMessages>
                 <section className="mt-14">
                     <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">{landing('catalogTitle')}</h2>

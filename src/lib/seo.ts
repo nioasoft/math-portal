@@ -104,7 +104,7 @@ export function getLocalizedUrl(path: string, locale: Locale): string {
 export function getShareImage(locale: Locale, path: string): string {
   const kind = path.startsWith('/multiplication-table')
     ? 'times-table'
-    : path.startsWith('/worksheet') || path.startsWith('/grade')
+    : ['/worksheet', '/grade', '/workbook', '/printables'].some((prefix) => path.startsWith(prefix))
       ? 'worksheets'
       : path.startsWith('/play')
         ? 'games'

@@ -100,7 +100,7 @@ export function trackGameComplete(params: GameCompleteParams): void {
     }
 }
 
-const DISCOVERY_SOURCES = ['header', 'footer', 'home', 'worksheet_catalog', 'ready_worksheets', 'worksheet', 'times-table', 'grade', 'game', 'quiz', 'play-hub', 'help', 'generator'];
+const DISCOVERY_SOURCES = ['header', 'footer', 'home', 'worksheet_catalog', 'ready_worksheets', 'worksheet', 'times-table', 'grade', 'game', 'quiz', 'play-hub', 'help', 'generator', 'daily', 'workbook', 'printables'];
 
 /** Measures intentional entry into an activity; existing consent controls still apply. */
 export function trackDiscoveryEvent(source: string, target: string): void {

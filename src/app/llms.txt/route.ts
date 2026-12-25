@@ -1,6 +1,8 @@
 import { localeConfig, locales } from '@/i18n/config';
 import { getLandingCopy } from '@/lib/landing/content';
 import { PLAY_TOPIC_IDS, TIMES_TABLES } from '@/lib/landing/hubs';
+import { PRINTABLE_SLUGS } from '@/lib/landing/printables';
+import { WORKBOOK_GRADES, workbookSlug } from '@/lib/landing/workbooks';
 import { WORKSHEET_TOPICS } from '@/lib/landing/worksheets';
 import { getLocalizedUrl } from '@/lib/seo';
 
@@ -12,6 +14,7 @@ export function GET() {
   const sheets = getLandingCopy('en', 'worksheets');
   const tables = getLandingCopy('en', 'tables');
   const play = getLandingCopy('en', 'play');
+  const activities = getLandingCopy('en', 'activities');
   const link = (label: string, path: string, note?: string) => `- [${label}](${url(path)})${note ? `: ${note}` : ''}`;
 
   const body = [
@@ -25,6 +28,14 @@ export function GET() {
     '## Ready-to-print worksheets',
     ...WORKSHEET_TOPICS.map((topic) => link(sheets[topic.slug].name, `/worksheet/${topic.slug}`, `Grade ${topic.grade}. ${sheets[topic.slug].metaDescription}`)),
     '',
+    '## Workbooks',
+    link(activities.workbooks.hub.name, '/workbook', activities.workbooks.hub.metaDescription),
+    ...WORKBOOK_GRADES.map((grade) => link(activities.workbooks.grades[grade].name, `/workbook/${workbookSlug(grade)}`, activities.workbooks.grades[grade].metaDescription)),
+    '',
+    '## Printable activities',
+    link(activities.printables.hub.name, '/printables', activities.printables.hub.metaDescription),
+    ...PRINTABLE_SLUGS.map((slug) => link(activities.printables.items[slug].name, `/printables/${slug}`, activities.printables.items[slug].metaDescription)),
+    '',
     '## Times tables',
     link(tables.hub.name, '/multiplication-table', tables.hub.metaDescription),
     ...TIMES_TABLES.map((n) => link(tables[n].name, `/multiplication-table/${n}`)),
@@ -32,6 +43,9 @@ export function GET() {
     '## Worksheet generators',
     link('Arithmetic', '/worksheet/math', 'choose operation, number range and amount'),
     ...[['Fractions', '/fractions'], ['Decimals', '/decimals'], ['Percentages', '/percentage'], ['Geometry', '/geometry'], ['Word problems', '/word-problems'], ['Unit conversion', '/units'], ['Number sequences', '/series'], ['Ratio', '/ratio']].map(([label, path]) => link(label, path)),
+    '',
+    '## Daily practice',
+    link(activities.daily.name, '/daily', activities.daily.metaDescription),
     '',
     '## Games',
     link('All games', '/play'),

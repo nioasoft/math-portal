@@ -62,5 +62,128 @@
     "catalogTitle": "Ready-to-print worksheets by grade",
     "catalogIntro": "Each sheet covers one skill, with a worked example and an answer page.",
     "all": "All worksheets"
+  },
+  "activities": {
+    "how": "How to use it",
+    "sections": "What is inside",
+    "otherGrades": "Workbooks for other grades",
+    "buildOwn": "Build a workbook from any grade",
+    "readyMade": "Ready-made workbooks by grade",
+    "morePrintables": "More printable activities",
+    "level": "Level",
+    "levels": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "operation": "Operation",
+    "operations": {
+      "add": "Addition to 20",
+      "sub": "Subtraction to 20",
+      "mul": "Times tables"
+    },
+    "gridSize": "Grid size",
+    "puzzles": {
+      "pyramids": "Each brick is the sum of the two below it. Fill in the missing numbers.",
+      "magic": "Every row, column and diagonal has the same sum. Fill in the missing numbers.",
+      "sudoku": "Each number appears once in every row, column and bold box.",
+      "color": "Solve each exercise and color the square by its answer. What picture is hiding here?",
+      "magicSum": "Sum: {sum}",
+      "titles": {
+        "pyramids": "Number pyramids",
+        "magic": "Magic squares",
+        "sudoku": "Sudoku",
+        "color": "Color by answer"
+      }
+    },
+    "colors": {
+      "R": "red",
+      "O": "orange",
+      "Y": "yellow",
+      "G": "green",
+      "B": "light blue",
+      "P": "purple",
+      "N": "brown"
+    },
+    "bingo": {
+      "range": "Tables",
+      "cards": "Cards",
+      "cardHint": "Cut along the frames. Mark each answer that is called; four in a line is bingo.",
+      "calls": "Facts to cut out",
+      "callsHint": "Cut out, mix and draw one at a time. Read it aloud without the answer."
+    },
+    "flash": {
+      "table": "Table of",
+      "front": "Front",
+      "back": "Back",
+      "frontHint": "Print double-sided, flipping on the long edge, then cut along the lines.",
+      "backHint": "The answers are arranged so that each one sits behind its question."
+    },
+    "certificate": {
+      "title": "Certificate of Achievement",
+      "presented": "Proudly presented to",
+      "name": "Child's name",
+      "for": "For",
+      "date": "Date",
+      "signature": "Signature",
+      "options": {
+        "workbook": "Finishing a workbook",
+        "tables": "Times tables",
+        "effort": "Effort",
+        "progress": "Progress"
+      },
+      "reasons": {
+        "workbook": "for completing a whole math workbook. Well done!",
+        "tables": "for mastering the times tables. Well done!",
+        "effort": "for steady practice and for not giving up when it was hard. Well done!",
+        "progress": "for impressive progress in math. Well done!"
+      }
+    },
+    "workbook": {
+      "cover": "Math Workbook, {grade}",
+      "belongsTo": "This workbook belongs to",
+      "contents": "What's inside",
+      "contentsHint": "Finished a page? Color a star.",
+      "skills": "Skills to practise",
+      "grade": "Grade",
+      "name": "Name on the cover (optional)",
+      "perSkill": "Pages per skill",
+      "words": "Word problems",
+      "puzzles": "Puzzle pages",
+      "certificate": "Certificate",
+      "answers": "Answer key",
+      "pages": "Pages in this workbook: {count}",
+      "expand": "Show all {count} pages",
+      "collapse": "Show the first pages only"
+    },
+    "daily": {
+      "week": "The last seven days",
+      "doneDay": "Done",
+      "chooseGrade": "Which grade are you in?",
+      "start": "Start",
+      "practiceMore": "Practise again",
+      "streak": "Days in a row: {count}",
+      "best": "Your best: {count}",
+      "tomorrow": "A new challenge is waiting tomorrow.",
+      "result": "{correct} out of {total} correct",
+      "perfect": "All correct. Brilliant!",
+      "good": "Nice work. One more short round will help with the tricky ones.",
+      "keepGoing": "Every question counts. Try another round, or choose a lower grade.",
+      "play": "Play a math game",
+      "workbook": "Print a workbook",
+      "question": "Question {n} of {total}",
+      "answer": "Your answer",
+      "correct": "Correct!",
+      "wrong": "Not yet. The correct answer is shown above.",
+      "check": "Check",
+      "next": "Next question",
+      "finish": "See result"
+    },
+    "home": {
+      "title": "More ways to practise at home",
+      "daily": "Eight new questions every day, with a streak to keep going.",
+      "workbooks": "A full workbook for each grade: cover, practice, puzzles and a certificate.",
+      "printables": "Color by answer, sudoku, bingo, flash cards and certificates."
+    }
   }
 }

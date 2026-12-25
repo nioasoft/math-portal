@@ -7,6 +7,7 @@ import {
   Calculator, ArrowLeft, Percent, Divide,
   Shapes, Scale, Star, BookOpen, GraduationCap, Printer, Zap, Gamepad2
 } from 'lucide-react';
+import { ActivityCards } from '@/components/landing/ActivityCards';
 import { WorksheetIndex } from '@/components/landing/WorksheetIndex';
 import { getLandingCopy } from '@/lib/landing/content';
 import { FeaturedPosts } from '@/components/FeaturedPosts';
@@ -308,6 +309,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Link href="/worksheet" className="inline-flex min-h-11 items-center underline underline-offset-4">{landing('all')}</Link>
               <Link href="/multiplication-table" className="inline-flex min-h-11 items-center underline underline-offset-4">{getLandingCopy(locale, 'tables').hub.name}</Link>
             </div>
+          </div>
+        </section>
+
+        <section className="py-12">
+          <div className="container-custom">
+            <h2 className="mb-6 text-3xl font-black text-slate-900">{(await getTranslations({ locale, namespace: 'landing.activities.home' }))('title')}</h2>
+            <ActivityCards locale={locale} source="home" />
           </div>
         </section>
 

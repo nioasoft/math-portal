@@ -15,6 +15,8 @@ import {
 } from '@/lib/contentQuality'
 import { GRADE_IDS } from '@/lib/curriculum'
 import { LANDING_UPDATED } from '@/lib/landing/content'
+import { PRINTABLE_SLUGS } from '@/lib/landing/printables'
+import { WORKBOOK_GRADES, workbookSlug } from '@/lib/landing/workbooks'
 import { PLAY_TOPIC_IDS, TIMES_TABLES } from '@/lib/landing/hubs'
 import { WORKSHEET_SLUGS } from '@/lib/landing/worksheets'
 import { GAME_IDS } from '@/lib/games3d/games/loaders'
@@ -162,6 +164,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...TIMES_TABLES.map((n) => `/multiplication-table/${n}`),
         ...GRADE_IDS.map((grade) => `/play/grade/${grade}`),
         ...PLAY_TOPIC_IDS.map((topic) => `/play/topic/${topic}`),
+        '/workbook',
+        ...WORKBOOK_GRADES.map((grade) => `/workbook/${workbookSlug(grade)}`),
+        '/printables',
+        ...PRINTABLE_SLUGS.map((slug) => `/printables/${slug}`),
+        '/daily',
     ].map((path) => ({
         path,
         priority: 0.8,

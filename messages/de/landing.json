@@ -62,5 +62,128 @@
     "catalogTitle": "Fertige Arbeitsblätter nach Klasse",
     "catalogIntro": "Jedes Blatt übt genau eine Fertigkeit, mit Beispiel und Lösungsblatt.",
     "all": "Alle Arbeitsblätter"
+  },
+  "activities": {
+    "how": "So geht’s",
+    "sections": "Das ist drin",
+    "otherGrades": "Hefte für andere Klassen",
+    "buildOwn": "Heft aus allen Klassen zusammenstellen",
+    "readyMade": "Fertige Hefte nach Klasse",
+    "morePrintables": "Weitere Seiten zum Ausdrucken",
+    "level": "Stufe",
+    "levels": {
+      "easy": "leicht",
+      "medium": "mittel",
+      "hard": "schwer"
+    },
+    "operation": "Rechenart",
+    "operations": {
+      "add": "Plus bis 20",
+      "sub": "Minus bis 20",
+      "mul": "Einmaleins"
+    },
+    "gridSize": "Größe",
+    "puzzles": {
+      "pyramids": "Jeder Stein ist die Summe der beiden Steine darunter. Ergänze die fehlenden Zahlen.",
+      "magic": "Jede Zeile, Spalte und Diagonale hat dieselbe Summe. Ergänze die fehlenden Zahlen.",
+      "sudoku": "Jede Zahl kommt in jeder Zeile, jeder Spalte und jedem dick umrandeten Block einmal vor.",
+      "color": "Rechne und male jedes Feld nach dem Ergebnis aus. Welches Bild versteckt sich hier?",
+      "magicSum": "Summe: {sum}",
+      "titles": {
+        "pyramids": "Zahlenmauern",
+        "magic": "Magische Quadrate",
+        "sudoku": "Sudoku",
+        "color": "Rechenbild"
+      }
+    },
+    "colors": {
+      "R": "Rot",
+      "O": "Orange",
+      "Y": "Gelb",
+      "G": "Grün",
+      "B": "Hellblau",
+      "P": "Lila",
+      "N": "Braun"
+    },
+    "bingo": {
+      "range": "Reihen",
+      "cards": "Karten",
+      "cardHint": "An den Rahmen ausschneiden. Markiere jedes genannte Ergebnis. Vier in einer Reihe sind Bingo.",
+      "calls": "Aufgaben zum Ausschneiden",
+      "callsHint": "Ausschneiden, mischen und einzeln ziehen. Ohne Ergebnis vorlesen."
+    },
+    "flash": {
+      "table": "Reihe",
+      "front": "Vorderseite",
+      "back": "Rückseite",
+      "frontHint": "Beidseitig drucken, über die lange Kante spiegeln, dann an den Linien schneiden.",
+      "backHint": "Die Ergebnisse sind so angeordnet, dass jedes hinter seiner Aufgabe liegt."
+    },
+    "certificate": {
+      "title": "Urkunde",
+      "presented": "Mit Stolz überreicht an",
+      "name": "Name des Kindes",
+      "for": "Anlass",
+      "date": "Datum",
+      "signature": "Unterschrift",
+      "options": {
+        "workbook": "Übungsheft geschafft",
+        "tables": "Einmaleins",
+        "effort": "Ausdauer",
+        "progress": "Fortschritte"
+      },
+      "reasons": {
+        "workbook": "für ein komplett gelöstes Mathe-Übungsheft. Super gemacht!",
+        "tables": "für das sichere Beherrschen des Einmaleins. Super gemacht!",
+        "effort": "für fleißiges Üben und dafür, auch bei schweren Aufgaben nicht aufzugeben. Super gemacht!",
+        "progress": "für tolle Fortschritte in Mathe. Super gemacht!"
+      }
+    },
+    "workbook": {
+      "cover": "Mathe-Übungsheft, {grade}",
+      "belongsTo": "Dieses Heft gehört",
+      "contents": "Inhalt",
+      "contentsHint": "Seite geschafft? Male einen Stern aus.",
+      "skills": "Themen",
+      "grade": "Klasse",
+      "name": "Name fürs Deckblatt (optional)",
+      "perSkill": "Seiten pro Thema",
+      "words": "Sachaufgaben",
+      "puzzles": "Rätselseiten",
+      "certificate": "Urkunde",
+      "answers": "Lösungen",
+      "pages": "Seiten im Heft: {count}",
+      "expand": "Alle {count} Seiten anzeigen",
+      "collapse": "Nur die ersten Seiten anzeigen"
+    },
+    "daily": {
+      "week": "Die letzten sieben Tage",
+      "doneDay": "Geschafft",
+      "chooseGrade": "In welcher Klasse bist du?",
+      "start": "Los geht’s",
+      "practiceMore": "Noch eine Runde üben",
+      "streak": "Tage in Folge: {count}",
+      "best": "Dein Rekord: {count}",
+      "tomorrow": "Morgen warten neue Aufgaben.",
+      "result": "{correct} von {total} richtig",
+      "perfect": "Alles richtig. Großartig!",
+      "good": "Gut gemacht. Noch eine kurze Runde hilft bei den kniffligen Aufgaben.",
+      "keepGoing": "Jede Aufgabe bringt dich weiter. Versuch es noch einmal oder wähle eine niedrigere Klasse.",
+      "play": "Zu den Spielen",
+      "workbook": "Zum Übungsheft",
+      "question": "Aufgabe {n} von {total}",
+      "answer": "Ergebnis",
+      "correct": "Richtig!",
+      "wrong": "Noch nicht. Die richtige Lösung steht oben.",
+      "check": "Prüfen",
+      "next": "Nächste Aufgabe",
+      "finish": "Zum Ergebnis"
+    },
+    "home": {
+      "title": "Mehr Übungsideen für zu Hause",
+      "daily": "Jeden Tag acht neue Aufgaben und eine Serie zum Weiterführen.",
+      "workbooks": "Ein ganzes Heft pro Klasse: Deckblatt, Übungen, Rätsel und Urkunde.",
+      "printables": "Rechenbilder, Sudoku, Bingo, Lernkarten und Urkunden."
+    }
   }
 }

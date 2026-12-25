@@ -62,5 +62,128 @@
     "catalogTitle": "按年级选择可打印练习题",
     "catalogIntro": "每份练习只练一项技能，附例题讲解和答案页。",
     "all": "全部练习题"
+  },
+  "activities": {
+    "how": "使用方法",
+    "sections": "练习册内容",
+    "otherGrades": "其他年级的练习册",
+    "buildOwn": "跨年级组合练习册",
+    "readyMade": "各年级现成练习册",
+    "morePrintables": "更多趣味打印页",
+    "level": "难度",
+    "levels": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "operation": "运算",
+    "operations": {
+      "add": "20以内加法",
+      "sub": "20以内减法",
+      "mul": "乘法口诀"
+    },
+    "gridSize": "大小",
+    "puzzles": {
+      "pyramids": "每块砖等于下面两块砖的和。填上缺少的数。",
+      "magic": "每行、每列和每条对角线的和都相等。填上缺少的数。",
+      "sudoku": "每行、每列和每个粗线框内，每个数只出现一次。",
+      "color": "算出得数，按得数给格子涂色。这里藏着什么图案？",
+      "magicSum": "和：{sum}",
+      "titles": {
+        "pyramids": "数字金字塔",
+        "magic": "幻方",
+        "sudoku": "数独",
+        "color": "算式涂色"
+      }
+    },
+    "colors": {
+      "R": "红色",
+      "O": "橙色",
+      "Y": "黄色",
+      "G": "绿色",
+      "B": "浅蓝色",
+      "P": "紫色",
+      "N": "棕色"
+    },
+    "bingo": {
+      "range": "乘法范围",
+      "cards": "卡片数量",
+      "cardHint": "沿边框剪开。听到算式后标出得数，四个连成一线就是宾果。",
+      "calls": "可裁剪的算式",
+      "callsHint": "剪开、打乱，每次抽一张，只读算式，不读得数。"
+    },
+    "flash": {
+      "table": "乘法口诀",
+      "front": "正面",
+      "back": "背面",
+      "frontHint": "双面打印，沿长边翻转，再沿线裁开。",
+      "backHint": "得数的排列方式能让它正好位于对应算式的背面。"
+    },
+    "certificate": {
+      "title": "奖状",
+      "presented": "授予",
+      "name": "孩子的名字",
+      "for": "颁奖理由",
+      "date": "日期",
+      "signature": "签名",
+      "options": {
+        "workbook": "完成练习册",
+        "tables": "背会口诀",
+        "effort": "坚持不懈",
+        "progress": "取得进步"
+      },
+      "reasons": {
+        "workbook": "完成了一整本数学练习册，真棒！",
+        "tables": "熟练掌握了乘法口诀，真棒！",
+        "effort": "坚持练习，遇到困难也不放弃，真棒！",
+        "progress": "数学进步显著，真棒！"
+      }
+    },
+    "workbook": {
+      "cover": "数学练习册 {grade}",
+      "belongsTo": "姓名",
+      "contents": "目录",
+      "contentsHint": "完成一页，就涂一颗星。",
+      "skills": "练习内容",
+      "grade": "年级",
+      "name": "封面上的名字（选填）",
+      "perSkill": "每项练习页数",
+      "words": "应用题",
+      "puzzles": "趣味题",
+      "certificate": "奖状",
+      "answers": "答案",
+      "pages": "练习册页数：{count}",
+      "expand": "显示全部{count}页",
+      "collapse": "只显示前几页"
+    },
+    "daily": {
+      "week": "最近七天",
+      "doneDay": "已完成",
+      "chooseGrade": "你上几年级？",
+      "start": "开始",
+      "practiceMore": "再练一轮",
+      "streak": "连续天数：{count}",
+      "best": "最高纪录：{count}",
+      "tomorrow": "明天有新的题目等着你。",
+      "result": "{total}题答对{correct}题",
+      "perfect": "全对，太棒了！",
+      "good": "做得不错。再练一小轮，难题就更熟了。",
+      "keepGoing": "每道题都有收获。再试一轮，或者选低一个年级。",
+      "play": "去玩数学游戏",
+      "workbook": "打印练习册",
+      "question": "第{n}题，共{total}题",
+      "answer": "答案",
+      "correct": "答对了！",
+      "wrong": "还差一点，正确答案在上面。",
+      "check": "检查",
+      "next": "下一题",
+      "finish": "查看结果"
+    },
+    "home": {
+      "title": "更多在家练习的方法",
+      "daily": "每天八道新题，还会记录连续天数。",
+      "workbooks": "每个年级一整本：封面、练习、趣味题和奖状。",
+      "printables": "算式涂色、数独、宾果、口诀卡片和奖状。"
+    }
   }
 }

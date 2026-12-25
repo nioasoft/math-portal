@@ -21,6 +21,10 @@ Next.js App Router, static-first, React Compiler on. Two product surfaces for gr
   drives `/multiplication-table/[n]`, `/play/grade/[grade]` and `/play/topic/[topic]`. Copy is
   `content/landing/{locale}/*.json`; `content.test.ts` checks it (`LANDING_LOCALE=xx` for one).
   Adding a sheet = one entry in `worksheets.ts` + a generator case + copy in all 7 locales.
+- **Activities**: `/workbook` (+ `/workbook/grade-[n]`), `/printables` (+ 7 slugs) and `/daily`. Contents of each grade's
+  workbook are in `src/lib/landing/workbooks.ts`, puzzle generators in `printables.ts`, the daily challenge and its streak
+  (localStorage only) in `daily.ts`; copy is `content/landing/{locale}/activities.json`, UI text `landing.activities`.
+  `e2e/activities.spec.ts` checks that every printed page fits A4 in all 7 locales: run it after changing a sheet.
 - Grade ids are the numeric strings `'1'`–`'6'` (`GRADE_IDS` in `src/lib/curriculum.ts`).
   The Hebrew labels in `curriculum.ts` are a fallback; what renders comes from
   `messages/{locale}/curriculum.json`.

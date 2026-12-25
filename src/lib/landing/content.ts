@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { Locale } from '@/i18n/config';
 import type { WorksheetSlug } from './exercises';
 import type { PlayTopic, TIMES_TABLES } from './hubs';
+import type { PrintableSlug } from './printables';
 
 /**
  * Copy for the landing pages: `content/landing/{locale}/{file}.json`, one complete
@@ -36,6 +37,10 @@ export interface PlayHubCopy extends PageCopy { name: string; body: string }
 export interface QuizCopy { answer: string; howToPlay: string[]; skills: string[]; faqs: Faq[] }
 export interface GradeCopy extends PageCopy { goals: string[]; routine: string }
 
+export interface ActivityHubCopy extends PageCopy { name: string; steps: string[] }
+export interface WorkbookCopy extends Omit<PageCopy, 'faqs'> { name: string; tip: string }
+export interface PrintableCopy extends WorkbookCopy { steps: string[] }
+
 export interface LandingCopy {
   worksheets: Record<WorksheetSlug, WorksheetCopy>;
   tables: { hub: TimesTableHubCopy } & Record<(typeof TIMES_TABLES)[number], TimesTableCopy>;
@@ -45,6 +50,11 @@ export interface LandingCopy {
     quiz: Record<'math' | 'fractions' | 'percentage', QuizCopy>;
   };
   grades: Record<string, GradeCopy>;
+  activities: {
+    workbooks: { hub: ActivityHubCopy; grades: Record<string, WorkbookCopy> };
+    printables: { hub: ActivityHubCopy; items: Record<PrintableSlug, PrintableCopy> };
+    daily: ActivityHubCopy;
+  };
 }
 
 export function getLandingCopy<K extends keyof LandingCopy>(locale: Locale, file: K): LandingCopy[K] {

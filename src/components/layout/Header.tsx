@@ -1,7 +1,7 @@
 'use client';
 
 import { Link, usePathname } from '@/i18n/navigation';
-import { Calculator, Menu, X, ChevronDown, GraduationCap, BookOpen, Newspaper, Gamepad2, Printer } from 'lucide-react';
+import { Calculator, Menu, X, ChevronDown, GraduationCap, BookOpen, Newspaper, Gamepad2, Printer, BookMarked, CalendarCheck, Puzzle } from 'lucide-react';
 import { useState, useRef, useEffect, useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -142,18 +142,21 @@ export function Header() {
                     {isMenuOpen ? <X size={26} /> : <Menu size={26} />}
                 </button>
 
-                {/* Desktop Nav. Help/Blog/About are parent-facing and stay `xl:`-only —
-                    showing all six links at 768px overflows the bar. */}
+                {/* Desktop Nav. Workbooks, Help and Blog are `xl:`-only and Home `2xl:`-only —
+                    the Russian bar is full. About is in the footer and the drawer. */}
                 <nav aria-label={t('nav.mainNavigation')} className="hidden md:flex items-center gap-1 [&_a[aria-current]]:ring-2 [&_a[aria-current]]:ring-orange-500 [&_a]:whitespace-nowrap">
                     <Link
                         href="/" aria-current={current('/')} data-discovery-source="header" data-discovery-target="home"
-                        className="hidden xl:block px-3 py-2 text-sm font-semibold text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-all"
+                        className="hidden 2xl:block px-3 py-2 text-sm font-semibold text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-all"
                     >
                         {t('nav.home')}
                     </Link>
 
                     <Link href="/worksheet" aria-current={current('/worksheet')} data-discovery-source="header" data-discovery-target="worksheets" className="flex min-h-11 items-center gap-1.5 rounded-lg bg-orange-50 px-3 py-2 text-sm font-bold text-orange-800 hover:bg-orange-100">
                         <Printer size={16} aria-hidden="true" />{t('nav.worksheets')}
+                    </Link>
+                    <Link href="/workbook" aria-current={current('/workbook')} data-discovery-source="header" data-discovery-target="workbooks" className="hidden min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-orange-700 xl:flex">
+                        <BookMarked size={16} aria-hidden="true" />{t('nav.workbooks')}
                     </Link>
 
                     {/* Grades Dropdown */}
@@ -162,7 +165,7 @@ export function Header() {
                             onClick={() => setIsGradesOpen(!isGradesOpen)}
                             aria-expanded={isGradesOpen}
                             aria-controls={gradesId}
-                            className={`flex items-center gap-1.5 px-3 lg:px-4 py-2 text-sm font-semibold rounded-lg transition-all ${isGradesOpen ? 'text-orange-600 bg-orange-50' : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'}`}
+                            className={`flex items-center gap-1.5 whitespace-nowrap px-3 lg:px-4 py-2 text-sm font-semibold rounded-lg transition-all ${isGradesOpen ? 'text-orange-600 bg-orange-50' : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'}`}
                         >
                             <GraduationCap size={16} />
                             {t('nav.byGrade')}
@@ -208,13 +211,6 @@ export function Header() {
                     >
                         <Newspaper size={16} />
                         {t('nav.blog')}
-                    </Link>
-
-                    <Link
-                        href="/about" aria-current={current('/about')} data-discovery-source="header" data-discovery-target="about"
-                        className="hidden xl:block px-4 py-2 text-sm font-semibold text-slate-600 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-all"
-                    >
-                        {t('nav.about')}
                     </Link>
 
                     {/* Language Switcher */}
@@ -276,6 +272,11 @@ export function Header() {
                         <Link href="/worksheet" aria-current={current('/worksheet')} data-discovery-source="header" data-discovery-target="worksheets" onClick={() => setIsMenuOpen(false)} className="mt-2 flex items-center gap-3 rounded-xl bg-orange-50 px-4 py-3 text-lg font-bold text-orange-800 hover:bg-orange-100">
                             <Printer size={22} aria-hidden="true" />{t('nav.worksheets')}
                         </Link>
+                        {([['/workbook', 'workbooks', BookMarked], ['/printables', 'printables', Puzzle], ['/daily', 'daily', CalendarCheck]] as const).map(([href, key, Icon]) => (
+                            <Link key={href} href={href} aria-current={current(href)} data-discovery-source="header" data-discovery-target={key} onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-medium text-slate-700 hover:bg-orange-50">
+                                <Icon size={22} aria-hidden="true" className="text-orange-700" />{t(`nav.${key}`)}
+                            </Link>
+                        ))}
 
                         {/* Games Link - Prominent - Points to interactive games */}
                         <Link

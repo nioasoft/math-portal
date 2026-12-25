@@ -51,6 +51,13 @@ Next.js App Router, static-first, React Compiler on. Two product surfaces for gr
   the maps in `src/lib/seo.ts` and `src/lib/games3d/seo.ts`, `scriptTypography`). `localeConfig`
   in `src/i18n/config.ts` is a plain literal, so TS will *not* catch an omission there.
 
+## Images
+
+- **Raster images: use Codex image generation first**, always — not Higgsfield. If Codex is not
+  available in the session, say so rather than switching to another generator.
+- High-quality hand-built SVG illustration is equally welcome and needs no generator. It is the
+  right choice whenever an image carries text or maths, since every locale gets its own version.
+
 ## Commands
 
 - `npm run build` — already passes `--webpack`; **Turbopack builds hang.** Dev is Turbopack:

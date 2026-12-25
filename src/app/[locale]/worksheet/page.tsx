@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { BookOpen, Printer } from 'lucide-react';
-import { Link, redirect } from '@/i18n/navigation';
+import { Link } from '@/i18n/navigation';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
+import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { WorksheetCatalog } from '@/components/worksheet/WorksheetCatalog';
@@ -21,21 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     };
 }
 
-export default async function WorksheetPage({ params, searchParams }: {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function WorksheetPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
-    const query = await searchParams;
-    // Preserve older bookmarks and curriculum links to the arithmetic generator.
-    if (query.op || query.range) {
-        const legacy = new URLSearchParams();
-        for (const key of ['op', 'range']) if (typeof query[key] === 'string') legacy.set(key, query[key]);
-        redirect({ href: `/worksheet/math?${legacy}`, locale });
-    }
-    const t = await getTranslations('worksheet');
-    const home = await getTranslations('home');
+    const t = await getTranslations({ locale, namespace: 'worksheet' });
+    const home = await getTranslations({ locale, namespace: 'home' });
     return (
         <>
         <Header />
@@ -56,7 +47,7 @@ export default async function WorksheetPage({ params, searchParams }: {
                     </li>)}
                 </ol>
                 </details>
-                <WorksheetCatalog />
+                <ExtraClientMessages locale={locale} paths={['worksheet']}><WorksheetCatalog /></ExtraClientMessages>
                 <Link data-discovery-source="worksheet_catalog" data-discovery-target="parent-help" href="/help" className="mt-10 inline-flex items-center gap-2 text-emerald-800 underline"><BookOpen size={20} aria-hidden="true" />{t('controls.helpForParents')}</Link>
             </div>
         </main>

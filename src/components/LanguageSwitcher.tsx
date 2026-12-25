@@ -1,30 +1,23 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, useRouter } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { locales, localeConfig, type Locale } from '@/i18n/config';
+import { toHreflang } from '@/lib/seo';
 import { Globe, ChevronDown } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 
 // Utility function to set locale preference cookie (outside component for React Compiler)
 function setLocaleCookie(locale: string) {
-  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000`;
+  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
 }
 
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale;
   const t = useTranslations('common.nav');
   const pathname = usePathname();
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const handleChange = (newLocale: Locale) => {
-    // Save user preference in cookie for 1 year
-    setLocaleCookie(newLocale);
-    router.replace(pathname, { locale: newLocale });
-    setIsOpen(false);
-  };
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -58,7 +51,6 @@ export function LanguageSwitcher() {
             : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'
         }`}
         aria-expanded={isOpen}
-        aria-haspopup="listbox"
         aria-label={t('selectLanguage')}
       >
         <Globe size={16} />
@@ -80,23 +72,29 @@ export function LanguageSwitcher() {
           // Position based on text direction - align to the start of the button
           insetInlineStart: 0
         }}
-        role="listbox"
         aria-label={t('availableLanguages')}
       >
         {locales.map((loc) => (
-          <button
+          <Link
             key={loc}
-            onClick={() => handleChange(loc)}
-            className={`w-full text-start px-4 py-2.5 text-sm font-medium transition-colors ${
+            href={pathname}
+            locale={loc}
+            hrefLang={toHreflang(loc)}
+            lang={loc}
+            prefetch={false}
+            onClick={() => {
+              setLocaleCookie(loc);
+              setIsOpen(false);
+            }}
+            aria-current={loc === locale ? 'true' : undefined}
+            className={`block w-full text-start px-4 py-2.5 text-sm font-medium transition-colors ${
               loc === locale
                 ? 'text-orange-600 bg-orange-50'
                 : 'text-slate-600 hover:text-orange-600 hover:bg-orange-50'
             }`}
-            role="option"
-            aria-selected={loc === locale}
           >
             {localeConfig[loc].name}
-          </button>
+          </Link>
         ))}
       </div>
     </div>

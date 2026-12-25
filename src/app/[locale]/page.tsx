@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { FeaturedPosts } from '@/components/FeaturedPosts';
 import { getBlogPosts, getHelpTopics } from '@/lib/content';
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Locale, scriptTypography } from '@/i18n/config';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
 
@@ -105,8 +105,9 @@ function MathSymbol({ symbol, className }: { symbol: string; className: string }
   );
 }
 
-export default async function Home() {
-  const locale = await getLocale() as Locale;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = (await params).locale as Locale;
+  setRequestLocale(locale);
   const t = await getTranslations('home');
   const tCommon = await getTranslations('common');
   const generators = getGenerators(t);
@@ -295,7 +296,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <GamesHub />
+        <GamesHub locale={locale} />
 
         {/* How it works - quick-start so first-timers know the flow (choose → customize → print/play) */}
         <section className="py-12 bg-white border-y border-slate-100">

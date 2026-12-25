@@ -1,27 +1,27 @@
-import WordProblemsClient from '@/components/worksheet/WordProblemsClient';
+import SeriesClient from '@/components/worksheet/SeriesClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'meta' });
 
-    const title = t('pages.wordProblems.title');
-    const description = t('pages.wordProblems.description');
+    const title = t('pages.series.title');
+    const description = t('pages.series.description');
 
     return {
         title,
         description,
-        alternates: generateAlternates('/word-problems', locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/word-problems'),
+        alternates: generateAlternates('/series', locale as Locale),
+        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/series'),
         twitter: generateTwitterMeta(title, description),
     };
 }
 
-export default async function WordProblemsPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function SeriesPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'meta' });
@@ -36,13 +36,13 @@ export default async function WordProblemsPage({ params }: { params: Promise<{ l
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": t('pages.wordProblems.title'),
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/word-problems`
+                "name": t('pages.series.title'),
+                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/series`
             }
         ]
     };
@@ -50,12 +50,12 @@ export default async function WordProblemsPage({ params }: { params: Promise<{ l
     const educationalResourceSchema = {
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        "name": t('pages.wordProblems.title'),
-        "description": t('pages.wordProblems.description'),
-        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/word-problems`,
+        "name": t('pages.series.title'),
+        "description": t('pages.series.description'),
+        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/series`,
         "inLanguage": toHreflang(locale as Locale),
         "learningResourceType": "Worksheet",
-        "educationalLevel": eduLevels, // All grades 1-6
+        "educationalLevel": eduLevels.slice(3), // Grades 4-6
         "educationalUse": "Practice",
         "interactivityType": "active",
         "isAccessibleForFree": true,
@@ -76,8 +76,8 @@ export default async function WordProblemsPage({ params }: { params: Promise<{ l
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <WordProblemsClient />
-            <FeaturedTopicGames locale={locale} topic="wordProblems" />
+            <SeriesClient />
+            <FeaturedTopicGames locale={locale} topic="series" />
         </>
     );
 }

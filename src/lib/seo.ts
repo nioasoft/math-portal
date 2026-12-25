@@ -17,6 +17,15 @@ export function toHreflang(locale: Locale): string {
 }
 
 /**
+ * x-default is what searchers get when none of our languages match theirs
+ * (French, Portuguese…). English serves them better than the Hebrew root.
+ */
+export function getXDefaultLocale(availableLocales: readonly Locale[]): Locale {
+  if (availableLocales.includes('en')) return 'en';
+  return availableLocales.includes(defaultLocale) ? defaultLocale : (availableLocales[0] ?? defaultLocale);
+}
+
+/**
  * Generates alternate URLs and hreflang tags for a given path
  * @param path - The current path (with or without locale prefix)
  * @param currentLocale - The current locale
@@ -31,7 +40,7 @@ export function generateAlternates(
   // locale list (minus the unprefixed default) so adding a locale can't leave
   // this regex behind and emit wrong canonicals/hreflang.
   const prefixed = locales.filter((l) => l !== defaultLocale).join('|');
-  const cleanPath = path.replace(new RegExp(`^\\/(${prefixed})`), '') || '/';
+  const cleanPath = path.replace(new RegExp(`^\\/(${prefixed})(?=\\/|$)`), '') || '/';
   const eligibleLocales = availableLocales.length > 0 ? [...availableLocales] : [defaultLocale];
   const canonicalLocale = eligibleLocales.includes(currentLocale)
     ? currentLocale
@@ -54,11 +63,7 @@ export function generateAlternates(
     }
   }
 
-  // x-default points to the default language (Hebrew)
-  languages['x-default'] = getLocalizedUrl(
-    cleanPath,
-    eligibleLocales.includes(defaultLocale) ? defaultLocale : canonicalLocale
-  );
+  languages['x-default'] = getLocalizedUrl(cleanPath, getXDefaultLocale(eligibleLocales));
 
   // Calculate canonical URL for current locale
   const canonical = canonicalLocale === defaultLocale
@@ -69,26 +74,6 @@ export function generateAlternates(
     canonical,
     languages,
   };
-}
-
-/**
- * Generates hreflang link elements for SSR
- * @param path - The current path
- * @param currentLocale - The current locale
- * @returns Array of hreflang link element attributes
- */
-export function generateHreflangLinks(path: string, currentLocale: Locale): Array<{
-  rel: 'alternate';
-  hrefLang: string;
-  href: string;
-}> {
-  const { languages } = generateAlternates(path, currentLocale);
-
-  return Object.entries(languages).map(([lang, href]) => ({
-    rel: 'alternate' as const,
-    hrefLang: lang,
-    href,
-  }));
 }
 
 /**

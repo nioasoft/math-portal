@@ -5,7 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Calculator, Percent, PieChart, Gamepad2, Zap } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 import { GamesCatalog } from '@/components/games3d/GamesCatalog';
 import { getGameCards } from '@/components/games3d/gameCards';
@@ -53,7 +53,7 @@ export default async function PlayPage({ params }: { params: Promise<{ locale: s
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: metaT('breadcrumb.home'), item: 'https://www.tirgul.net' },
+            { '@type': 'ListItem', position: 1, name: metaT('breadcrumb.home'), item: getLocalizedUrl('/', locale as Locale) },
             {
                 '@type': 'ListItem',
                 position: 2,

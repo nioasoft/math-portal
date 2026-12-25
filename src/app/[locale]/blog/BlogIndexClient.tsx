@@ -1,32 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { Calendar, Clock, ArrowLeft, Newspaper } from 'lucide-react';
 import type { BlogPostJSON, BlogCategory } from '@/lib/content';
 import { useTranslations } from 'next-intl';
 
 interface Props {
-    posts: BlogPostJSON[];
+    posts: Omit<BlogPostJSON, 'content'>[];
     categories: { id: BlogCategory; label: string }[];
 }
 
 export function BlogIndexClient({ posts, categories }: Props) {
     const t = useTranslations('blog');
-    const searchParams = useSearchParams();
-    const categoryParam = searchParams.get('category');
+    const [selectedCategory, setSelectedCategory] = useState<BlogCategory | 'all'>('all');
 
-    // Derive initial category from URL param
-    const initialCategory = useMemo(() => {
-        if (categoryParam && categories.some(c => c.id === categoryParam)) {
-            return categoryParam as BlogCategory;
-        }
-        return 'all' as const;
-    }, [categoryParam, categories]);
-
-    const [selectedCategory, setSelectedCategory] = useState<BlogCategory | 'all'>(initialCategory);
+    // `?category=` is applied after hydration: reading it with useSearchParams made
+    // the static HTML a skeleton, so no crawler ever saw the list of articles.
+    useEffect(() => {
+        const requested = new URLSearchParams(window.location.search).get('category');
+        const match = categories.find((c) => c.id === requested);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (match) setSelectedCategory(match.id);
+    }, [categories]);
 
     const filteredPosts = selectedCategory === 'all'
         ? posts

@@ -1,32 +1,30 @@
-import { Suspense } from 'react';
-import GeometryClient from '@/components/worksheet/GeometryClient';
+import WordProblemsClient from '@/components/worksheet/WordProblemsClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'meta' });
 
-    const title = t('pages.geometry.title');
-    const description = t('pages.geometry.description');
+    const title = t('pages.wordProblems.title');
+    const description = t('pages.wordProblems.description');
 
     return {
         title,
         description,
-        alternates: generateAlternates('/geometry', locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/geometry'),
+        alternates: generateAlternates('/word-problems', locale as Locale),
+        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/word-problems'),
         twitter: generateTwitterMeta(title, description),
     };
 }
 
-export default async function GeometryWorksheetPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function WordProblemsPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'meta' });
-
     const eduLevels = getEducationalLevels(locale as Locale);
     const orgName = getOrganizationName(locale as Locale);
 
@@ -38,13 +36,13 @@ export default async function GeometryWorksheetPage({ params }: { params: Promis
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": t('pages.geometry.title'),
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/geometry`
+                "name": t('pages.wordProblems.title'),
+                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/word-problems`
             }
         ]
     };
@@ -52,12 +50,12 @@ export default async function GeometryWorksheetPage({ params }: { params: Promis
     const educationalResourceSchema = {
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        "name": t('pages.geometry.title'),
-        "description": t('pages.geometry.description'),
-        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/geometry`,
+        "name": t('pages.wordProblems.title'),
+        "description": t('pages.wordProblems.description'),
+        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/word-problems`,
         "inLanguage": toHreflang(locale as Locale),
         "learningResourceType": "Worksheet",
-        "educationalLevel": eduLevels.slice(2), // Grades 3-6
+        "educationalLevel": eduLevels, // All grades 1-6
         "educationalUse": "Practice",
         "interactivityType": "active",
         "isAccessibleForFree": true,
@@ -78,10 +76,8 @@ export default async function GeometryWorksheetPage({ params }: { params: Promis
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <Suspense fallback={<div className="p-10 text-center animate-pulse">...</div>}>
-                <GeometryClient />
-            </Suspense>
-            <FeaturedTopicGames locale={locale} topic="geometry" />
+            <WordProblemsClient />
+            <FeaturedTopicGames locale={locale} topic="wordProblems" />
         </>
     );
 }

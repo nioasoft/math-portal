@@ -1,30 +1,31 @@
-import SeriesClient from '@/components/worksheet/SeriesClient';
+import type { Metadata } from 'next';
+import FractionsClient from '@/components/worksheet/FractionsClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
-import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'meta' });
 
-    const title = t('pages.series.title');
-    const description = t('pages.series.description');
+    const title = t('pages.fractions.title');
+    const description = t('pages.fractions.description');
 
     return {
         title,
         description,
-        alternates: generateAlternates('/series', locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/series'),
+        alternates: generateAlternates('/fractions', locale as Locale),
+        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/fractions'),
         twitter: generateTwitterMeta(title, description),
     };
 }
 
-export default async function SeriesPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function FractionsPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'meta' });
+
     const eduLevels = getEducationalLevels(locale as Locale);
     const orgName = getOrganizationName(locale as Locale);
 
@@ -36,13 +37,13 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": t('pages.series.title'),
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/series`
+                "name": t('pages.fractions.title'),
+                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/fractions`
             }
         ]
     };
@@ -50,12 +51,12 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
     const educationalResourceSchema = {
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        "name": t('pages.series.title'),
-        "description": t('pages.series.description'),
-        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/series`,
+        "name": t('pages.fractions.title'),
+        "description": t('pages.fractions.description'),
+        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/fractions`,
         "inLanguage": toHreflang(locale as Locale),
         "learningResourceType": "Worksheet",
-        "educationalLevel": eduLevels.slice(3), // Grades 4-6
+        "educationalLevel": eduLevels.slice(2), // Grades 3-6
         "educationalUse": "Practice",
         "interactivityType": "active",
         "isAccessibleForFree": true,
@@ -76,8 +77,8 @@ export default async function SeriesPage({ params }: { params: Promise<{ locale:
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <SeriesClient />
-            <FeaturedTopicGames locale={locale} topic="series" />
+            <FractionsClient />
+            <FeaturedTopicGames locale={locale} topic="fractions" />
         </>
     );
 }

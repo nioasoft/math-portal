@@ -10,7 +10,12 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { GoogleAdsense } from "@/components/GoogleAdsense";
 import { locales, localeConfig, defaultLocale, type Locale } from "@/i18n/config";
-import { BASE_URL, getSiteName, getOrganizationName, getEducationalLevels, toHreflang } from "@/lib/seo";
+import { BASE_URL, getSiteName } from "@/lib/seo";
+import { baseClientMessages } from "@/i18n/clientMessages";
+import { buildSiteJsonLd } from "@/lib/structuredData";
+import { JsonLd } from "@/components/JsonLd";
+import { LanguageSuggestion } from "@/components/LanguageSuggestion";
+import { toHreflang } from "@/lib/seo";
 
 const assistant = Assistant({
   subsets: ["latin", "hebrew"],
@@ -60,25 +65,6 @@ const fontByLocale: Record<Locale, string> = {
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
-}
-
-// Generate hreflang alternates for the root layout (locale-aware canonical)
-function generateAlternates(locale: Locale): Metadata['alternates'] {
-  const languages: Record<string, string> = {};
-
-  for (const l of locales) {
-    if (l === defaultLocale) {
-      languages[l] = BASE_URL;
-    } else {
-      languages[l] = `${BASE_URL}/${l}`;
-    }
-  }
-  languages['x-default'] = BASE_URL;
-
-  return {
-    canonical: locale === defaultLocale ? BASE_URL : `${BASE_URL}/${locale}`,
-    languages,
-  };
 }
 
 export async function generateMetadata({
@@ -159,7 +145,6 @@ export async function generateMetadata({
       description: t('site.description'),
       images: ['https://www.tirgul.net/opengraph-image.jpg'],
     },
-    alternates: generateAlternates(locale as Locale),
     other: {
       "mobile-web-app-capable": "yes",
     },
@@ -183,7 +168,6 @@ export default async function LocaleLayout({
   // Enable static rendering
   setRequestLocale(locale);
 
-  // Providing all messages to the client side
   const messages = await getMessages();
   // Type assertion for accessing nested message properties
   const metaMessages = messages.meta as { site?: { description?: string } } | undefined;
@@ -192,88 +176,20 @@ export default async function LocaleLayout({
   const { dir } = localeConfig[locale as Locale];
   const fontVar = fontByLocale[locale as Locale];
 
-  const orgName = getOrganizationName(locale as Locale);
-  const eduLevels = getEducationalLevels(locale as Locale);
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: orgName,
-    alternateName: "Tirgul",
-    url: "https://www.tirgul.net",
-    logo: "https://www.tirgul.net/logo.png",
-    description: siteDescription,
-    sameAs: [],
-    areaServed: {
-      "@type": "Country",
-      name: "Israel",
-    },
-    knowsLanguage: locales.map(toHreflang),
-    availableLanguage: locales.map((l) => ({
-      "@type": "Language",
-      name: localeConfig[l].name,
-      alternateName: toHreflang(l),
-    })),
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: orgName,
-    url: "https://www.tirgul.net",
-    inLanguage: toHreflang(locale as Locale),
-  };
-
-  const educationalOrganizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: orgName,
-    url: "https://www.tirgul.net",
-    description: siteDescription,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "ILS",
-      price: "0",
-      availability: "https://schema.org/InStock",
-      description: siteDescription,
-    },
-    educationalLevel: eduLevels,
-    areaServed: {
-      "@type": "Country",
-      name: "Israel",
-    },
-    inLanguage: toHreflang(locale as Locale),
-  };
-
-  // Safely serialize JSON for script tags
-  const orgSchemaJson = JSON.stringify(organizationSchema);
-  const webSchemaJson = JSON.stringify(websiteSchema);
-  const eduSchemaJson = JSON.stringify(educationalOrganizationSchema);
-
   return (
     <html lang={toHreflang(locale as Locale)} dir={dir} className={fontVar}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: orgSchemaJson }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: webSchemaJson }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: eduSchemaJson }}
-        />
+        <JsonLd data={buildSiteJsonLd(locale as Locale, siteDescription)} />
       </head>
       <body
         className={`${fontVar} antialiased font-sans bg-slate-50 text-slate-900`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={baseClientMessages(messages)}>
           <DiscoveryTracking />
           {children}
           <PWAInstallBanner />
           <CookieConsent />
+          <LanguageSuggestion />
         </NextIntlClientProvider>
         {/* Conditional scripts - load only after consent */}
         <GoogleAnalytics locale={locale} />

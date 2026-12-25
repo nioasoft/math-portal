@@ -1,27 +1,27 @@
-import UnitsClient from '@/components/worksheet/UnitsClient';
+import type { Metadata } from 'next';
+import RatioClient from '@/components/worksheet/RatioClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
-import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'meta' });
 
-    const title = t('pages.units.title');
-    const description = t('pages.units.description');
+    const title = t('pages.ratio.title');
+    const description = t('pages.ratio.description');
 
     return {
         title,
         description,
-        alternates: generateAlternates('/units', locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/units'),
+        alternates: generateAlternates('/ratio', locale as Locale),
+        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/ratio'),
         twitter: generateTwitterMeta(title, description),
     };
 }
 
-export default async function UnitsPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function RatioPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'meta' });
@@ -36,13 +36,13 @@ export default async function UnitsPage({ params }: { params: Promise<{ locale: 
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": t('pages.units.title'),
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/units`
+                "name": t('pages.ratio.title'),
+                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/ratio`
             }
         ]
     };
@@ -50,12 +50,12 @@ export default async function UnitsPage({ params }: { params: Promise<{ locale: 
     const educationalResourceSchema = {
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        "name": t('pages.units.title'),
-        "description": t('pages.units.description'),
-        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/units`,
+        "name": t('pages.ratio.title'),
+        "description": t('pages.ratio.description'),
+        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/ratio`,
         "inLanguage": toHreflang(locale as Locale),
         "learningResourceType": "Worksheet",
-        "educationalLevel": eduLevels.slice(2), // Grades 3-6
+        "educationalLevel": eduLevels.slice(4), // Grades 5-6
         "educationalUse": "Practice",
         "interactivityType": "active",
         "isAccessibleForFree": true,
@@ -76,8 +76,8 @@ export default async function UnitsPage({ params }: { params: Promise<{ locale: 
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <UnitsClient />
-            <FeaturedTopicGames locale={locale} topic="units" />
+            <RatioClient />
+            <FeaturedTopicGames locale={locale} topic="ratio" />
         </>
     );
 }

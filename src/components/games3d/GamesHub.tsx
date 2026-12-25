@@ -1,13 +1,13 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { Gamepad2, ArrowLeft } from 'lucide-react';
 import { GameCard } from './GameCard';
 import { getGameCards } from './gameCards';
 
 /** A short introduction; the full searchable collection stays in the games catalog. */
-export async function GamesHub() {
-  const t = await getTranslations('home');
-  const cards = await getGameCards(await getLocale());
+export async function GamesHub({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'home' });
+  const cards = await getGameCards(locale);
   const starterIds = ['ten-frame-fill', 'fraction-slice', 'shape-sort-3d'];
   const featured = starterIds.flatMap(id => {
     const game = cards.find(card => card.id === id);

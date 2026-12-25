@@ -1,28 +1,27 @@
-import { Suspense } from 'react';
-import WorksheetClient from '@/components/worksheet/WorksheetClient';
+import UnitsClient from '@/components/worksheet/UnitsClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params;
     const t = await getTranslations({ locale, namespace: 'meta' });
 
-    const title = t('pages.worksheet.title');
-    const description = t('pages.worksheet.description');
+    const title = t('pages.units.title');
+    const description = t('pages.units.description');
 
     return {
         title,
         description,
-        alternates: generateAlternates('/worksheet/math', locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/worksheet/math'),
+        alternates: generateAlternates('/units', locale as Locale),
+        openGraph: generateOpenGraphMeta(locale as Locale, title, description, '/units'),
         twitter: generateTwitterMeta(title, description),
     };
 }
 
-export default async function MathWorksheetPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function UnitsPage({ params }: { params: Promise<{ locale: string }> }) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'meta' });
@@ -37,13 +36,13 @@ export default async function MathWorksheetPage({ params }: { params: Promise<{ 
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": t('pages.worksheet.title'),
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/worksheet/math`
+                "name": t('pages.units.title'),
+                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/units`
             }
         ]
     };
@@ -51,12 +50,12 @@ export default async function MathWorksheetPage({ params }: { params: Promise<{ 
     const educationalResourceSchema = {
         "@context": "https://schema.org",
         "@type": "LearningResource",
-        "name": t('pages.worksheet.title'),
-        "description": t('pages.worksheet.description'),
-        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/worksheet/math`,
+        "name": t('pages.units.title'),
+        "description": t('pages.units.description'),
+        "url": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/units`,
         "inLanguage": toHreflang(locale as Locale),
         "learningResourceType": "Worksheet",
-        "educationalLevel": eduLevels,
+        "educationalLevel": eduLevels.slice(2), // Grades 3-6
         "educationalUse": "Practice",
         "interactivityType": "active",
         "isAccessibleForFree": true,
@@ -77,10 +76,8 @@ export default async function MathWorksheetPage({ params }: { params: Promise<{ 
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <Suspense fallback={<div className="p-10 text-center animate-pulse">...</div>}>
-                <WorksheetClient />
-            </Suspense>
-            <FeaturedTopicGames locale={locale} topic="arithmetic" />
+            <UnitsClient />
+            <FeaturedTopicGames locale={locale} topic="units" />
         </>
     );
 }

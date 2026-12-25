@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { ArrowLeft, GraduationCap, Sparkles, Gamepad2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 import { GameCard } from '@/components/games3d/GameCard';
 import { getGameCards } from '@/components/games3d/gameCards';
@@ -101,7 +101,7 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('grade.breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",

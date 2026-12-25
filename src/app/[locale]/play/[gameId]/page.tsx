@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import type { Metadata } from 'next';
 import { Game3DShell } from '@/components/games3d/Game3DShell';
 import { GameSeoContent } from '@/components/games3d/GameSeoContent';
 import { getRegisteredGames } from '@/lib/games3d/games';
 import { gameLoaders, GAME_IDS } from '@/lib/games3d/games/loaders';
 import type { Locale } from '@/i18n/config';
-import type { GameMode3D } from '@/lib/games3d/types';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
 import { buildGameBreadcrumbJsonLd, buildGameFaqJsonLd, buildGameJsonLd } from '@/lib/games3d/seo';
 import { isCompleteGameSeo, type GameSeo } from '@/lib/games3d/gameSeo';
@@ -57,12 +57,11 @@ export async function generateMetadata({
 
 export default async function GamePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string; gameId: string }>;
-  searchParams?: Promise<{ mode?: string }>;
 }) {
   const { locale, gameId } = await params;
+  setRequestLocale(locale);
   const meta = findMeta(gameId);
   if (!meta || !gameLoaders[gameId]) notFound();
 
@@ -103,15 +102,6 @@ export default async function GamePage({
     playName: metaT('breadcrumb.play'),
   });
 
-  // Optional `?mode=` deep link: pre-select a mode and skip the picker, but only
-  // if it's a valid mode this game actually supports.
-  const { mode: rawMode } = (await searchParams) ?? {};
-  const initialMode: GameMode3D | undefined =
-    (rawMode === 'practice' || rawMode === 'quiz') &&
-    meta.supportedModes.includes(rawMode)
-      ? rawMode
-      : undefined;
-
   return (
     <>
       <script
@@ -128,12 +118,12 @@ export default async function GamePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <ExtraClientMessages locale={locale} paths={[meta.i18nKey]}>
       <Game3DShell
         gameId={gameId}
         meta={meta}
         title={title}
         instructions={instructions}
-        initialMode={initialMode}
         relatedGames={relatedGames}
         breadcrumbItems={[
           { label: metaT('breadcrumb.home'), href: '/' },
@@ -141,6 +131,7 @@ export default async function GamePage({
           { label: title },
         ]}
       />
+      </ExtraClientMessages>
       {gameSeo && (
         <GameSeoContent
           locale={locale as Locale}

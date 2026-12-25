@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { BlogIndexClient } from './BlogIndexClient';
 import { getBlogPosts, blogCategories, getBlogContentLocales, hasLocalizedBlogContent } from '@/lib/content';
@@ -6,9 +5,9 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Newspaper, Sparkles, ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Locale } from '@/i18n/config';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE, getLocalizedUrl } from '@/lib/seo';
 
 type Props = {
     params: Promise<{ locale: string }>
@@ -37,42 +36,6 @@ export async function generateMetadata({ params }: Props) {
     };
 }
 
-function BlogContentFallback() {
-    return (
-        <>
-            {/* Category Filter Skeleton */}
-            <section className="py-8">
-                <div className="container-custom">
-                    <div className="flex flex-wrap justify-center gap-3">
-                        {[1, 2, 3, 4, 5].map(i => (
-                            <div key={i} className="h-10 w-24 bg-slate-100 rounded-full animate-pulse" />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Posts Grid Skeleton */}
-            <section className="py-12">
-                <div className="container-custom">
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[1, 2, 3, 4, 5, 6].map(i => (
-                            <div key={i} className="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
-                                <div className="h-48 bg-slate-100 animate-pulse" />
-                                <div className="p-6">
-                                    <div className="h-4 bg-slate-100 rounded w-1/2 mb-3 animate-pulse" />
-                                    <div className="h-6 bg-slate-100 rounded w-3/4 mb-4 animate-pulse" />
-                                    <div className="h-4 bg-slate-100 rounded w-full mb-2 animate-pulse" />
-                                    <div className="h-4 bg-slate-100 rounded w-2/3 animate-pulse" />
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-        </>
-    );
-}
-
 export default async function BlogIndexPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
@@ -90,7 +53,7 @@ export default async function BlogIndexPage({ params }: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
@@ -150,9 +113,7 @@ export default async function BlogIndexPage({ params }: Props) {
                     </div>
                 </section>
 
-                <Suspense fallback={<BlogContentFallback />}>
-                    <BlogIndexClient posts={posts} categories={blogCategories} />
-                </Suspense>
+                <BlogIndexClient posts={posts.map((post) => ({ ...post, content: undefined }))} categories={blogCategories} />
 
                 {/* CTA Section */}
                 <section className="py-16 bg-white">

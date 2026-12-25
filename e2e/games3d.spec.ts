@@ -122,7 +122,7 @@ test.describe('zh content pages', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 
     await page.goto('/zh/help/fractions');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('如何教分数');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('分数怎么教');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 });

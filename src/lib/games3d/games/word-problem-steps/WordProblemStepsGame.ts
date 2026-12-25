@@ -33,6 +33,7 @@ export const wordProblemStepsGame: Game3D = {
     topic: 'wordProblems',
     difficulty: 4,
     gradeRange: [3, 5],
+    sharedCopy: ['games3d.wordProblemBar'],
     estimatedSeconds: 120,
     supportedModes: ['practice', 'quiz'],
   },

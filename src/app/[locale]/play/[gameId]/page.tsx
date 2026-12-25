@@ -128,7 +128,7 @@ export default async function GamePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <ExtraClientMessages locale={locale} paths={[meta.i18nKey]}>
+      <ExtraClientMessages locale={locale} paths={[meta.i18nKey, ...(meta.sharedCopy ?? [])]}>
       <Game3DShell
         gameId={gameId}
         meta={meta}
@@ -137,7 +137,7 @@ export default async function GamePage({
         relatedGames={relatedGames}
         breadcrumbItems={[
           { label: metaT('breadcrumb.home'), href: '/' },
-          { label: metaT('pages.play.title'), href: '/play' },
+          { label: metaT('breadcrumb.play'), href: '/play' },
           { label: title },
         ]}
       />

@@ -28,6 +28,8 @@ export interface GameMeta {
   topic: GameTopic3D;
   difficulty: 1 | 2 | 3 | 4 | 5;
   gradeRange: [number, number];
+  /** Other games' copy this one reads; the page sends only the game's own block otherwise. */
+  sharedCopy?: string[];
   estimatedSeconds: number;
   assets?: AssetManifest;
   supportedModes: GameMode3D[];

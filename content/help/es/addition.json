@@ -1,30 +1,30 @@
 {
   "slug": "addition",
   "title": "Suma",
-  "shortDescription": "Una guia para que los padres ensenen la suma con objetos concretos, entiendan como funciona el llevar en numeros de dos cifras y eviten los tropiezos tipicos de los principiantes.",
-  "importance": "La suma es la primera operacion que conocen los ninos y es la base de todo lo que viene despues, porque la resta, la multiplicacion y la division se apoyan en ella. El nino seguro con la suma entra con buen pie en cada tema nuevo, mientras que el que duda arrastra esa dificultad hacia adelante. Ademas aparece todo el tiempo en la vida diaria, al calcular el total de varias cosas, al llevar el puntaje de un juego o al contar cuanta gente viene a cenar. Vale la pena construir comprension real aqui y no solo memorizar respuestas.",
+  "shortDescription": "Una guía para que los padres enseñen la suma con objetos concretos, entiendan cómo funciona el llevar en números de dos cifras y eviten los tropiezos típicos de los principiantes.",
+  "importance": "La suma es la primera operación que conocen los niños y es la base de todo lo que viene después, porque la resta, la multiplicación y la división se apoyan en ella. El niño seguro con la suma entra con buen pie en cada tema nuevo, mientras que el que duda arrastra esa dificultad hacia adelante. Además aparece todo el tiempo en la vida diaria, al calcular el total de varias cosas, al llevar el puntaje de un juego o al contar cuánta gente viene a cenar. Vale la pena construir comprensión real aquí y no solo memorizar respuestas.",
   "howToTeach": [
-    "Empieza con objetos fisicos como bloques, lapices o caramelos para que tu hijo vea la suma ocurrir de verdad.",
-    "Explica que sumar significa juntar cosas y que el total siempre es mayor que cada uno de los numeros por separado.",
-    "Practica primero con numeros pequenos hasta 10 y avanza solo cuando eso le resulte facil y automatico.",
-    "Cuando tu hijo este listo, introduce el llevar poco a poco, cuando las unidades pasan de 10 y mueves una decena a la columna siguiente.",
-    "Usa una recta numerica como apoyo visual, saltando hacia adelante desde un punto y contando los pasos."
+    "Empieza con objetos físicos como bloques, lápices o caramelos para que tu hijo vea la suma ocurrir de verdad.",
+    "Explica que sumar significa juntar cosas y que el total siempre es mayor que cada uno de los números por separado.",
+    "Practica primero con números pequeños hasta 10 y avanza solo cuando eso le resulte fácil y automático.",
+    "Cuando tu hijo esté listo, introduce el llevar poco a poco, cuando las unidades pasan de 10 y mueves una decena a la columna siguiente.",
+    "Usa una recta numérica como apoyo visual, saltando hacia adelante desde un punto y contando los pasos."
   ],
   "examples": [
     {
       "problem": "7 + 5 = ?",
       "solution": "12",
-      "explanation": "Empieza en el 7 y cuenta cinco mas: 8, 9, 10, 11, 12. O usa el truco de formar diez: 7 + 3 = 10 y luego suma los 2 que sobran para llegar a 12."
+      "explanation": "Empieza en el 7 y cuenta cinco más: 8, 9, 10, 11, 12. O usa el truco de formar diez: 7 + 3 = 10 y luego suma los 2 que sobran para llegar a 12."
     },
     {
       "problem": "25 + 38 = ?",
       "solution": "63",
-      "explanation": "Primero las unidades: 5 + 8 = 13, asi que escribes 3 y llevas 1. Luego las decenas: 2 + 3 mas el 1 que llevabas dan 6. La respuesta es 63."
+      "explanation": "Primero las unidades: 5 + 8 = 13, así que escribes 3 y llevas 1. Luego las decenas: 2 + 3 más el 1 que llevabas dan 6. La respuesta es 63."
     },
     {
       "problem": "9 + 6 = ?",
       "solution": "15",
-      "explanation": "Un truco util: completa el 9 hasta 10 tomando 1 del 6, y luego 10 mas los 5 que quedan dan 15."
+      "explanation": "Un truco útil: completa el 9 hasta 10 tomando 1 del 6, y luego 10 más los 5 que quedan dan 15."
     },
     {
       "problem": "40 + 60 = ?",
@@ -34,16 +34,16 @@
   ],
   "commonMistakes": [
     "Olvidar llevar cuando las unidades pasan de 10, de modo que 25 + 38 sale 53 en vez de 63.",
-    "Confundir el orden de los digitos al escribir en vertical, en lugar de poner unidades debajo de unidades.",
-    "Saltarse un numero al contar hacia adelante, lo que da una respuesta una unidad mas alta o mas baja.",
-    "Contar el numero de partida, de modo que 7 + 5 se vuelve 11 en lugar de 12."
+    "Confundir el orden de los dígitos al escribir en vertical, en lugar de poner unidades debajo de unidades.",
+    "Saltarse un número al contar hacia adelante, lo que da una respuesta una unidad más alta o más baja.",
+    "Contar el número de partida, de modo que 7 + 5 se vuelve 11 en lugar de 12."
   ],
   "parentTips": [
     "No tengas prisa y dale a tu hijo unos segundos para pensar, aunque la espera se sienta larga.",
-    "Anima a usar los dedos al principio, porque es una herramienta de conteo sana y totalmente valida.",
-    "Convierte la practica en un juego: tengo 3 manzanas y tu me das 4 mas, cuantas tenemos ahora?",
-    "Celebra los pequenos logros, ya que la sensacion de avance es el combustible que mantiene al nino motivado.",
-    "Cuando haya un error, no lo corrijas de inmediato, solo pregunta estas seguro, quieres volver a contar?"
+    "Anima a usar los dedos al principio, porque es una herramienta de conteo sana y totalmente válida.",
+    "Convierte la práctica en un juego: tengo 3 manzanas y tú me das 4 más, ¿cuántas tenemos ahora?",
+    "Celebra los pequeños logros, ya que la sensación de avance es el combustible que mantiene al niño motivado.",
+    "Cuando haya un error, no lo corrijas de inmediato, solo pregunta: ¿estás seguro?, ¿quieres volver a contar?"
   ],
   "relatedGeneratorHref": "/worksheet/math?op=add",
   "relatedGeneratorTitle": "Generador de Hojas de Suma"

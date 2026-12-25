@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "رياضيات {gradeTitle} - المنهج الدراسي وخريطة المواضيع",
-      "descriptionTemplate": "منهج الرياضيات ل{gradeTitle}: {gradeDescription} اكتشف {count} مواضيع رئيسية: {topicNames} والمزيد. متوافق مع المعايير التعليمية.",
-      "keywords": {
-        "worksheets": "منهج {gradeTitle}",
-        "math": "مواضيع رياضيات {gradeTitle}",
-        "printable": "التعلم حسب الصف",
-        "exercises": "ماذا يتعلم في {gradeTitle}"
-      }
-    },
     "breadcrumb": {
       "home": "الرئيسية"
     },

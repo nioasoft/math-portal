@@ -1,0 +1,265 @@
+{
+  "hub": {
+    "name": "Times tables",
+    "title": "Times Tables Chart 12x12: Printable Multiplication Chart",
+    "metaTitle": "Times Tables Chart 12x12: Printable, Filled and Blank",
+    "metaDescription": "A 12x12 multiplication chart to print filled in or blank, with practice pages for each table from 2 to 10 and a self-checking quiz on screen. Free, no sign-up.",
+    "answer": "This is a 12x12 times tables chart that prints on one page, either filled in as a reference or blank for a child to complete. It shows every product from 1 × 1 to 12 × 12. The square numbers run down the diagonal and split the chart into two matching halves, so there is far less to learn than the 144 boxes suggest.",
+    "howTo": [
+      "Print the filled chart and keep it where homework is done.",
+      "To find 6 × 8, put one finger on row 6 and another on column 8, then slide them until they meet at 48.",
+      "Look for the same answer at row 8, column 6. Every fact off the diagonal appears twice.",
+      "Color the 1, 2, 5 and 10 rows and columns first. What remains white is the part that needs real practice.",
+      "When a table feels safe, print the blank chart and fill in only that row from memory."
+    ],
+    "faqs": [
+      {
+        "q": "What is the best order to learn the times tables?",
+        "a": "Start with 2, 10 and 5, because their patterns are easy to hear. Then take 4 as double 2, 3, 6 as double 3, and 9 with its digit pattern; 8 and 7 come last, when few new facts are left."
+      },
+      {
+        "q": "Do kids need to learn up to 12 times 12?",
+        "a": "It depends on the school. Common Core asks for products of one-digit numbers from memory, while many US schools and the national curriculum in England go up to 12 × 12."
+      },
+      {
+        "q": "How long does it take to learn multiplication facts?",
+        "a": "Several months of short practice is normal, often most of third grade. Five minutes a day on two or three facts works better than an hour on the weekend."
+      },
+      {
+        "q": "Should a child use a multiplication chart during homework?",
+        "a": "Yes, when the homework is about something else, such as long division or fractions. Put the chart away for the few minutes a day that are meant for recalling facts."
+      },
+      {
+        "q": "What is the Multiplication Tables Check in Year 4?",
+        "a": "It is an on-screen check for Year 4 pupils in England, with 25 questions and six seconds for each. Tables up to 12 × 12 are included, so UK families may want to use the whole chart."
+      }
+    ]
+  },
+  "2": {
+    "name": "2 times table",
+    "title": "2 Times Table: Printable Chart and Practice",
+    "metaTitle": "2 Times Table Chart and Worksheet: Printable Doubles",
+    "metaDescription": "Learn the 2 times table as doubles. A printable list from 2 × 1 to 2 × 12, a practice sheet with division and missing numbers, and quick on-screen questions.",
+    "answer": "The 2 times table is doubling: 2 × 6 is the same as 6 + 6, which is 12. Its products are the even numbers 2, 4, 6, 8, 10 and so on, and it is usually the first table children learn, in Grade 2 or Year 2.",
+    "tricks": [
+      "Say the matching addition double. A child who knows 7 + 7 = 14 already knows 2 × 7.",
+      "Listen to the last digits: 2, 4, 6, 8, 0, then the same again. Any answer that ends in an odd digit is wrong.",
+      "Count things that come in pairs, such as shoes by the door, bicycle wheels or socks from the dryer."
+    ],
+    "mistake": "Adding 2 instead of doubling, so 2 × 8 becomes 10. The child reads × as +. Lay out 2 rows of 8 coins next to a group of 2 and a group of 8. Seeing 16 coins beside 10 makes the difference between the signs clear.",
+    "faqs": [
+      {
+        "q": "How do you explain the 2 times table to a child?",
+        "a": "Tell them it is a new way to write doubles they already know. Start with body parts: 2 hands, 2 ears, and 5 people have 2 × 5 = 10 hands."
+      },
+      {
+        "q": "What comes after the 2 times table?",
+        "a": "The 10s and 5s for quick success, or the 4s right away, because every answer in the 4 times table is twice the one in the 2s."
+      }
+    ]
+  },
+  "3": {
+    "name": "3 times table",
+    "title": "3 Times Table: Printable Chart, Tricks and Practice",
+    "metaTitle": "3 Times Table: Printable Chart, Tricks and Practice Sheet",
+    "metaDescription": "Print the 3 times table to 3 × 12, practice it in mixed order and learn a digit-sum check that catches wrong answers. Division facts by 3 are included.",
+    "answer": "The 3 times table gives 3, 6, 9, 12, 15, 18, 21, 24, 27 and 30 for the first ten facts. It is often the first table without an obvious pattern in the last digit, but the digits of every product add up to 3, 6 or 9, which makes answers easy to check.",
+    "tricks": [
+      "Double and add one more group. For 3 × 7, double 7 is 14, and 14 + 7 = 21.",
+      "Check with digit sums: 24 gives 2 + 4 = 6, so 24 belongs to the table. 25 gives 7, so it does not.",
+      "Count in threes with a rhythm, whispering two numbers and saying the third aloud: 1, 2, THREE, 4, 5, SIX."
+    ],
+    "mistake": "Saying 3 × 8 = 24 correctly in order but answering 21 or 27 when asked out of order. The child is reciting and loses the place. Give an anchor in the middle: 3 × 5 = 15. From there it is only three more jumps to 3 × 8.",
+    "faqs": [
+      {
+        "q": "What is an easy trick for the 3 times table?",
+        "a": "Use doubles plus one group. It turns every fact into two steps that a second or third grader can already do in their head."
+      },
+      {
+        "q": "Is there a way to tell if a number is in the 3 times table?",
+        "a": "Add its digits. If the sum can be divided by 3, so can the number: 27 has 2 + 7 = 9, and 9 is a multiple of 3."
+      },
+      {
+        "q": "When do children learn the 3 times table?",
+        "a": "Around the start of Grade 3 in the US. In England it is one of the Year 3 tables, together with the 4s and 8s."
+      }
+    ]
+  },
+  "4": {
+    "name": "4 times table",
+    "title": "4 Times Table: Double, Then Double Again",
+    "metaTitle": "4 Times Table: Printable Chart and Double-Double Trick",
+    "metaDescription": "The 4 times table explained as doubling twice, with a printable chart to 4 × 12, a shuffled practice sheet including division by 4, and instant feedback on screen.",
+    "answer": "To multiply by 4, double a number and then double the result: 4 × 7 is 14 doubled, which is 28. Every product in the 4 times table is even and is exactly twice the matching fact in the 2 times table, so a child who knows doubles has very little new to memorize.",
+    "tricks": [
+      "Double twice. For 4 × 9: double 9 is 18, double 18 is 36.",
+      "Use 4 × 5 = 20 as a halfway point and count on in fours: 24, 28, 32.",
+      "Think of legs or wheels. Six cars have 4 × 6 = 24 wheels, and the picture gives the child something to count if memory fails."
+    ],
+    "mistake": "Doubling only once, so 4 × 6 is answered with 12. The first step was right and the second was forgotten. Have the child say both numbers aloud, “12, 24”, until the pair becomes a habit. The first number is the 2s answer and the second is the 4s answer.",
+    "faqs": [
+      {
+        "q": "How can I help my child remember 4 × 7 and 4 × 8?",
+        "a": "Go through the doubles: 7, 14, 28 and 8, 16, 32. Saying each chain aloud a few times is usually enough to make both facts stick."
+      },
+      {
+        "q": "Is dividing by 4 the same as halving twice?",
+        "a": "Yes. For 36 ÷ 4, half of 36 is 18 and half of 18 is 9. It is the doubling trick in reverse and helps with the division problems on the practice sheet."
+      }
+    ]
+  },
+  "5": {
+    "name": "5 times table",
+    "title": "5 Times Table: Printable Chart and Clock Trick",
+    "metaTitle": "5 Times Table: Printable Chart, Clock Trick and Practice",
+    "metaDescription": "Count by fives with a printable 5 times table, a clock-face trick for telling time, and mixed practice that includes missing numbers and dividing by 5.",
+    "answer": "Every answer in the 5 times table ends in 5 or 0: 5, 10, 15, 20, 25 and so on. Even numbers times 5 end in 0 and odd numbers end in 5. Children meet it early because it matches the minutes on a clock and counting nickels.",
+    "tricks": [
+      "Take half of the 10s. For 5 × 8, half of 80 is 40.",
+      "Read a clock face. When the minute hand is on 7, it is 5 × 7 = 35 minutes past.",
+      "Use the ending as a check: an even factor gives 0 and an odd factor gives 5, so 5 × 6 cannot be 35."
+    ],
+    "mistake": "Being off by one group when counting on fingers, such as 35 for 5 × 6. It happens when the count starts with “five” before a finger goes up, or when a finger is counted twice. Raise one finger exactly as each number is said: 5, 10, 15, 20, 25, 30.",
+    "faqs": [
+      {
+        "q": "How does the 5 times table help with telling time?",
+        "a": "Each number on the clock stands for five minutes, so the minute hand on 4 means 5 × 4 = 20. Children who know the table read minutes without counting around the dial."
+      },
+      {
+        "q": "Why do all multiples of 5 end in 0 or 5?",
+        "a": "Because two fives make ten. Every pair of fives completes a ten and ends in 0, and one extra five leaves a 5 at the end."
+      },
+      {
+        "q": "Is counting by fives the same as knowing the table?",
+        "a": "Not quite. Counting gets to the answer, but knowing means answering 5 × 7 without going through 5, 10, 15 first. Asking the facts out of order shows which one you have."
+      }
+    ]
+  },
+  "6": {
+    "name": "6 times table",
+    "title": "6 Times Table: Printable Practice for a Tricky Table",
+    "metaTitle": "6 Times Table: Printable Chart, Practice Sheet and Tricks",
+    "metaDescription": "Make 6 × 7 and 6 × 8 stick. Printable 6 times table to 6 × 12, 20 mixed questions per practice sheet, and two ways to work out a forgotten fact.",
+    "answer": "The 6 times table is twice the 3 times table, and also the 5 times table plus one more group: 6 × 8 is 40 + 8 = 48. After learning the 2s, 3s, 4s, 5s and 10s, only 6 × 6, 6 × 7, 6 × 8 and 6 × 9 are really new.",
+    "tricks": [
+      "Start from fives. For 6 × 7, take 5 × 7 = 35 and add one more 7 to get 42.",
+      "Double the threes. 3 × 9 = 27, so 6 × 9 = 54.",
+      "Six times an even number ends in that same number: 6 × 2 = 12, 6 × 4 = 24, 6 × 6 = 36, 6 × 8 = 48."
+    ],
+    "mistake": "Answering 46 or 54 for 6 × 8. Both feel close, and 54 really is in the table. The ending trick settles it: 8 is even, so the answer must end in 8. If the child still hesitates, go back to 5 × 8 = 40 and add 8.",
+    "faqs": [
+      {
+        "q": "Why is the 6 times table harder than the 5s?",
+        "a": "It has no single pattern that covers every fact, and the products are larger. Linking it to the 5s or the 3s gives a dependable way in."
+      },
+      {
+        "q": "How many new facts are there in the 6 times table?",
+        "a": "Only four up to ten, if the easier tables are already known: 6 × 6, 6 × 7, 6 × 8 and 6 × 9. Put those on cards and leave the rest alone."
+      }
+    ]
+  },
+  "7": {
+    "name": "7 times table",
+    "title": "7 Times Table: Printable Chart and Memory Tricks",
+    "metaTitle": "7 Times Table Printable: Chart, Tricks and Practice Sheet",
+    "metaDescription": "The 7 times table on one printable page, with tricks for 7 × 8 = 56 and 7 × 6, a mixed practice sheet and an online quiz that brings back missed facts.",
+    "answer": "The 7 times table runs 7, 14, 21, 28, 35, 42, 49, 56, 63, 70. It has a reputation for being the hardest one, but a child who knows the other tables has met nearly all of it before: 7 × 7 = 49 is the only fact up to ten that appears nowhere else.",
+    "tricks": [
+      "For 7 × 8, say the digits in counting order, 5, 6, 7, 8, then put in the signs so that 56 equals 7 × 8.",
+      "Split 7 into 5 and 2. For 7 × 6, 5 × 6 = 30 and 2 × 6 = 12, together 42.",
+      "Use weeks. Three weeks are 21 days and four weeks are 28 days, both easy to see on a calendar."
+    ],
+    "mistake": "Mixing up 7 × 6 = 42 and 7 × 8 = 56, or giving 54 for either. The three numbers live close together in memory. Anchor on 7 × 7 = 49: one group of 7 less is 42, and one more is 56. The answer 54 is not a multiple of 7 at all.",
+    "faqs": [
+      {
+        "q": "What is the easiest way to learn the 7 times table?",
+        "a": "Learn it last and turn each fact around. If 3 × 7, 4 × 7 and 5 × 7 are known, then 7 × 3, 7 × 4 and 7 × 5 are too, and only a few facts remain to memorize."
+      },
+      {
+        "q": "How do I practice the 7s without endless repetition?",
+        "a": "Pick two facts for the day and ask them at odd moments: in the car, at dinner, before bed. Six short recalls spread over a day beat thirty in a row."
+      },
+      {
+        "q": "Is there a pattern in the 7 times table?",
+        "a": "Yes, though it is hidden. The last digits from 7 × 1 to 7 × 10 are 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, so each digit appears exactly once."
+      }
+    ]
+  },
+  "8": {
+    "name": "8 times table",
+    "title": "8 Times Table: Printable Chart and Three Doubles",
+    "metaTitle": "8 Times Table: Printable Chart, Doubling Trick, Practice",
+    "metaDescription": "Work out the 8 times table by doubling three times. Print the facts to 8 × 12, then practice them shuffled with missing factors and division by 8.",
+    "answer": "Multiplying by 8 means doubling three times, because 2 × 2 × 2 makes 8. For 8 × 6 the chain is 12, 24, 48. All the products are even, and their last digits repeat in the order 8, 6, 4, 2, 0.",
+    "tricks": [
+      "Double, double, double. For 8 × 7: 14, 28, 56.",
+      "Go to ten and step back two groups. 10 × 9 = 90, and 90 − 18 = 72, so 8 × 9 = 72.",
+      "When listing the table, the ones digit drops by 2 each time: 8, 16, 24, 32, 40. After 40 the same endings start over with 48."
+    ],
+    "mistake": "Stopping after two doubles, so 8 × 7 comes out as 28. That is 4 × 7. Children lose track because the numbers in the chain all look like answers. Let them raise a finger for each double and stop only at three fingers.",
+    "faqs": [
+      {
+        "q": "How do you remember 8 × 8?",
+        "a": "The rhyme “I ate and I ate till I was sick on the floor, 8 times 8 is 64” is popular with kids. Doubling works too: 16, 32, 64."
+      },
+      {
+        "q": "Should my child learn the 8s or the 7s first?",
+        "a": "Usually the 8s, since doubling gives a reliable backup. By the time they reach the 7s, the fact 7 × 8 is already done."
+      }
+    ]
+  },
+  "9": {
+    "name": "9 times table",
+    "title": "9 Times Table: Finger Trick and Printable Practice",
+    "metaTitle": "9 Times Table: Finger Trick, Printable Chart and Practice",
+    "metaDescription": "See how the 9 times table finger trick works, why the digits add to 9, and how to use the 10s instead. Includes a printable chart and mixed practice sheet.",
+    "answer": "In the 9 times table up to 9 × 10, the two digits of every answer add up to 9: 18, 27, 36, 45 and so on. The tens digit is always one less than the number being multiplied, so for 9 × 6 the tens digit is 5 and the ones digit is 4, giving 54.",
+    "tricks": [
+      "Finger trick: hold up ten fingers and fold down the 4th from the left for 9 × 4. There are 3 fingers before it and 6 after it, so the answer is 36.",
+      "Take away one group from the 10s: 10 × 7 = 70 and 70 − 7 = 63, so 9 × 7 = 63.",
+      "Write the digits 0 to 9 down the page, then 9 to 0 beside them. That is the whole table from 09 to 90."
+    ],
+    "mistake": "Subtracting 1 instead of one whole group: 9 × 7 worked out as 70 − 1, giving 69. The child remembers “one less” but not one less of what. Ask, “Ten sevens, and now nine sevens. How much did we take away?” Then check that 6 and 3 add up to 9.",
+    "faqs": [
+      {
+        "q": "How does the 9 times table finger trick work?",
+        "a": "Fold down the finger that matches the number you are multiplying by. The fingers to its left are tens and the fingers to its right are ones. It covers 9 × 1 to 9 × 10."
+      },
+      {
+        "q": "Is it bad to rely on the finger trick?",
+        "a": "It is a fine start, but it stops at 9 × 10 and does not help with division. Moving on to “ten groups minus one group” gives a method that works for any number."
+      },
+      {
+        "q": "Do the digits add up to 9 after 9 × 10?",
+        "a": "Not always directly. 9 × 11 = 99, where the digits add to 18, and 1 + 8 is 9 again. For 9 × 12 = 108 the sum is 9 straight away."
+      }
+    ]
+  },
+  "10": {
+    "name": "10 times table",
+    "title": "10 Times Table: Printable Chart and Place Value",
+    "metaTitle": "10 Times Table: Printable Chart and Practice for Kids",
+    "metaDescription": "A printable 10 times table with practice that goes beyond adding a zero: missing factors, dividing by 10, and why each digit moves one place to the left.",
+    "answer": "Multiplying a whole number by 10 turns each one into a ten, so 7 × 10 = 70 and 12 × 10 = 120. It is the easiest table to say aloud and one of the most useful, because the 5s and 9s can both be worked out from it.",
+    "tricks": [
+      "Think in dimes. Seven dimes are 70 cents, and ten dimes make a dollar.",
+      "Say the ten out loud: six tens are six-ty, eight tens are eigh-ty. The names of the numbers contain the answer.",
+      "Move the digits rather than adding a zero: in 14 × 10 the 1 moves to the hundreds and the 4 to the tens, giving 140."
+    ],
+    "mistake": "Trusting “add a zero” so much that 10 × 10 is answered with 10 or 1,000. The child sees a zero there already and is unsure what to do with it. Count ten groups of ten on a hundred chart or with bundles of straws, and link the total, 100, to the size of the whole chart.",
+    "faqs": [
+      {
+        "q": "Why is the 10 times table taught so early?",
+        "a": "It comes straight from counting by tens, which children do in kindergarten and first grade. It then supports place value, money and the metric system."
+      },
+      {
+        "q": "How does knowing the 10s help with other tables?",
+        "a": "Half of a tens fact gives the fives, and one group less gives the nines. From 10 × 8 = 80 a child gets 5 × 8 = 40 and 9 × 8 = 72."
+      },
+      {
+        "q": "What is the rule for dividing by 10?",
+        "a": "Every digit moves one place to the right. For the numbers on this practice sheet, that means the zero at the end disappears: 90 ÷ 10 = 9."
+      }
+    ]
+  }
+}

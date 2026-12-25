@@ -49,7 +49,8 @@ export interface LandingCopy {
 
 export function getLandingCopy<K extends keyof LandingCopy>(locale: Locale, file: K): LandingCopy[K] {
   const target = path.join(process.cwd(), 'content', 'landing', locale, `${file}.json`);
-  return JSON.parse(fs.readFileSync(target, 'utf8')) as LandingCopy[K];
+  // Writers may paste bidi isolates around equations; <MathText> does that job at render time.
+  return JSON.parse(fs.readFileSync(target, 'utf8').replace(/[\u2066-\u2069\u200e\u200f]/g, '')) as LandingCopy[K];
 }
 
 /** Last substantive change to the landing content; feeds the sitemap and JSON-LD. */

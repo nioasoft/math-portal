@@ -5,31 +5,31 @@
   "importance": "Division is how children learn to split a quantity into equal parts, and it is the operation behind fair sharing, averages, and the fractions and percentages that come later. A child who is comfortable dividing can answer real questions like how many cookies each friend gets, how fast a car is going per hour, or how to split a bill. Because division is the mirror image of multiplication, a shaky times table makes division feel impossible, so the two are best learned hand in hand rather than as separate topics.",
   "howToTeach": [
     "Begin with hands-on sharing, like dividing 12 candies evenly among 3 children, so the child sees division as splitting into equal groups.",
-    "Show the tight link to multiplication by pointing out that if 3 x 4 is 12, then 12 divided by 3 must be 4.",
+    "Show the tight link to multiplication by pointing out that if 3 × 4 is 12, then 12 divided by 3 must be 4.",
     "Master division without remainders first, and only then introduce remainders so the new idea does not pile onto a shaky foundation.",
     "Teach long division one small step at a time using friendly numbers before moving to larger or messier ones.",
     "Always finish by checking the answer through multiplication, which turns checking into a habit rather than an afterthought."
   ],
   "examples": [
     {
-      "problem": "24 : 6 = ?",
+      "problem": "24 ÷ 6 = ?",
       "solution": "4",
-      "explanation": "Ask how many times 6 fits into 24. Since 6 x 4 is 24, the answer is 4, and you can confirm it by multiplying 6 by 4 back to 24."
+      "explanation": "Ask how many times 6 fits into 24. Since 6 × 4 is 24, the answer is 4, and you can confirm it by multiplying 6 by 4 back to 24."
     },
     {
-      "problem": "15 : 4 = ?",
+      "problem": "15 ÷ 4 = ?",
       "solution": "3 remainder 3",
-      "explanation": "4 goes into 15 three times, since 4 x 3 is 12, and that leaves 15 minus 12 which is 3. So the answer is 3 with a remainder of 3."
+      "explanation": "4 goes into 15 three times, since 4 × 3 is 12, and that leaves 15 minus 12 which is 3. So the answer is 3 with a remainder of 3."
     },
     {
-      "problem": "84 : 7 = ?",
+      "problem": "84 ÷ 7 = ?",
       "solution": "12",
       "explanation": "Using long division, 7 goes into 8 once with 1 left over. Bring down the 4 to make 14, and 7 goes into 14 twice. Reading the digits gives 12."
     },
     {
-      "problem": "96 : 4 = ?",
+      "problem": "96 ÷ 4 = ?",
       "solution": "24",
-      "explanation": "4 goes into 9 twice, since 4 x 2 is 8, leaving 1. Bring down the 6 to make 16, and 4 goes into 16 four times, giving the answer 24."
+      "explanation": "4 goes into 9 twice, since 4 × 2 is 8, leaving 1. Bring down the 6 to make 16, and 4 goes into 16 four times, giving the answer 24."
     }
   ],
   "commonMistakes": [

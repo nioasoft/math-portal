@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "מתמטיקה ל{gradeTitle} - תוכנית לימודים ונושאי תרגול",
-      "descriptionTemplate": "תוכנית הלימודים במתמטיקה ל{gradeTitle}: {gradeDescription} צפו ב-{count} נושאים מרכזיים: {topicNames} ועוד. מפת נושאים לפי משרד החינוך.",
-      "keywords": {
-        "worksheets": "תוכנית לימודים {gradeTitle}",
-        "math": "מתמטיקה {gradeTitle}",
-        "printable": "נושאי לימוד לפי כיתה",
-        "exercises": "מה לומדים ב{gradeTitle}"
-      }
-    },
     "breadcrumb": {
       "home": "ראשי"
     },
@@ -35,8 +25,8 @@
       "title": "כיתה ב'",
       "description": "מרחיבים את תחום המספרים למאה ולומדים כפל.",
       "topics": {
-        "add-100": { "title": "חיבור עד 100", "description": "חיבור ללא המרה" },
-        "sub-100": { "title": "חיסור עד 100", "description": "חיסור ללא המרה" },
+        "add-100": { "title": "חיבור עד 100", "description": "חיבור עם המרה ובלי המרה" },
+        "sub-100": { "title": "חיסור עד 100", "description": "חיסור עם פריטה ובלי פריטה" },
         "mul-basic": { "title": "הכרת הכפל", "description": "תרגילי כפל ראשונים" },
         "mul-table": { "title": "לוח הכפל (1-5)", "description": "כפולות 1 עד 5" },
         "word-2": { "title": "בעיות מילוליות", "description": "כולל כפל" },

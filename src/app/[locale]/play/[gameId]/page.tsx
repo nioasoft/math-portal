@@ -1,5 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { LinkGrid, Section } from '@/components/landing/Landing';
+import { getLandingCopy } from '@/lib/landing/content';
+import { WORKSHEET_TOPICS } from '@/lib/landing/worksheets';
 import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import type { Metadata } from 'next';
 import { Game3DShell } from '@/components/games3d/Game3DShell';
@@ -94,6 +97,10 @@ export default async function GamePage({
     topicLabel,
   });
   const faqJsonLd = gameSeo ? buildGameFaqJsonLd({ faqs: gameSeo.faqs }) : null;
+  const landingT = await getTranslations({ locale, namespace: 'landing.play' });
+  const sheets = getLandingCopy(locale as Locale, 'worksheets');
+  const worksheets = WORKSHEET_TOPICS.filter((topic) => topic.games.includes(gameId)).slice(0, 3)
+    .map((topic) => ({ href: `/worksheet/${topic.slug}`, label: sheets[topic.slug].name }));
   const breadcrumbJsonLd = buildGameBreadcrumbJsonLd({
     locale: locale as Locale,
     title,
@@ -141,6 +148,13 @@ export default async function GamePage({
           relatedGames={relatedGames}
           seo={gameSeo}
         />
+      )}
+      {worksheets.length > 0 && (
+        <div className="bg-white pb-14">
+          <div className="container-custom">
+            <Section title={landingT('worksheets')} className="!mt-0"><LinkGrid source="game" links={worksheets} /></Section>
+          </div>
+        </div>
       )}
     </>
   );

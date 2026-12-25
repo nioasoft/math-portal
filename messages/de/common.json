@@ -48,7 +48,8 @@
     "fractions": "Brüche",
     "percentage": "Prozentrechnung",
     "geometry": "Geometrie",
-    "units": "Einheitenumrechnung"
+    "units": "Einheitenumrechnung",
+    "timesTables": "Einmaleins"
   },
   "feedback": {
     "modalTitle": "Senden Sie uns Feedback",

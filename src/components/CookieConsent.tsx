@@ -16,10 +16,11 @@ import { Link, usePathname } from '@/i18n/navigation';
 export function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  // Optional categories start off: EU law does not accept pre-ticked boxes as consent.
   const [preferences, setPreferences] = useState<Omit<CookiePreferences, 'necessary' | 'timestamp'>>({
-    functional: true,
-    analytics: true,
-    marketing: true,
+    functional: false,
+    analytics: false,
+    marketing: false,
   });
   const t = useTranslations('cookies');
   const settingsToggleRef = useRef<HTMLButtonElement>(null);
@@ -29,7 +30,7 @@ export function CookieConsent() {
   // it stays mounted across client-side navigations and the sheet reappears on
   // its own — and no optional cookie loads before consent either way.
   const pathname = usePathname();
-  const inGame = /^\/play\/[^/]+/.test(pathname);
+  const inGame = /^\/play\/(?!grade\/|topic\/)[^/]+/.test(pathname);
 
   useEffect(() => {
     // Small delay to avoid hydration issues and let page load

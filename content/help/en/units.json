@@ -2,9 +2,9 @@
   "slug": "units",
   "title": "Unit Conversions",
   "shortDescription": "A parent's guide to teaching unit conversions, why length works in tens but time works in sixties, and the mistake that flips the direction.",
-  "importance": "Unit conversion is needed in cooking, building, sports, and travel, and it teaches a great deal about the base-ten system. But there is a trap that confuses children: some units work in tens and hundreds, and others do not. Length, weight, and volume are all decimal and friendly, but time runs in sixties, and that is where many children fall down. A child who understands the logic of each scale, rather than just memorizing a table, can convert with confidence and catch their own answers when they come out absurd.",
+  "importance": "Unit conversion is needed in cooking, building, sports, and travel, and it teaches a great deal about the base-ten system. But there is a trap that confuses children: some units work in tens and hundreds, and others do not. Metric length, weight, and volume are all decimal and friendly, but time runs in sixties, and that is where many children fall down. A child who understands the logic of each scale, rather than just memorizing a table, can convert with confidence and catch their own answers when they come out absurd.",
   "howToTeach": [
-    "Start with the basic units and the relationships between them: millimeter, centimeter, meter, and kilometer.",
+    "Start with the basic metric units and the relationships between them: millimeter, centimeter, meter, and kilometer.",
     "Explain that the word kilo means a thousand, so a kilometer is a thousand meters and a kilogram is a thousand grams.",
     "Practice multiplying and dividing by 10, 100, and 1000, because that is the heart of every decimal conversion.",
     "Teach the direction rule: moving to a smaller unit makes the number bigger, and moving to a larger unit makes the number smaller.",

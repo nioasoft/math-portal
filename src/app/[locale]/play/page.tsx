@@ -7,6 +7,7 @@ import { Calculator, Percent, PieChart, Gamepad2, Zap } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
+import { PlayHubLinks } from '@/components/landing/PlayHub';
 import { GamesCatalog } from '@/components/games3d/GamesCatalog';
 import { getGameCards } from '@/components/games3d/gameCards';
 import { TOPIC_ORDER } from '@/components/games3d/topicMeta';
@@ -134,6 +135,8 @@ export default async function PlayPage({ params }: { params: Promise<{ locale: s
                     </div>
 
                     <GamesCatalog games={cards} topics={catalogTopics} />
+
+                    <PlayHubLinks locale={locale as Locale} />
 
                     {/* Back to worksheets */}
                     <div className="mt-10 text-center">

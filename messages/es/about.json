@@ -4,7 +4,7 @@
     "title": "Aprender matemáticas,",
     "titleHighlight": "de forma divertida",
     "description": "\"Tirgul\" es una iniciativa gratuita de juegos de matemáticas interactivos, ejercicios y hojas imprimibles que ayuda a padres y maestros a crear práctica personalizada.",
-    "subdescription": "El sistema cubre temas de matemáticas enseñados en los grados 1-6, permitiendo práctica enfocada en cada nivel."
+    "subdescription": "El sistema cubre temas de matemáticas que se enseñan en los grados 1-6 y permite una práctica enfocada en cada nivel."
   },
   "howItWorks": {
     "title": "¿Cómo funciona?",
@@ -19,7 +19,7 @@
     },
     "step3": {
       "title": "Imprime y resuelve",
-      "description": "Haz clic en \"Imprimir hoja\" y recibe una hoja de trabajo limpia y organizada, incluyendo una clave de respuestas separada."
+      "description": "Haz clic en \"Imprimir hoja\" y recibe una hoja de trabajo limpia y organizada, con una hoja de respuestas aparte."
     }
   },
   "mission": {
@@ -29,24 +29,24 @@
       "label": "Antecedentes:",
       "text": "El sistema se construyó a partir de la comprensión de que no siempre hay suficientes materiales de práctica adaptados a cada niño. Queríamos crear una herramienta simple y accesible que permita a padres y maestros generar hojas de trabajo fácilmente."
     },
-    "problem": "Vimos que no siempre hay suficiente práctica nivelada apropiadamente para cada niño. Queríamos crear una situación donde los niños puedan practicar con hojas nuevas hasta que se sientan seguros en el material - ilimitado y gratuito.",
+    "problem": "Vimos que no siempre hay suficiente práctica adecuada al nivel de cada niño. Queríamos que los niños pudieran practicar con hojas nuevas hasta sentirse seguros con el tema, sin límite y gratis.",
     "method": {
       "label": "El método:",
-      "text": "Los ejercicios se construyen gradualmente de simple a complejo, permitiendo adaptación al nivel del niño y progreso a su propio ritmo."
+      "text": "Los ejercicios avanzan poco a poco de lo simple a lo complejo, para adaptarse al nivel del niño y dejarlo progresar a su propio ritmo."
     },
     "infinite": "El sitio permite la creación de",
     "infiniteHighlight": "infinitos ejercicios diferentes",
     "infiniteText": ". Cada clic en \"Actualizar hoja\" crea nuevos ejercicios, para que puedas practicar una y otra vez hasta el éxito.",
     "features": {
-      "thinking": "Desarrollar pensamiento",
-      "inkSaving": "Eficiente en tinta",
+      "thinking": "Desarrolla el pensamiento",
+      "inkSaving": "Ahorra tinta",
       "customization": "Personalización completa",
       "cleanUI": "Interfaz limpia"
     }
   },
   "free": {
     "title": "Gratis para siempre",
-    "description": "Creemos que la educación básica y la práctica deben ser accesibles para todos. El sitio está abierto para uso gratuito por padres, maestros y estudiantes.",
+    "description": "Creemos que la educación básica y la práctica deben ser accesibles para todos. El sitio está abierto y es gratuito para padres, maestros y estudiantes.",
     "cta": "Comenzar a practicar"
   },
   "stats": {
@@ -74,21 +74,21 @@
     },
     "progressive": {
       "title": "Aprendizaje progresivo",
-      "description": "Los ejercicios se construyen gradualmente de simple a complejo, para que los niños puedan progresar a su propio ritmo y desarrollar confianza en sí mismos."
+      "description": "Los ejercicios avanzan poco a poco de lo simple a lo complejo, para que los niños puedan progresar a su propio ritmo y desarrollar confianza en sí mismos."
     },
     "feedback": {
       "title": "Retroalimentación inmediata",
-      "description": "Cada hoja incluye una clave de respuestas separada, permitiendo a niños o padres verificar respuestas inmediatamente e identificar errores recurrentes."
+      "description": "Cada hoja incluye una hoja de respuestas aparte, para que niños o padres comprueben las respuestas al momento e identifiquen errores recurrentes."
     }
   },
   "cta": {
     "title": "¿Listo para comenzar?",
-    "description": "Crea hojas de trabajo personalizadas gratis - no se requiere registro",
+    "description": "Crea hojas de trabajo personalizadas gratis, sin registrarte",
     "button": "Ir a nuestros generadores"
   },
   "schema": {
     "name": "Tirgul",
-    "description": "Iniciativa educativa que proporciona una herramienta gratuita para padres y maestros para crear hojas de trabajo de matemáticas personalizadas para los grados 1-6",
+    "description": "Iniciativa educativa que proporciona una herramienta gratuita con la que padres y maestros crean hojas de trabajo de matemáticas personalizadas para los grados 1-6",
     "areaServed": "Israel",
     "knowsAbout": {
       "math": "Educación matemática",

@@ -48,7 +48,8 @@
     "fractions": "الكسور",
     "percentage": "النسب المئوية",
     "geometry": "الهندسة",
-    "units": "تحويل الوحدات"
+    "units": "تحويل الوحدات",
+    "timesTables": "جدول الضرب"
   },
   "feedback": {
     "modalTitle": "أرسل لنا ملاحظاتك",

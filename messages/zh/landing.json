@@ -1,0 +1,65 @@
+{
+  "sheet": {
+    "of": "的",
+    "remainder": "……",
+    "toTen": "精确到十位",
+    "toHundred": "精确到百位",
+    "toThousand": "精确到千位",
+    "solve": "计算下面各题。",
+    "compare": "在方框里填上“<”“>”或“=”。",
+    "missing": "在方框里填上合适的数。"
+  },
+  "page": {
+    "newExercises": "换一组题",
+    "showAnswers": "加上答案页",
+    "hideAnswers": "去掉答案页",
+    "print": "打印",
+    "skills": "这份练习练什么",
+    "steps": "解题步骤",
+    "example": "例题讲解",
+    "mistakes": "常见错误",
+    "tip": "在家可以这样练",
+    "faq": "常见问题",
+    "previous": "上一份",
+    "next": "下一份",
+    "moreForGrade": "同年级的其他练习题",
+    "customize": "自己选数字",
+    "customizeText": "在生成器里可以调整数的范围、题目数量和标题。",
+    "games": "练同一技能的小游戏",
+    "guide": "这一主题的家长指南",
+    "breadcrumb": "练习题",
+    "pageCount": "页数"
+  },
+  "tables": {
+    "chart": "乘法表",
+    "filled": "完整表格",
+    "blank": "空白表格",
+    "practiceSheet": "练习纸",
+    "quiz": "在线练习",
+    "quizIntro": "输入答案后点检查，答错的题稍后会再次出现。",
+    "check": "检查",
+    "nextQuestion": "下一题",
+    "correct": "正确",
+    "wrong": "还不对：{fact}",
+    "score": "答对 {correct} 题，共 {total} 题",
+    "all": "全部乘法口诀",
+    "howTo": "怎样使用这张表",
+    "tricks": "记忆方法",
+    "mistake": "典型错误"
+  },
+  "play": {
+    "worksheets": "同主题的可打印练习题",
+    "byGrade": "按年级选游戏",
+    "byTopic": "按主题选游戏",
+    "howToPlay": "玩法",
+    "skills": "练什么"
+  },
+  "grade": {
+    "goals": "学年结束时应掌握的内容",
+    "routine": "一周练习安排",
+    "ready": "可直接打印的练习题",
+    "catalogTitle": "按年级选择可打印练习题",
+    "catalogIntro": "每份练习只练一项技能，附例题讲解和答案页。",
+    "all": "全部练习题"
+  }
+}

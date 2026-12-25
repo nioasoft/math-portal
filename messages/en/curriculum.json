@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "{gradeTitle} Math - Curriculum Topics & Learning Roadmap",
-      "descriptionTemplate": "{gradeTitle} math curriculum: {gradeDescription} Explore {count} key topics: {topicNames} and more. Aligned with educational standards.",
-      "keywords": {
-        "worksheets": "{gradeTitle} curriculum",
-        "math": "{gradeTitle} math topics",
-        "printable": "grade-level learning",
-        "exercises": "what to learn in {gradeTitle}"
-      }
-    },
     "breadcrumb": {
       "home": "Home"
     },

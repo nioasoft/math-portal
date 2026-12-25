@@ -22,8 +22,8 @@ export function Footer() {
 
     const topics = [
         { label: t('nav.worksheets'), href: '/worksheet' },
-        { label: t('footer.addSubtract'), href: '/worksheet/math?op=add' },
-        { label: t('footer.mulDiv'), href: '/worksheet/math?op=mul&range=100' },
+        { label: t('footer.timesTables'), href: '/multiplication-table' },
+        { label: t('footer.addSubtract'), href: '/worksheet/math' },
         { label: t('footer.fractions'), href: '/fractions' },
         { label: t('footer.percentage'), href: '/percentage' },
         { label: t('footer.geometry'), href: '/geometry' },

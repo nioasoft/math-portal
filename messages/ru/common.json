@@ -48,7 +48,8 @@
     "fractions": "Дроби",
     "percentage": "Проценты",
     "geometry": "Геометрия",
-    "units": "Единицы измерения"
+    "units": "Единицы измерения",
+    "timesTables": "Таблица умножения"
   },
   "feedback": {
     "modalTitle": "Отправить отзыв",

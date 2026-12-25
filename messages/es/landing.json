@@ -1,0 +1,65 @@
+{
+  "sheet": {
+    "of": "de",
+    "remainder": "resto",
+    "toTen": "a la decena más cercana",
+    "toHundred": "a la centena más cercana",
+    "toThousand": "al millar más cercano",
+    "solve": "Resuelve los ejercicios.",
+    "compare": "Escribe <, > o = en cada recuadro.",
+    "missing": "Escribe el número que falta en cada recuadro."
+  },
+  "page": {
+    "newExercises": "Nuevos ejercicios",
+    "showAnswers": "Añadir hoja de respuestas",
+    "hideAnswers": "Quitar hoja de respuestas",
+    "print": "Imprimir",
+    "skills": "Qué se practica en esta ficha",
+    "steps": "Cómo se resuelve, paso a paso",
+    "example": "Ejemplo resuelto",
+    "mistakes": "Errores frecuentes",
+    "tip": "Una idea para casa",
+    "faq": "Preguntas y respuestas",
+    "previous": "Ficha anterior",
+    "next": "Ficha siguiente",
+    "moreForGrade": "Más fichas para el mismo curso",
+    "customize": "Elegir otros números",
+    "customizeText": "En el generador se pueden cambiar el rango, la cantidad de ejercicios y el título.",
+    "games": "Juegos que practican lo mismo",
+    "guide": "Guía para familias sobre este tema",
+    "breadcrumb": "Fichas",
+    "pageCount": "Páginas"
+  },
+  "tables": {
+    "chart": "Tabla de multiplicar",
+    "filled": "Tabla completa",
+    "blank": "Tabla en blanco",
+    "practiceSheet": "Ficha de práctica",
+    "quiz": "Practicar en pantalla",
+    "quizIntro": "Escribe el resultado y compruébalo. Lo que falle volverá a salir más adelante.",
+    "check": "Comprobar",
+    "nextQuestion": "Siguiente",
+    "correct": "Correcto",
+    "wrong": "Todavía no: {fact}",
+    "score": "{correct} aciertos de {total}",
+    "all": "Todas las tablas",
+    "howTo": "Cómo usar la tabla",
+    "tricks": "Trucos para recordarla",
+    "mistake": "Un error típico"
+  },
+  "play": {
+    "worksheets": "Fichas para imprimir sobre este tema",
+    "byGrade": "Juegos por curso",
+    "byTopic": "Juegos por tema",
+    "howToPlay": "Cómo se juega",
+    "skills": "Qué se practica"
+  },
+  "grade": {
+    "goals": "Qué conviene dominar al terminar el curso",
+    "routine": "Plan de práctica semanal",
+    "ready": "Fichas listas para imprimir",
+    "catalogTitle": "Fichas listas para imprimir por curso",
+    "catalogIntro": "Cada ficha trabaja una sola destreza, con un ejemplo resuelto y hoja de respuestas.",
+    "all": "Todas las fichas"
+  }
+}

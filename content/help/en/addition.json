@@ -5,9 +5,9 @@
   "importance": "Addition is the first operation children meet, and it is the foundation for everything that follows, since subtraction, multiplication, and division all lean on it. A child who is confident with addition steps into each new topic on the right foot, while a child who hesitates carries that struggle forward. It also turns up constantly in daily life, working out the total for several items, scoring a game, or counting how many people are coming for dinner. It is worth building real understanding here, not just memorizing answers.",
   "howToTeach": [
     "Start with physical objects like blocks, pencils, or candies so your child can watch the addition actually happen.",
-    "Explain that addition means putting things together, and that the total is always larger than each of the numbers.",
+    "Explain that addition means putting things together, and that when you join two groups, the total is larger than either of them.",
     "Practice small numbers up to 10 first, and only move on once that feels easy and automatic.",
-    "When your child is ready, introduce carrying gradually, where the units pass 10 and you move a ten over to the next column.",
+    "When your child is ready, introduce carrying gradually, where the ones pass 9 and you move a ten over to the next column.",
     "Use a number line as a visual aid, jumping forward from one spot and counting the steps."
   ],
   "examples": [
@@ -19,7 +19,7 @@
     {
       "problem": "25 + 38 = ?",
       "solution": "63",
-      "explanation": "Units first: 5 + 8 = 13, so write 3 and carry 1. Then tens: 2 + 3 plus the carried 1 makes 6. The answer is 63."
+      "explanation": "Ones first: 5 + 8 = 13, so write 3 and carry 1. Then tens: 2 + 3 plus the carried 1 makes 6. The answer is 63."
     },
     {
       "problem": "9 + 6 = ?",
@@ -33,8 +33,8 @@
     }
   ],
   "commonMistakes": [
-    "Forgetting to carry when the units pass 10, so 25 + 38 comes out as 53 instead of 63.",
-    "Mixing up the order of digits when writing vertically, instead of lining units under units.",
+    "Forgetting to carry when the ones pass 9, so 25 + 38 comes out as 53 instead of 63.",
+    "Mixing up the order of digits when writing vertically, instead of lining ones under ones.",
     "Skipping a number while counting forward, which gives an answer that is one too high or one too low.",
     "Counting the starting number itself, so 7 + 5 becomes 11 instead of 12."
   ],

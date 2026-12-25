@@ -2,6 +2,10 @@ import { Locale } from '@/i18n/config';
 
 export interface MathNotation {
   division: string;
+  /** Primary schools in Germany and Russia write a raised dot, everyone else a cross. */
+  multiplication: string;
+  /** What separates a number from its percent sign (DIN, RAE and Russian typography use a space). */
+  percentGap: string;
   decimal: string;
   thousands: string;
 }
@@ -20,13 +24,13 @@ export interface MathNotation {
  *   ":" division symbol is Israeli convention, not a global default.
  */
 const notations: Record<Locale, MathNotation> = {
-  he: { division: ':', decimal: '.', thousands: ',' },
-  en: { division: '÷', decimal: '.', thousands: ',' },
-  ar: { division: '÷', decimal: '.', thousands: ',' },
-  de: { division: ':', decimal: ',', thousands: '.' },
-  es: { division: '÷', decimal: ',', thousands: '.' },
-  ru: { division: '÷', decimal: ',', thousands: ' ' },
-  zh: { division: '÷', decimal: '.', thousands: ',' },
+  he: { division: ':', multiplication: '×', percentGap: '', decimal: '.', thousands: ',' },
+  en: { division: '÷', multiplication: '×', percentGap: '', decimal: '.', thousands: ',' },
+  ar: { division: '÷', multiplication: '×', percentGap: '', decimal: '.', thousands: ',' },
+  de: { division: ':', multiplication: '·', percentGap: '\u00a0', decimal: ',', thousands: '.' },
+  es: { division: '÷', multiplication: '×', percentGap: '\u00a0', decimal: ',', thousands: '.' },
+  ru: { division: '÷', multiplication: '·', percentGap: '\u00a0', decimal: ',', thousands: ' ' },
+  zh: { division: '÷', multiplication: '×', percentGap: '', decimal: '.', thousands: ',' },
 };
 
 /**
@@ -48,6 +52,23 @@ export function formatNumber(num: number, locale: Locale): string {
 
   // Join with locale-specific decimal separator
   return parts.join(notation.decimal);
+}
+
+/** Exactly `digits` decimals, trailing zeros included. */
+export function formatFixed(num: number, digits: number, locale: Locale): string {
+  const [whole, decimals] = num.toFixed(digits).split('.');
+  return decimals ? `${formatNumber(Number(whole), locale)}${notations[locale].decimal}${decimals}` : formatNumber(Number(whole), locale);
+}
+
+/** Printed sign for an operator written in the engines' ASCII form. */
+export function operatorSymbol(operator: string, locale: Locale): string {
+  switch (operator) {
+    case '*': return notations[locale].multiplication;
+    case ':':
+    case '/': return notations[locale].division;
+    case '-': return '−';
+    default: return operator;
+  }
 }
 
 /**

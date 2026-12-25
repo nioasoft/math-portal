@@ -35,6 +35,8 @@ export function seededRandom(seed: number): Random {
 const num = (v: number, digits?: number): Token => ({ t: 'num', v, ...(digits ? { digits } : {}) });
 const op = (v: Extract<Token, { t: 'op' }>['v']): Token => ({ t: 'op', v });
 const frac = (n: number, d: number, whole?: number): Token => ({ t: 'frac', n, d, ...(whole ? { whole } : {}) });
+/** Numerator the child fills in; real numerators are never zero. */
+export const UNKNOWN = 0;
 const blank: Token = { t: 'blank' };
 const word = (v: Extract<Token, { t: 'word' }>['v']): Token => ({ t: 'word', v });
 
@@ -94,7 +96,7 @@ const missingNumber: Generator = (r) => {
 const compareNumbers: Generator = (r) => {
   const a = int(r, 10, 99);
   // Half the pairs share a digit pattern (47/74) or a ten (47/42), where children slip.
-  const swapped = (a % 10) * 10 + Math.floor(a / 10);
+  const swapped = a % 10 ? (a % 10) * 10 + Math.floor(a / 10) : a + 9;
   const b = pick(r, [swapped, Math.floor(a / 10) * 10 + int(r, 0, 9), int(r, 10, 99)]);
   return { question: [num(a), blank, num(b)], answer: [op(a > b ? '>' : a < b ? '<' : '=')] };
 };
@@ -126,16 +128,15 @@ function properFraction(r: Random, denominators: readonly number[]): [number, nu
 const equivalentFractions: Generator = (r) => {
   const [n, d] = properFraction(r, [2, 3, 4, 5, 6, 8]);
   const k = int(r, 2, 6);
-  // The unknown is written as its own exercise line, so the target denominator is a separate number.
-  return { question: [frac(n, d), op('='), frac(NaN, d * k)], answer: [num(n * k)] };
+  return { question: [frac(n, d), op('='), frac(UNKNOWN, d * k)], answer: [num(n * k)] };
 };
 
 const compareFractions: Generator = (r) => {
-  const [n1, d1] = properFraction(r, [2, 3, 4, 5, 6, 8, 10]);
-  const other = r() < 0.4
-    ? [until(r, () => [int(r, 1, 12), 0], (n) => n !== n1)[0], 0]
-    : properFraction(r, [2, 3, 4, 5, 6, 8, 10]);
-  const [n2, d2] = other[1] ? other : [Math.max(1, d1 - n1 === n1 ? n1 : d1 - n1), d1];
+  const denominators = [2, 3, 4, 5, 6, 8, 10];
+  const [n1, d1] = properFraction(r, denominators);
+  // A third of the pairs share a denominator; the rest need a common one or a benchmark.
+  const shared = d1 > 2 && r() < 0.35;
+  const [n2, d2] = shared ? [until(r, () => [int(r, 1, d1 - 1), 0], (n) => n !== n1)[0], d1] : properFraction(r, denominators);
   const diff = n1 * d2 - n2 * d1;
   return { question: [frac(n1, d1), blank, frac(n2, d2)], answer: [op(diff > 0 ? '>' : diff < 0 ? '<' : '=')] };
 };
@@ -206,9 +207,8 @@ const percentOf: Generator = (r) => {
 const fractionToPercent: Generator = (r) => {
   const [n, d] = properFraction(r, [2, 4, 5, 10, 20, 25, 50]);
   const percent = (n * 100) / d;
-  return r() < 0.5
-    ? equation([frac(n, d)], num(percent), op('%'))
-    : equation([frac(n, d)], num(percent / 100, percent % 10 === 0 ? 1 : 2));
+  // Both forms are asked for, so the child never has to guess which one is wanted.
+  return equation([frac(n, d)], num(percent / 100, percent % 10 === 0 ? 1 : 2), op('='), num(percent), op('%'));
 };
 
 const generators = {
@@ -266,6 +266,24 @@ const generators = {
 } satisfies Record<string, Generator>;
 
 export type WorksheetSlug = keyof typeof generators;
+
+/** Facts of one times table: the products both ways round, a missing factor and the matching division. */
+export function createTableExercises(table: number, count: number, random: Random): Exercise[] {
+  const pool: Draw[] = [];
+  for (let k = 1; k <= 10; k++) {
+    pool.push(
+      equation([num(k), op('*'), num(table)], num(k * table)),
+      { question: [num(table), op('*'), blank, op('='), num(k * table)], answer: [num(k)] },
+      equation([num(k * table), op(':'), num(table)], num(k)),
+    );
+    if (k !== table) pool.push(equation([num(table), op('*'), num(k)], num(k * table)));
+  }
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = int(random, 0, i);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, count).map((draw) => ({ id: JSON.stringify(draw.question), ...draw }));
+}
 
 /** Exactly `count` different exercises; every generator's space is comfortably larger than a sheet. */
 export function createExercises(slug: WorksheetSlug, count: number, random: Random): Exercise[] {

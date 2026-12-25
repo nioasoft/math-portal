@@ -7,6 +7,8 @@ import type { Locale } from '@/i18n/config';
 import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { WorksheetIndex } from '@/components/landing/WorksheetIndex';
+import { getLandingCopy } from '@/lib/landing/content';
 import { WorksheetCatalog } from '@/components/worksheet/WorksheetCatalog';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -26,6 +28,8 @@ export default async function WorksheetPage({ params }: { params: Promise<{ loca
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'worksheet' });
+    const landing = await getTranslations({ locale, namespace: 'landing.grade' });
+    const tables = getLandingCopy(locale as Locale, 'tables');
     const home = await getTranslations({ locale, namespace: 'home' });
     return (
         <>
@@ -48,6 +52,12 @@ export default async function WorksheetPage({ params }: { params: Promise<{ loca
                 </ol>
                 </details>
                 <ExtraClientMessages locale={locale} paths={['worksheet']}><WorksheetCatalog /></ExtraClientMessages>
+                <section className="mt-14">
+                    <h2 className="text-2xl font-black text-slate-900 sm:text-3xl">{landing('catalogTitle')}</h2>
+                    <p className="mb-6 mt-2 text-lg text-slate-700">{landing('catalogIntro')}</p>
+                    <WorksheetIndex locale={locale as Locale} source="worksheet_catalog" />
+                    <Link href="/multiplication-table" data-discovery-source="worksheet_catalog" data-discovery-target="times-tables" className="mt-6 inline-flex min-h-11 items-center font-bold text-orange-800 underline underline-offset-4">{tables.hub.name}</Link>
+                </section>
                 <Link data-discovery-source="worksheet_catalog" data-discovery-target="parent-help" href="/help" className="mt-10 inline-flex items-center gap-2 text-emerald-800 underline"><BookOpen size={20} aria-hidden="true" />{t('controls.helpForParents')}</Link>
             </div>
         </main>

@@ -13,6 +13,10 @@ import {
     isSubstantialHelpTopic,
     isCompleteGameSeo,
 } from '@/lib/contentQuality'
+import { GRADE_IDS } from '@/lib/curriculum'
+import { LANDING_UPDATED } from '@/lib/landing/content'
+import { PLAY_TOPIC_IDS, TIMES_TABLES } from '@/lib/landing/hubs'
+import { WORKSHEET_SLUGS } from '@/lib/landing/worksheets'
 import { GAME_IDS } from '@/lib/games3d/games/loaders'
 import { getRegisteredGames } from '@/lib/games3d/games'
 import heGames3d from '../../messages/he/games3d.json'
@@ -150,6 +154,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/word-problems', priority: 0.8, changeFrequency: 'weekly' as const },
     ]
 
+    // Landing pages: ready-made worksheets, times tables and games by grade/topic.
+    // Copy is complete in every locale (enforced by the landing content test).
+    const landingRoutes: SitemapRoute[] = [
+        ...WORKSHEET_SLUGS.map((slug) => `/worksheet/${slug}`),
+        '/multiplication-table',
+        ...TIMES_TABLES.map((n) => `/multiplication-table/${n}`),
+        ...GRADE_IDS.map((grade) => `/play/grade/${grade}`),
+        ...PLAY_TOPIC_IDS.map((topic) => `/play/topic/${topic}`),
+    ].map((path) => ({
+        path,
+        priority: 0.8,
+        changeFrequency: 'monthly' as const,
+        lastModified: new Date(LANDING_UPDATED),
+    }))
+
     // Play category pages (not individual games — those are gated below)
     const playCategoryRoutes: SitemapRoute[] = [
         { path: '/play', priority: 0.7, changeFrequency: 'weekly' as const },
@@ -200,6 +219,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...mainRoutes,
         ...gradeRoutes,
         ...worksheetRoutes,
+        ...landingRoutes,
         ...playCategoryRoutes,
         ...gameRoutes,
         ...blogRoutes,

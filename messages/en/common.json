@@ -48,7 +48,8 @@
     "fractions": "Fractions",
     "percentage": "Percentages",
     "geometry": "Geometry",
-    "units": "Unit Conversions"
+    "units": "Unit Conversions",
+    "timesTables": "Multiplication table"
   },
   "feedback": {
     "modalTitle": "Send Us Feedback",

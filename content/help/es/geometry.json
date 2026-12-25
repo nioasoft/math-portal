@@ -1,50 +1,50 @@
 {
   "slug": "geometry",
-  "title": "Geometria",
-  "shortDescription": "Guia para padres sobre la geometria: distinguir el area del perimetro, las formulas del rectangulo, el triangulo y el circulo, y las confusiones que atrapan a la mayoria de los ninos.",
-  "importance": "La geometria es la forma en que los ninos aprenden a pensar en figuras, tamano y espacio, y entrena el razonamiento espacial que luego se usa en el diseno, la arquitectura, la navegacion y la ingenieria. Tambien es la matematica mas visible del dia a dia, ya que las habitaciones, ventanas, jardines y cajas de pizza son figuras que el nino puede medir y comparar. Las dos grandes ideas, el perimetro como la distancia alrededor y el area como el espacio interior, le dan herramientas para responder preguntas practicas.",
+  "title": "Geometría",
+  "shortDescription": "Guía para padres sobre la geometría: distinguir el área del perímetro, las fórmulas del rectángulo, el triángulo y el círculo, y las confusiones que atrapan a la mayoría de los niños.",
+  "importance": "La geometría es la forma en que los niños aprenden a pensar en figuras, tamaño y espacio, y entrena el razonamiento espacial que luego se usa en el diseño, la arquitectura, la navegación y la ingeniería. También es la matemática más visible del día a día, ya que las habitaciones, ventanas, jardines y cajas de pizza son figuras que el niño puede medir y comparar. Las dos grandes ideas, el perímetro como la distancia alrededor y el área como el espacio interior, le dan herramientas para responder preguntas prácticas.",
   "howToTeach": [
-    "Empieza buscando figuras en casa, como ventanas cuadradas, relojes redondos y techos triangulares, para que la geometria se sienta familiar.",
-    "Vuelve viva la diferencia entre area y perimetro diciendo que el perimetro es la cerca alrededor del patio y el area es el pasto que esta dentro.",
-    "Introduce las formulas poco a poco, empezando por el rectangulo, luego el triangulo y solo despues el circulo, cuando las demas esten firmes.",
-    "Usa papel cuadriculado para que el nino cuente los cuadros y halle el area antes de confiar en una formula, lo que demuestra la formula en vez de solo enunciarla.",
-    "Acompana siempre las respuestas con unidades, recordando que el perimetro se mide en longitud y el area en cuadrados."
+    "Empieza buscando figuras en casa, como ventanas cuadradas, relojes redondos y techos triangulares, para que la geometría se sienta familiar.",
+    "Vuelve viva la diferencia entre área y perímetro diciendo que el perímetro es la cerca alrededor del patio y el área es el pasto que está dentro.",
+    "Introduce las fórmulas poco a poco, empezando por el rectángulo, luego el triángulo y solo después el círculo, cuando las demás estén firmes.",
+    "Usa papel cuadriculado para que el niño cuente los cuadros y halle el área antes de confiar en una fórmula, lo que demuestra la fórmula en vez de solo enunciarla.",
+    "Acompaña siempre las respuestas con unidades, recordando que el perímetro se mide en longitud y el área en unidades cuadradas."
   ],
   "examples": [
     {
-      "problem": "Un rectangulo de largo 5 y ancho 3. Halla el area y el perimetro.",
-      "solution": "Area 15, Perimetro 16",
-      "explanation": "El area es largo por ancho, asi que 5 por 3 es 15. El perimetro suma los cuatro lados, que es 2 por (5 mas 3), o sea 2 por 8 igual a 16."
+      "problem": "Un rectángulo de largo 5 y ancho 3. Halla el área y el perímetro.",
+      "solution": "Área 15, Perímetro 16",
+      "explanation": "El área es largo por ancho, así que 5 por 3 es 15. El perímetro suma los cuatro lados, que es 2 por (5 más 3), o sea 2 por 8 igual a 16."
     },
     {
-      "problem": "Un triangulo de base 8 y altura 6. Halla el area.",
+      "problem": "Un triángulo de base 8 y altura 6. Halla el área.",
       "solution": "24",
-      "explanation": "El area del triangulo es base por altura dividido entre 2. Entonces 8 por 6 es 48, y 48 entre 2 es 24."
+      "explanation": "El área del triángulo es base por altura dividido entre 2. Entonces 8 por 6 es 48, y 48 entre 2 es 24."
     },
     {
-      "problem": "Un cuadrado de lado 7. Halla el area y el perimetro.",
-      "solution": "Area 49, Perimetro 28",
-      "explanation": "Un cuadrado tiene cuatro lados iguales. El area es lado por lado, asi que 7 por 7 es 49. El perimetro es 4 por 7, que es 28."
+      "problem": "Un cuadrado de lado 7. Halla el área y el perímetro.",
+      "solution": "Área 49, Perímetro 28",
+      "explanation": "Un cuadrado tiene cuatro lados iguales. El área es lado por lado, así que 7 por 7 es 49. El perímetro es 4 por 7, que es 28."
     },
     {
-      "problem": "Un rectangulo tiene area 24 y ancho 4. Halla su largo.",
+      "problem": "Un rectángulo tiene área 24 y ancho 4. Halla su largo.",
       "solution": "6",
-      "explanation": "Como el area es largo por ancho, trabaja al reves dividiendo: 24 entre 4 es 6, asi que el largo es 6."
+      "explanation": "Como el área es largo por ancho, trabaja al revés dividiendo: 24 entre 4 es 6, así que el largo es 6."
     }
   ],
   "commonMistakes": [
-    "Confundir area y perimetro, de modo que el nino suma los lados cuando la pregunta pide cuanto espacio hay dentro de la figura.",
-    "Olvidar dividir entre 2 al hallar el area de un triangulo y reportar 48 en lugar de 24.",
-    "Elegir el lado equivocado como altura del triangulo, usando un borde inclinado en vez de la distancia recta de arriba a abajo.",
-    "Dejar fuera las unidades o mezclarlas, escribiendo un perimetro en unidades cuadradas cuando lo correcto son unidades de longitud."
+    "Confundir área y perímetro, de modo que el niño suma los lados cuando la pregunta pide cuánto espacio hay dentro de la figura.",
+    "Olvidar dividir entre 2 al hallar el área de un triángulo y reportar 48 en lugar de 24.",
+    "Elegir el lado equivocado como altura del triángulo, usando un borde inclinado en vez de la distancia recta de arriba a abajo.",
+    "Dejar fuera las unidades o mezclarlas, escribiendo un perímetro en unidades cuadradas cuando lo correcto son unidades de longitud."
   ],
   "parentTips": [
-    "Midan juntos habitaciones o muebles de la casa para que el nino vea el area y el perimetro resolviendo una pregunta real.",
-    "Dibujen figuras en papel cuadriculado y cuenten los cuadros de adentro, lo que hace que la formula del area se sienta ganada y no memorizada.",
-    "Usen cajas, baldosas y piezas de Lego para construir figuras que el nino pueda sostener, volviendo la geometria algo fisico.",
-    "Pregunten si la respuesta es una longitud o un espacio, porque esa sola pregunta evita la mayoria de las confusiones entre area y perimetro.",
-    "Caminen por la cuadra o el jardin y estimen el perimetro, y luego comprueben, para conectar la idea con el exterior."
+    "Midan juntos habitaciones o muebles de la casa para que el niño vea el área y el perímetro resolviendo una pregunta real.",
+    "Dibujen figuras en papel cuadriculado y cuenten los cuadros de adentro, lo que hace que la fórmula del área se sienta ganada y no memorizada.",
+    "Usen cajas, baldosas y piezas de Lego para construir figuras que el niño pueda sostener, volviendo la geometría algo físico.",
+    "Pregunten si la respuesta es una longitud o un espacio, porque esa sola pregunta evita la mayoría de las confusiones entre área y perímetro.",
+    "Caminen por la cuadra o el jardín y estimen el perímetro, y luego comprueben, para conectar la idea con el exterior."
   ],
   "relatedGeneratorHref": "/geometry",
-  "relatedGeneratorTitle": "Generador de Hojas de Geometria"
+  "relatedGeneratorTitle": "Generador de Hojas de Geometría"
 }

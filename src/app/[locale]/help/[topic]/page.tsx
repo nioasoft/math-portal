@@ -1,5 +1,6 @@
 import { buildLearningResourceJsonLd } from '@/lib/structuredData';
 import { Header } from '@/components/layout/Header';
+import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { getHelpContentLocales, getHelpTopic, getHelpTopics, getHelpSlugs, hasLocalizedHelpContent } from '@/lib/content';
@@ -305,6 +306,8 @@ export default async function HelpTopicPage({ params }: PageProps) {
                         </div>
                     </div>
                 </section>
+
+                <div className="container-custom max-w-4xl pb-14 [&>section]:mt-0"><ReadyWorksheetLinks locale={locale as Locale} help={topic.slug} /></div>
 
                 {/* Other topics */}
                 <section className="py-16 bg-white">

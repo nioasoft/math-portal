@@ -15,7 +15,7 @@
     "availableLanguages": "Idiomas disponibles",
     "breadcrumb": "Ruta de navegación",
     "privacy": "Política de Privacidad",
-    "contact": "Contáctenos",
+    "contact": "Contáctanos",
     "editorial": "Directrices Editoriales",
     "worksheets": "Fichas",
     "skipToContent": "Saltar al contenido principal",
@@ -48,7 +48,8 @@
     "fractions": "Fracciones",
     "percentage": "Porcentajes",
     "geometry": "Geometría",
-    "units": "Conversión de Unidades"
+    "units": "Conversión de Unidades",
+    "timesTables": "Tablas de multiplicar"
   },
   "feedback": {
     "modalTitle": "Envíanos tus Comentarios",
@@ -81,7 +82,7 @@
   },
   "featuredPosts": {
     "title": "Revista para Padres",
-    "subtitle": "Consejos, artículos y métodos de enseñanza para el éxito de su hijo",
+    "subtitle": "Consejos, artículos y métodos de enseñanza para el éxito de tu hijo",
     "allArticles": "Todos los artículos",
     "readMore": "Leer más"
   },
@@ -122,9 +123,9 @@
     "emailHint": "Deja tu correo si deseas que te respondamos",
     "submitButton": "Enviar",
     "submitting": "Enviando...",
-    "errorRequired": "Por favor complete todos los campos requeridos",
+    "errorRequired": "Por favor completa todos los campos requeridos",
     "errorSubmit": "Error al enviar comentarios",
-    "errorRetry": "Error al enviar, intente de nuevo más tarde"
+    "errorRetry": "Error al enviar, intenta de nuevo más tarde"
   },
   "notFound": {
     "title": "Página no encontrada",

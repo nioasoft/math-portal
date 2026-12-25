@@ -2,7 +2,7 @@
   "slug": "word-problems",
   "title": "Word Problems",
   "shortDescription": "A parent's guide to word problems: how to turn a story into an equation, what the key words really signal, and why the answer should always be sanity-checked.",
-  "importance": "Word problems are where math meets the real world, since they ask a child to read a short story and decide which operation hides inside it. They build reading comprehension, logical thinking, and the habit of planning before calculating, which matters far beyond math class. Many children can compute 15 minus 7 instantly yet freeze when the same sum is wrapped in a sentence about marbles, and that gap is exactly what word problems close. Learning to translate words into numbers prepares kids for budgeting, cooking, schedules, and every situation where math arrives disguised as a question.",
+  "importance": "Word problems are where math meets the real world, since they ask a child to read a short story and decide which operation hides inside it. They build reading comprehension, logical thinking, and the habit of planning before calculating, which matters far beyond math class. Many children can compute 15 minus 7 instantly yet freeze when the same calculation is wrapped in a sentence about marbles, and that gap is exactly what word problems close. Learning to translate words into numbers prepares kids for budgeting, cooking, schedules, and every situation where math arrives disguised as a question.",
   "howToTeach": [
     "Teach your child to read the whole problem at least twice, once for the story and once to notice exactly what is being asked.",
     "Have them underline the numbers and circle the key words that hint at the operation, like gave, shared, total, or each.",
@@ -12,19 +12,19 @@
   ],
   "examples": [
     {
-      "problem": "Danny had 15 marbles. He gave 7 to Yossi. How many does Danny have left?",
+      "problem": "Danny had 15 marbles. He gave 7 to Sam. How many does Danny have left?",
       "solution": "8",
       "explanation": "The word gave signals taking away, so this is subtraction. 15 minus 7 leaves 8 marbles, and 8 is less than 15, which makes sense."
     },
     {
       "problem": "Each row has 6 chairs and there are 4 rows. How many chairs in total?",
       "solution": "24",
-      "explanation": "Equal groups means multiplication: 6 chairs per row times 4 rows. 6 x 4 is 24 chairs, which a drawing of four rows of six confirms."
+      "explanation": "Equal groups means multiplication: 6 chairs per row times 4 rows. 6 × 4 is 24 chairs, which a drawing of four rows of six confirms."
     },
     {
       "problem": "A bag of 20 candies is shared equally among 5 children. How many does each child get?",
       "solution": "4",
-      "explanation": "Sharing equally means division. 20 candies divided by 5 children is 20 : 5, which equals 4 candies each."
+      "explanation": "Sharing equally means division. 20 candies divided by 5 children is 20 ÷ 5, which equals 4 candies each."
     },
     {
       "problem": "Maya read 12 pages on Monday and 18 pages on Tuesday. How many pages in all?",

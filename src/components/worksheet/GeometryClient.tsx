@@ -1,348 +1,134 @@
 'use client';
 
 import { useState } from 'react';
-import { Printer, RefreshCw, ArrowLeft, Eye, EyeOff, HelpCircle } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
-import { useWorksheetProblems } from '@/lib/useWorksheetProblems';
-import { useWorksheetPrint } from '@/lib/useWorksheetPrint';
-import { WorksheetDocument } from './WorksheetDocument';
-import { WorksheetActionBar } from '@/components/worksheet/WorksheetActionBar';
+import { useLocale, useTranslations } from 'next-intl';
 import ContentSection from '@/components/ContentSection';
-import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { useTranslations } from 'next-intl';
+import type { Locale } from '@/i18n/config';
+import { useWorksheetGenerator } from '@/lib/useWorksheetParams';
+import { GEOMETRY_TOPICS, createGeometry, geometryToParams, parseGeometryParams, type GeometryProblem, type GeometrySettings } from './generators';
+import { WorksheetDocument } from './WorksheetDocument';
+import { ToolbarSelect, WorksheetWorkspace } from './WorksheetWorkspace';
+import { worksheetNotation } from './notation';
 
-type GeomTopic = 'rect' | 'triangle' | 'angle' | 'circle';
+const DEFAULTS: GeometrySettings = { topic: 'rect' };
 
-interface GeomData {
-    width?: number;
-    height?: number;
-    base?: number;
-    sideA?: number;
-    sideB?: number;
-    sideC?: number;
-    degrees?: number;
-    radius?: number;
-}
-
-interface GeomProblem {
-    id: string;
-    topic: GeomTopic;
-    data: GeomData;
-    questionKey: string; // 'area', 'perimeter', 'classify', 'angle'
-}
-
-function createProblems(topic: GeomTopic): GeomProblem[] {
-    const newProblems: GeomProblem[] = [];
-    const generated = new Set<string>();
-    const count = topic === 'circle' ? 8 : 9;
-    const maxAttempts = count * 10;
-    let attempts = 0;
-
-    while (newProblems.length < count && attempts < maxAttempts) {
-        attempts++;
-        let key = '';
-        let problem: GeomProblem | null = null;
-
-        if (topic === 'rect') {
-            const w = Math.floor(Math.random() * 8) + 2;
-            const h = Math.random() > 0.7 ? w : Math.floor(Math.random() * 8) + 2;
-            key = `${w}-${h}`;
-            problem = {
-                id: Math.random().toString(36).substr(2, 9),
-                topic,
-                data: { width: w, height: h },
-                questionKey: 'area_perimeter'
-            };
-        } else if (topic === 'triangle') {
-            const base = Math.floor(Math.random() * 8) + 4;
-            const height = Math.floor(Math.random() * 6) + 3;
-            key = `${base}-${height}`;
-            problem = {
-                id: Math.random().toString(36).substr(2, 9),
-                topic,
-                data: { base, height, sideA: 5, sideB: 6, sideC: 7 },
-                questionKey: 'area'
-            };
-        } else if (topic === 'angle') {
-            let deg = 0;
-            const type = Math.random();
-            if (type < 0.4) deg = Math.floor(Math.random() * 80) + 5; // Acute
-            else if (type < 0.5) deg = 90; // Right
-            else if (type < 0.8) deg = Math.floor(Math.random() * 80) + 95; // Obtuse
-            else deg = 180; // Straight
-            key = `${deg}`;
-            problem = {
-                id: Math.random().toString(36).substr(2, 9),
-                topic,
-                data: { degrees: deg },
-                questionKey: 'classify'
-            };
-        } else if (topic === 'circle') {
-            const r = Math.floor(Math.random() * 8) + 2;
-            key = `${r}`;
-            problem = {
-                id: Math.random().toString(36).substr(2, 9),
-                topic,
-                data: { radius: r },
-                questionKey: 'area_circumference'
-            };
-        }
-
-        if (problem && !generated.has(key)) {
-            generated.add(key);
-            newProblems.push(problem);
-        }
-    }
-    return newProblems;
-}
-
-export default function GeometryClient() {
+export default function GeometryClient(): React.ReactElement {
     const t = useTranslations('worksheet');
-    const metaT = useTranslations('meta');
-    const [topic, setTopic] = useState<GeomTopic>('rect');
-    const [problems, setProblems] = useWorksheetProblems(() => createProblems('rect'));
+    const notation = worksheetNotation(useLocale() as Locale);
     const [showAnswers, setShowAnswers] = useState(false);
+    const { settings, problems, update, regenerate } = useWorksheetGenerator({
+        defaults: DEFAULTS,
+        parse: parseGeometryParams,
+        toParams: geometryToParams,
+        create: createGeometry,
+    });
 
-    const regenerateProblems = () => {
-        setProblems(createProblems(topic));
+    const unit = t('geometry.unit');
+    const squared = t('geometry.unitSquared');
+
+    /** Label and answer of every line under a figure. */
+    const answerRows = (p: GeometryProblem): [string, string][] => {
+        switch (p.topic) {
+            case 'rect': return [
+                [`${t('geometry.area')}:`, `${notation.number(p.width * p.height)} ${squared}`],
+                [`${t('geometry.perimeter')}:`, `${notation.number(2 * (p.width + p.height))} ${unit}`],
+            ];
+            case 'triangle': return [[`${t('geometry.area')}:`, `${notation.number((p.base * p.height) / 2)} ${squared}`]];
+            case 'angle': return [[t('geometry.labels.angleType'), t(`geometry.angleTypes.${p.degrees < 90 ? 'acute' : p.degrees === 90 ? 'right' : p.degrees < 180 ? 'obtuse' : 'straight'}`)]];
+            case 'circle': return [
+                [t('geometry.labels.circumference'), `${notation.fixed(2 * Math.PI * p.radius, 2)} ${unit}`],
+                [t('geometry.labels.circleArea'), `${notation.fixed(Math.PI * p.radius * p.radius, 2)} ${squared}`],
+            ];
+        }
     };
 
-    const handleTopicChange = (newTopic: GeomTopic) => {
-        setTopic(newTopic);
-        setProblems(createProblems(newTopic));
-    };
-
-    const { onPrint, printing, printError } = useWorksheetPrint({ worksheet_type: 'geometry' });
-
-    const renderShape = (p: GeomProblem) => {
-        const { data } = p;
-        const unit = t('geometry.unit');
-
-        if (p.topic === 'rect' && data.width && data.height) {
+    const renderShape = (p: GeometryProblem) => {
+        if (p.topic === 'rect') {
+            // content-box keeps the border outside, so the grid shows exactly width × height squares.
             return (
-                <div dir="ltr" className="relative border-4 border-slate-800 bg-white"
+                <div dir="ltr" className="relative box-content border-2 border-slate-800 bg-white"
                     style={{
-                        width: `${data.width * 15}px`,
-                        height: `${data.height * 15}px`,
-                        backgroundImage: 'linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px)',
-                        backgroundSize: '15px 15px'
+                        width: `${p.width * 14}px`,
+                        height: `${p.height * 14}px`,
+                        backgroundImage: 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)',
+                        backgroundSize: '14px 14px',
+                        backgroundPosition: '-1px -1px',
                     }}>
-                    <span className="absolute -top-8 start-1/2 -translate-x-1/2 text-lg font-bold bg-white px-2 whitespace-nowrap"><bdi>{data.width}</bdi> {unit}</span>
-                    <span className="absolute -start-16 top-1/2 -translate-y-1/2 text-lg font-bold bg-white px-2 whitespace-nowrap">{data.height} {unit}</span>
+                    <span dir="auto" className="absolute bottom-full left-1/2 -translate-x-1/2 text-base font-bold px-1 whitespace-nowrap"><bdi>{p.width}</bdi> {unit}</span>
+                    <span dir="auto" className="absolute right-full top-1/2 -translate-y-1/2 text-base font-bold px-1 whitespace-nowrap"><bdi>{p.height}</bdi> {unit}</span>
                 </div>
             );
         }
-
         if (p.topic === 'triangle') {
-            // Draw a standard triangle using SVG
             return (
-                <svg width="150" height="120" viewBox="0 0 150 145" className="overflow-visible">
-                    {/* Triangle Path */}
-                    <path d="M75 10 L140 110 L10 110 Z" fill="none" stroke="#1e293b" strokeWidth="3" />
-                    {/* Height Line (Dashed) */}
-                    <path d="M75 10 L75 110" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5,3" />
-                    {/* Labels */}
-                    <text x="75" y="130" textAnchor="middle" className="text-sm font-bold">{t('geometry.labels.base')} {data.base}</text>
-                    <text x="80" y="60" textAnchor="start" className="text-sm font-bold" fill="#475569">{t('geometry.labels.height')} {data.height}</text>
-                </svg>
+                <div className="flex flex-col items-center gap-1 text-sm font-bold">
+                    <svg width="150" height="100" viewBox="0 0 150 106" aria-hidden="true">
+                        <path d="M75 4 L145 104 L5 104 Z" fill="none" stroke="#1e293b" strokeWidth="3" />
+                        <path d="M75 4 L75 104" stroke="#475569" strokeWidth="2" strokeDasharray="5,3" />
+                        <path d="M75 92 h12 v12" fill="none" stroke="#475569" strokeWidth="1.5" />
+                    </svg>
+                    <span className="whitespace-nowrap">{t('geometry.labels.base')} <bdi>{p.base}</bdi> {unit} · {t('geometry.labels.height')} <bdi>{p.height}</bdi> {unit}</span>
+                </div>
             );
         }
-
-        if (p.topic === 'angle' && data.degrees !== undefined) {
-            const len = 60;
-            // In SVG, Y is down. Start from horizontal right (0 deg)
-            // 0 deg line: 75,80 -> 135,80
-            // Target line: -degrees (to go up)
-            const targetRad = (-data.degrees * Math.PI) / 180;
-            const tx = 75 + len * Math.cos(targetRad);
-            const ty = 80 + len * Math.sin(targetRad);
-
+        if (p.topic === 'angle') {
+            // SVG's y axis points down, so a counter-clockwise angle is negative.
+            const radians = (-p.degrees * Math.PI) / 180;
+            const point = (length: number) => [75 + length * Math.cos(radians), 80 + length * Math.sin(radians)];
+            const [x, y] = point(60);
+            const [arcX, arcY] = point(20);
             return (
-                <svg width="150" height="100" viewBox="0 0 150 100" className="overflow-visible">
-                    {/* Base Line */}
+                <svg width="150" height="100" viewBox="0 0 150 100" className="overflow-visible" aria-hidden="true">
                     <line x1="75" y1="80" x2="135" y2="80" stroke="#1e293b" strokeWidth="4" strokeLinecap="round" />
-                    {/* Rotated Line */}
-                    <line x1="75" y1="80" x2={tx} y2={ty} stroke="#1e293b" strokeWidth="4" strokeLinecap="round" />
-                    {/* Vertex */}
+                    <line x1="75" y1="80" x2={x} y2={y} stroke="#1e293b" strokeWidth="4" strokeLinecap="round" />
                     <circle cx="75" cy="80" r="4" fill="#1e293b" />
-                    {/* Arc for angle */}
-                    <path d={`M95 80 A 20 20 0 0 0 ${75 + 20 * Math.cos(targetRad)} ${80 + 20 * Math.sin(targetRad)}`} fill="none" stroke="#94a3b8" strokeWidth="2" />
-                    {/* Right Angle marker if 90 */}
-                    {data.degrees === 90 && <rect x="75" y="60" width="20" height="20" fill="none" stroke="#94a3b8" />}
+                    {p.degrees === 90
+                        ? <path d="M75 62 h18 v18" fill="none" stroke="#475569" strokeWidth="2" />
+                        : <path d={`M95 80 A 20 20 0 0 0 ${arcX} ${arcY}`} fill="none" stroke="#475569" strokeWidth="2" />}
                 </svg>
             );
         }
-
-        if (p.topic === 'circle' && data.radius !== undefined) {
-            return (
-                <svg width="120" height="120" viewBox="0 0 120 120" className="overflow-visible">
-                    <circle cx="60" cy="60" r="50" fill="none" stroke="#1e293b" strokeWidth="3" />
-                    <circle cx="60" cy="60" r="3" fill="#1e293b" />
-                    {/* Radius Line */}
-                    <line x1="60" y1="60" x2="110" y2="60" stroke="#ef4444" strokeWidth="2" />
-                    <text x="85" y="55" textAnchor="middle" className="text-sm font-bold text-red-600">r={data.radius}</text>
-                </svg>
-            );
-        }
+        return (
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#1e293b" strokeWidth="3" />
+                <circle cx="60" cy="60" r="3" fill="#1e293b" />
+                <line x1="60" y1="60" x2="116" y2="60" stroke="#dc2626" strokeWidth="2" />
+                <foreignObject x="58" y="36" width="56" height="22">
+                    <div dir="ltr" className="whitespace-nowrap text-center text-[11px] font-bold text-red-700">r=<bdi>{p.radius} {unit}</bdi></div>
+                </foreignObject>
+            </svg>
+        );
     };
-
-    const getAngleType = (degrees: number): string => {
-        if (degrees === 90) return t('geometry.angleTypes.right');
-        if (degrees > 90 && degrees < 180) return t('geometry.angleTypes.obtuse');
-        if (degrees === 180) return t('geometry.angleTypes.straight');
-        return t('geometry.angleTypes.acute');
-    };
-
-    const renderAnswer = (p: GeomProblem, showAnswers: boolean) => {
-        if (p.topic === 'rect' && p.data.width && p.data.height) {
-            return (
-                <div className="text-lg space-y-1 w-40">
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.area')}:</span>
-                        {showAnswers && <span className="text-red-600 font-bold">{p.data.width * p.data.height}</span>}
-                    </div>
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.perimeter')}:</span>
-                        {showAnswers && <span className="text-red-600 font-bold">{2 * (p.data.width + p.data.height)}</span>}
-                    </div>
-                </div>
-            )
-        }
-        if (p.topic === 'triangle' && p.data.base && p.data.height) {
-            return (
-                <div className="text-lg space-y-1 w-40">
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.area')}:</span>
-                        {showAnswers && <span className="text-red-600 font-bold">{(p.data.base * p.data.height) / 2}</span>}
-                    </div>
-                </div>
-            )
-        }
-        if (p.topic === 'angle' && p.data.degrees !== undefined) {
-            return (
-                <div className="text-lg space-y-1 w-40">
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.labels.angleType')}</span>
-                        {showAnswers && <span className="text-red-600 font-bold text-sm">{getAngleType(p.data.degrees)}</span>}
-                    </div>
-                </div>
-            )
-        }
-        if (p.topic === 'circle' && p.data.radius !== undefined) {
-            return (
-                <div className="text-lg space-y-1 w-40">
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.labels.circumference')}</span>
-                        {showAnswers && <span className="text-red-600 font-bold text-sm">{(2 * Math.PI * p.data.radius).toFixed(2)}</span>}
-                    </div>
-                    <div className="flex justify-between border-b border-dotted border-slate-300">
-                        <span>{t('geometry.labels.circleArea')}</span>
-                        {showAnswers && <span className="text-red-600 font-bold text-sm">{(Math.PI * p.data.radius * p.data.radius).toFixed(2)}</span>}
-                    </div>
-                </div>
-            )
-        }
-    };
-
-    const getTitle = () => {
-        return t(`geometry.worksheetTitles.${topic}`);
-    }
 
     return (
-        <div className="worksheet-workspace min-h-screen bg-slate-100 text-slate-900 pb-20 print:bg-white">
-            {/* Toolbar */}
-            <div className="bg-white border-b border-slate-200 sticky top-0 z-40 print:hidden shadow-sm">
-                <div className="container-custom py-4 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                        <Link href="/worksheet" aria-label={metaT('breadcrumb.worksheets')} className="bg-slate-100 p-2 rounded-lg hover:bg-slate-200 transition">
-                            <ArrowLeft size={20} className="rtl:rotate-180" />
-                        </Link>
-                        <h1 className="text-xl font-bold text-slate-800">{t('geometry.title')}</h1>
-                    </div>
-
-                    <div className="flex items-center gap-4 flex-1 justify-center">
-                        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 p-1.5 rounded-lg">
-                            <span className="text-xs text-slate-400 ms-2" id="topic-label">{t('geometry.topicLabel')}</span>
-                            <select
-                                className="bg-transparent text-sm font-medium px-2 py-1 outline-none cursor-pointer"
-                                value={topic}
-                                onChange={(e) => handleTopicChange(e.target.value as GeomTopic)}
-                                aria-labelledby="topic-label"
-                            >
-                                <option value="rect">{t('geometry.topics.rect')}</option>
-                                <option value="triangle">{t('geometry.topics.triangle')}</option>
-                                <option value="angle">{t('geometry.topics.angle')}</option>
-                                <option value="circle">{t('geometry.topics.circle')}</option>
-                            </select>
-                        </div>
-
-                        <button
-                            onClick={regenerateProblems}
-                            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-blue-700 transition"
-                        >
-                            <RefreshCw size={16} />
-                            <span>{t('controls.refresh')}</span>
-                        </button>
-
-                        <button
-                            onClick={() => setShowAnswers(!showAnswers)}
-                            className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition shadow-sm ${showAnswers ? 'bg-amber-100 text-amber-700 border border-amber-200' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
-                            aria-pressed={showAnswers}
-                            aria-label={showAnswers ? t('controls.hideAnswers') : t('controls.showAnswers')}
-                        >
-                            {showAnswers ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
-                            <span>{showAnswers ? t('controls.hideAnswers') : t('controls.showAnswers')}</span>
-                        </button>
-                    </div>
-
-                    <Link
-                        href="/help/geometry"
-                        className="bg-emerald-100 text-emerald-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-emerald-200 transition shadow-sm"
-                    >
-                        <HelpCircle size={16} />
-                        <span>{t('controls.helpForParents')}</span>
-                    </Link>
-                    <button
-                        onClick={onPrint} disabled={printing || problems.length === 0}
-                        className="bg-slate-900 text-white px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition"
-                    >
-                        <Printer size={16} />
-                        <span>{t('controls.print')}</span>
-                    </button>
-                </div>
-            </div>
-
-            {printError && <p role="alert" className="container-custom py-3 text-red-700 print:hidden">{t('document.printError')}</p>}
-            {/* Breadcrumbs */}
-            <div className="container-custom py-3 print:hidden">
-                <Breadcrumb
-                    items={[
-                        { label: metaT('breadcrumb.home'), href: '/' },
-                        { label: metaT('breadcrumb.worksheets'), href: '/worksheet' },
-                        { label: metaT('breadcrumb.geometry') },
-                    ]}
-                />
-            </div>
-
-            {/* A4 Paper Wrapper */}
-            <WorksheetActionBar count={problems.length} onRefresh={regenerateProblems} />
-
-            <WorksheetDocument title={getTitle()} instruction={topic === 'circle' ? t('document.circleHint') : undefined}
+        <WorksheetWorkspace
+            title={t('geometry.title')}
+            breadcrumb="geometry"
+            helpHref="/help/geometry"
+            analytics={{ worksheet_type: 'geometry', difficulty: settings.topic }}
+            controls={<ToolbarSelect id="topic" label={t('geometry.topicLabel')} value={settings.topic}
+                options={GEOMETRY_TOPICS.map(topic => ({ value: topic, label: t(`geometry.topics.${topic}`) }))}
+                onChange={topic => update({ topic })} />}
+            count={problems.length}
+            onRefresh={regenerate}
+            showAnswers={showAnswers}
+            onToggleAnswers={() => setShowAnswers(!showAnswers)}
+        >
+            <WorksheetDocument title={t(`geometry.worksheetTitles.${settings.topic}`)} instruction={settings.topic === 'circle' ? t('document.circleHint') : undefined}
                 items={problems} perPage={6} variant="geometry" includeAnswers={showAnswers}
-                renderPage={(pageItems, showAnswers, offset) => (
+                renderPage={(pageItems, answers, offset) => (
                     <div className="worksheet-grid">
-                        {pageItems.map((prob, idx) => (
-                            <div key={prob.id} dir="inherit" className="worksheet-problem worksheet-numbered flex flex-col items-center">
-                                <div className="w-full flex justify-between px-2 mb-4">
-                                    <span className="bg-slate-100 text-slate-500 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">{offset + idx + 1}</span>
-                                </div>
-
-                                <div className="h-32 flex items-center justify-center w-full">
-                                    {renderShape(prob)}
-                                </div>
-
-                                <div className="mt-6 w-full flex justify-center">
-                                    {renderAnswer(prob, showAnswers)}
+                        {pageItems.map((problem, index) => (
+                            <div key={problem.id} dir="inherit" className="worksheet-problem worksheet-numbered flex flex-col items-center">
+                                <span className="absolute start-0 top-0 bg-slate-100 text-slate-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">{offset + index + 1}</span>
+                                <div className="mt-3 h-32 flex items-center justify-center w-full">{renderShape(problem)}</div>
+                                <div className="mt-6 text-lg space-y-1 w-64 max-w-full">
+                                    {answerRows(problem).map(([label, answer]) => (
+                                        <div key={label} className="flex justify-between gap-2 border-b border-dotted border-slate-300">
+                                            <span>{label}</span>
+                                            {answers && <bdi className="whitespace-nowrap text-red-600 font-bold">{answer}</bdi>}
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         ))}
@@ -366,6 +152,6 @@ export default function GeometryClient() {
                 ]}
                 tips={t.raw('geometry.content.tips') as string[]}
             />
-        </div>
+        </WorksheetWorkspace>
     );
 }

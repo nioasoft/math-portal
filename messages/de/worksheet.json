@@ -2,7 +2,7 @@
   "generator": {
     "title": "Arbeitsblatt-Generator",
     "defaultWorksheetTitle": "Mathe-Arbeitsblatt",
-    "titleFormat": "{operation} im Bereich bis {range}"
+    "titleFormat": "{operation} im Zahlenraum bis {range}"
   },
   "controls": {
     "print": "Drucken",
@@ -31,8 +31,8 @@
     "division": "Division",
     "mixed": "Gemischt",
     "additionWithSymbol": "Addition (+)",
-    "subtractionWithSymbol": "Subtraktion (-)",
-    "multiplicationWithSymbol": "Multiplikation (×)",
+    "subtractionWithSymbol": "Subtraktion (−)",
+    "multiplicationWithSymbol": "Multiplikation (·)",
     "divisionWithSymbol": "Division (:)"
   },
   "range": {
@@ -41,12 +41,52 @@
     "min": "Minimum",
     "max": "Maximum"
   },
+  "arithmetic": {
+    "mixed": {
+      "addSub": "Addition und Subtraktion",
+      "addSubWithSymbol": "Addition und Subtraktion (+, −)",
+      "mulDiv": "Multiplikation und Division",
+      "mulDivWithSymbol": "Multiplikation und Division (·, :)"
+    },
+    "carry": {
+      "label": "Übertrag:",
+      "any": "Mit und ohne Übertrag",
+      "no": "Ohne Übertrag",
+      "yes": "Mit Übertrag",
+      "summaryNo": "Keine Aufgabe braucht einen Übertrag.",
+      "summaryYes": "Jede Aufgabe enthält mindestens einen Übertrag."
+    },
+    "table": {
+      "label": "Einmaleins:",
+      "all": "Nach Zahlenbereich",
+      "low": "Reihen 1 bis 5",
+      "one": "{table}er-Reihe",
+      "summary": "Aufgaben aus dem Einmaleins: {table}."
+    },
+    "remainder": {
+      "label": "Rest:",
+      "no": "Ohne Rest",
+      "yes": "Mit Rest",
+      "answer": "<quotient></quotient> <rest>R <remainder></remainder></rest>",
+      "instruction": "Schreibe das Ergebnis und den Rest (R) auf.",
+      "summary": "Der Dividend liegt zwischen {min} und {max}. Bei jeder Division bleibt ein Rest."
+    },
+    "format": {
+      "label": "Aufgabenform:",
+      "standard": "Normal",
+      "missing": "Fehlende Zahl",
+      "instruction": "Ergänze in jeder Aufgabe die fehlende Zahl."
+    },
+    "titleWithOption": "{title} – {option}"
+  },
   "content": {
     "title": "Druckbare Mathe-Arbeitsblätter - Addition, Subtraktion, Multiplikation & Division",
     "description": "Unser intelligenter Generator ermöglicht es Ihnen, schnell und einfach individuelle Mathe-Arbeitsblätter zu erstellen. Perfekt für Schüler der Klassen 1-6 und zum Üben zu Hause.",
     "features": [
       "Alle 4 Grundrechenarten üben: Addition, Subtraktion, Multiplikation und Division",
       "Schwierigkeitsgrad und Zahlenbereich anpassen (bis zu einer Million!)",
+      "Addition und Subtraktion mit oder ohne Übertrag",
+      "Einzelne Einmaleins-Reihen (2 bis 10), Division mit Rest und Aufgaben mit fehlender Zahl",
       "Unbegrenzt Arbeitsblätter erstellen - jeder Klick generiert neue Aufgaben",
       "Klares, übersichtliches Design, optimiert für sparsamen Druck (A4)",
       "Geeignet für Lehrer, Eltern und Schüler gleichermaßen"
@@ -91,7 +131,7 @@
       "level2": "Brüche addieren & subtrahieren - Verschiedene Nenner",
       "level3": "Gemischte Zahlen",
       "level4": "Brüche multiplizieren & dividieren",
-      "level5": "Brüche kürzen"
+      "level5": "Brüche kürzen und erweitern"
     },
     "content": {
       "title": "Bruch-Arbeitsblätter - Der vollständige Leitfaden",
@@ -122,12 +162,15 @@
   "wordProblems": {
     "title": "Textaufgaben",
     "worksheetTitle": "Mathematische Textaufgaben",
-    "instruction": "Lesen Sie die Aufgaben sorgfältig und schreiben Sie die Rechnung und die Antwort",
+    "instruction": "Lies die Aufgaben sorgfältig und schreibe Rechnung und Antwort auf",
     "gradeLabel": "Klasse:",
     "grades": {
       "grade1": "Klasse 1",
       "grade2": "Klasse 2",
-      "grade3": "Klasse 3"
+      "grade3": "Klasse 3",
+      "grade4": "Klasse 4",
+      "grade5": "Klasse 5",
+      "grade6": "Klasse 6"
     },
     "exercise": "Rechnung:",
     "answer": "Antwort:",
@@ -135,9 +178,8 @@
       "title": "Mathematische Textaufgaben - Übung für das echte Leben",
       "description": "Textaufgaben schlagen die Brücke zwischen Zahlen und Realität. Sie helfen Kindern zu verstehen, warum wir Mathematik lernen und wie wir sie im Alltag anwenden.",
       "features": [
-        "Vielfältige Aufgaben aus dem echten Leben: Einkaufen, Süßigkeiten teilen, Spiele und mehr",
-        "Ausgewogene Geschlechterdarstellung: Namen von Jungen und Mädchen, korrekte Formulierungen",
-        "Verschiedene Schwierigkeitsstufen: von einfacher Addition und Subtraktion bis zu mehrstufigen Aufgaben (demnächst)",
+        "Geschichten aus dem Alltag: Einkaufen, gerechtes Teilen, Reisen, Sport und mehr",
+        "Sechs Stufen: von Plus und Minus in Klasse 1 bis zu zweischrittigen Aufgaben, Brüchen, Prozenten und Verhältnissen in Klasse 5 und 6",
         "Platz zum sauberen Aufschreiben von Rechnung und Antwort"
       ],
       "benefits": {
@@ -158,20 +200,96 @@
     },
     "engine": {
       "addition": [
-        "In einer Schachtel sind {a} Stifte. Wir legen {b} Stifte dazu. Wie viele sind es jetzt?",
-        "Auf einem Regal stehen {a} Bücher. Wir stellen {b} dazu. Wie viele Bücher sind es jetzt?"
+        "In einer Schachtel sind {a} Stifte. Wir legen {b} Stifte dazu. Wie viele Stifte sind es jetzt?",
+        "Auf einem Regal stehen {a} Bücher. Wir stellen {b} Bücher dazu. Wie viele Bücher sind es jetzt?",
+        "Emma hat {a} Sticker und Paul hat {b} Sticker. Wie viele Sticker haben sie zusammen?",
+        "Auf dem Schulhof spielen {a} Mädchen und {b} Jungen. Wie viele Kinder sind das insgesamt?"
       ],
       "subtraction": [
-        "In einem Korb liegen {a} Äpfel. Wir nehmen {b} heraus. Wie viele bleiben übrig?",
-        "Ein Laden hat {a} Bälle und verkauft {b}. Wie viele bleiben übrig?"
+        "In einem Korb liegen {a} Äpfel. Wir nehmen {b} Äpfel heraus. Wie viele Äpfel bleiben übrig?",
+        "Ein Laden hat {a} Bälle und verkauft {b} davon. Wie viele Bälle bleiben übrig?",
+        "Jonas hatte {a} Murmeln. Er schenkt Mia {b} Murmeln. Wie viele Murmeln hat er noch?",
+        "In einem Bus sitzen {a} Fahrgäste. An der Haltestelle steigen {b} aus. Wie viele Fahrgäste sind noch im Bus?"
       ],
       "multiplication": [
         "Es gibt {b} Schachteln mit je {a} Stiften. Wie viele Stifte sind es insgesamt?",
-        "Eine Karte kostet {a} Münzen. Wie viel kosten {b} Karten?"
+        "Eine Eintrittskarte kostet {a} €. Wie viel kosten {b} Karten?",
+        "In jeder Reihe stehen {a} Stühle. Wie viele Stühle stehen in {b} Reihen?",
+        "Lena liest jeden Tag {a} Seiten. Wie viele Seiten liest sie in {b} Tagen?"
       ],
       "division": [
-        "Wir verteilen {a} Aufkleber gleichmäßig auf {b} Kinder. Wie viele bekommt jedes Kind?",
-        "Wir verteilen {a} Bücher gleichmäßig auf {b} Regale. Wie viele stehen auf jedem Regal?"
+        "Wir verteilen {a} Sticker gleichmäßig an {b} Kinder. Wie viele Sticker bekommt jedes Kind?",
+        "Wir verteilen {a} Bücher gleichmäßig auf {b} Regale. Wie viele Bücher stehen auf jedem Regal?",
+        "Ben stellt {a} Spielzeugautos in {b} gleich langen Reihen auf. Wie viele Autos stehen in jeder Reihe?",
+        "Wir verteilen {a} Kekse gleichmäßig auf {b} Teller. Wie viele Kekse liegen auf jedem Teller?"
+      ],
+      "largeSum": [
+        "Ein Museum hatte im Juli {a} und im August {b} Besucher. Wie viele Besucher waren es in beiden Monaten zusammen?",
+        "In der Stadtbücherei gibt es {a} Kinderbücher und {b} Bücher für Erwachsene. Wie viele Bücher sind es insgesamt?"
+      ],
+      "largeDifference": [
+        "Ein Stadion hat {a} Sitzplätze. Davon sind {b} schon besetzt. Wie viele Plätze sind noch frei?",
+        "Eine Fabrik hat {a} Hefte hergestellt und schon {b} davon an Geschäfte geliefert. Wie viele Hefte sind noch in der Fabrik?"
+      ],
+      "largeProduct": [
+        "In einem Lager stehen {b} Kisten mit je {a} Orangen. Wie viele Orangen sind im Lager?",
+        "Eine Maschine verpackt {a} Pakete pro Stunde. Wie viele Pakete verpackt sie in {b} Stunden?"
+      ],
+      "largeQuotient": [
+        "Ein Bauer packt {a} Tomaten gleichmäßig in {b} Kisten. Wie viele Tomaten sind in jeder Kiste?",
+        "Eine Schule verteilt {a} Hefte gleichmäßig auf {b} Klassen. Wie viele Hefte bekommt jede Klasse?"
+      ],
+      "multiplyAdd": [
+        "Eine Bücherei bekommt {b} Kisten mit je {a} Büchern und dazu {c} einzelne Bücher. Wie viele Bücher bekommt sie insgesamt?",
+        "Sophie kauft {b} Bücher zu je {a} € und eine Tasche für {c} €. Wie viel bezahlt sie insgesamt?"
+      ],
+      "multiplySubtract": [
+        "Emil kauft {b} Eintrittskarten zu je {a} € und bezahlt mit {c} €. Wie viel Wechselgeld bekommt er?",
+        "Klara hat {c} €. Sie kauft {b} Comics zu je {a} €. Wie viel Geld bleibt ihr übrig?"
+      ],
+      "addDivide": [
+        "In einem Ferienlager sind {a} Mädchen und {b} Jungen. Sie werden in {c} gleich große Gruppen eingeteilt. Wie viele Kinder sind in jeder Gruppe?",
+        "Wir pflücken {a} rote und {b} grüne Äpfel und verteilen alle gleichmäßig auf {c} Körbe. Wie viele Äpfel sind in jedem Korb?"
+      ],
+      "fractionOf": [
+        "Eine Schule hat {a} Schulkinder. {f} davon kommen mit dem Bus. Wie viele Kinder kommen mit dem Bus?",
+        "Ein Buch hat {a} Seiten. Finn hat {f} des Buches gelesen. Wie viele Seiten hat er gelesen?"
+      ],
+      "fractionLeft": [
+        "In einer Packung waren {a} Blatt Papier. Davon wurden {f} verbraucht. Wie viele Blatt sind noch übrig?",
+        "Eine Bäckerei hat {a} Brötchen gebacken und {f} davon verkauft. Wie viele Brötchen sind noch übrig?"
+      ],
+      "decimalSum": [
+        "Eine Melone wiegt {a} kg, eine andere {b} kg. Wie viel Kilogramm wiegen beide zusammen?",
+        "Lea ist am Montag {a} km und am Dienstag {b} km gelaufen. Wie viele Kilometer ist sie an beiden Tagen zusammen gelaufen?"
+      ],
+      "decimalDifference": [
+        "Ein Seil ist {a} m lang. Wir schneiden ein {b} m langes Stück ab. Wie viele Meter Seil bleiben übrig?",
+        "In einer Kiste waren {a} kg Äpfel. Davon wurden {b} kg verkauft. Wie viel Kilogramm Äpfel sind noch übrig?"
+      ],
+      "decimalProduct": [
+        "In jedem Sack sind {a} kg Reis. Wie viel Kilogramm Reis sind in {b} Säcken?",
+        "Eine Laufstrecke ist {a} km lang. Nele läuft sie {b}-mal. Wie viele Kilometer läuft sie insgesamt?"
+      ],
+      "percentOf": [
+        "Eine Schule hat {a} Schulkinder. {p} davon besuchen eine AG. Wie viele Kinder besuchen eine AG?",
+        "Ein Parkplatz hat {a} Stellplätze. {p} davon sind besetzt. Wie viele Stellplätze sind besetzt?"
+      ],
+      "percentDiscount": [
+        "Eine Jacke kostet {a} €. Im Angebot gibt es {p} Rabatt. Wie viel kostet die Jacke mit Rabatt?",
+        "In einem Theater saßen {a} Personen. In der Pause gingen {p} davon nach Hause. Wie viele Personen blieben?"
+      ],
+      "ratioShare": [
+        "In einer Dose sind {a} blaue und rote Perlen. Das Verhältnis von blauen zu roten Perlen ist {m}:{n}. Wie viele blaue Perlen sind in der Dose?",
+        "Wir mischen {a} Löffel Farbe: Auf je {m} Löffel Gelb kommen {n} Löffel Blau. Wie viele Löffel Gelb sind in der Mischung?"
+      ],
+      "average": [
+        "Max hat in drei Spielen {a}, {b} und {c} Punkte erzielt. Wie viele Punkte waren das im Durchschnitt pro Spiel?",
+        "Ein Kino hat an drei Tagen {a}, {b} und {c} Karten verkauft. Wie viele Karten waren das im Durchschnitt pro Tag?"
+      ],
+      "proportion": [
+        "{b} Hefte kosten {a} €. Wie viel kosten {c} dieser Hefte?",
+        "Eine Radfahrerin fährt in {b} Stunden {a} km mit gleichbleibender Geschwindigkeit. Wie viele Kilometer fährt sie in {c} Stunden?"
       ]
     }
   },
@@ -219,7 +337,8 @@
         "Prüfen Sie, ob die Differenz auch für die folgenden Paare gilt. Wenn nicht, versuchen Sie Multiplikation oder Division.",
         "Bei absteigenden Folgen ist das Muster normalerweise Subtraktion oder Division."
       ]
-    }
+    },
+    "worksheetTitleHard": "Setze die Zahlenfolgen fort"
   },
   "units": {
     "title": "Einheitenumrechnung-Generator",
@@ -228,12 +347,14 @@
     "types": {
       "length": "Länge",
       "weight": "Gewicht",
-      "time": "Zeit"
+      "time": "Zeit",
+      "mixed": "Gemischt"
     },
     "worksheetTitles": {
       "length": "Längeneinheiten umrechnen",
       "weight": "Gewichtseinheiten umrechnen",
-      "time": "Zeiteinheiten umrechnen"
+      "time": "Zeiteinheiten umrechnen",
+      "mixed": "Gemischte Einheiten umrechnen"
     },
     "unitNames": {
       "cm": "cm",
@@ -348,6 +469,13 @@
         "Sie können Nullen am Ende einer Zahl hinzufügen, um die Längen 'auszugleichen' (z.B. 0,5 wird zu 0,50).",
         "Bei der Subtraktion: Wenn oben eine Ziffer fehlt, müssen Sie 0 hinzufügen, um Fehler beim Borgen zu vermeiden."
       ]
+    },
+    "operationLabel": "Rechenart:",
+    "digits": {
+      "label": "Nachkommastellen:",
+      "one": "Eine",
+      "two": "Zwei",
+      "mixed": "Gemischt"
     }
   },
   "percentage": {
@@ -441,7 +569,8 @@
         "Bei Winkeln: Verwenden Sie die Ecke eines Blattes Papier, um zu prüfen, ob der Winkel größer oder kleiner als 90 Grad ist.",
         "Bei Kreisen: Denken Sie daran, dass der Durchmesser genau das Doppelte des Radius ist."
       ]
-    }
+    },
+    "unitSquared": "cm²"
   },
   "ready": {
     "hint": "Dein Arbeitsblatt ist fertig — nach unten scrollen oder drucken"

@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MathEngine, type MathOperation } from '../math-engine';
+import {
+    ARITHMETIC_RANGES, DEFAULT_ARITHMETIC, MathEngine, TIMES_TABLES, arithmeticToParams, normalizeArithmetic, parseArithmeticParams,
+    type MathOperation, type WorksheetOperation, type WorksheetProblem,
+} from '../math-engine';
 
 const levels = [[10, 1], [20, 10], [100, 10], [1000, 100], [10000, 1000], [100000, 10000], [1000000, 100000]];
 afterEach(() => vi.restoreAllMocks());
@@ -67,4 +70,84 @@ it('every accepted small range and narrow large interval has feasible multiplica
         }
         vi.restoreAllMocks();
     }
+});
+
+describe('worksheet settings', () => {
+    const operations: WorksheetOperation[] = ['+', '-', '*', ':', '+-', '*:'];
+    const parse = (query: string) => parseArithmeticParams(new URLSearchParams(query));
+    const generate = (query: string, count = 36) => MathEngine.generateWorksheet(count, parse(query));
+    /** Schoolbook column check, independent of the engine's own helper. */
+    const regroups = ({ num1, num2, operator }: WorksheetProblem) => {
+        const [a, b] = [num1, num2].map(n => String(n).padStart(8, '0').split('').map(Number));
+        return a.some((digit, i) => operator === '+' ? digit + b[i] > 9 : digit < b[i]);
+    };
+
+    it('holds every invariant for every combination of settings', () => {
+        for (const operation of operations) for (const range of ARITHMETIC_RANGES) for (const carry of ['any', 'no', 'yes'] as const)
+            for (const table of TIMES_TABLES) for (const remainder of [false, true]) for (const format of ['standard', 'missing'] as const) {
+                const raw = { operation, range, carry, table, remainder, format };
+                const settings = normalizeArithmetic(raw);
+                // Settings that normalize to something else are covered by their normal form.
+                if (JSON.stringify(settings) !== JSON.stringify(raw)) continue;
+                const problems = MathEngine.generateWorksheet(36, settings);
+                const label = JSON.stringify(settings);
+                expect(problems.length, label).toBeGreaterThan(0);
+                expect(problems.length, label).toBeLessThanOrEqual(36);
+                // The scarcest is the table of 2 with remainder: only 3 ÷ 2 … 21 ÷ 2.
+                if (range >= 100) expect(problems.length, label).toBeGreaterThanOrEqual(table === 'all' ? 36 : 10);
+                expect(new Set(problems.map(problem => problem.id)).size, label).toBe(problems.length);
+                for (const problem of problems) {
+                    const { num1, num2, operator, answer, remainder: rest } = problem;
+                    expect(operation.includes(operator), label).toBe(true);
+                    expect(Math.min(num1, num2, answer), label).toBeGreaterThan(0);
+                    if (operator === '+') expect(num1 + num2).toBe(answer);
+                    if (operator === '-') expect(num1 - num2).toBe(answer);
+                    if (operator === '*') expect(num1 * num2).toBe(answer);
+                    if (operator === ':') {
+                        expect(answer * num2 + rest).toBe(num1);
+                        expect(rest > 0, label).toBe(remainder);
+                        expect(rest).toBeLessThan(num2);
+                    }
+                    if (table === 'all') expect(Math.max(num1, num2, answer), label).toBeLessThanOrEqual(range);
+                    if (carry !== 'any') expect(regroups(problem), `${label} ${problem.id}`).toBe(carry === 'yes');
+                    if (table !== 'all') {
+                        const factors = operator === '*' ? [num1, num2] : remainder ? [num2] : [num2, answer];
+                        expect(factors.some(factor => table === '1-5' ? factor <= 5 : factor === table), `${label} ${problem.id}`).toBe(true);
+                        expect(Math.max(...factors)).toBeLessThanOrEqual(10);
+                    }
+                    expect(problem.missing === null).toBe(format === 'standard');
+                }
+            }
+    });
+    it('balances mixed sheets even when one operation has few exercises', () => {
+        for (const query of ['op=addsub&range=100', 'op=muldiv&range=100', 'op=muldiv&range=10000']) {
+            const problems = generate(query);
+            expect(problems).toHaveLength(36);
+            const first = problems.filter(problem => problem.operator === problems[0].operator).length;
+            expect(first).toBe(18);
+        }
+    });
+    it('returns whole small spaces instead of looping', () => {
+        expect(generate('op=mul&range=10', 100)).toHaveLength(8);
+        expect(generate('op=div&table=7', 100)).toHaveLength(18);
+        expect(generate('op=mul&table=7', 100)).toHaveLength(19);
+    });
+    it('round-trips every setting through the URL', () => {
+        for (const query of ['op=add&range=100&carry=no', 'op=sub&range=1000&carry=yes&format=missing', 'op=mul&table=7', 'op=mul&table=1-5', 'op=div&range=100&rem=1', 'op=addsub&range=20', 'op=muldiv&range=10000&format=missing']) {
+            const params = Object.fromEntries(Object.entries(arithmeticToParams(parse(query))).filter(([, value]) => value !== null));
+            expect(new URLSearchParams(params as Record<string, string>).toString()).toBe(query);
+        }
+    });
+    it('falls back safely on invalid or irrelevant parameters', () => {
+        expect(parse('')).toEqual(DEFAULT_ARITHMETIC);
+        expect(parse('op=constructor&range=NaN&carry=x&table=11&rem=2&format=<b>')).toEqual(DEFAULT_ARITHMETIC);
+        expect(parse('op=add&range=100&table=7&rem=1')).toEqual({ ...DEFAULT_ARITHMETIC, range: 100 });
+        expect(parse('op=mul&range=100&carry=no')).toEqual({ ...DEFAULT_ARITHMETIC, operation: '*', range: 100 });
+        expect(parse('op=add&range=10&carry=no').carry).toBe('any');
+        expect(parse('op=div&range=100&rem=1&format=missing').format).toBe('standard');
+    });
+    it('keeps the behaviour of existing links', () => {
+        expect(parse('op=sub&range=20')).toEqual({ ...DEFAULT_ARITHMETIC, operation: '-', range: 20 });
+        expect(parse('op=mul')).toEqual({ ...DEFAULT_ARITHMETIC, operation: '*' });
+    });
 });

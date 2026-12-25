@@ -71,9 +71,31 @@
 }
 
 /* Custom Utilities */
+/* In a layer so that a utility such as max-w-3xl on the same element wins. */
+@layer components {
 .container-custom {
   /* w-full: as a flex item the `mx-auto` disables stretch, so it would size to fit-content and overflow. */
   @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+}
+
+/* Long-form text: articles and policy pages. */
+@layer components {
+  .prose { font-size: 1.125rem; line-height: 1.8; color: #334155; }
+  .prose > * + * { margin-block-start: 1.1em; }
+  .prose :is(h2, h3, h4) { color: #1e293b; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+  .prose h2 { font-size: 1.6em; }
+  .prose h3 { font-size: 1.25em; }
+  .prose > * + :is(h2, h3, h4) { margin-block-start: 1.6em; }
+  .prose :is(h2, h3, h4) + * { margin-block-start: 0.5em; }
+  .prose :is(ul, ol) { padding-inline-start: 1.5em; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li + li { margin-block-start: 0.45em; }
+  .prose li::marker { color: #ea580c; }
+  .prose a { color: #0369a1; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose a:hover { color: #0c4a6e; }
+  .prose strong { color: #1e293b; font-weight: 700; }
 }
 
 /* Enhanced Typography */

@@ -72,6 +72,7 @@ export interface BlogPostJSON {
   category: BlogCategory;
   categoryLabel: string;
   image: string;
+  imageAlt?: string;
   tags: string[];
   author?: string;
   lastModified?: string;

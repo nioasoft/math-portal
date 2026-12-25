@@ -3,8 +3,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { FileText } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { Link } from '@/i18n/navigation';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -36,7 +36,7 @@ export default async function EditorialGuidelinesPage({ params }: { params: Prom
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
@@ -92,7 +92,7 @@ export default async function EditorialGuidelinesPage({ params }: { params: Prom
                 <section className="pb-16">
                     <div className="container-custom max-w-3xl">
                         <article className="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-slate-100">
-                            <div className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-800 prose-a:text-orange-600 prose-strong:text-slate-800">
+                            <div className="prose">
                                 <p className="text-lg text-slate-600 mb-8">{t('subtitle')}</p>
 
                                 <h2>{t('contentCreation.heading')}</h2>

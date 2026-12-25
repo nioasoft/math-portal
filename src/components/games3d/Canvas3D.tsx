@@ -5,6 +5,7 @@ import {
   createSceneEngine,
   SceneEngineInstance,
   SceneEngineOptions,
+  ViewInsets,
 } from '@/lib/games3d/engine/SceneEngine';
 import type {
   Game3D,
@@ -29,6 +30,8 @@ interface Props {
   /** Mirrored into the engine's audio bus so the header mute button works mid-game. */
   muted?: boolean;
   volume?: number;
+  /** Pixels the HUD covers, kept clear of the playfield. */
+  insets?: ViewInsets;
   onComplete?: (summary: CompleteSummary) => void;
   onScore?: (score: number) => void;
   onFeedback?: (event: FeedbackEvent) => void;
@@ -50,6 +53,7 @@ export function Canvas3D({
   gameTitle,
   muted,
   volume,
+  insets,
   onComplete,
   onScore,
   onFeedback,
@@ -160,6 +164,10 @@ export function Canvas3D({
     if (muted !== undefined) audio.setMuted(muted);
     if (volume !== undefined) audio.setVolume(volume);
   }, [muted, volume]);
+
+  useEffect(() => {
+    if (insets) engineRef.current?.setInsets(insets);
+  }, [insets, game, mode, locale]);
 
   return (
     <canvas

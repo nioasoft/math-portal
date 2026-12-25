@@ -12,14 +12,13 @@
   },
   "topic": {
     "notFound": "未找到该主题",
-    "metaTitle": "如何给孩子讲解{title}——附示例的实用家长指南",
-    "metaDescription": "全面的家长指南：{title}为什么重要、如何在家辅导、应避免的常见错误以及实用建议，并附详细例题。",
+    "metaTitle": "{title}怎么教？家长辅导指南",
     "breadcrumb": {
       "home": "首页",
       "help": "家长指南"
     },
     "backToAll": "返回全部指南",
-    "howToTeachTitle": "如何教{title}",
+    "howToTeachTitle": "{title}怎么教",
     "sections": {
       "whyImportant": "为什么重要？",
       "howToTeach": "怎么教？",
@@ -29,7 +28,7 @@
     },
     "explanation": "讲解：",
     "readyToPractice": "准备好练习了吗？",
-    "readyToPracticeDesc": "既然您已经了解如何教{title}，现在就来创建自定义练习纸吧",
+    "readyToPracticeDesc": "知道怎么讲解之后，可以生成专属练习纸，也可以直接选用现成的",
     "otherTopics": "其他主题",
     "allTopics": "全部主题"
   }

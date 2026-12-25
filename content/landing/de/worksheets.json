@@ -1,0 +1,1199 @@
+{
+  "addition-within-10": {
+    "name": "Plusaufgaben bis 10",
+    "title": "Plusaufgaben bis 10: Arbeitsblätter Mathe Klasse 1 zum Ausdrucken",
+    "metaTitle": "Plusaufgaben bis 10: Arbeitsblatt Klasse 1 zum Ausdrucken",
+    "metaDescription": "20 Plusaufgaben bis 10 pro A4-Seite für den Start in Klasse 1. Mit Lösungsblatt, Rechenweg am Zwanzigerfeld und Hilfe gegen zählendes Rechnen. Kostenlos.",
+    "answer": "Das Arbeitsblatt enthält 20 Plusaufgaben pro Seite, deren Ergebnis höchstens 10 ist. Es passt für das erste Halbjahr der Klasse 1, sobald Kinder Mengen bis 10 sicher erkennen. Beide Summanden sind mindestens 1, Aufgaben mit null kommen nicht vor.",
+    "skills": [
+      "Zwei kleine Mengen im Kopf zusammenfügen",
+      "Zahlen bis 10 zerlegen und wieder zusammensetzen",
+      "Tauschaufgaben erkennen: 2 + 7 ist so viel wie 7 + 2",
+      "Ergebnisse wissen, statt sie an den Fingern abzuzählen"
+    ],
+    "steps": [
+      "Beide Zahlen anschauen und die größere zuerst denken. Aus 2 + 6 wird so 6 + 2.",
+      "Die größere Zahl auf einen Blick legen oder zeigen, zum Beispiel 6 als volle Hand und ein Finger.",
+      "Die kleinere Zahl in einem Schritt dazunehmen, nicht einzeln.",
+      "Das neue Bild ablesen und das Ergebnis aufschreiben."
+    ],
+    "example": "6 + 3: Die 6 besteht aus 5 und 1. Zu der 1 kommen 3 dazu, 1 + 3 = 4. Fünf und vier sind neun, 5 + 4 = 9. Also gilt 6 + 3 = 9.",
+    "mistakes": [
+      "Bei 5 + 3 kommt 7 heraus. Das Kind zählt die Startzahl mit, also „fünf, sechs, sieben“. Lassen Sie die 5 als ganze Hand stehen und erst beim nächsten Finger „sechs“ sagen.",
+      "Bei 2 + 7 wird mühsam ab der 2 weitergezählt und unterwegs geht ein Schritt verloren. Hilfreich ist die Frage: „Welche Zahl legst du zuerst hin, damit es schneller geht?“"
+    ],
+    "tip": "Legen Sie sieben Knöpfe auf den Tisch und verdecken Sie einige mit der Hand. Das Kind sagt, wie viele versteckt sind. Fünf Minuten davon üben die Zahlzerlegung besser als eine weitere Seite Päckchen.",
+    "faqs": [
+      {
+        "q": "Darf mein Kind bei Plusaufgaben die Finger benutzen?",
+        "a": "Ja, solange die Finger als Bild dienen, etwa 7 als volle Hand und zwei Finger. Problematisch wird es erst, wenn jede Aufgabe einzeln abgezählt wird."
+      },
+      {
+        "q": "Wie viele Aufgaben am Tag sind in der ersten Klasse sinnvoll?",
+        "a": "Zehn Aufgaben genügen, das ist eine halbe Seite. Wichtiger als die Menge ist, dass an vier oder fünf Tagen in der Woche kurz geübt wird."
+      },
+      {
+        "q": "Was sollte vor den Plusaufgaben bis 20 sitzen?",
+        "a": "Alle Zerlegungen der 10, also 9 und 1, 8 und 2, 7 und 3, 6 und 4 sowie 5 und 5. Ohne sie wird der Zehnerübergang später zum Zählen."
+      }
+    ]
+  },
+  "subtraction-within-10": {
+    "name": "Minusaufgaben bis 10",
+    "title": "Minusaufgaben bis 10 zum Ausdrucken für Klasse 1",
+    "metaTitle": "Minusaufgaben bis 10: Arbeitsblätter Klasse 1 mit Lösungen",
+    "metaDescription": "Minusaufgaben im Zahlenraum bis 10 als Arbeitsblatt: 20 Aufgaben je Seite, große Zahlen, Lösungen zum Zuschalten. Dazu Tipps, wenn Ihr Kind sich um eins verrechnet.",
+    "answer": "Hier üben Kinder der Klasse 1 Minusaufgaben im Zahlenraum bis 10, zum Beispiel 9 − 4 = 5. Auf eine A4-Seite passen 20 Aufgaben, und das Ergebnis ist immer mindestens 1. Wer die passende Plusaufgabe kennt, löst Minusaufgaben deutlich schneller.",
+    "skills": [
+      "Von einer Menge bis 10 etwas wegnehmen",
+      "Umkehraufgaben nutzen: 4 + 5 hilft bei 9 − 4",
+      "Unterschiede bestimmen, wenn beide Zahlen nah beieinanderliegen"
+    ],
+    "steps": [
+      "Die erste Zahl als Bild vorstellen oder mit Plättchen legen.",
+      "Prüfen, ob die zweite Zahl klein ist. Dann wird sie auf einmal weggenommen.",
+      "Liegen beide Zahlen dicht zusammen, lieber fragen: Wie viel fehlt von der kleinen bis zur großen Zahl?",
+      "Zur Kontrolle das Ergebnis und die abgezogene Zahl addieren. Es muss wieder die erste Zahl herauskommen."
+    ],
+    "example": "9 − 4: Neun sind eine volle Hand und vier Finger. Nimmt man die vier Finger weg, bleibt die volle Hand, also 9 − 4 = 5. Die Probe lautet 5 + 4 = 9 und stimmt.",
+    "mistakes": [
+      "Für 8 − 3 schreibt das Kind 6. Beim Rückwärtszählen wurde die 8 schon als erster Schritt gesprochen: „acht, sieben, sechs“. Besser ist es, drei Plättchen in einem Griff wegzuschieben und den Rest anzusehen.",
+      "Aus 7 − 2 wird 9, weil das Zeichen übersehen wurde. Lassen Sie vor dem Rechnen alle Minuszeichen farbig nachfahren und fragen Sie: „Wird es mehr oder weniger?“"
+    ],
+    "tip": "Beim Tischdecken oder Naschen erzählen: „Acht Weintrauben, drei sind gegessen, wie viele liegen noch da?“ Danach darf das Kind eine Minusgeschichte für Sie erfinden.",
+    "faqs": [
+      {
+        "q": "Warum fällt Minus schwerer als Plus?",
+        "a": "Rückwärts zu zählen ist ungewohnter, und beim Wegnehmen ist die Startmenge am Ende nicht mehr zu sehen. Material, das liegen bleibt und nur weggeschoben wird, macht den Vorgang sichtbar."
+      },
+      {
+        "q": "Sind auf dem Blatt auch Aufgaben mit dem Ergebnis null?",
+        "a": "Nein, die erste Zahl ist immer größer als die zweite. Aufgaben wie 6 − 6 können Sie mündlich ergänzen."
+      },
+      {
+        "q": "Wann werden Minusaufgaben bis 10 in der Schule behandelt?",
+        "a": "Meist im ersten Halbjahr der Klasse 1, kurz nach oder zusammen mit den Plusaufgaben. Die Reihenfolge hängt vom Schulbuch ab."
+      }
+    ]
+  },
+  "comparing-numbers-within-100": {
+    "name": "Zahlen vergleichen bis 100",
+    "title": "Größer, kleiner, gleich: Zahlen bis 100 vergleichen",
+    "metaTitle": "Größer, kleiner, gleich bis 100: Arbeitsblatt zum Ausdrucken",
+    "metaDescription": "Zweistellige Zahlen vergleichen und <, > oder = einsetzen. Viele Paare wie 47 und 74 trainieren genaues Hinsehen auf Zehner und Einer. 20 Aufgaben je Seite.",
+    "answer": "Auf diesem Arbeitsblatt setzen Kinder zwischen zwei zweistellige Zahlen das Zeichen für kleiner, größer oder gleich. Ein Teil der Paare hat vertauschte Ziffern wie 47 und 74, denn solche Zahlen werden im Deutschen leicht verwechselt. Der Zahlenraum bis 100 ist in den meisten Lehrplänen Stoff der Klasse 2, oft mit einem ersten Ausblick am Ende von Klasse 1.",
+    "skills": [
+      "Zehner und Einer in einer zweistelligen Zahl unterscheiden",
+      "Die Zeichen <, > und = richtig lesen und setzen",
+      "Zahlen trotz der umgekehrten Sprechweise korrekt lesen"
+    ],
+    "steps": [
+      "In beiden Zahlen die Zehnerziffer suchen, sie steht links.",
+      "Zehner vergleichen. Sind sie verschieden, ist die Sache entschieden.",
+      "Bei gleichen Zehnern die Einer rechts vergleichen.",
+      "Das Zeichen so setzen, dass die offene Seite zur größeren Zahl zeigt. Sind alle Ziffern gleich, kommt ein Gleichheitszeichen."
+    ],
+    "example": "47 und 74: Die 47 hat 4 Zehner, die 74 hat 7 Zehner. Vier Zehner sind weniger als sieben Zehner, die Einer spielen keine Rolle mehr. Also schreibt man 47 < 74 und liest: 47 ist kleiner als 74.",
+    "mistakes": [
+      "Bei 38 und 52 wird 38 für größer gehalten, weil die 8 ins Auge springt. Decken Sie die Einer kurz mit einem Papierstreifen ab und fragen Sie nach den vollen Zehnern.",
+      "Zu „siebenundvierzig“ wird 74 geschrieben. Die deutsche Sprechweise nennt die Einer zuerst. Lassen Sie mit Zehnerstangen legen und dazu sagen: „vier Zehner, sieben Einer“."
+    ],
+    "tip": "Jeder zieht zwei Karten mit den Ziffern 1 bis 9 und legt daraus die größtmögliche Zahl. Wer die größere Zahl hat, bekommt den Stich. Beim Vergleichen wird laut gesagt, warum.",
+    "faqs": [
+      {
+        "q": "Wie merkt man sich das Größer-Zeichen und das Kleiner-Zeichen?",
+        "a": "Die offene Seite zeigt immer zur größeren Zahl, die Spitze zur kleineren. Das Bild vom Krokodil, das die größere Zahl fressen will, hilft vielen Kindern am Anfang."
+      },
+      {
+        "q": "Kommen auch gleiche Zahlen vor?",
+        "a": "Ja, gelegentlich stehen links und rechts dieselben Zahlen, etwa 55 und 55. Dann gehört das Gleichheitszeichen in das Kästchen."
+      },
+      {
+        "q": "Ist das Arbeitsblatt für Klasse 1 oder für Klasse 2 gedacht?",
+        "a": "Für beide: am Ende der ersten Klasse als Blick nach vorn, in der zweiten als reguläre Übung. Wer bisher nur bis 20 gerechnet hat, sollte zuerst mit Zehnerstangen und Einerwürfeln arbeiten."
+      }
+    ]
+  },
+  "addition-within-20": {
+    "name": "Plusaufgaben bis 20",
+    "title": "Plusaufgaben bis 20 mit Zehnerübergang zum Ausdrucken",
+    "metaTitle": "Plusaufgaben bis 20 mit Zehnerübergang zum Ausdrucken",
+    "metaDescription": "Plusaufgaben bis 20 für Klasse 1: Alle Ergebnisse liegen zwischen 11 und 20, viele Aufgaben gehen über den Zehner. Mit Lösungen und Erklärung in vier Schritten.",
+    "answer": "Alle Aufgaben auf diesem Blatt haben Ergebnisse von 11 bis 20, viele davon mit Zehnerübergang wie 8 + 5 = 13. Der Zehnerübergang wird meist im zweiten Halbjahr der Klasse 1 eingeführt und zu Beginn der Klasse 2 wiederholt. Der sichere Weg führt über die 10: erst auffüllen, dann den Rest dazu.",
+    "skills": [
+      "Den zweiten Summanden passend zerlegen",
+      "Bis zur 10 ergänzen",
+      "Verdopplungen wie 7 + 7 als Hilfe nutzen",
+      "Aufgaben ohne Übergang wie 13 + 4 mit 3 + 4 lösen"
+    ],
+    "steps": [
+      "Mit der größeren Zahl beginnen.",
+      "Überlegen, wie viel ihr bis zur 10 fehlt.",
+      "Die andere Zahl in diesen Teil und einen Rest zerlegen.",
+      "Zuerst bis 10 auffüllen, dann den Rest dazunehmen.",
+      "Ist eine Zahl schon größer als 10, bleibt der Zehner stehen und nur die Einer werden addiert."
+    ],
+    "example": "8 + 5: Von der 8 bis zur 10 fehlen 2. Die 5 wird in 2 und 3 zerlegt. Erst 8 + 2 = 10, dann 10 + 3 = 13. Ergebnis: 8 + 5 = 13.",
+    "mistakes": [
+      "8 + 5 ergibt beim Kind 15. Es hat bis 10 aufgefüllt und danach noch einmal die ganze 5 addiert. Lassen Sie die zerlegte Zahl unter die Aufgabe schreiben und fragen Sie: „Wie viel von der 5 hast du schon verbraucht?“",
+      "Bei 9 + 6 kommt 14 heraus, weil weitergezählt und die 9 mitgezählt wurde. Ein Zwanzigerfeld mit 9 roten und 6 blauen Plättchen zeigt, dass ein blaues Plättchen die Reihe füllt und fünf übrig bleiben."
+    ],
+    "tip": "Ein leerer Eierkarton für zehn Eier ist ein fertiges Zehnerfeld. Legen Sie 8 Nüsse hinein und 5 daneben: Das Kind füllt den Karton und sagt, wie viele draußen bleiben.",
+    "faqs": [
+      {
+        "q": "Was ist der Zehnerübergang?",
+        "a": "Beim Zehnerübergang überschreitet das Ergebnis den nächsten vollen Zehner, zum Beispiel bei 7 + 6 = 13. Man rechnet in zwei Schritten: bis zur 10 und von dort weiter."
+      },
+      {
+        "q": "Muss jedes Kind über die 10 rechnen?",
+        "a": "Nein, Fastverdoppeln ist genauso gut: 6 + 7 ist 6 + 6 und noch 1. Entscheidend ist, dass ein Weg sicher sitzt und nicht einzeln gezählt wird."
+      },
+      {
+        "q": "Haben alle Aufgaben auf dem Blatt einen Zehnerübergang?",
+        "a": "Nicht alle. Dazwischen stehen Aufgaben wie 12 + 5, bei denen der Zehner stehen bleibt. So muss das Kind jedes Mal überlegen, welcher Weg passt."
+      }
+    ]
+  },
+  "subtraction-within-20": {
+    "name": "Minusaufgaben bis 20",
+    "title": "Minusaufgaben bis 20: Üben mit und ohne Zehnerübergang",
+    "metaTitle": "Minusaufgaben bis 20 mit Zehnerübergang: Arbeitsblätter",
+    "metaDescription": "Subtraktion bis 20 üben: Die erste Zahl liegt immer zwischen 11 und 20. Erst zurück zur 10, dann weiter. A4-Seiten mit 20 Aufgaben, auf Wunsch mit Lösungsblatt.",
+    "answer": "Bei diesen Minusaufgaben liegt die erste Zahl immer zwischen 11 und 20, etwa 14 − 6 = 8. Gedacht ist das Blatt für das Ende der Klasse 1 und den Anfang der Klasse 2. Schwierig sind nur die Aufgaben, bei denen es unter die 10 geht: Dort hilft ein Zwischenstopp bei genau 10.",
+    "skills": [
+      "In zwei Schritten über die 10 zurückrechnen",
+      "Ergänzen statt abziehen, wenn die Zahlen nah beieinanderliegen",
+      "Minusaufgaben mit der Umkehraufgabe überprüfen"
+    ],
+    "steps": [
+      "Auf die Einer der ersten Zahl schauen. Bei 14 sind das 4.",
+      "So viele Einer abziehen, dass genau 10 übrig bleibt.",
+      "Bestimmen, wie viel von der zweiten Zahl noch abzuziehen ist.",
+      "Diesen Rest von der 10 wegnehmen."
+    ],
+    "example": "14 − 6: Zuerst 14 − 4 = 10. Von der 6 sind damit 4 abgezogen, 2 fehlen noch. Dann 10 − 2 = 8. Die Probe 8 + 6 = 14 bestätigt das Ergebnis.",
+    "mistakes": [
+      "Als Ergebnis von 13 − 5 steht 12 da. Das Kind hat 5 − 3 gerechnet, weil von der kleinen 3 keine 5 abgezogen werden kann, und den Zehner behalten. Mit einer Zehnerstange und drei Würfeln wird klar, dass die Stange angebrochen werden muss.",
+      "Bei 17 − 15 zählt das Kind fünfzehn Schritte zurück und verliert den Faden. Fragen Sie: „Wie weit ist es von der 15 bis zur 17?“ So wird aus einer langen Aufgabe eine kurze."
+    ],
+    "tip": "Spielen Sie Kaufladen mit Ein-Cent-Münzen. Das Kind hat 15 Cent, einen Zehnerstapel und fünf einzelne. Etwas kostet 7 Cent: Erst gibt es die fünf einzelnen Münzen her, dann zwei vom Stapel.",
+    "faqs": [
+      {
+        "q": "Wie erkläre ich den Zehnerübergang bei Minus?",
+        "a": "Erst bis zur 10 zurückgehen, dann den Rest abziehen. Bei 12 − 5 sind das 12 − 2 = 10 und danach 10 − 3 = 7."
+      },
+      {
+        "q": "Was tun, wenn mein Kind nur rückwärts zählt?",
+        "a": "Zurück zu den Zahlzerlegungen bis 10 gehen und diese täglich kurz mündlich abfragen. Zählen verschwindet meist von selbst, sobald die Zerlegungen schnell abrufbar sind."
+      },
+      {
+        "q": "Lassen sich die Aufgaben ändern?",
+        "a": "Ja, die Schaltfläche „Neue Aufgaben“ würfelt frische Zahlen im selben Bereich. Sie können also mehrere verschiedene Blätter mit gleicher Schwierigkeit drucken."
+      }
+    ]
+  },
+  "missing-number-within-20": {
+    "name": "Ergänzungsaufgaben bis 20",
+    "title": "Platzhalteraufgaben bis 20: Welche Zahl fehlt?",
+    "metaTitle": "Ergänzungsaufgaben bis 20: fehlende Zahl finden, Klasse 1",
+    "metaDescription": "Platzhalteraufgaben wie 7 + □ = 15 oder 15 − □ = 7 im Zahlenraum bis 20. Das Arbeitsblatt zeigt, ob ein Kind das Gleichheitszeichen wirklich verstanden hat.",
+    "answer": "Ergänzungsaufgaben fragen nach der zweiten Zahl, zum Beispiel: Was muss zu 7 dazukommen, damit es 15 sind? Das Blatt mischt Plus- und Minusaufgaben mit einem leeren Kästchen, die größte Zahl ist 20. Kinder der Klasse 1 und 2 lernen dabei, das Gleichheitszeichen als „ist gleich viel“ zu lesen und nicht als „jetzt kommt das Ergebnis“.",
+    "skills": [
+      "Bis zu einer vorgegebenen Zahl ergänzen",
+      "Plus und Minus als Umkehrung verstehen",
+      "Das Gleichheitszeichen als Waage deuten"
+    ],
+    "steps": [
+      "Die ganze Zeile lesen und für das Kästchen „wie viel“ sagen.",
+      "Klären, welche Zahl das Ganze ist. Bei Plus steht sie hinter dem Gleichheitszeichen, bei Minus ganz vorn.",
+      "Vom bekannten Teil bis zum Ganzen ergänzen, gern mit Halt bei der 10.",
+      "Die gefundene Zahl einsetzen und die vollständige Aufgabe noch einmal rechnen."
+    ],
+    "example": "7 plus wie viel ist 15? Von 7 bis 10 sind es 3, von 10 bis 15 sind es 5. Zusammen ergibt das 3 + 5 = 8. Eingesetzt: 7 + 8 = 15, das passt. Bei 15 minus wie viel ist 7 ist die gesuchte Zahl ebenfalls 8, denn 15 − 8 = 7.",
+    "mistakes": [
+      "In das Kästchen von 7 + □ = 15 wird 22 geschrieben. Das Kind sieht Plus und addiert alles, was dasteht. Zeigen Sie auf die 15 und sagen Sie: „So viele sind es am Ende. Kann ein Teil größer sein als alles zusammen?“",
+      "Bei 12 − □ = 5 lautet die Antwort 17. Auch hier wurden die sichtbaren Zahlen verrechnet. Eine kleine Geschichte hilft: „12 Kekse, einige sind weg, 5 sind noch da. Wie viele fehlen?“"
+    ],
+    "tip": "Stecken Sie vor den Augen des Kindes 6 Murmeln in eine Socke, dann heimlich weitere dazu. Verraten Sie nur die Gesamtzahl, zum Beispiel 14. Das Kind sagt, wie viele heimlich dazukamen, und zählt zur Kontrolle nach.",
+    "faqs": [
+      {
+        "q": "Was sind Platzhalteraufgaben?",
+        "a": "Das sind Gleichungen, in denen eine Zahl durch ein leeres Kästchen ersetzt ist. In vielen Schulbüchern heißen sie Ergänzungsaufgaben oder Aufgaben mit Lücke."
+      },
+      {
+        "q": "Steht die Lücke auch an erster Stelle?",
+        "a": "Nein, auf diesem Blatt fehlt immer die zweite Zahl. Aufgaben mit einer Lücke am Anfang sind schwerer und können danach mündlich folgen."
+      },
+      {
+        "q": "Wozu braucht man das Ergänzen später?",
+        "a": "Zum Beispiel beim Herausgeben von Wechselgeld, bei der schriftlichen Subtraktion durch Ergänzen und beim Lösen von Gleichungen. Der Grundgedanke bleibt derselbe."
+      }
+    ]
+  },
+  "addition-within-100-without-regrouping": {
+    "name": "Addition bis 100 ohne Übertrag",
+    "title": "Addition bis 100 ohne Zehnerübergang zum Ausdrucken",
+    "metaTitle": "Addition bis 100 ohne Zehnerübergang: Arbeitsblatt Klasse 2",
+    "metaDescription": "Zweistellige Zahlen addieren, ohne dass die Einer über zehn gehen: 12 Aufgaben pro A4-Seite, stellengerecht untereinander und mit Platz zum Rechnen. Klasse 2.",
+    "answer": "Dieses Blatt übt die Addition zweistelliger Zahlen, bei der weder Einer noch Zehner zehn oder mehr ergeben, zum Beispiel 34 + 25 = 59. Die Zahlen stehen untereinander, zwölf Aufgaben pro Seite. In Klasse 2 wird meist noch halbschriftlich gerechnet; die Anordnung in Spalten passt dazu und bereitet die schriftliche Addition in Klasse 3 vor.",
+    "skills": [
+      "Zehner zu Zehnern und Einer zu Einern rechnen",
+      "Zahlen stellengerecht untereinander lesen",
+      "Große Aufgaben auf kleine aus Klasse 1 zurückführen"
+    ],
+    "steps": [
+      "Kontrollieren, dass Einer unter Einern und Zehner unter Zehnern stehen.",
+      "Die Einer addieren und das Ergebnis rechts notieren.",
+      "Danach die Zehner addieren und links notieren.",
+      "Das Ergebnis mit gerundeten Zehnern überschlagen: Kann es ungefähr stimmen?"
+    ],
+    "example": "34 + 25: Einer 4 + 5 = 9. Zehner 3 + 2 = 5, das sind fünf Zehner, also 50. Zusammen 50 + 9 = 59. Überschlag: 30 + 30 = 60, das liegt dicht dabei.",
+    "mistakes": [
+      "Aus 42 + 35 wird 95, weil über Kreuz gerechnet wurde: 4 + 5 und 2 + 3. Eine Stellentafel mit den Buchstaben Z und E über den Spalten hält die Stellen auseinander.",
+      "Das Ergebnis von 61 + 27 wird als 78 gelesen, obwohl 88 richtig ist. Hier wurden die Zehner 6 + 2 falsch abgerufen. Lassen Sie „sechs Zehner und zwei Zehner“ laut sagen, dann wird die einfache Aufgabe dahinter hörbar."
+    ],
+    "tip": "Mit Zehn-Cent-Münzen und Ein-Cent-Münzen zwei Beträge wie 34 Cent und 25 Cent legen. Das Kind schiebt gleiche Münzen zusammen und liest den Gesamtbetrag ab.",
+    "faqs": [
+      {
+        "q": "Darf man in Klasse 2 schon untereinander rechnen?",
+        "a": "Das Untereinanderschreiben schadet nicht, wenn das Kind weiß, was Zehner und Einer sind. Das offizielle schriftliche Verfahren mit Übertrag folgt in der Regel erst in Klasse 3."
+      },
+      {
+        "q": "Was heißt halbschriftlich addieren?",
+        "a": "Man schreibt Zwischenschritte auf, etwa 34 + 20 = 54 und 54 + 5 = 59. Der Kopf rechnet, das Papier merkt sich die Teile."
+      },
+      {
+        "q": "Wann kann mein Kind zu Aufgaben mit Übertrag wechseln?",
+        "a": "Sobald eine Seite mit höchstens einem Fehler und ohne Fingerzählen gelingt. Für den nächsten Schritt muss außerdem der Zehnerübergang bis 20 sicher sein."
+      }
+    ]
+  },
+  "subtraction-within-100-without-regrouping": {
+    "name": "Subtraktion bis 100 ohne Übergang",
+    "title": "Subtraktion bis 100 ohne Zehnerübergang: Übungsblätter",
+    "metaTitle": "Subtraktion bis 100 ohne Zehnerübergang zum Ausdrucken",
+    "metaDescription": "Minusaufgaben mit zweistelligen Zahlen, bei denen kein Zehner angebrochen wird. Sauber untereinander gesetzt, zwölf je Seite, dazu Rechenweg und häufige Irrtümer.",
+    "answer": "Bei diesen Minusaufgaben ist jede Einerziffer oben mindestens so groß wie die darunter, es muss also kein Zehner entbündelt werden. Beide Zahlen sind zweistellig, und auch das Ergebnis ist immer mindestens 10, zum Beispiel 78 − 35 = 43. Das Blatt eignet sich für Klasse 2, bevor Aufgaben mit Zehnerübergang dazukommen.",
+    "skills": [
+      "Stellenweise subtrahieren",
+      "Die Rolle von Zehnern und Einern beim Abziehen verstehen",
+      "Ergebnisse mit einer Plusaufgabe prüfen"
+    ],
+    "steps": [
+      "Obere und untere Zahl laut lesen und die Einerspalte suchen.",
+      "Untere Einer von den oberen Einern abziehen.",
+      "Mit den Zehnern genauso verfahren.",
+      "Probe machen: Ergebnis plus untere Zahl ergibt die obere Zahl."
+    ],
+    "example": "78 − 35: Bei den Einern 8 − 5 = 3. Bei den Zehnern 7 − 3 = 4, das bedeutet 40. Das Ergebnis ist 43. Die Probe 43 + 35 = 78 geht auf.",
+    "mistakes": [
+      "Mitten auf der Seite wird aus Minus plötzlich Plus, für 56 − 23 steht dann 79 da. Das passiert, wenn vorher lange addiert wurde. Vor jeder Reihe einmal auf das Zeichen tippen lassen.",
+      "Bei 60 − 40 oder 85 − 25 verschwindet die Null, und das Kind notiert 2 oder 6. Eine leere Einerstelle muss sichtbar bleiben: „Kein Einer, also schreiben wir eine Null.“"
+    ],
+    "tip": "Auf einer Hunderterkette oder einem Maßband bis 100 Zentimeter die Zahl 78 zeigen. Das Kind springt erst drei Zehnersprünge und dann fünf kleine Schritte zurück und liest die Landestelle ab.",
+    "faqs": [
+      {
+        "q": "Soll man zuerst die Zehner oder zuerst die Einer abziehen?",
+        "a": "Ohne Zehnerübergang führen beide Reihenfolgen zum richtigen Ergebnis. Für das spätere schriftliche Verfahren lohnt es sich, rechts bei den Einern zu beginnen."
+      },
+      {
+        "q": "Wie viele Blätter bekommt man auf einmal?",
+        "a": "Bis zu zwei Seiten mit lauter verschiedenen Aufgaben, also höchstens 24 Rechnungen. Ein Lösungsblatt lässt sich zusätzlich einschalten."
+      },
+      {
+        "q": "Mein Kind rechnet das im Kopf. Muss es die Schritte aufschreiben?",
+        "a": "Nein, wer richtig und zügig im Kopf rechnet, braucht hier keine Zwischenschritte. Bitten Sie nur bei einer oder zwei Aufgaben um eine Erklärung des Weges."
+      }
+    ]
+  },
+  "addition-within-100-with-regrouping": {
+    "name": "Addition bis 100 mit Übertrag",
+    "title": "Addition bis 100 mit Zehnerübergang: Aufgaben zum Ausdrucken",
+    "metaTitle": "Addition bis 100 mit Zehnerübergang: Arbeitsblätter Klasse 2",
+    "metaDescription": "Zweistellige Plusaufgaben mit Zehnerübergang wie 47 + 36. Jede Aufgabe geht über den Zehner, das Ergebnis bleibt bis 100. Mit Beispiel, Lösungen und neuen Zahlen.",
+    "answer": "In jeder Aufgabe dieses Blattes ergeben die Einer zusammen 10 oder mehr, etwa bei 47 + 36 = 83. Das Ergebnis geht nie über 100 hinaus. Der Zehnerübergang mit zweistelligen Zahlen ist ein Kernthema der Klasse 2 und die Grundlage für die schriftliche Addition mit Übertrag, die in Klasse 3 folgt.",
+    "skills": [
+      "Zehn Einer zu einem Zehner bündeln",
+      "Den neuen Zehner zuverlässig mitrechnen",
+      "Zwischen halbschriftlichem Rechnen und Rechnen in Spalten wechseln",
+      "Ergebnisse durch Überschlag prüfen"
+    ],
+    "steps": [
+      "Die Einer addieren.",
+      "Aus zehn Einern einen Zehner machen: Die übrigen Einer in die Einerspalte schreiben.",
+      "Den gewonnenen Zehner als kleine 1 in der Zehnerspalte notieren.",
+      "Alle Zehner addieren, auch die kleine 1.",
+      "Mit glatten Zehnern überschlagen."
+    ],
+    "example": "47 + 36: Einer 7 + 6 = 13. Die 3 bleibt bei den Einern, ein Zehner wandert weiter. Zehner 4 + 3 = 7, dazu der gemerkte Zehner, 7 + 1 = 8. Das Ergebnis ist 83. Halbschriftlich sieht es so aus: 47 + 30 = 77 und 77 + 6 = 83.",
+    "mistakes": [
+      "Für 47 + 36 steht 73 auf dem Blatt. Der gebündelte Zehner wurde vergessen. Lassen Sie die kleine 1 immer sofort notieren, noch bevor die Einerziffer geschrieben wird.",
+      "Das Kind schreibt 713, also die 13 komplett unter die Einer. Es sieht zwei getrennte Rechnungen statt einer Zahl. Legen Sie 13 Würfel und tauschen Sie zehn davon gegen eine Stange: In die Einerspalte passt nur eine Ziffer."
+    ],
+    "tip": "Stäbchen oder Trinkhalme mit Gummibändern zu Zehnern bündeln. 28 und 35 legen, die losen Halme zusammenschieben und ein neues Bündel binden. Das Kind sieht, woher der zusätzliche Zehner kommt.",
+    "faqs": [
+      {
+        "q": "Was ist der Unterschied zwischen Zehnerübergang und Übertrag?",
+        "a": "Inhaltlich geschieht dasselbe: Zehn Einer werden ein Zehner. Vom Übertrag spricht man, wenn dieser Zehner beim schriftlichen Rechnen als kleine Ziffer notiert wird."
+      },
+      {
+        "q": "Welcher Rechenweg ist in Klasse 2 richtig?",
+        "a": "Schrittweises Rechnen und das Rechnen nach Stellenwerten sind beide üblich. Fragen Sie die Lehrkraft, welcher Weg gerade geübt wird, und bleiben Sie zu Hause dabei."
+      },
+      {
+        "q": "Kann das Ergebnis genau 100 sein?",
+        "a": "Ja, 100 ist die obere Grenze und kommt ab und zu vor, zum Beispiel bei 64 + 36 = 100. Dann entsteht auch bei den Zehnern ein Übertrag."
+      }
+    ]
+  },
+  "subtraction-within-100-with-regrouping": {
+    "name": "Subtraktion bis 100 mit Übergang",
+    "title": "Subtraktion bis 100 mit Zehnerübergang zum Ausdrucken",
+    "metaTitle": "Subtraktion bis 100 mit Zehnerübergang: Arbeitsblatt",
+    "metaDescription": "Minusaufgaben wie 62 − 38, bei denen immer ein Zehner angebrochen wird. Erklärt werden Entbündeln und Ergänzen, damit es zum Weg der Schule passt. Mit Lösungen.",
+    "answer": "Jede Aufgabe auf diesem Blatt verlangt einen Zehnerübergang, weil oben weniger Einer stehen als unten, zum Beispiel 62 − 38 = 24. Es richtet sich an Kinder der Klasse 2 und an alle, die den Schritt vor der schriftlichen Subtraktion in Klasse 3 noch einmal festigen wollen. Gerechnet werden kann mit Entbündeln oder mit Ergänzen, beide Wege sind in deutschsprachigen Schulen verbreitet.",
+    "skills": [
+      "Einen Zehner in zehn Einer tauschen",
+      "Durch Ergänzen von unten nach oben rechnen",
+      "Erkennen, wann ein Zehnerübergang nötig ist"
+    ],
+    "steps": [
+      "Einer vergleichen: Stehen oben weniger als unten, muss getauscht werden.",
+      "Einen Zehner der oberen Zahl in zehn Einer umwandeln und die Zehnerziffer um 1 verkleinern.",
+      "Nun die unteren Einer abziehen.",
+      "Zum Schluss die Zehner abziehen, dabei mit der verkleinerten Ziffer rechnen."
+    ],
+    "example": "62 − 38 mit Entbündeln: Von 2 Einern lassen sich 8 nicht abziehen. Aus 6 Zehnern und 2 Einern werden 5 Zehner und 12 Einer. Einer 12 − 8 = 4, Zehner 5 − 3 = 2, Ergebnis 24. Mit Ergänzen: Von 38 bis 40 sind es 2, von 40 bis 62 sind es 22, und 2 + 22 = 24.",
+    "mistakes": [
+      "Zu 62 − 38 wird 36 notiert. Das Kind rechnet in jeder Spalte die größere minus die kleinere Ziffer, hier 8 − 2. Fragen Sie: „Du hast nur 2 Einer. Kannst du 8 davon weggeben?“",
+      "Als Ergebnis erscheint 34, weil der angebrochene Zehner noch mitgezählt wird. Die alte Ziffer durchzustreichen und die neue darüberzuschreiben verhindert das."
+    ],
+    "tip": "Legen Sie 6 Zehn-Euro-Scheine aus Papier und 2 Ein-Euro-Münzen hin. Das Kind soll 38 Euro bezahlen. Ohne Wechseln geht es nicht, und genau dieses Wechseln ist das Entbündeln.",
+    "faqs": [
+      {
+        "q": "Was bedeutet Entbündeln?",
+        "a": "Ein Zehner wird in zehn einzelne Einer zurückgetauscht, damit genügend Einer zum Abziehen da sind. Aus 5 Zehnern und 3 Einern werden so 4 Zehner und 13 Einer."
+      },
+      {
+        "q": "Entbündeln oder Ergänzen, was ist besser?",
+        "a": "Beide Verfahren liefern das richtige Ergebnis, und welche Methode gelehrt wird, legen Bundesland, Land oder Schulbuch fest. Zu Hause sollte nur ein Weg geübt werden, nämlich der aus dem Unterricht."
+      },
+      {
+        "q": "Können Ergebnisse einstellig sein?",
+        "a": "Ja, zum Beispiel bei 42 − 38 = 4. Dann bleibt die Zehnerstelle leer, eine Null davor ist nicht nötig."
+      }
+    ]
+  },
+  "mixed-addition-subtraction-within-100": {
+    "name": "Plus und Minus bis 100",
+    "title": "Plus und Minus gemischt bis 100: Arbeitsblätter Klasse 2",
+    "metaTitle": "Plus und Minus gemischt bis 100: Arbeitsblätter Klasse 2",
+    "metaDescription": "Gemischte Aufgaben zu Addition und Subtraktion bis 100, nebeneinander geschrieben zum Kopfrechnen oder halbschriftlichen Rechnen. Gut als Wiederholung.",
+    "answer": "Auf diesem Blatt stehen Plus- und Minusaufgaben mit zweistelligen Zahlen bis 100 bunt gemischt, mit und ohne Zehnerübergang. Es eignet sich als Wiederholung am Ende der Klasse 2 oder zum Warmwerden in Klasse 3. Die 20 Aufgaben je Seite stehen in einer Zeile, nicht untereinander, damit Kinder ihren Rechenweg selbst wählen.",
+    "skills": [
+      "Auf das Rechenzeichen achten",
+      "Den günstigsten Rechenweg für eine Aufgabe auswählen",
+      "Halbschriftlich in Schritten rechnen"
+    ],
+    "steps": [
+      "Zeichen lesen und sagen, ob das Ergebnis größer oder kleiner wird.",
+      "Die erste Zahl stehen lassen, zunächst nur die Zehner der zweiten Zahl addieren oder abziehen.",
+      "Anschließend die Einer verrechnen, notfalls mit Halt am vollen Zehner.",
+      "Bei Zahlen nahe am Zehner wie 29 oder 48 mit der glatten Zahl rechnen und ausgleichen."
+    ],
+    "example": "54 + 29: Die 29 liegt neben der 30. Also 54 + 30 = 84, dann einen zu viel wieder weg, 84 − 1 = 83. Bei 71 − 46 geht es schrittweise: 71 − 40 = 31, danach 31 − 6 = 25.",
+    "mistakes": [
+      "Beim Ausgleichen wird in die falsche Richtung korrigiert: Aus 63 − 19 wird erst 63 − 20 = 43 und dann 42. Es wurde einer zu viel abgezogen, der muss zurück, also 44. Eine Geschichte mit Wechselgeld macht die Richtung klar.",
+      "Nach fünf Plusaufgaben wird auch 80 − 35 addiert, das Ergebnis lautet 115. Ein Ergebnis über 100 ist auf diesem Blatt nie möglich. Diese Regel können Kinder als Selbstkontrolle nutzen."
+    ],
+    "tip": "Schreiben Sie eine Zielzahl auf, etwa 50, und würfeln Sie abwechselnd zweimal für eine zweistellige Zahl. Jeder darf addieren oder abziehen. Wer nach fünf Runden am nächsten an der Zielzahl liegt, gewinnt.",
+    "faqs": [
+      {
+        "q": "Warum sind gemischte Aufgaben schwieriger?",
+        "a": "Das Kind muss bei jeder Aufgabe neu entscheiden, statt ein Muster zu wiederholen. Genau dieses Umschalten wird in Klassenarbeiten verlangt."
+      },
+      {
+        "q": "Wie lange sollte eine Seite dauern?",
+        "a": "In Klasse 2 ist eine Viertelstunde für 20 Aufgaben ein brauchbarer Richtwert. Dauert es viel länger, teilen Sie die Seite auf zwei Tage auf."
+      },
+      {
+        "q": "Wie rechnet man geschickt mit Zahlen wie 39 oder 58?",
+        "a": "Mit dem nächsten vollen Zehner rechnen und den Unterschied ausgleichen: 25 + 39 ist 25 + 40 minus 1, also 64. In Schulbüchern heißt dieser Weg oft Hilfsaufgabe."
+      }
+    ]
+  },
+  "multiplication-facts": {
+    "name": "Kleines Einmaleins",
+    "title": "Kleines Einmaleins: Malaufgaben zum Ausdrucken",
+    "metaTitle": "Kleines Einmaleins üben: Arbeitsblätter zum Ausdrucken",
+    "metaDescription": "Gemischte Malaufgaben von 2 · 2 bis 10 · 10 auf A4, 20 Stück je Seite und jederzeit neu gewürfelt. Dazu Kernaufgaben, Tauschaufgaben und ein Lösungsblatt.",
+    "answer": "Das Blatt mischt Malaufgaben des kleinen Einmaleins, beide Faktoren liegen zwischen 2 und 10. In Deutschland, Österreich und der Schweiz beginnt das Einmaleins meist in Klasse 2, auswendig abrufbar sein soll es in der Regel im Lauf der Klasse 3. Wer die Kernaufgaben mit 2, 5 und 10 kennt, kann sich alle übrigen Aufgaben ableiten.",
+    "skills": [
+      "Alle Reihen durcheinander abrufen",
+      "Kernaufgaben als Stütze für schwere Aufgaben nutzen",
+      "Mit Tauschaufgaben die Zahl der Lernaufgaben halbieren"
+    ],
+    "steps": [
+      "Prüfen, ob das Ergebnis sofort da ist. Dann aufschreiben und weiter.",
+      "Falls nicht, die Tauschaufgabe versuchen: 8 · 3 statt 3 · 8.",
+      "Hilft auch das nicht, eine benachbarte Kernaufgabe suchen.",
+      "Von dort aus eine Reihe dazulegen oder wegnehmen."
+    ],
+    "example": "7 · 8: Die Quadrataufgabe 7 · 7 = 49 ist vielen Kindern vertraut. Es fehlt noch eine Sieben, 49 + 7 = 56. Ein anderer Weg führt über die Kernaufgaben: 5 · 8 = 40 und 2 · 8 = 16, zusammen 40 + 16 = 56.",
+    "mistakes": [
+      "Als Ergebnis von 6 · 8 steht 54 da, das gehört zu 6 · 9. Solche Nachbarfehler entstehen beim Aufsagen der Reihe. Fragen Sie: „Wie viele Sechsen sind 10 · 6, und wie viele nimmst du davon weg?“",
+      "Für 4 · 3 wird 7 geschrieben, also addiert. Lassen Sie vier Teller mit je drei Nüssen malen. Dann ist sichtbar, dass viermal dieselbe Menge kommt."
+    ],
+    "tip": "Schreiben Sie nur die Aufgaben auf Kärtchen, die noch nicht sitzen, höchstens fünf. Eine Karte wandert erst aus dem Stapel, wenn die Antwort an drei verschiedenen Tagen ohne Nachdenken kam.",
+    "faqs": [
+      {
+        "q": "Was sind Kernaufgaben im Einmaleins?",
+        "a": "Das sind leichte Aufgaben jeder Reihe: mal 1, mal 2, mal 5 und mal 10, oft kommen die Quadrataufgaben dazu. Aus ihnen lassen sich die restlichen Aufgaben zusammensetzen."
+      },
+      {
+        "q": "In welcher Klasse muss das kleine Einmaleins sitzen?",
+        "a": "Üblich ist: Einführung in Klasse 2, sichere Beherrschung bis zum Ende der Klasse 3. Spätestens für die schriftliche Multiplikation in Klasse 4 wird es ständig gebraucht."
+      },
+      {
+        "q": "Soll man die Reihen aufsagen lassen?",
+        "a": "Nur zum Einstieg. Wer Reihen immer von vorn aufsagt, findet 7 · 6 erst nach sechs Schritten, deshalb sind die Aufgaben auf diesem Blatt gemischt."
+      }
+    ]
+  },
+  "division-facts": {
+    "name": "Geteiltaufgaben ohne Rest",
+    "title": "Geteiltaufgaben zum kleinen Einmaleins (Division ohne Rest)",
+    "metaTitle": "Geteiltaufgaben ohne Rest: Einsdurcheins zum Ausdrucken",
+    "metaDescription": "Division im kleinen Einmaleins: Aufgaben wie 56 : 8, die immer glatt aufgehen. 20 Stück pro Seite, dazu Umkehraufgaben, Rechenweg und Lösungsblatt.",
+    "answer": "Alle Geteiltaufgaben auf diesem Blatt stammen aus dem kleinen Einmaleins und gehen ohne Rest auf, etwa 56 : 8 = 7. Geteilt wird durch Zahlen von 2 bis 10, auch das Ergebnis liegt zwischen 2 und 10. Eingeführt wird das Teilen meist in Klasse 2, sicher und schnell soll es in Klasse 3 werden.",
+    "skills": [
+      "Zu jeder Geteiltaufgabe die passende Malaufgabe finden",
+      "Verteilen und Aufteilen unterscheiden",
+      "Das kleine Einsdurcheins schnell abrufen"
+    ],
+    "steps": [
+      "Die Aufgabe als Frage umformulieren: Wie oft passt die 8 in die 56?",
+      "In der Reihe der zweiten Zahl nach der ersten suchen.",
+      "Die gefundene Malaufgabe nennen.",
+      "Den anderen Faktor als Ergebnis eintragen."
+    ],
+    "example": "56 : 8: Gesucht ist eine Zahl, die mit 8 malgenommen 56 ergibt. 5 · 8 = 40 ist zu wenig, bis 56 fehlen 16, das sind noch zwei Achter. Also 7 · 8 = 56 und damit 56 : 8 = 7.",
+    "mistakes": [
+      "Zu 24 : 6 schreibt das Kind 18, es hat subtrahiert. Erzählen Sie eine Verteilgeschichte: „24 Karten, 6 Kinder, alle bekommen gleich viele.“ Dass jedes Kind 18 Karten erhält, kann nicht sein.",
+      "72 : 9 wird mit 7 beantwortet, weil die Reihe nur ungefähr sitzt. Die Kontrolle 7 · 9 = 63 zeigt den Fehler sofort. Machen Sie diese Malprobe zur festen Gewohnheit."
+    ],
+    "tip": "Beim Decken oder Backen fragen: „Wir haben 24 Kekse und immer 4 passen in eine Tüte. Wie viele Tüten brauchen wir?“ Danach andersherum: „Für 4 Tüten, wie viele kommen in jede?“ Beide Male hilft 6 · 4.",
+    "faqs": [
+      {
+        "q": "Was ist der Unterschied zwischen Aufteilen und Verteilen?",
+        "a": "Beim Aufteilen ist die Größe jeder Gruppe bekannt und man sucht die Anzahl der Gruppen. Beim Verteilen kennt man die Anzahl der Gruppen und sucht, wie viel jede bekommt."
+      },
+      {
+        "q": "Sollte das Einmaleins vor dem Teilen fertig gelernt sein?",
+        "a": "Nein, beides stützt sich gegenseitig. Sobald eine Reihe bekannt ist, können ihre Geteiltaufgaben gleich mitgeübt werden."
+      },
+      {
+        "q": "Kommt Teilen durch 1 oder durch 0 vor?",
+        "a": "Nein, der kleinste Teiler auf dem Blatt ist 2. Durch 0 kann man grundsätzlich nicht teilen, weil keine Zahl mit 0 malgenommen etwas anderes als 0 ergibt."
+      }
+    ]
+  },
+  "division-with-remainder": {
+    "name": "Division mit Rest",
+    "title": "Division mit Rest: Aufgaben zum Ausdrucken für Klasse 3",
+    "metaTitle": "Division mit Rest: Arbeitsblätter Klasse 3 mit Lösungen",
+    "metaDescription": "Geteiltaufgaben, bei denen immer etwas übrig bleibt: Teiler von 2 bis 10, der Rest ist nie null. Mit Schreibweise, Probe, typischen Fehlern und Lösungen.",
+    "answer": "Bei jeder Aufgabe dieses Blattes bleibt ein Rest, zum Beispiel 38 : 5 = 7 Rest 3. Die Teiler reichen von 2 bis 10, die größte mögliche Zahl zum Teilen ist 109. Das Thema wird meist in Klasse 3 geübt, in manchen Schulbüchern schon gegen Ende der Klasse 2. Es ist die wichtigste Vorübung für die schriftliche Division.",
+    "skills": [
+      "Die größte passende Zahl einer Einmaleinsreihe finden",
+      "Den Rest berechnen und kontrollieren",
+      "Reste in Sachsituationen deuten"
+    ],
+    "steps": [
+      "In der Reihe des Teilers die größte Zahl suchen, die noch hineinpasst.",
+      "Den zugehörigen Faktor als Ergebnis aufschreiben.",
+      "Die Differenz zur Ausgangszahl bilden, das ist der Rest.",
+      "Vergleichen: Der Rest muss kleiner sein als der Teiler.",
+      "Probe rechnen: Ergebnis mal Teiler plus Rest."
+    ],
+    "example": "38 : 5: Zahlen der 5er-Reihe unter 38 sind 30 und 35. Die 35 liegt am nächsten, und 7 · 5 = 35. Es bleiben 38 − 35 = 3 übrig. Ergebnis: 7 Rest 3. Probe: 35 + 3 = 38.",
+    "mistakes": [
+      "Das Kind notiert 6 Rest 8 für 38 : 5. Ein Rest von 8 enthält noch eine ganze Fünf. Fragen Sie: „Könnte jeder noch etwas bekommen?“ Solange die Antwort Ja lautet, ist nicht fertig geteilt.",
+      "Es wird über die Zahl hinausgegangen: 8 · 5 = 40, also 8 Rest 2. Hier wurde die nächste statt der kleineren Zahl gewählt. Mit 38 echten Bohnen lässt sich zeigen, dass acht Fünfergruppen nicht reichen."
+    ],
+    "tip": "Eine Handvoll Nudeln zählen und auf 4, dann auf 5, dann auf 6 Tassen gleichmäßig verteilen. Das Kind sagt vorher an, wie viele übrig bleiben werden. So wird der Rest zu etwas, das man anfassen kann.",
+    "faqs": [
+      {
+        "q": "Wie schreibt man den Rest richtig auf?",
+        "a": "In der Grundschule schreibt man meist „38 : 5 = 7 Rest 3“ oder kurz „7 R 3“. Später treten Brüche und Kommazahlen an die Stelle des Restes."
+      },
+      {
+        "q": "Wie groß darf der Rest höchstens sein?",
+        "a": "Immer um eins kleiner als der Teiler. Beim Teilen durch 6 sind also nur die Reste 1 bis 5 möglich, wenn überhaupt etwas übrig bleibt."
+      },
+      {
+        "q": "Warum gibt es hier keine Aufgabe, die glatt aufgeht?",
+        "a": "Damit bei jeder Aufgabe wirklich ein Rest bestimmt werden muss. Glatte Aufgaben finden Sie auf dem eigenen Blatt „Geteiltaufgaben ohne Rest“."
+      }
+    ]
+  },
+  "addition-within-1000": {
+    "name": "Schriftliche Addition bis 1000",
+    "title": "Schriftliche Addition mit Übertrag bis 1000",
+    "metaTitle": "Schriftliche Addition mit Übertrag bis 1000, Klasse 3",
+    "metaDescription": "Dreistellige Zahlen schriftlich addieren: zwölf Aufgaben pro A4-Blatt, Ziffern stehen bereits richtig untereinander. Mit Erklärung zum Übertrag und Lösungen.",
+    "answer": "Hier addieren Kinder zwei dreistellige Zahlen schriftlich, die Summe bleibt unter 1000. Die Aufgaben sind mit und ohne Übertrag gemischt, wie es in Klasse 3 üblich ist, wenn das schriftliche Verfahren eingeführt wird. Gerechnet wird von rechts nach links: Einer, Zehner, Hunderter.",
+    "skills": [
+      "Schriftlich addieren mit einem oder zwei Überträgen",
+      "Überträge richtig notieren und mitrechnen",
+      "Summen durch Runden auf Hunderter überschlagen"
+    ],
+    "steps": [
+      "Überschlag machen: beide Zahlen auf Hunderter runden und addieren.",
+      "Rechts anfangen und die Einer addieren.",
+      "Ab 10 die Einerziffer hinschreiben und die 1 klein in die Zehnerspalte setzen.",
+      "Zehner samt Übertrag addieren, bei Bedarf wieder übertragen.",
+      "Hunderter addieren und mit dem Überschlag vergleichen."
+    ],
+    "example": "367 + 285: Überschlag 400 + 300 = 700. Einer 7 + 5 = 12, schreibe 2, übertrage 1. Zehner 6 + 8 = 14, mit dem Übertrag 14 + 1 = 15, schreibe 5, übertrage 1. Hunderter 3 + 2 = 5, mit dem Übertrag 5 + 1 = 6. Ergebnis 652.",
+    "mistakes": [
+      "Aus 367 + 285 wird 542. Beide Überträge fehlen. Meist wurden sie „im Kopf gemerkt“ und dann vergessen. Vereinbaren Sie, dass der Übertrag aufgeschrieben wird, bevor die nächste Spalte beginnt.",
+      "Das Kind beginnt links bei den Hundertern und muss dann eine fertige Ziffer verbessern. Ein kleiner Pfeil über der Aufgabe, der nach links zeigt, erinnert an die Richtung."
+    ],
+    "tip": "Suchen Sie in einem Prospekt zwei Preise zwischen 101 und 499 Euro. Das Kind schätzt zuerst die Gesamtsumme, dann wird schriftlich gerechnet. Wer mit der Schätzung näher lag, sucht die nächsten Preise aus.",
+    "faqs": [
+      {
+        "q": "Wohin schreibt man den Übertrag?",
+        "a": "In deutschen Schulbüchern steht er meist klein direkt über dem Rechenstrich in der nächsten Spalte. Manche Lehrkräfte lassen ihn oben über der Spalte notieren, richtig ist beides."
+      },
+      {
+        "q": "In welcher Klasse lernt man die schriftliche Addition?",
+        "a": "In der Regel in Klasse 3, sobald der Zahlenraum bis 1000 bekannt ist. In der Schweiz wird schriftliches Rechnen je nach Lehrmittel auch später und weniger ausführlich behandelt."
+      },
+      {
+        "q": "Sind auch leichte Aufgaben ohne Übertrag dabei?",
+        "a": "Ja, die Zahlen werden zufällig gezogen, deshalb kommen Aufgaben mit keinem, einem und zwei Überträgen vor."
+      }
+    ]
+  },
+  "subtraction-within-1000": {
+    "name": "Schriftliche Subtraktion bis 1000",
+    "title": "Schriftliche Subtraktion bis 1000: Abziehen oder Ergänzen",
+    "metaTitle": "Schriftliche Subtraktion bis 1000: Arbeitsblätter Klasse 3",
+    "metaDescription": "Dreistellige Zahlen schriftlich subtrahieren. Das Beispiel zeigt Entbündeln und Ergänzen nebeneinander, damit Eltern den Weg der Schule wiederfinden. Mit Lösungen.",
+    "answer": "Auf dem Blatt stehen schriftliche Minusaufgaben mit zwei Zahlen zwischen 101 und 999, das Ergebnis ist nie negativ. Eingeführt wird das Verfahren meist in Klasse 3. Es gibt im deutschsprachigen Raum zwei verbreitete Wege, Abziehen mit Entbündeln und Ergänzen; beide führen zum selben Ergebnis, sollten aber nicht vermischt werden.",
+    "skills": [
+      "Mehrstellige Zahlen stellengerecht subtrahieren",
+      "Zehner und Hunderter entbündeln oder den Übertrag beim Ergänzen notieren",
+      "Mit Nullen in der oberen Zahl umgehen",
+      "Die Probe mit der Addition durchführen"
+    ],
+    "steps": [
+      "Zuerst die Einer betrachten. Sind es oben genug, einfach abziehen.",
+      "Reichen sie nicht, einen Zehner in zehn Einer tauschen und die Zehnerziffer verringern.",
+      "Zehner genauso behandeln, notfalls einen Hunderter tauschen.",
+      "Hunderter abziehen.",
+      "Ergebnis und untere Zahl addieren und mit der oberen Zahl vergleichen."
+    ],
+    "example": "523 − 168 durch Abziehen: 3 Einer reichen nicht, also tauschen, 13 − 8 = 5. Von 2 Zehnern ist noch 1 da, wieder tauschen, 11 − 6 = 5. Hunderter 4 − 1 = 3. Ergebnis 355. Durch Ergänzen: von 8 bis 13 sind es 5, übertrage 1; 6 und 1 sind 7, bis 12 sind es 5, übertrage 1; 1 und 1 sind 2, bis 5 sind es 3. Wieder 355.",
+    "mistakes": [
+      "Bei 602 − 245 gerät das Kind an der Null ins Stocken und schreibt 443. Es hat in jeder Spalte die kleinere Ziffer von der größeren abgezogen. Tauschen Sie mit Rechengeld: Aus 6 Hundertern werden 5 Hunderter, 9 Zehner und 12 Einer. Richtig ist 357.",
+      "Zu Hause wird Entbündeln erklärt, die Schule ergänzt. Danach stehen durchgestrichene Ziffern und Überträge in derselben Rechnung. Schauen Sie zuerst ins Heft und fragen Sie: „Wie sagt ihr das in der Klasse?“"
+    ],
+    "tip": "Lassen Sie das Kind bei drei gelösten Aufgaben die Rolle der Lehrkraft übernehmen: Es prüft jede Rechnung mit der Plusprobe und setzt den Haken selbst. Bauen Sie dabei gern einen absichtlichen Fehler ein.",
+    "faqs": [
+      {
+        "q": "Was ist das Ergänzungsverfahren?",
+        "a": "Man fragt in jeder Spalte, wie viel von der unteren bis zur oberen Ziffer fehlt, und notiert bei Bedarf einen Übertrag. In Österreich ist dieser Weg weit verbreitet, in Deutschland hängt es von Bundesland und Schule ab."
+      },
+      {
+        "q": "Warum lernt mein Kind anders zu subtrahieren als ich früher?",
+        "a": "Viele Schulen sind vom Ergänzen zum Abziehen mit Entbündeln gewechselt, weil sich das Tauschen mit Material zeigen lässt. Ihr eigener Weg bleibt mathematisch richtig."
+      },
+      {
+        "q": "Wie geht man mit Nullen in der oberen Zahl um?",
+        "a": "Man tauscht zuerst beim Hunderter und dann weiter beim Zehner. Aus 400 werden so 3 Hunderter, 9 Zehner und 10 Einer."
+      }
+    ]
+  },
+  "multiplying-by-tens-and-hundreds": {
+    "name": "Malnehmen mit Zehnerzahlen",
+    "title": "Malnehmen mit 10, 100 und Zehnerzahlen",
+    "metaTitle": "Malnehmen mit 10, 100 und Zehnerzahlen: Aufgabenblatt",
+    "metaDescription": "Aufgaben wie 6 · 70, 12 · 300 oder 48 · 100 für Klasse 3 und 4. Das Einmaleins hilft, der Stellenwert erledigt den Rest. Arbeitsblatt in A4 mit Lösungen.",
+    "answer": "Dieses Arbeitsblatt übt das Malnehmen mit vollen Zehnern und Hundertern, zum Beispiel 6 · 70 = 420 oder 48 · 100 = 4.800. Wer das kleine Einmaleins kann, löst solche Aufgaben im Kopf. Einfache Zehnereinmaleins-Aufgaben gehören meist in Klasse 3; Ergebnisse über 1000 kommen im Unterricht häufig erst in Klasse 4 dran.",
+    "skills": [
+      "Das Einmaleins auf Zehner und Hunderter übertragen",
+      "Stellenwerte beim Malnehmen verstehen",
+      "Ergebnisse für Überschlagsrechnungen im Kopf finden"
+    ],
+    "steps": [
+      "Den runden Faktor zerlegen: 70 sind 7 Zehner.",
+      "Die kleine Malaufgabe rechnen.",
+      "Das Ergebnis als Zehner oder Hunderter lesen.",
+      "Die Zahl vollständig aufschreiben und ihre Größe kontrollieren."
+    ],
+    "example": "12 · 300: Die 300 besteht aus 3 Hundertern. 12 · 3 = 36, das sind 36 Hunderter. Ausgeschrieben heißt das 3.600. Kontrolle: 10 · 300 = 3.000, das Ergebnis muss etwas größer sein. Das stimmt.",
+    "mistakes": [
+      "Bei 5 · 60 steht 30 auf dem Blatt. Gerechnet wurde 5 · 6, die Zehner sind verloren gegangen. Lassen Sie die Aufgabe als „5 mal 6 Zehner“ vorlesen, dann ist die Antwort „30 Zehner“, also 300.",
+      "Aus 5 · 60 wird umgekehrt manchmal 3.000, wenn nach der Regel „Nullen anhängen“ zu viele Nullen gezählt werden, denn die 30 bringt schon selbst eine Null mit. Der Vergleich mit 5 · 100 = 500 zeigt, dass 3.000 viel zu groß ist."
+    ],
+    "tip": "Mit Spielgeld arbeiten: Sechs Kinder bekommen je sieben Zehn-Euro-Scheine. Wie viel Geld ist ausgegeben? Zehn Zehner werden dabei gegen einen Hunderter getauscht, bis nur noch 4 Hunderter und 2 Zehner daliegen.",
+    "faqs": [
+      {
+        "q": "Stimmt die Regel, dass man beim Malnehmen mit 10 eine Null anhängt?",
+        "a": "Für ganze Zahlen ja. Genauer gesagt rückt jede Ziffer eine Stelle nach links. Bei Kommazahlen versagt die Null-Regel, denn 2,5 · 10 ist 25 und nicht 2,50."
+      },
+      {
+        "q": "Was ist das Zehnereinmaleins?",
+        "a": "So heißen Aufgaben, bei denen ein Faktor eine volle Zehnerzahl ist, etwa 4 · 80. Es wird direkt aus dem kleinen Einmaleins abgeleitet."
+      },
+      {
+        "q": "Wie groß werden die Ergebnisse auf diesem Blatt?",
+        "a": "Sie liegen zwischen 40 und 10.800. Wenn die Klasse noch im Zahlenraum bis 1000 arbeitet, lassen Sie die Aufgaben mit großen Hunderterzahlen zunächst aus."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-1-digit": {
+    "name": "Zweistellig mal einstellig",
+    "title": "Schriftliche Multiplikation: zweistellig mal einstellig",
+    "metaTitle": "Schriftliche Multiplikation mit einstelliger Zahl, Klasse 4",
+    "metaDescription": "Zweistellige Zahlen mit einer einstelligen Zahl malnehmen, schriftlich oder halbschriftlich. Zwölf Aufgaben pro Seite, Beispiel 47 · 6 mit Übertrag, Lösungsblatt.",
+    "answer": "Bei diesen Aufgaben wird eine Zahl zwischen 12 und 99 mit einer Zahl von 3 bis 9 malgenommen, zum Beispiel 47 · 6 = 282. Halbschriftlich kommen solche Aufgaben oft schon in Klasse 3 vor, das schriftliche Verfahren folgt meist in Klasse 4. Auf dem Blatt stehen die Zahlen untereinander; im Heft schreibt man sie in Deutschland üblicherweise nebeneinander.",
+    "skills": [
+      "Zahlen in Zehner und Einer zerlegen und getrennt malnehmen",
+      "Den Übertrag nach dem Malnehmen addieren",
+      "Ergebnisse mit Zehnerzahlen überschlagen"
+    ],
+    "steps": [
+      "Überschlagen: Die zweistellige Zahl auf Zehner runden und malnehmen.",
+      "Den einstelligen Faktor mit den Einern malnehmen.",
+      "Einerziffer aufschreiben, die Zehner merken.",
+      "Mit den Zehnern malnehmen und erst danach das Gemerkte addieren.",
+      "Mit dem Überschlag vergleichen."
+    ],
+    "example": "47 · 6: Überschlag 50 · 6 = 300. Einer: 6 · 7 = 42, schreibe 2, merke 4. Zehner: 6 · 4 = 24, dazu die gemerkte 4, 24 + 4 = 28. Ergebnis 282. Halbschriftlich: 40 · 6 = 240 und 7 · 6 = 42, zusammen 240 + 42 = 282.",
+    "mistakes": [
+      "Das Gemerkte wird zu früh addiert: Bei 47 · 6 rechnet das Kind erst 4 + 4 = 8 und dann 8 · 6 = 48, das Ergebnis wäre 482. Sprechen Sie gemeinsam den festen Satz „erst mal, dann plus“.",
+      "Nur die Einer werden malgenommen, die Zehner bleiben stehen, sodass 82 herauskommt. Zeichnen Sie ein Rechteck mit den Teilen 40 und 7 und der Seite 6: Beide Felder müssen berechnet werden."
+    ],
+    "tip": "Lassen Sie ausrechnen, wie viele Minuten die Lieblingsserie bei 6 Folgen zu je 24 Minuten dauert. Zuerst schätzen, dann rechnen, dann in Stunden und Minuten umwandeln.",
+    "faqs": [
+      {
+        "q": "Schreibt man bei der schriftlichen Multiplikation nebeneinander oder untereinander?",
+        "a": "In deutschen, österreichischen und Schweizer Heften steht die Aufgabe meist nebeneinander, das Ergebnis darunter. Die Anordnung untereinander auf dem Blatt ändert nichts am Rechenweg."
+      },
+      {
+        "q": "Was braucht mein Kind als Vorwissen?",
+        "a": "Ein sicheres kleines Einmaleins und das Malnehmen mit Zehnerzahlen wie 6 · 40. Fehlt eines davon, sind die Fehler meist keine Verfahrensfehler."
+      },
+      {
+        "q": "Warum kommt der Faktor 2 nicht vor?",
+        "a": "Verdoppeln rechnen die meisten Kinder im Kopf. Das Blatt beginnt bei 3, damit sich das schrittweise Vorgehen lohnt."
+      }
+    ]
+  },
+  "long-division": {
+    "name": "Schriftliche Division",
+    "title": "Schriftliche Division: Aufgaben zum Ausdrucken für Klasse 4",
+    "metaTitle": "Schriftliche Division ohne Rest: Arbeitsblätter Klasse 4",
+    "metaDescription": "Dreistellige Zahlen schriftlich durch eine einstellige Zahl teilen, immer ohne Rest. Acht Aufgaben je A4-Seite mit viel Platz für die Nebenrechnung und Lösungen.",
+    "answer": "Jede Aufgabe teilt eine dreistellige Zahl durch einen Teiler von 3 bis 9 und geht ohne Rest auf, zum Beispiel 534 : 6 = 89. Die schriftliche Division ist das letzte der vier schriftlichen Verfahren und wird meist in Klasse 4 eingeführt. Pro Seite stehen nur acht Aufgaben, damit genug Raum für die Rechnung unter der Zahl bleibt.",
+    "skills": [
+      "Teilen, malnehmen, abziehen und herunterholen in fester Reihenfolge",
+      "Geeignete Teilzahlen bilden",
+      "Nullen im Ergebnis setzen",
+      "Mit der Malprobe kontrollieren"
+    ],
+    "steps": [
+      "Von links so viele Ziffern nehmen, dass der Teiler hineinpasst.",
+      "Überlegen, wie oft er passt, und die Ziffer ins Ergebnis schreiben.",
+      "Zurückmultiplizieren und das Produkt unter die Teilzahl setzen.",
+      "Abziehen. Der Unterschied muss kleiner als der Teiler sein.",
+      "Nächste Ziffer herunterholen und von vorn beginnen, bis keine Ziffer mehr da ist."
+    ],
+    "example": "534 : 6: Die 6 passt nicht in die 5, also mit 53 beginnen. 8 · 6 = 48, schreibe 8. 53 − 48 = 5. Die 4 herunterholen, es entsteht 54. 9 · 6 = 54, schreibe 9. 54 − 54 = 0. Ergebnis 89. Probe: 89 · 6 = 534.",
+    "mistakes": [
+      "618 : 6 wird mit 13 beantwortet. Nach der ersten Sechs passt der Teiler nullmal in die 1, und diese Null wurde nicht notiert. Regel: Für jede heruntergeholte Ziffer kommt genau eine Ziffer ins Ergebnis, hier also 103.",
+      "Nach dem Abziehen bleibt 7, obwohl durch 6 geteilt wird. Die Ergebnisziffer war um eins zu klein. Lassen Sie nach jeder Subtraktion fragen: „Ist der Rest kleiner als der Teiler?“"
+    ],
+    "tip": "Schreiben Sie die Reihe des Teilers bis zum Zehnfachen auf einen Streifen und legen Sie ihn neben das Blatt. So übt das Kind das Verfahren, ohne am Einmaleins hängen zu bleiben. Nach einer Woche den Streifen weglassen.",
+    "faqs": [
+      {
+        "q": "Wie merkt man sich die Reihenfolge bei der schriftlichen Division?",
+        "a": "Mit vier Wörtern: teilen, malnehmen, abziehen, herunterholen. Danach beginnt die Runde von vorn, bis alle Ziffern verbraucht sind."
+      },
+      {
+        "q": "Gibt es auf dem Blatt Aufgaben mit Rest?",
+        "a": "Nein, alle gehen auf. Bleibt am Ende etwas übrig, steckt ein Rechenfehler darin, und das ist beim Üben eine nützliche Selbstkontrolle."
+      },
+      {
+        "q": "Wird die schriftliche Division überall in der Grundschule gelehrt?",
+        "a": "Nicht überall gleich ausführlich. Meist teilt man in Klasse 4 durch einstellige Zahlen, zweistellige Teiler folgen je nach Lehrplan später oder werden nur kurz gezeigt."
+      }
+    ]
+  },
+  "order-of-operations": {
+    "name": "Punkt vor Strich",
+    "title": "Punkt vor Strich und Klammern: Aufgaben zum Ausdrucken",
+    "metaTitle": "Punkt vor Strich: Aufgaben mit Klammern zum Ausdrucken",
+    "metaDescription": "Punktrechnung vor Strichrechnung üben, mit und ohne Klammern: Aufgaben wie 5 + 3 · 4 und (5 + 3) · 4 mit kleinen Zahlen. 20 je Seite, Lösungen auf Wunsch.",
+    "answer": "Punkt vor Strich heißt: Malnehmen und Teilen werden vor Plus und Minus gerechnet, nur Klammern haben noch höheren Vorrang. Deshalb ist 5 + 3 · 4 gleich 17 und nicht 32. Das Blatt übt die Regel mit kleinen Zahlen aus dem Einmaleins; eingeführt wird sie meist in Klasse 3 oder 4, vertieft in Klasse 5.",
+    "skills": [
+      "Die Vorrangregel in kurzen Rechnungen anwenden",
+      "Klammern zuerst ausrechnen",
+      "Zwischenergebnisse übersichtlich notieren"
+    ],
+    "steps": [
+      "Nach Klammern suchen und ihren Inhalt berechnen.",
+      "Mal- und Geteiltzeichen farbig unterstreichen.",
+      "Diese Teile ausrechnen und das Zwischenergebnis daruntersetzen.",
+      "Erst jetzt addieren oder subtrahieren."
+    ],
+    "example": "5 + 3 · 4: Der Punktteil kommt zuerst, 3 · 4 = 12. Danach 5 + 12 = 17. Mit Klammer ändert sich alles: Bei (5 + 3) · 4 rechnet man zuerst 5 + 3 = 8 und dann 8 · 4 = 32.",
+    "mistakes": [
+      "Es wird stur von links nach rechts gerechnet, 2 + 6 · 3 ergibt dann 24 statt 20. Eine Einkaufsgeschichte hilft: ein Eis für 2 Euro und 6 Brezeln für je 3 Euro. Niemand bezahlt dafür 24 Euro.",
+      "Bei 4 + 18 : 3 teilt das Kind die Summe 22 oder gibt auf, weil 22 : 3 nicht aufgeht. Der Doppelpunkt zählt ebenfalls als Punktrechnung. Richtig ist 18 : 3 = 6 und dann 4 + 6 = 10."
+    ],
+    "tip": "Drei Würfel werfen und mit den Zahlen sowie Plus, Mal und Klammern möglichst viele verschiedene Ergebnisse bilden. Aus 2, 3 und 5 entstehen zum Beispiel 17, 13, 11, 25, 21 und 16.",
+    "faqs": [
+      {
+        "q": "Was gehört zur Punktrechnung, was zur Strichrechnung?",
+        "a": "Mal und Geteilt sind Punktrechnung, weil ihre Zeichen aus Punkten bestehen. Plus und Minus sind Strichrechnung."
+      },
+      {
+        "q": "Was gilt, wenn nur Mal und Geteilt vorkommen?",
+        "a": "Dann wird von links nach rechts gerechnet. Bei 24 : 4 · 2 ist also zuerst 24 : 4 = 6 dran und dann 6 · 2 = 12."
+      },
+      {
+        "q": "Kennen Taschenrechner die Regel Punkt vor Strich?",
+        "a": "Schulrechner und die meisten Handy-Apps beachten sie. Sehr einfache Taschenrechner rechnen dagegen der Reihe nach, was sich mit 2 + 3 · 4 schnell testen lässt: 14 ist richtig."
+      }
+    ]
+  },
+  "rounding-numbers": {
+    "name": "Zahlen runden",
+    "title": "Zahlen runden auf Zehner, Hunderter und Tausender",
+    "metaTitle": "Zahlen runden auf Zehner, Hunderter, Tausender: Übungen",
+    "metaDescription": "Runden üben mit Zahlen bis 99.999. Hinter jeder Zahl steht, auf welche Stelle gerundet wird. Mit Rundungsregel, Beispiel, typischen Fehlern und Lösungsblatt.",
+    "answer": "Beim Runden entscheidet immer die Ziffer rechts neben der Rundungsstelle: Bei 0 bis 4 wird abgerundet, bei 5 bis 9 aufgerundet. Auf dem Blatt wird auf Zehner, Hunderter oder Tausender gerundet, die größten Zahlen sind fünfstellig. In den meisten Schulen ist das ein Thema der Klasse 4, Runden auf Zehner und Hunderter kommt oft schon in Klasse 3 vor.",
+    "skills": [
+      "Die Rundungsstelle finden",
+      "Auf- und Abrunden unterscheiden",
+      "Runden als Vorbereitung für den Überschlag nutzen"
+    ],
+    "steps": [
+      "Lesen, worauf gerundet werden soll, und diese Ziffer unterstreichen.",
+      "Die Ziffer direkt rechts daneben einkreisen.",
+      "Bei 0, 1, 2, 3 oder 4 bleibt die unterstrichene Ziffer, sonst wird sie um 1 größer.",
+      "Alle Stellen rechts davon durch Nullen ersetzen."
+    ],
+    "example": "3.482 auf Hunderter runden: Die Hunderterziffer ist 4, rechts daneben steht die 8. Weil 8 zu den Ziffern 5 bis 9 gehört, wird aus der 4 eine 5. Zehner und Einer werden null: 3.500. Auf Tausender gerundet wäre es 3.000, denn dort entscheidet die 4.",
+    "mistakes": [
+      "In mehreren Etappen gerundet: 3.447 wird erst zu 3.450 und dann auf Hunderter zu 3.500. Richtig ist 3.400, weil nur die 4 neben der Hunderterstelle zählt. Lassen Sie alles rechts von der eingekreisten Ziffer abdecken.",
+      "Aus 97 wird beim Runden auf Zehner 910 oder 90. Neun Zehner und noch einer sind zehn Zehner, also 100. Am Zahlenstrahl sieht man, dass 97 viel näher an 100 liegt."
+    ],
+    "tip": "Beim Einkauf jeden Preis auf ganze Euro runden und die Summe im Kopf mitführen. An der Kasse vergleichen Sie gemeinsam, wie weit die geschätzte Summe vom Kassenbon entfernt ist.",
+    "faqs": [
+      {
+        "q": "Wird bei 5 auf- oder abgerundet?",
+        "a": "In der Schule wird bei 5 aufgerundet. Aus 45 wird beim Runden auf Zehner also 50, aus 350 beim Runden auf Hunderter 400."
+      },
+      {
+        "q": "Welches Zeichen schreibt man beim Runden?",
+        "a": "Das Zeichen ≈ bedeutet „ungefähr gleich“, zum Beispiel 482 ≈ 500. Ein Gleichheitszeichen wäre falsch, weil sich der Wert ändert."
+      },
+      {
+        "q": "Wann sollte man nicht runden?",
+        "a": "Bei Telefonnummern, Hausnummern, Postleitzahlen und Geburtsdaten ergibt Runden keinen Sinn. Sie bezeichnen etwas und geben keine Menge an."
+      }
+    ]
+  },
+  "equivalent-fractions": {
+    "name": "Brüche erweitern",
+    "title": "Brüche erweitern: gleichwertige Brüche finden",
+    "metaTitle": "Brüche erweitern: Arbeitsblatt zu gleichwertigen Brüchen",
+    "metaDescription": "Fehlenden Zähler finden, damit zwei Brüche gleich groß sind, zum Beispiel 3/4 und 9/12. Arbeitsblatt in A4 mit 14 Aufgaben je Seite, Rechenweg und Lösungen.",
+    "answer": "Beim Erweitern werden Zähler und Nenner mit derselben Zahl malgenommen, der Wert des Bruchs bleibt gleich: 3/4 = 9/12. Auf dem Blatt ist der neue Nenner vorgegeben, gesucht ist der passende Zähler. In Deutschland ist das meist Stoff der Klasse 5 oder 6; wer es in Klasse 4 versucht, sollte mit Papierstreifen und Pizzastücken beginnen.",
+    "skills": [
+      "Die Erweiterungszahl aus den Nennern bestimmen",
+      "Zähler und Nenner gleichartig verändern",
+      "Verschiedene Schreibweisen desselben Anteils erkennen"
+    ],
+    "steps": [
+      "Beide Nenner vergleichen: Womit wurde der erste malgenommen?",
+      "Diese Erweiterungszahl notieren.",
+      "Den Zähler mit derselben Zahl malnehmen.",
+      "Mit einer Skizze oder durch Kürzen zurück prüfen, ob beide Brüche denselben Anteil zeigen."
+    ],
+    "example": "3/4 soll Zwölftel werden. Von 4 bis 12 kommt man mit 3, denn 4 · 3 = 12. Also auch oben mit 3 malnehmen: 3 · 3 = 9. Damit gilt 3/4 = 9/12. Rückwärts gekürzt: 9 : 3 = 3 und 12 : 3 = 4.",
+    "mistakes": [
+      "Es wird addiert statt malgenommen: Von 4 bis 12 sind es 8, also wird 3 + 8 = 11 gerechnet und 11/12 geschrieben. Falten Sie einen Streifen in Viertel und dann jedes Viertel in drei Teile. Aus drei Vierteln werden sichtbar neun Zwölftel.",
+      "Nur der Nenner ändert sich, aus 2/5 wird 2/10. Damit hat sich der Anteil halbiert. Fragen Sie: „Die Stücke sind jetzt kleiner. Brauchst du dann mehr oder gleich viele davon?“"
+    ],
+    "tip": "Eine Tafel Schokolade mit 24 Stücken in der Verpackung zeigen. Das Kind nennt die Hälfte als 12/24, das Viertel als 6/24 und das Drittel als 8/24. Danach darf natürlich ein Anteil gegessen werden.",
+    "faqs": [
+      {
+        "q": "Was ist der Unterschied zwischen Erweitern und Kürzen?",
+        "a": "Erweitern nimmt Zähler und Nenner mit derselben Zahl mal, Kürzen teilt beide durch dieselbe Zahl. In beiden Fällen bleibt der Wert des Bruchs unverändert."
+      },
+      {
+        "q": "Welche Nenner kommen vor?",
+        "a": "Der Ausgangsbruch hat einen Nenner aus 2, 3, 4, 5, 6 oder 8. Erweitert wird mit 2 bis 6, der größte Nenner ist also 48."
+      },
+      {
+        "q": "Wozu muss man erweitern können?",
+        "a": "Vor allem, um Brüche mit verschiedenen Nennern zu vergleichen, zu addieren oder zu subtrahieren. Dafür müssen sie zuerst denselben Nenner haben."
+      }
+    ]
+  },
+  "comparing-fractions": {
+    "name": "Brüche vergleichen",
+    "title": "Brüche vergleichen: Welcher Bruch ist größer?",
+    "metaTitle": "Brüche vergleichen: größer, kleiner oder gleich? Übungen",
+    "metaDescription": "Zwischen zwei Brüche <, > oder = setzen. Nenner bis 10, manche gleich, viele verschieden. Mit drei Vergleichsstrategien, Beispielen und Lösungen auf Extraseite.",
+    "answer": "Auf dem Blatt stehen je zwei echte Brüche nebeneinander, dazwischen gehört das Zeichen für kleiner, größer oder gleich. Die Nenner sind höchstens 10; bei etwa einem Drittel der Paare stimmen sie überein. Oft geht es ohne langes Rechnen, etwa durch den Vergleich mit einem Halben. Behandelt wird das meist in Klasse 5 oder 6.",
+    "skills": [
+      "Brüche mit gleichem Nenner ordnen",
+      "Brüche mit gleichem Zähler vergleichen",
+      "1/2 und 1 als Vergleichsgröße nutzen",
+      "Zwei Brüche auf einen gemeinsamen Nenner bringen"
+    ],
+    "steps": [
+      "Sind die Nenner gleich, entscheidet der größere Zähler.",
+      "Sind die Zähler gleich, ist der Bruch mit dem kleineren Nenner größer.",
+      "Sonst prüfen, ob ein Bruch unter und der andere über einem Halben liegt.",
+      "Führt nichts davon zum Ziel, beide Brüche auf den gleichen Nenner erweitern."
+    ],
+    "example": "2/3 und 3/4: Beide sind größer als ein Halbes, also wird gleichnamig gemacht. Gemeinsamer Nenner ist 12. 2/3 = 8/12 und 3/4 = 9/12. Acht Zwölftel sind weniger als neun Zwölftel, deshalb ist 2/3 < 3/4. Auch ohne Rechnung: Bei 3/4 fehlt nur ein Viertel zum Ganzen, bei 2/3 ein Drittel.",
+    "mistakes": [
+      "1/8 gilt als größer als 1/5, weil 8 größer ist als 5. Schneiden Sie gedanklich zwei gleiche Pizzen: Bei acht Gästen ist jedes Stück kleiner als bei fünf.",
+      "Bei 3/5 und 5/10 werden nur die Zähler angeschaut und 5/10 gewinnt. Fünf Zehntel sind genau ein Halbes, drei Fünftel sind mehr. Fragen Sie zuerst: „Wie groß sind die Stücke?“"
+    ],
+    "tip": "Zwei gleich lange Papierstreifen falten, einen in Drittel und einen in Viertel. Untereinandergelegt zeigen sie auf einen Blick, wie nah 2/3 und 3/4 beieinanderliegen.",
+    "faqs": [
+      {
+        "q": "Wie vergleicht man Brüche mit verschiedenen Nennern?",
+        "a": "Man erweitert beide auf einen gemeinsamen Nenner und vergleicht dann die Zähler. Bei 1/3 und 2/5 sind das 5/15 und 6/15, also ist 2/5 größer."
+      },
+      {
+        "q": "Darf man über Kreuz multiplizieren?",
+        "a": "Ja, das ist eine Abkürzung für das Gleichnamigmachen. Sinnvoll ist sie erst, wenn klar ist, warum sie funktioniert, sonst wird sie beim Addieren falsch angewendet."
+      },
+      {
+        "q": "Sind auch gleich große Brüche dabei?",
+        "a": "Das kann vorkommen, denn die Zahlen werden zufällig gezogen. Dann stehen zwei gleiche Brüche nebeneinander und das Gleichheitszeichen gehört in das Kästchen."
+      }
+    ]
+  },
+  "adding-fractions-same-denominator": {
+    "name": "Gleichnamige Brüche",
+    "title": "Gleichnamige Brüche addieren und subtrahieren",
+    "metaTitle": "Gleichnamige Brüche addieren und subtrahieren: Übungen",
+    "metaDescription": "Plus und Minus mit Brüchen, die denselben Nenner haben, etwa 5/8 + 7/8. Nenner von 3 bis 12, Lösungen gekürzt und als gemischte Zahl. Druckfertig in A4.",
+    "answer": "Gleichnamige Brüche haben denselben Nenner. Man addiert oder subtrahiert nur die Zähler, der Nenner bleibt: 5/8 + 1/8 = 6/8, gekürzt 3/4. Das Blatt mischt beide Rechenarten mit Nennern von 3 bis 12 und passt für den Einstieg ins Bruchrechnen, in Deutschland meist Klasse 5 oder 6.",
+    "skills": [
+      "Den Nenner als Namen der Bruchteile verstehen",
+      "Zähler addieren und subtrahieren",
+      "Ergebnisse vollständig kürzen",
+      "Unechte Brüche als gemischte Zahl schreiben"
+    ],
+    "steps": [
+      "Kontrollieren, dass beide Nenner gleich sind.",
+      "Rechenzeichen beachten und nur die Zähler verrechnen.",
+      "Den Nenner unverändert übernehmen.",
+      "Kürzen, falls Zähler und Nenner einen gemeinsamen Teiler haben.",
+      "Ist der Zähler größer als der Nenner, die Ganzen herausziehen."
+    ],
+    "example": "5/8 + 7/8: Fünf Achtel und sieben Achtel sind zwölf Achtel, also 12/8. In zwölf Achteln steckt ein Ganzes, das sind 8/8, und es bleiben 4/8. Vier Achtel gekürzt sind 1/2. Ergebnis: 1 1/2.",
+    "mistakes": [
+      "Zu 2/5 + 1/5 wird 3/10 notiert, die Nenner wurden mitaddiert. Sagen Sie die Aufgabe in Worten: „zwei Fünftel plus ein Fünftel“ klingt wie „zwei Äpfel plus ein Apfel“ und ergibt drei Fünftel.",
+      "Das Kind hört bei 6/9 auf und wundert sich, dass die Lösung 2/3 lautet. Der Wert stimmt, nur gekürzt wurde nicht. Fragen Sie: „Durch welche Zahl kannst du oben und unten teilen?“"
+    ],
+    "tip": "Eine Pizza oder einen Pfannkuchen in acht Stücke teilen. Jeder sagt, wie viele Achtel er genommen hat, und gemeinsam wird ausgerechnet, wie viele Achtel noch auf dem Teller liegen.",
+    "faqs": [
+      {
+        "q": "Warum bleibt der Nenner beim Addieren gleich?",
+        "a": "Weil er nur sagt, wie groß die Stücke sind. Beim Zusammenlegen ändert sich die Anzahl der Stücke, nicht ihre Größe."
+      },
+      {
+        "q": "Müssen Ergebnisse immer gekürzt werden?",
+        "a": "In der Schule wird das in der Regel verlangt. Auf dem Lösungsblatt stehen deshalb alle Ergebnisse vollständig gekürzt, größere als 1 in gemischter Schreibweise."
+      },
+      {
+        "q": "Kann beim Abziehen etwas Negatives herauskommen?",
+        "a": "Nein, bei Minusaufgaben steht immer der größere Bruch vorn. Auch null kommt als Ergebnis nicht vor."
+      }
+    ]
+  },
+  "adding-fractions-different-denominators": {
+    "name": "Ungleichnamige Brüche",
+    "title": "Brüche gleichnamig machen, addieren und subtrahieren",
+    "metaTitle": "Brüche gleichnamig machen und addieren: Arbeitsblätter",
+    "metaDescription": "Ungleichnamige Brüche addieren und subtrahieren: Hauptnenner suchen, erweitern, rechnen, kürzen. 14 Aufgaben je Blatt, etwa 2/3 + 3/4, mit gekürzten Lösungen.",
+    "answer": "Brüche mit verschiedenen Nennern lassen sich erst addieren oder subtrahieren, wenn sie gleichnamig sind, also denselben Nenner haben. Am kürzesten wird die Rechnung mit dem Hauptnenner, dem kleinsten gemeinsamen Vielfachen beider Nenner. Dieses Thema gehört je nach Bundesland und Schulform meist in Klasse 6, an manchen Schulen schon in Klasse 5.",
+    "skills": [
+      "Den Hauptnenner zweier Brüche bestimmen",
+      "Beide Brüche passend erweitern",
+      "Ergebnis kürzen und als gemischte Zahl angeben"
+    ],
+    "steps": [
+      "Die Vielfachen des größeren Nenners durchgehen, bis der kleinere hineinpasst.",
+      "Beide Brüche auf diesen Hauptnenner erweitern.",
+      "Zähler addieren oder subtrahieren.",
+      "Kürzen und bei Bedarf die Ganzen abspalten."
+    ],
+    "example": "2/3 + 3/4: Vielfache der 4 sind 4, 8, 12, und 12 ist auch durch 3 teilbar. Erweitern: 2/3 = 8/12 und 3/4 = 9/12. Addieren: 8 + 9 = 17, also 17/12. Zwölf Zwölftel sind ein Ganzes, es bleiben 5/12. Ergebnis: 1 5/12.",
+    "mistakes": [
+      "1/2 + 1/3 wird zu 2/5, oben und unten wurde addiert. Zwei Fünftel sind aber weniger als ein Halbes, obwohl zu dem Halben noch etwas dazukam. Diese Überschlagsfrage deckt den Fehler zuverlässig auf.",
+      "Der Nenner wird erweitert, der Zähler nicht: Aus 2/3 entsteht 2/12. Lassen Sie die Erweiterungszahl als kleine Notiz neben den Bruch schreiben und erst danach oben und unten malnehmen."
+    ],
+    "tip": "Mit einem Messbecher arbeiten: 1/2 Liter Wasser und 1/4 Liter dazugießen, den Stand ablesen. Danach dieselbe Aufgabe auf Papier rechnen und vergleichen.",
+    "faqs": [
+      {
+        "q": "Wie findet man den Hauptnenner?",
+        "a": "Man sucht das kleinste gemeinsame Vielfache der Nenner. Für 6 und 8 ist das 24, denn 24 ist die erste Zahl, die in beiden Reihen steht."
+      },
+      {
+        "q": "Darf man auch einfach die beiden Nenner malnehmen?",
+        "a": "Ja, das liefert immer einen gemeinsamen Nenner. Die Zahlen werden nur oft größer als nötig und am Ende muss mehr gekürzt werden."
+      },
+      {
+        "q": "Welche Nenner stehen auf dem Arbeitsblatt?",
+        "a": "Vorgegeben sind Nenner aus 2, 3, 4, 5, 6, 8 und 10. Die Brüche sind echt und schon gekürzt, gemischte Zahlen treten nur in den Ergebnissen auf."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-2-digit": {
+    "name": "Zweistellig mal zweistellig",
+    "title": "Schriftliches Malnehmen mit zweistelligen Zahlen",
+    "metaTitle": "Schriftlich malnehmen: zweistellig mal zweistellig üben",
+    "metaDescription": "Schriftliche Multiplikation mit zwei Teilprodukten, etwa 34 · 26. Zwölf Aufgaben je Seite mit Raum für die Zwischenzeilen, ausführliches Beispiel und Lösungen.",
+    "answer": "Hier werden zwei Zahlen zwischen 12 und 99 schriftlich malgenommen, zum Beispiel 34 · 26 = 884. Dazu braucht man zwei Teilprodukte, eines für die Zehner und eines für die Einer, die am Ende addiert werden. Obwohl das Blatt bei uns unter Klasse 5 einsortiert ist, wird das Verfahren in Deutschland meist schon in Klasse 4 gelernt und in Klasse 5 wiederholt.",
+    "skills": [
+      "Teilprodukte stellengerecht notieren",
+      "Überträge innerhalb der Zwischenzeilen behalten",
+      "Größenordnung vorab überschlagen"
+    ],
+    "steps": [
+      "Beide Faktoren auf Zehner runden und das ungefähre Ergebnis notieren.",
+      "Die erste Zahl mit den Zehnern der zweiten malnehmen, am Ende steht eine Null.",
+      "Die erste Zahl mit den Einern der zweiten malnehmen und rechtsbündig daruntersetzen.",
+      "Beide Zeilen schriftlich addieren.",
+      "Mit dem Überschlag vergleichen."
+    ],
+    "example": "34 · 26: Überschlag 30 · 30 = 900. Zehner: 34 · 20 = 680. Einer: 34 · 6 = 204. Addieren: 680 + 204 = 884. Das liegt nahe bei 900.",
+    "mistakes": [
+      "Die Zwischenzeile für die Zehner wird nicht eingerückt: 68 + 204 = 272 statt 884. Lassen Sie die Null von 680 immer hinschreiben, auch wenn sie im Schulbuch weggelassen wird.",
+      "Nur Zehner mal Zehner und Einer mal Einer werden gerechnet, 30 · 20 = 600 und 4 · 6 = 24, zusammen 624. Zwei Felder fehlen. Ein Rechteck mit vier Feldern (Malkreuz) zeigt, dass jede Zahl mit jeder malgenommen wird."
+    ],
+    "tip": "Den Fliesenspiegel im Bad oder die Kästchen auf einer Heftseite ausrechnen: Kästchen pro Zeile zählen, Zeilen zählen, malnehmen. Vorher gibt jeder einen Schätzwert ab.",
+    "faqs": [
+      {
+        "q": "Fängt man mit den Zehnern oder den Einern der zweiten Zahl an?",
+        "a": "Beides führt zum Ziel. In Deutschland beginnt man häufig mit der vorderen Ziffer, also den Zehnern; wichtig ist nur, dass die Stellen richtig untereinanderstehen."
+      },
+      {
+        "q": "Was ist ein Malkreuz?",
+        "a": "Eine kleine Tabelle, in der beide Zahlen in Zehner und Einer zerlegt sind. Die vier Felder werden einzeln berechnet und addiert, bei 34 · 26 sind das 600, 180, 80 und 24."
+      },
+      {
+        "q": "Woran liegt es, wenn fast jede Aufgabe falsch ist?",
+        "a": "Häufig am Einmaleins oder an vergessenen Überträgen und seltener am Verfahren. Schauen Sie sich eine Aufgabe Zeile für Zeile an, dann wird die Ursache sichtbar."
+      }
+    ]
+  },
+  "adding-subtracting-decimals": {
+    "name": "Kommazahlen Plus und Minus",
+    "title": "Dezimalzahlen addieren und subtrahieren (Kommazahlen)",
+    "metaTitle": "Dezimalzahlen addieren und subtrahieren: Arbeitsblätter",
+    "metaDescription": "Kommazahlen schriftlich addieren und subtrahieren: Komma unter Komma, eine oder zwei Nachkommastellen. Zwölf Aufgaben je Seite, ergänzt durch ein Lösungsblatt.",
+    "answer": "Beim Addieren und Subtrahieren von Dezimalzahlen steht Komma unter Komma, danach rechnet man wie mit ganzen Zahlen. Auf dem Blatt haben beide Zahlen einer Aufgabe gleich viele Nachkommastellen, entweder eine oder zwei. Kommazahlen kennen Kinder von Geldbeträgen und Längen oft schon aus Klasse 4, systematisch gerechnet wird meist in Klasse 5 oder 6.",
+    "skills": [
+      "Zehntel und Hundertstel stellengerecht verrechnen",
+      "Überträge über das Komma hinweg ausführen",
+      "Summen und Differenzen mit ganzen Zahlen überschlagen"
+    ],
+    "steps": [
+      "Ganze Zahlen überschlagen, damit das Komma später richtig sitzt.",
+      "Komma unter Komma kontrollieren.",
+      "Von rechts nach links rechnen und Überträge notieren.",
+      "Das Komma im Ergebnis genau unter die anderen setzen."
+    ],
+    "example": "7,45 + 2,87: Überschlag 7 + 3 = 10. Hundertstel 5 + 7 = 12, schreibe 2, übertrage 1. Zehntel 4 + 8 = 12, mit Übertrag 13, schreibe 3, übertrage 1. Einer 7 + 2 = 9, mit Übertrag 10. Ergebnis 10,32.",
+    "mistakes": [
+      "Für 3,8 + 2,5 schreibt das Kind 5,13. Es behandelt die Teile links und rechts vom Komma als zwei getrennte Zahlen. Mit Geld wird es klar: 80 Cent und 50 Cent sind 1,30 Euro, also insgesamt 6,30 Euro.",
+      "Bei 12,3 − 4,7 kommt 8,4 heraus, weil 7 − 3 statt 13 − 7 gerechnet wurde. Auch hinter dem Komma muss ein Ganzes in zehn Zehntel getauscht werden. Richtig ist 7,6."
+    ],
+    "tip": "Geben Sie Ihrem Kind den Kassenbon vom letzten Einkauf. Es addiert drei Preise schriftlich, rundet zur Kontrolle auf ganze Euro und rechnet aus, wie viel Rückgeld es auf 20 Euro gäbe.",
+    "faqs": [
+      {
+        "q": "Was macht man, wenn die Zahlen verschieden viele Nachkommastellen haben?",
+        "a": "Man füllt die kürzere mit Nullen auf: Aus 4,5 wird 4,50, der Wert ändert sich nicht. Auf diesem Blatt ist das nicht nötig, im Schulbuch kommt es oft vor."
+      },
+      {
+        "q": "Sind Dezimalzahlen, Dezimalbrüche und Kommazahlen dasselbe?",
+        "a": "Ja, alle drei Begriffe meinen Zahlen wie 3,75. In der Grundschule sagt man meist Kommazahl, in der weiterführenden Schule Dezimalzahl oder Dezimalbruch."
+      },
+      {
+        "q": "Warum heißt 0,45 nicht „null Komma fünfundvierzig“?",
+        "a": "Weil die Ziffern hinter dem Komma Zehntel und Hundertstel sind und einzeln gelesen werden: null Komma vier fünf. Das beugt dem Irrtum vor, 0,45 sei größer als 0,5."
+      }
+    ]
+  },
+  "multiplying-fractions": {
+    "name": "Brüche multiplizieren",
+    "title": "Brüche multiplizieren: Bruch mal Bruch und Zahl mal Bruch",
+    "metaTitle": "Brüche multiplizieren: Aufgaben mit Lösungen, Klasse 6",
+    "metaDescription": "Arbeitsblatt zum Multiplizieren von Brüchen, auch ganze Zahl mal Bruch. Erklärt wird, wann vorher gekürzt wird und warum das Ergebnis kleiner werden kann.",
+    "answer": "Brüche multipliziert man, indem man Zähler mal Zähler und Nenner mal Nenner rechnet, zum Beispiel 2/3 · 4/5 = 8/15. Ein gemeinsamer Nenner ist dafür nicht nötig. Das Blatt enthält Aufgaben mit zwei Brüchen und solche mit einer ganzen Zahl, die Lösungen sind gekürzt. Üblich ist das Thema in Klasse 6.",
+    "skills": [
+      "Zähler und Nenner getrennt multiplizieren",
+      "Vor dem Ausrechnen über Kreuz kürzen",
+      "Ganze Zahlen als Bruch mit dem Nenner 1 schreiben",
+      "„Bruchteil von einem Bruchteil“ deuten"
+    ],
+    "steps": [
+      "Eine ganze Zahl zuerst als Bruch schreiben: 5 ist 5/1.",
+      "Schauen, ob sich ein Zähler mit einem Nenner kürzen lässt.",
+      "Die Zähler malnehmen, dann die Nenner.",
+      "Prüfen, ob das Ergebnis fertig gekürzt ist, und Ganze abtrennen."
+    ],
+    "example": "3/4 · 2/9: Die 3 oben und die 9 unten durch 3 teilen, übrig bleiben 1 und 3. Die 2 oben und die 4 unten durch 2 teilen, übrig bleiben 1 und 2. Jetzt 1 · 1 = 1 und 2 · 3 = 6. Ergebnis 1/6. Ohne Kürzen wären es 6/36, das ist derselbe Wert.",
+    "mistakes": [
+      "Bei 4 · 2/5 werden Zähler und Nenner mit 4 malgenommen, es entsteht 8/20. Das ist nur eine Erweiterung von 2/5. Viermal zwei Fünftel hintereinandergelegt sind acht Fünftel, also 1 3/5.",
+      "Das Kind macht zuerst gleichnamig und rechnet 1/2 · 1/3 als 3/6 · 2/6 mit dem Ergebnis 6/6. Der Nenner wurde wie beim Addieren einfach übernommen. Ein halbes Drittel einer Pizza ist ein Sechstel und niemals eine ganze."
+    ],
+    "tip": "Ein Blatt Papier quer in Drittel falten und zwei davon anmalen, dann längs in Viertel falten und drei davon schraffieren. Wo beides übereinanderliegt, ist 2/3 · 3/4 zu sehen: 6 von 12 Feldern, die Hälfte.",
+    "faqs": [
+      {
+        "q": "Warum ist das Ergebnis kleiner als die Ausgangszahl?",
+        "a": "Weil man mit einem echten Bruch nur einen Teil der Ausgangszahl nimmt. Ein Halbes mal 8 ist die Hälfte von 8, also 4."
+      },
+      {
+        "q": "Muss man vor dem Multiplizieren kürzen?",
+        "a": "Nein, es ist freiwillig, aber die Zahlen bleiben klein. Wer erst am Ende kürzt, erhält dasselbe Ergebnis."
+      },
+      {
+        "q": "Was bedeutet „drei Viertel von zwei Dritteln“?",
+        "a": "Das Wort „von“ steht hier für eine Multiplikation: 3/4 · 2/3, das ergibt ein Halbes."
+      }
+    ]
+  },
+  "dividing-fractions": {
+    "name": "Brüche dividieren",
+    "title": "Brüche dividieren mit dem Kehrwert",
+    "metaTitle": "Brüche dividieren mit Kehrwert: Arbeitsblatt mit Lösungen",
+    "metaDescription": "Durch einen Bruch teilen heißt mit dem Kehrwert malnehmen. Aufgaben mit Bruch durch Bruch und Zahl durch Bruch, je 14 pro Seite, mit anschaulicher Erklärung.",
+    "answer": "Man dividiert durch einen Bruch, indem man mit seinem Kehrwert multipliziert: 3/4 : 2/3 wird zu 3/4 · 3/2 und ergibt 9/8. Der Kehrwert entsteht, wenn Zähler und Nenner die Plätze tauschen. Auf dem Blatt wird immer durch einen echten Bruch geteilt, deshalb ist jedes Ergebnis größer als die erste Zahl. In vielen Lehrplänen steht das Thema in Klasse 6.",
+    "skills": [
+      "Den Kehrwert eines Bruchs bilden",
+      "Eine Division in eine Multiplikation umschreiben",
+      "Ergebnisse durch „Wie oft passt es hinein?“ kontrollieren"
+    ],
+    "steps": [
+      "Den ersten Bruch oder die ganze Zahl unverändert abschreiben.",
+      "Aus dem Geteiltzeichen ein Malzeichen machen.",
+      "Nur den zweiten Bruch umdrehen.",
+      "Kürzen, wo es geht, und multiplizieren.",
+      "Unechte Brüche als gemischte Zahl schreiben."
+    ],
+    "example": "3/4 : 2/3: Der erste Bruch bleibt, aus 2/3 wird 3/2. Dann 3/4 · 3/2 rechnen: oben 3 · 3 = 9, unten 4 · 2 = 8. Neun Achtel sind 1 1/8. Prüfen: Zwei Drittel passen etwas mehr als einmal in drei Viertel, denn 3/4 ist ein wenig größer als 2/3.",
+    "mistakes": [
+      "Der falsche Bruch wird umgedreht: Aus 3/4 : 2/3 wird 4/3 · 2/3 = 8/9. Unterstreichen Sie den Bruch hinter dem Doppelpunkt, nur dieser wird zum Kehrwert.",
+      "6 : 1/2 wird mit 3 beantwortet, weil „geteilt“ nach Halbieren klingt. Fragen Sie: „Wie viele halbe Brötchen bekommst du aus 6 Brötchen?“ Es sind 12."
+    ],
+    "tip": "Drei Äpfel in Viertel schneiden und vorher schätzen lassen, wie viele Stücke entstehen. Das Kind hat damit 3 : 1/4 = 12 gerechnet, noch bevor es die Regel kennt.",
+    "faqs": [
+      {
+        "q": "Was ist der Kehrwert eines Bruchs?",
+        "a": "Der Bruch mit vertauschtem Zähler und Nenner. Der Kehrwert von 2/5 ist 5/2, der von 4 ist 1/4."
+      },
+      {
+        "q": "Warum teilt man, indem man malnimmt?",
+        "a": "In ein Ganzes passen vier Viertel. Durch 1/4 zu teilen bedeutet deshalb, die Zahl der Ganzen mit 4 malzunehmen, und dieser Gedanke gilt für alle Brüche."
+      },
+      {
+        "q": "Woran erkennt man, ob das Ergebnis stimmen kann?",
+        "a": "Beim Teilen durch einen echten Bruch muss das Ergebnis größer sein als die erste Zahl. Ist es kleiner, wurde vermutlich der falsche Bruch umgedreht oder das Umdrehen vergessen."
+      }
+    ]
+  },
+  "percent-of-a-number": {
+    "name": "Prozentwert berechnen",
+    "title": "Prozentwert berechnen: Übungsaufgaben zum Ausdrucken",
+    "metaTitle": "Prozentwert berechnen: Übungen mit Lösungen zum Ausdrucken",
+    "metaDescription": "Aufgaben wie 15 % von 80 mit ganzzahligen Ergebnissen. Rechnen über 10 %, 50 % und 25 % statt nur mit der Formel. Arbeitsblatt für Klasse 6 und 7, kostenlos.",
+    "answer": "Der Prozentwert ist der Anteil, der zu einem Prozentsatz gehört, zum Beispiel sind 15 % von 80 genau 12. Auf dem Blatt kommen Prozentsätze zwischen 5 % und 80 % vor, die Grundwerte reichen von 20 bis 400, und alle Ergebnisse sind ganze Zahlen. Eingeführt wird die Prozentrechnung je nach Bundesland und Schulform in Klasse 6 oder 7.",
+    "skills": [
+      "Prozentsätze in Brüche und Hundertstel übersetzen",
+      "Aus 10 % andere Prozentsätze zusammensetzen",
+      "Prozentwert, Grundwert und Prozentsatz unterscheiden"
+    ],
+    "steps": [
+      "Klären, was das Ganze ist. Das sind 100 %.",
+      "10 % ausrechnen, dazu durch 10 teilen.",
+      "5 % als Hälfte davon bestimmen, wenn sie gebraucht werden.",
+      "Den gesuchten Prozentsatz aus diesen Bausteinen zusammensetzen.",
+      "Prüfen: Liegt das Ergebnis passend zur Hälfte (50 %) oder zum Viertel (25 %)?"
+    ],
+    "example": "15 % von 80: 10 % sind 80 : 10 = 8. Davon die Hälfte sind 5 %, also 4. Zusammen 8 + 4 = 12. Der Weg über den Dreisatz liefert dasselbe: 1 % von 80 ist 0,8 und 15 · 0,8 = 12.",
+    "mistakes": [
+      "20 % von 60 wird als 60 : 20 = 3 gerechnet. Die Regel „bei 10 % durch 10 teilen“ wurde falsch übertragen. Zeichnen Sie einen Balken mit zehn Abschnitten: Zwei davon sind 20 %, also 12.",
+      "Statt 25 % von 80 wird 80 − 25 = 55 gerechnet. Das Prozentzeichen wurde übersehen. Lassen Sie den Satz ergänzen: „25 % ist ein Viertel, ein Viertel von 80 ist …“."
+    ],
+    "tip": "Nehmen Sie beim Einkaufen ein Schild mit 30 % Rabatt zum Anlass. Das Kind nennt zuerst die Ersparnis und dann den neuen Preis, natürlich zuerst mit einem glatten Betrag wie 40 Euro.",
+    "faqs": [
+      {
+        "q": "Wie lautet die Formel für den Prozentwert?",
+        "a": "Prozentwert = Grundwert · Prozentsatz : 100. Für 15 % von 80 also 80 mal 15 geteilt durch 100, das ergibt 12."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen Prozentsatz und Prozentwert?",
+        "a": "Der Prozentsatz ist die Angabe mit dem Prozentzeichen, etwa 15 %. Der Prozentwert ist die zugehörige Menge, etwa 12 Euro oder 12 Kinder."
+      },
+      {
+        "q": "Braucht man für das Blatt einen Taschenrechner?",
+        "a": "Nein, alle Aufgaben sind so gewählt, dass sie im Kopf oder mit kurzer Nebenrechnung lösbar sind."
+      }
+    ]
+  },
+  "fractions-decimals-percents": {
+    "name": "Bruch, Dezimalzahl, Prozent",
+    "title": "Brüche in Dezimalzahlen und Prozent umwandeln",
+    "metaTitle": "Brüche in Prozent und Dezimalzahlen umwandeln: Übungen",
+    "metaDescription": "3/4 = 0,75 = 75 %: Brüche mit den Nennern 2 bis 50 in Kommazahlen oder Prozent umwandeln. 14 Aufgaben je Seite, Umrechnungstrick über Hundertstel, Lösungen.",
+    "answer": "Bruch, Dezimalzahl und Prozent sind drei Schreibweisen für denselben Anteil: 3/4 = 0,75 = 75 %. Auf dem Blatt ist immer ein Bruch gegeben, gesucht ist einmal die Prozentangabe und einmal die Dezimalzahl. Alle Nenner sind Teiler von 100, deshalb geht jede Umwandlung ohne Runden auf. In der Regel ist das Stoff der Klasse 6.",
+    "skills": [
+      "Brüche auf den Nenner 100 erweitern",
+      "Hundertstel als Prozent und als Kommazahl lesen",
+      "Häufige Umwandlungen wie 1/5 = 20 % auswendig abrufen"
+    ],
+    "steps": [
+      "Auf das Ende der Zeile schauen: Wird eine Prozentangabe oder eine Kommazahl verlangt?",
+      "Überlegen, womit der Nenner malgenommen 100 ergibt.",
+      "Den Zähler mit derselben Zahl malnehmen.",
+      "Die Hundertstel als Prozent schreiben oder mit zwei Stellen hinter das Komma setzen."
+    ],
+    "example": "7/20: Von 20 bis 100 kommt man mit 5, denn 20 · 5 = 100. Oben ebenso 7 · 5 = 35. Das sind 35 Hundertstel, geschrieben 0,35 oder 35 %.",
+    "mistakes": [
+      "Aus 1/4 wird 1,4 oder 14 %. Die beiden Zahlen wurden nur anders zusammengesetzt. Der Bruchstrich bedeutet geteilt: Ein Euro geteilt durch vier sind 25 Cent, also 0,25.",
+      "Für 3/50 schreibt das Kind 0,6, denn 3 · 2 = 6. Es sind aber 6 Hundertstel und nicht 6 Zehntel. Mit der Stellentafel wird die fehlende Null sichtbar: 0,06 oder 6 %."
+    ],
+    "tip": "Ein Domino basteln: auf jede Karte links einen Bruch, rechts eine Prozentangabe oder Dezimalzahl einer anderen Karte. 1/2, 1/4, 3/4, 1/5, 1/10 und 1/20 reichen für den Anfang.",
+    "faqs": [
+      {
+        "q": "Welche Umwandlungen sollte man auswendig können?",
+        "a": "Vor allem 1/2 = 50 %, 1/4 = 25 %, 3/4 = 75 %, 1/5 = 20 % und 1/10 = 10 %. Viele andere lassen sich daraus durch Verdoppeln oder Halbieren ableiten."
+      },
+      {
+        "q": "Wie wandelt man einen Bruch wie 1/3 um?",
+        "a": "Durch schriftliches Teilen, das ergibt 0,333 und so weiter, also rund 33,3 %. Solche periodischen Fälle kommen auf diesem Blatt nicht vor."
+      },
+      {
+        "q": "Muss man bei Kommazahlen die Null am Ende schreiben?",
+        "a": "Nein, 0,5 und 0,50 sind gleich groß. Zum Umrechnen in Prozent ist die zweite Stelle aber praktisch, weil man die 50 direkt ablesen kann."
+      }
+    ]
+  }
+}

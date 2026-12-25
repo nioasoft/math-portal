@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import {
   createGeoboardGenerator,
@@ -61,6 +62,7 @@ export const geoboardShapesGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 2.7, halfHeight: 2.7 });
     // Straight-on locked camera (drag/tap-x → world-x, -y → world-y, monotonic).
     // The board's binding extent is its WIDTH (GRID_MAX = 4 units); fit it with a
     // little margin under the 60° vertical FOV.
@@ -77,7 +79,7 @@ export const geoboardShapesGame: Game3D = {
       fog: false,
     });
 
-    const generator = createGeoboardGenerator();
+    const generator = withoutRepeats(createGeoboardGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })

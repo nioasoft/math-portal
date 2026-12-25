@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -70,6 +71,7 @@ export const percentBarGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.5, halfHeight: 5.6 });
     // The stand faces the viewer: lock the camera in front of the XY plane so
     // "up" on screen is +Y (more fill) and the stand reads vertically. Distance
     // sized to fit the stand's height (~9 units) with margin under a 60° FOV.
@@ -90,7 +92,7 @@ export const percentBarGame: Game3D = {
       fog: false,
     });
 
-    const generator = createPercentBarGenerator();
+    const generator = withoutRepeats(createPercentBarGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -159,7 +161,7 @@ export const percentBarGame: Game3D = {
     for (const mark of SCALE_MARKS) {
       const tex = makePercentLabelTexture(mark);
       labelTextures.push(tex);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
       labelMats.push(mat);
       const plate = new THREE.Mesh(labelGeo, mat);
       // mark/100 of the stand height, measured from the bottom of the stand.
@@ -332,8 +334,6 @@ export const percentBarGame: Game3D = {
       // Snap instantly while dragging so the fill tracks the finger.
       setFilled(next, false);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: empty stand (0%), prompt + status + controls up.
     setFilled(0, false);
@@ -345,7 +345,6 @@ export const percentBarGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -401,6 +400,6 @@ function makePercentLabelTexture(n: number): THREE.CanvasTexture {
     g.fillText(`${n}%`, w / 2, h / 2 + 3);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

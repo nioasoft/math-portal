@@ -1,8 +1,8 @@
 {
   "slug": "ratio",
   "title": "Verhältnis & Proportion",
-  "shortDescription": "Ein Elternratgeber, um Verhältnis und Proportion über Rezepte und Karten beizubringen, das fehlende Glied zu finden und den häufigen Patzer, statt zu multiplizieren zu addieren.",
-  "importance": "Verhältnisse tauchen in Rezepten auf, wenn man Mengen skaliert, in Karten, wenn man einen Maßstab versteht, und in den Naturwissenschaften. Sie sind auch direkte Vorbereitung auf die Algebra, denn die Idee, zwei Seiten im Gleichgewicht zu halten, kehrt dort immer wieder. Wer Verhältnisse versteht, lernt eine wichtige Denkweise, dass Dinge gemeinsam wachsen können, ohne dass die Beziehung zwischen ihnen verloren geht. Am besten lehrt man es über Rezepte, wo das Verhältnis greifbar ist.",
+  "shortDescription": "Ein Elternratgeber, um Verhältnis und Proportion über Rezepte und Karten beizubringen, das fehlende Glied zu finden und den häufigen Fehler, zu addieren statt zu multiplizieren.",
+  "importance": "Verhältnisse tauchen in Rezepten auf, wenn man Mengen umrechnet, in Karten, wenn man einen Maßstab versteht, und in den Naturwissenschaften. Sie sind auch direkte Vorbereitung auf die Algebra, denn die Idee, zwei Seiten im Gleichgewicht zu halten, kehrt dort immer wieder. Wer Verhältnisse versteht, lernt eine wichtige Denkweise, dass Dinge gemeinsam wachsen können, ohne dass die Beziehung zwischen ihnen verloren geht. Am besten lehrt man es über Rezepte, wo das Verhältnis greifbar ist.",
   "howToTeach": [
     "Beginnen Sie mit konkreten Beispielen, etwa auf je 2 Äpfel kommen 3 Bananen, und zeigen Sie es mit echtem Obst.",
     "Erklären Sie, dass das Verhältnis gleich bleibt, wenn man beide Seiten mit derselben Zahl multipliziert oder durch sie teilt.",
@@ -33,18 +33,18 @@
     }
   ],
   "commonMistakes": [
-    "Es wird addiert statt multipliziert, sodass bei einem Verhältnis, das sich verdoppelt, eine feste Zahl auf beide Seiten addiert wird.",
+    "Es wird addiert statt multipliziert: Wenn sich eine Menge verdoppelt, wird auf beiden Seiten dieselbe Zahl dazugezählt, statt beide zu verdoppeln.",
     "Nur eine Seite wird geändert, und es wird vergessen, dass das Verhältnis nur gleich bleibt, wenn sich beide Seiten gemeinsam ändern.",
-    "Es wird verwechselt, welche Zahl sich geändert hat, und nicht herausgearbeitet, wie oft das Verhältnis gewachsen ist.",
+    "Es wird verwechselt, welche Zahl sich geändert hat, und nicht geklärt, mit welcher Zahl multipliziert wurde.",
     "Es wird zu einer komplizierten Methode gegriffen, obwohl das Verhältnis einfach und klar ist."
   ],
   "parentTips": [
     "Üben Sie mit Rezepten: Wenn man 2 Eier für 4 Personen braucht, wie viele für 8 und wie viele für 6?",
-    "Nutzen Sie Gegenstände oder Karten, um ein Verhältnis konkret und handfest zu zeigen.",
+    "Nutzen Sie Gegenstände oder Karten, um ein Verhältnis anschaulich zu zeigen.",
     "Betonen Sie das Prinzip, dass das Verhältnis fest bleibt, während die Mengen gemeinsam wachsen.",
-    "Verbinden Sie es mit Karten, denn ein Maßstab ist ein tolles Verhältnis, das Kindern Spaß macht.",
+    "Verbinden Sie es mit Karten, denn auch ein Maßstab ist ein Verhältnis, und Karten machen vielen Kindern Spaß.",
     "Erinnern Sie an die Probe: Wenn wir eine Seite mit drei multipliziert haben, muss die andere Seite ebenfalls mit drei multipliziert werden."
   ],
-  "relatedGeneratorHref": "/de/ratio",
+  "relatedGeneratorHref": "/ratio",
   "relatedGeneratorTitle": "Verhältnis-Arbeitsblatt-Generator"
 }

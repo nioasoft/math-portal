@@ -1,10 +1,10 @@
 {
   "slug": "series",
-  "title": "Arithmetische Folgen",
+  "title": "Zahlenfolgen",
   "shortDescription": "Ein Elternratgeber, um Kindern beizubringen, ein Muster in einer Folge zu erkennen, den Unterschied zwischen einer Additions- und einer Multiplikationsfolge und wie man die Regel findet.",
   "importance": "Muster zu erkennen ist eine der grundlegendsten Denkfähigkeiten, weit über das Rechnen hinaus. Folgen lehren ein Kind, eine Reihe von Zahlen anzuschauen, zu fragen, was sich hier wiederholt, und eine Regel in Worte zu fassen. Genau dieses Denken wird ihm in der Algebra, beim Programmieren und beim Lösen von Problemen allgemein dienen. Folgen machen außerdem Spaß, weil sie einen Moment der Entdeckung enthalten, wenn ein Kind das Muster plötzlich erfasst und sich wie ein Detektiv fühlt, der den Fall geknackt hat.",
   "howToTeach": [
-    "Beginnen Sie mit einfachen aufsteigenden Folgen wie 2, 4, 6, 8 und lassen Sie Ihr Kind den Rhythmus spüren.",
+    "Beginnen Sie mit einfachen aufsteigenden Folgen wie 2, 4, 6, 8 und lassen Sie Ihr Kind sie laut weitersprechen.",
     "Ermutigen Sie es, die Regel selbst zu finden, und fragen Sie, was man tut, um von einer Zahl zur nächsten zu kommen.",
     "Üben Sie auch absteigende Folgen, etwa 20, 17, 14, damit es nicht annimmt, eine Folge gehe immer aufwärts.",
     "Führen Sie Multiplikationsfolgen erst ein, nachdem Additions- und Subtraktionsfolgen sitzen, sonst wird es verwirrend.",
@@ -35,16 +35,16 @@
   "commonMistakes": [
     "Es wird nach einer komplizierten Regel gesucht, obwohl sie einfach ist, und der gleichbleibende Betrag direkt vor den Augen wird übersehen.",
     "Eine Additionsfolge wird mit einer Multiplikationsfolge verwechselt, und es wird addiert, wo multipliziert werden müsste.",
-    "Die Regel wird richtig gefunden, aber bei der abschließenden Rechnung passiert ein Patzer.",
+    "Die Regel wird richtig gefunden, aber bei der letzten Rechnung passiert ein Fehler.",
     "Es wird angenommen, eine Folge gehe immer aufwärts, und nicht bemerkt, dass die Zahlen sinken."
   ],
   "parentTips": [
-    "Beginnen Sie immer mit der Frage, was ist der Unterschied zwischen den Zahlen, denn das weist auf die Regel hin.",
+    "Beginnen Sie immer mit der Frage nach dem Unterschied zwischen zwei benachbarten Zahlen, denn er weist auf die Regel hin.",
     "Ermutigen Sie Ihr Kind, das Muster in eigenen Worten zu erklären.",
     "Erfinden Sie eigene Folgen und lassen Sie Ihr Kind die Regel finden, dann tauschen Sie die Rollen.",
     "Bringen Sie Folgen aus dem Leben ein, etwa Hausnummern entlang der Straße oder das Zählen in Sprüngen.",
-    "Wenn eine Folge schwer ist, erinnern Sie daran, einfach anzufangen, denn die meisten Folgen sind ein festes Plus oder Minus."
+    "Wenn eine Folge schwer ist, raten Sie, mit dem Einfachen anzufangen, denn bei vielen Folgen kommt immer dieselbe Zahl dazu oder wird abgezogen."
   ],
-  "relatedGeneratorHref": "/de/series",
+  "relatedGeneratorHref": "/series",
   "relatedGeneratorTitle": "Folgen-Arbeitsblatt-Generator"
 }

@@ -1,0 +1,378 @@
+{
+  "grade": {
+    "1": {
+      "name": "Juegos de 1.º de primaria",
+      "title": "Juegos de matemáticas para 1.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 1.º de primaria, gratis",
+      "metaDescription": "Juegos de matemáticas para niños de 6 y 7 años: contar de un vistazo, llenar el marco de diez, descomponer números y saltar por la recta numérica. Sin cuenta.",
+      "answer": "Estos juegos en 3D ayudan a los niños y niñas de 1.º de primaria a contar, componer y descomponer cantidades hasta 20. No tienen cronómetro y se manejan con botones grandes o arrastrando. Funcionan gratis en el navegador del teléfono, la tableta o el ordenador.",
+      "body": "Un buen comienzo es Marco de diez, donde se colocan canicas hasta llegar al número pedido y se ve cuánto falta para completar 10. Destello de puntos enseña unos puntos durante un instante y pregunta cuántos había. Con Descomponer el número se levanta un puente cuyas dos partes suman el total, y Salto en la recta numérica convierte sumar y restar en avances y retrocesos de un coche. A esta edad conviene jugar al lado y preguntar «¿cómo lo has sabido?». Dos partidas breves y una ficha de cinco sumas forman una sesión completa.",
+      "faqs": [
+        {
+          "q": "¿Hace falta saber leer para jugar?",
+          "a": "Ayuda, pero no es imprescindible si una persona adulta lee la consigna la primera vez. Después, los botones de más y menos y el de comprobar se reconocen solos."
+        },
+        {
+          "q": "¿Cuánto tiempo de juego es adecuado en 1.º?",
+          "a": "Entre 5 y 10 minutos por sesión. Es mejor parar mientras aún hay ganas y continuar otro día."
+        }
+      ]
+    },
+    "2": {
+      "name": "Juegos de 2.º de primaria",
+      "title": "Juegos de matemáticas para 2.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 2.º de primaria",
+      "metaDescription": "Juegos para 2.º de primaria: decenas y unidades, sumas llevando, restas, monedas, la hora y los primeros pasos de la multiplicación. En el navegador y sin pagar.",
+      "answer": "Los juegos de 2.º de primaria giran en torno a los números de dos y tres cifras: agrupar de diez en diez, llevar en la suma, reagrupar en la resta y contar a saltos. También hay relojes, reglas y balanzas. Se juegan en línea, gratis y sin crear una cuenta.",
+      "body": "Para entender las llevadas, Mina de Sumas muestra una vagoneta que traslada diez cristales a la columna siguiente, y Puente de la Resta rompe una piedra de diez en diez pequeñas. Puntos que explotan trabaja la misma idea sin operaciones escritas. Quien esté empezando con las tablas puede marcar los saltos de 2, 5 o 10 en Carrera de conteo salteado. Constructor de la hora y Medir con la regla llevan las matemáticas a objetos conocidos. Un plan sencillo: un juego de números y otro de medida, dos o tres tardes por semana, y una ficha corta al día siguiente.",
+      "faqs": [
+        {
+          "q": "¿Qué juego ayuda con las sumas llevando?",
+          "a": "Mina de Sumas es el más directo, porque el paso de diez unidades a una decena se ve en movimiento. Puntos que explotan lo prepara muy bien."
+        },
+        {
+          "q": "¿Hay juegos para aprender la hora?",
+          "a": "Sí, en Constructor de la hora se mueven las manecillas hasta que coinciden con una hora digital, de cinco en cinco minutos."
+        },
+        {
+          "q": "¿Se guarda el progreso?",
+          "a": "Sí, en el propio dispositivo. Si se cambia de tableta o se borran los datos del navegador, se empieza de nuevo."
+        }
+      ]
+    },
+    "3": {
+      "name": "Juegos de 3.º de primaria",
+      "title": "Juegos de matemáticas para 3.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 3.º: tablas y fracciones",
+      "metaDescription": "Juegos de tercero de primaria para comprender las tablas de multiplicar, repartir con resto, conocer las fracciones y calcular áreas. Gratis en móvil o PC.",
+      "answer": "En 3.º de primaria los juegos se centran en la multiplicación, la división y las primeras fracciones, con modelos que se construyen en pantalla. En vez de responder deprisa, hay que formar filas, repartir monedas o cortar una pizza. Son gratuitos y no piden registro.",
+      "body": "Arreglos de multiplicación permite levantar un rectángulo de cubos, por ejemplo de 6 filas por 4 columnas, y comprobar que girarlo no cambia el total. Reparto justo distribuye monedas entre cofres y guarda en una bolsa las que sobran, que es justo lo que significa el resto. En Cortador de fracciones se decide en cuántas partes iguales se divide la pizza y cuántas se colorean. Área y perímetro cierra el curso con huertos rectangulares. Si una tabla se resiste, conviene alternar: primero el juego, para ver los grupos, y luego la ficha de esa tabla.",
+      "faqs": [
+        {
+          "q": "¿Estos juegos sirven para memorizar las tablas?",
+          "a": "Sirven sobre todo para comprenderlas. Para la memoria funciona mejor combinar los juegos con repasos cortos de cada tabla en papel o en pantalla."
+        },
+        {
+          "q": "¿Cuál elegir para empezar a dividir?",
+          "a": "Reparto justo, con cantidades de hasta 40 monedas. Más adelante, Torres de división plantea lo mismo con bloques apilados."
+        }
+      ]
+    },
+    "4": {
+      "name": "Juegos de 4.º de primaria",
+      "title": "Juegos de matemáticas para 4.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 4.º de primaria online",
+      "metaDescription": "Juegos online de cuarto de primaria: fracciones equivalentes, decimales, ángulos, coordenadas, factores y problemas de dos pasos. Gratis y sin registro.",
+      "answer": "Para 4.º de primaria hay juegos de fracciones, primeros decimales, ángulos, factores y problemas de dos pasos. Cada uno plantea un reto breve que se resuelve manipulando objetos y pulsando Comprobar. Se abren en el navegador, sin instalar nada y sin coste.",
+      "body": "Tiras de fracciones pide construir una tira igual a otra usando un número distinto de piezas, de modo que 1/2 y 2/4 quedan niveladas en una balanza. Constructor de Ángulos gira un rayo láser de 15 en 15 grados. Con Constructor de decimales se llenan frascos de unidades, décimas y centésimas, y Árbol de factores descompone un número en dos ramas. Problema en dos pasos obliga a leer con calma antes de operar. Conviene elegir el juego según lo que se esté viendo en clase esa semana y pedir una explicación en voz alta de la última respuesta correcta.",
+      "faqs": [
+        {
+          "q": "¿Qué juego ayuda con las fracciones equivalentes?",
+          "a": "Tiras de fracciones, porque compara longitudes en lugar de reglas. Fracciones en la recta numérica lo complementa situando cada fracción entre 0 y 1."
+        },
+        {
+          "q": "¿Son adecuados para reforzar en verano?",
+          "a": "Sí, varios abarcan también 3.º y 5.º, así que permiten repasar y avanzar un poco. Con tres ratos semanales es suficiente."
+        }
+      ]
+    },
+    "5": {
+      "name": "Juegos de 5.º de primaria",
+      "title": "Juegos de matemáticas para 5.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 5.º: decimales y volumen",
+      "metaDescription": "Juegos de quinto de primaria sobre suma de decimales, porcentajes, volumen, plano de coordenadas y ecuaciones con balanza. Se juegan gratis y sin descargas.",
+      "answer": "Los juegos de 5.º de primaria tratan decimales, porcentajes, volumen, coordenadas y las primeras ecuaciones. Están pensados para comprender una idea a través de un modelo, como una caja de cubos o una balanza. Funcionan en tableta, móvil y ordenador sin pagar ni registrarse.",
+      "body": "En Suma de decimales se ajustan por separado unidades, décimas y centésimas, y así queda claro cuándo diez décimas forman un entero. Constructor de volumen llena un acuario por capas y une largo, ancho y altura. Barra de porcentaje colorea parte de una grada, un buen apoyo antes de calcular con números. Ubica el punto entrena la lectura de coordenadas, y Balanza de álgebra enseña a quitar lo mismo en los dos lados. Si se usa en clase, puede proyectarse un juego durante cinco minutos y pedir predicciones antes de pulsar Comprobar.",
+      "faqs": [
+        {
+          "q": "¿Hay juegos de porcentajes para 5.º?",
+          "a": "Sí, tres: llenar una barra, hallar el porcentaje de una cantidad y calcular un descuento. El primero es el más accesible para comenzar."
+        },
+        {
+          "q": "¿Son demasiado infantiles para 10 u 11 años?",
+          "a": "La estética es de videojuego, pero los contenidos son los del curso. A quien le parezcan fáciles puede ir directamente a Balanza de álgebra o a Secuencia geométrica."
+        },
+        {
+          "q": "¿Funcionan en ordenadores antiguos?",
+          "a": "Necesitan un navegador con gráficos 3D, que casi todos los equipos actuales tienen. Si un equipo va lento, conviene cerrar otras pestañas."
+        }
+      ]
+    },
+    "6": {
+      "name": "Juegos de 6.º de primaria",
+      "title": "Juegos de matemáticas para 6.º de primaria",
+      "metaTitle": "Juegos de matemáticas para 6.º: razones y porcentajes",
+      "metaDescription": "Juegos de sexto de primaria para trabajar razones y proporciones, descuentos, secuencias geométricas, divisibilidad y ecuaciones sencillas antes de secundaria.",
+      "answer": "En 6.º de primaria los juegos preparan el paso a secundaria con razones, porcentajes, divisibilidad y ecuaciones sencillas. Son retos sin límite de tiempo en los que importa el razonamiento. Se accede gratis desde el navegador y el progreso queda en el dispositivo.",
+      "body": "Mezclador de razones propone preparar una bebida con dos zumos en la proporción indicada y descubre que 2 a 3 sabe igual que 4 a 6. Escalar receta y Tabla de razones llevan esa idea a los números. Descuento de tienda pide el precio final, no solo la rebaja; los precios están en euros, aunque el cálculo no cambia con otra moneda. Orden con diagrama de Venn clasifica números según sus divisores. A esta edad resulta útil anotar en un cuaderno la operación que justifica cada respuesta y revisar juntos solo las que fallaron.",
+      "faqs": [
+        {
+          "q": "¿Qué juegos preparan para el álgebra?",
+          "a": "Balanza de álgebra es el principal: hay que dejar sola la incógnita quitando lo mismo de cada lado. Las secuencias añaden la búsqueda de una regla."
+        },
+        {
+          "q": "¿Sirven para repasar antes de un examen?",
+          "a": "Ayudan a recordar las ideas, pero no sustituyen los ejercicios escritos. Lo más eficaz es jugar unos minutos y terminar con una ficha del mismo tema."
+        }
+      ]
+    }
+  },
+  "topic": {
+    "addition": {
+      "name": "Juegos de sumas",
+      "title": "Juegos de sumas online para primaria",
+      "metaTitle": "Juegos de sumas online para niños de primaria",
+      "metaDescription": "Juegos de sumas gratis, desde completar 10 con canicas hasta sumar llevando con dos cifras. Para 1.º a 4.º de primaria, sin cronómetro y desde cualquier equipo.",
+      "answer": "Los juegos de sumas van desde juntar canicas en un marco de diez hasta sumar números de dos cifras con llevadas. Están indicados sobre todo para 1.º, 2.º y 3.º de primaria. Cada uno muestra las cantidades con objetos, de modo que se ve de dónde sale el resultado.",
+      "body": "Conviene seguir un orden. Primero, Destello de puntos y Marco de diez, para reconocer cantidades sin contar de uno en uno. Después, Descomponer el número y Salto en la recta numérica, con totales pequeños. Cuando aparecen las decenas, Constructor de valor posicional y Puntos que explotan explican por qué diez unidades se convierten en una decena. Mina de Sumas reúne todo eso en una suma con llevadas. Tienda de Monedas pide pagar una cantidad exacta combinando monedas y billetes; usa euros, y sirve igual para practicar cualquier otra moneda.",
+      "faqs": [
+        {
+          "q": "¿Con qué juego empezar si aún cuenta con los dedos?",
+          "a": "Con Marco de diez, que organiza las cantidades en dos filas de cinco. Esa imagen acaba sustituyendo a los dedos."
+        },
+        {
+          "q": "¿Hay juegos de sumas con llevadas?",
+          "a": "Sí, Mina de Sumas parte de dos números de dos cifras y traslada cada grupo de diez a la columna siguiente."
+        }
+      ]
+    },
+    "subtraction": {
+      "name": "Juegos de restas",
+      "title": "Juegos de restas para practicar en línea",
+      "metaTitle": "Juegos de restas para niños: con y sin llevadas",
+      "metaDescription": "Juegos de restas para entender qué es quitar, comparar y reagrupar. Un puente de piedras, una recta numérica y un gráfico de barras, gratis y sin registro.",
+      "answer": "Restar puede significar quitar, retroceder o averiguar cuánto falta, y estos juegos muestran las tres ideas. Son apropiados de 1.º a 4.º de primaria. El más completo es Puente de la Resta, donde hay que romper una piedra de diez para poder seguir.",
+      "body": "Salto en la recta numérica presenta la resta como un movimiento hacia atrás y es el más sencillo. En Constructor de gráfico de barras se lee cuántas unidades más tiene una categoría que otra, una resta que muchos niños y niñas no reconocen como tal. Balanza ayuda a pensar qué cantidad falta para igualar dos lados. Puente de la Resta se reserva para cuando ya se trabaja con decenas, porque reproduce la reagrupación paso a paso. Tras jugar, es buena idea escribir en papel la última resta y compararla con lo que ocurrió en la pantalla.",
+      "faqs": [
+        {
+          "q": "¿Cómo ayudan los juegos con las restas llevando?",
+          "a": "Hacen visible el cambio de una decena por diez unidades. Quien lo ha visto en el puente entiende mejor por qué se tacha una cifra en el cuaderno."
+        },
+        {
+          "q": "¿Aparecen resultados negativos?",
+          "a": "No, los juegos se quedan en restas propias de primaria, en las que siempre se quita una cantidad menor o igual."
+        }
+      ]
+    },
+    "multiplication": {
+      "name": "Juegos de multiplicar",
+      "title": "Juegos de multiplicar: las tablas con objetos",
+      "metaTitle": "Juegos de multiplicar y tablas para primaria",
+      "metaDescription": "Juegos para entender las tablas de multiplicar: rectángulos de cubos, filas de frutas, conteo a saltos, múltiplos y factores. Para 2.º a 5.º de primaria.",
+      "answer": "En los juegos de multiplicar, las tablas se construyen con filas, columnas y saltos iguales. Ayudan a ver que 4 × 6 son cuatro grupos de seis y que cambiar el orden no altera el total. Abarcan desde 2.º, con conteo de 2 en 2, hasta los factores y las secuencias de 5.º y 6.º.",
+      "body": "Para el primer contacto, Carrera de conteo salteado marca los saltos de 2, 5 o 10, y Matriz de Multiplicación corta un campo de frutas fila por fila. Tabla de múltiplos invita a colorear, del 1 al 30, todos los múltiplos de un número; al terminar se ve el dibujo que forman. Factris busca el rectángulo exacto que llena un estante, y Árbol de factores hace el camino inverso, del producto a sus factores. Comprender así las tablas no evita tener que recordarlas, por lo que conviene acompañar el juego con unos minutos de repaso oral.",
+      "faqs": [
+        {
+          "q": "¿Cuál es el mejor juego para aprender las tablas?",
+          "a": "Depende del momento: el conteo a saltos al empezar y los arreglos de cubos cuando ya se nombran los factores. Para memorizar, va mejor la práctica de cada tabla."
+        },
+        {
+          "q": "¿Desde qué edad se pueden usar?",
+          "a": "Desde los 7 años, más o menos, si ya se cuenta con soltura hasta 40. Los de factores encajan mejor a partir de los 8 o 9."
+        }
+      ]
+    },
+    "division": {
+      "name": "Juegos de dividir",
+      "title": "Juegos de divisiones para entender el reparto",
+      "metaTitle": "Juegos de divisiones para primaria: repartir y agrupar",
+      "metaDescription": "Juegos de divisiones para 3.º, 4.º y 5.º: repartir monedas en cofres, levantar torres iguales y descubrir divisores. El resto se ve. Gratis y sin límite de tiempo.",
+      "answer": "Dividir es repartir en partes iguales, y en estos juegos se hace con monedas, bloques y estantes. Lo que sobra queda a la vista, en una bolsa o en un montón, así que el resto deja de ser un número misterioso. Son útiles de 3.º a 5.º de primaria.",
+      "body": "Reparto justo y Torres de división plantean cantidades de hasta 40 para repartir entre 2 y 6 grupos. El primero va bien para presentar la operación; el segundo, para insistir en que hay que llegar lo más alto posible sin pasarse. Árbol de factores muestra en rojo los números que no dividen de forma exacta. Orden con diagrama de Venn, más avanzado, clasifica números por sus divisores. Una pregunta que merece la pena repetir: «¿podrías dar uno más a cada grupo?». Si la respuesta es sí, la división todavía no ha terminado.",
+      "faqs": [
+        {
+          "q": "¿Enseñan el procedimiento de la división larga?",
+          "a": "No el algoritmo escrito, sino la idea que hay detrás. Para practicar los pasos en papel existe una ficha específica con espacio para escribir."
+        },
+        {
+          "q": "¿Qué conviene saber antes de jugar?",
+          "a": "Basta con contar y conocer las tablas del 2 y del 5. Las demás se van utilizando casi sin notarlo al repartir."
+        }
+      ]
+    },
+    "fractions": {
+      "name": "Juegos de fracciones",
+      "title": "Juegos de fracciones para 3.º y 4.º de primaria",
+      "metaTitle": "Juegos de fracciones online: cortar, comparar y situar",
+      "metaDescription": "Juegos de fracciones con pizzas, círculos, tiras de madera y recta numérica. Para comprender numerador, denominador y equivalencia antes de hacer cálculos.",
+      "answer": "Una fracción se puede ver como parte de una pizza, como trozo de una tira o como punto entre 0 y 1. Los juegos de esta página recorren esas tres representaciones y son adecuados para 3.º y 4.º de primaria. También ayudan en 5.º a quien suma fracciones sin entender qué son.",
+      "body": "Cortador de fracciones deja elegir primero en cuántas partes se corta y después cuántas se colorean, así que cada número tiene un papel distinto. En Constructor de fracciones se rellenan porciones de un círculo ya dividido. Fracciones en la recta numérica es el paso más importante y el que más cuesta: obliga a tratar 3/4 como un número con su lugar propio. Tiras de fracciones completa el recorrido con las equivalencias. Al terminar cada partida, puede pedirse un dibujo de la misma fracción con otra figura.",
+      "faqs": [
+        {
+          "q": "¿En qué orden conviene jugar?",
+          "a": "Primero la pizza y el círculo, luego la recta numérica y al final las tiras equivalentes. Cada juego añade una sola idea nueva."
+        },
+        {
+          "q": "¿Hay un juego para sumar y restar fracciones?",
+          "a": "Sí, el juego de fracciones con preguntas, que tiene cuatro niveles. Es distinto de estos, porque ahí se escribe el resultado del cálculo."
+        },
+        {
+          "q": "¿Por qué confunde numerador y denominador?",
+          "a": "Porque los dos parecen números sueltos. Al cortar primero y colorear después, se aprende que el de abajo indica las partes y el de arriba, las que se toman."
+        }
+      ]
+    },
+    "decimals-percentages": {
+      "name": "Juegos de decimales y porcentajes",
+      "title": "Juegos de decimales y porcentajes para primaria",
+      "metaTitle": "Juegos de decimales y porcentajes | 4.º a 6.º",
+      "metaDescription": "Juegos para comprender décimas, centésimas y tantos por ciento: frascos de arena, un tren sobre la recta, una grada que se llena y descuentos en una tienda.",
+      "answer": "Los decimales y los porcentajes son dos maneras de hablar de partes de la unidad, y aquí se practican con frascos, rectas y barras. Hay juegos para construir un decimal, situarlo entre 0 y 1, sumar y calcular descuentos. Corresponden a los cursos de 4.º a 6.º de primaria.",
+      "body": "Los tres de decimales forman una secuencia: construir el número cifra a cifra, colocarlo en la recta con un tren y sumar dos cantidades con llevada. Los de porcentajes avanzan igual, primero llenar una grada hasta el tanto por ciento pedido, luego hallar el porcentaje de una cantidad y por último obtener el precio rebajado. En la tienda los precios aparecen en euros; se puede imaginar cualquier otra moneda. Un buen puente entre ambos grupos es preguntar qué decimal corresponde a una grada llena al 25 %: la respuesta es 0,25.",
+      "faqs": [
+        {
+          "q": "¿Qué se aprende antes, decimales o porcentajes?",
+          "a": "Los decimales, habitualmente en 4.º, y los porcentajes en 5.º o 6.º. Conocer las centésimas hace mucho más fácil entender el tanto por ciento."
+        },
+        {
+          "q": "¿Cómo evitar que piense que 0,35 es mayor que 0,8?",
+          "a": "Colocando los dos en la recta numérica o igualando cifras: 0,80 y 0,35. Decimal en la recta numérica entrena exactamente esa mirada."
+        }
+      ]
+    },
+    "geometry": {
+      "name": "Juegos de geometría",
+      "title": "Juegos de geometría: figuras, ángulos y volumen",
+      "metaTitle": "Juegos de geometría para primaria en 3D",
+      "metaDescription": "Juegos de geometría en tres dimensiones: tangram, simetría, cuerpos que ruedan, área en geoplano, ángulos, desarrollos planos, volumen y coordenadas.",
+      "answer": "La geometría se entiende mejor moviendo figuras, y estos juegos en 3D permiten girarlas, plegarlas y medirlas. Los hay para clasificar cuerpos en 2.º de primaria y para calcular volúmenes o situar puntos en 6.º. Todos se usan sin instalar programas.",
+      "body": "Entre los más sencillos están Clasifica cuerpos, que separa los que ruedan de los que no, el Tangram e Imagen espejo, donde se completa el ala de una mariposa. En los cursos centrales, Geoplano propone encerrar un área con una banda elástica y Área y perímetro distingue dos medidas que suelen mezclarse. Constructor de Ángulos avanza de 15 en 15 grados. Plegador de redes convierte un desarrollo plano en un sólido para contar sus caras. Con los mayores, Constructor de volumen y Ubica el punto enlazan con lo que se estudia al final de primaria.",
+      "faqs": [
+        {
+          "q": "¿Cómo explicar la diferencia entre área y perímetro?",
+          "a": "El perímetro es la valla del huerto y el área, la tierra que hay dentro. En el juego correspondiente cambia una sin que tenga que cambiar la otra."
+        },
+        {
+          "q": "¿Qué ventaja tiene el 3D frente al papel?",
+          "a": "Permite ver las caras ocultas al girar un cuerpo. Aun así, conviene completar la experiencia con cajas y recortables de verdad."
+        }
+      ]
+    },
+    "measurement": {
+      "name": "Juegos de medidas",
+      "title": "Juegos de medidas: hora, longitud, peso y capacidad",
+      "metaTitle": "Juegos de medidas: reloj, regla, balanza y litros",
+      "metaDescription": "Juegos para aprender a leer la hora, medir en centímetros, equilibrar gramos y llenar recipientes en mililitros. Pensados para 2.º, 3.º y 4.º de primaria.",
+      "answer": "Medir es comparar con una unidad, y cada uno de estos juegos usa un instrumento distinto: reloj, regla, balanza o recipiente graduado. Se dirigen a 2.º, 3.º y 4.º de primaria. Las unidades son minutos, centímetros, gramos y mililitros.",
+      "body": "En Constructor de la hora, el horario se desplaza a la vez que el minutero, y eso explica por qué a las 3:45 la aguja corta está cerca del 4. Medir con la regla coloca a propósito algunos objetos lejos del cero, para que haya que restar las dos lecturas. Balanza se equilibra con pesas de 1, 10 y 100 gramos, y Llena el recipiente trabaja con un litro dividido en partes. Después de jugar, medir algo de la casa consolida lo aprendido: la altura de una puerta, el peso de una manzana o lo que cabe en una taza.",
+      "faqs": [
+        {
+          "q": "¿A qué edad se aprende a leer el reloj de agujas?",
+          "a": "Las horas en punto y las medias suelen verse en 1.º o 2.º, y los minutos de cinco en cinco entre 2.º y 3.º de primaria."
+        },
+        {
+          "q": "¿Por qué se equivoca al medir con la regla?",
+          "a": "Casi siempre porque lee el número final sin mirar dónde empieza el objeto. Restar la lectura izquierda a la derecha da la longitud correcta."
+        },
+        {
+          "q": "¿Hay fichas para convertir unidades?",
+          "a": "Sí, el generador de unidades de medida crea hojas de longitud, peso y tiempo para imprimir."
+        }
+      ]
+    },
+    "word-problems-logic": {
+      "name": "Juegos de problemas y lógica",
+      "title": "Juegos de lógica y problemas de matemáticas",
+      "metaTitle": "Juegos de lógica y problemas matemáticos de primaria",
+      "metaDescription": "Juegos para razonar: problemas con barras, retos de dos pasos, patrones, secuencias, gráficos y diagramas de Venn. Para leer con calma y buscar la regla.",
+      "answer": "En estos juegos lo difícil no es la cuenta, sino decidir qué hacer: leer un enunciado, descubrir una regla o clasificar según dos condiciones. Abarcan de 2.º a 6.º de primaria. No hay reloj, así que se puede pensar, probar y corregir.",
+      "body": "Modelo de barras enseña a dibujar un problema antes de resolverlo, una estrategia que después se traslada al cuaderno. Problema en dos pasos añade una segunda operación, justo donde muchos se detienen demasiado pronto. Constructor de patrones y Secuencia numérica piden hallar la regla y el elemento que falta. Con Constructor de gráfico de barras se leen datos y se comparan. Para los últimos cursos quedan Orden con diagrama de Venn y Balanza de álgebra. Vale la pena que quien juega cuente el problema con sus palabras antes de tocar ningún botón.",
+      "faqs": [
+        {
+          "q": "¿Qué hacer si no entiende los problemas?",
+          "a": "Quitar los números por un momento y pedir que cuente la historia. Cuando queda claro qué se sabe y qué se busca, la operación suele aparecer sola."
+        },
+        {
+          "q": "¿Qué es el modelo de barras?",
+          "a": "Es un esquema en el que cada cantidad se representa con un rectángulo. Permite ver si hay que juntar, comparar o repartir."
+        }
+      ]
+    }
+  },
+  "quiz": {
+    "math": {
+      "answer": "Este juego de cálculo mental propone sumas, restas, multiplicaciones o divisiones y pide escribir el resultado. Se elige la operación, o una mezcla de las cuatro, y un rango de números hasta 20, 50, 100 o 1.000. Sirve para 1.º a 6.º de primaria, con o sin límite de tiempo.",
+      "howToPlay": [
+        "Elegir el modo: Práctica libre, sin límite de tiempo, o Quiz, contra el reloj durante 60, 90 o 120 segundos.",
+        "Seleccionar la operación y el rango de números.",
+        "Escribir la respuesta con el teclado de la pantalla o el del ordenador y pulsar Verificar.",
+        "Sumar puntos: cada acierto vale 10 más un punto extra por cada acierto seguido anterior. En el Quiz añade también 2 segundos."
+      ],
+      "skills": [
+        "Cálculo mental de las cuatro operaciones",
+        "Recuerdo de las tablas y sus divisiones",
+        "Atención al signo cuando se eligen operaciones mezcladas"
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué rango conviene elegir en cada curso?",
+          "a": "Hasta 20 para 1.º, hasta 100 para 2.º y 3.º, y hasta 1.000 a partir de 4.º. En multiplicaciones, el rango de 100 corresponde a las tablas del 2 al 10."
+        },
+        {
+          "q": "¿Qué ocurre al fallar?",
+          "a": "Se muestra la respuesta correcta, la racha vuelve a cero y aparece otra operación. No se pierden puntos."
+        },
+        {
+          "q": "¿Las divisiones tienen resto?",
+          "a": "No, todas son exactas, y tampoco hay restas con resultado negativo. El mejor resultado de cada modo se guarda en el dispositivo."
+        }
+      ]
+    },
+    "fractions": {
+      "answer": "El juego de fracciones plantea operaciones con fracciones y números mixtos en cuatro niveles, desde sumas con igual denominador hasta multiplicaciones y divisiones. La respuesta se escribe en tres casillas: entero, numerador y denominador. Va bien para 4.º, 5.º y 6.º de primaria.",
+      "howToPlay": [
+        "Decidir entre Práctica libre y Quiz de 60, 90 o 120 segundos.",
+        "Escoger el nivel: denominadores iguales, denominadores diferentes, números mixtos o multiplicación y división.",
+        "Resolver en un papel si hace falta y rellenar las casillas necesarias; las demás pueden quedar vacías.",
+        "Pulsar Verificar. En el Quiz, cada acierto suma 3 segundos al tiempo restante."
+      ],
+      "skills": [
+        "Sumar y restar fracciones con denominador igual o relacionado",
+        "Operar con números mixtos",
+        "Multiplicar y dividir fracciones con denominadores pequeños"
+      ],
+      "faqs": [
+        {
+          "q": "¿Hay que simplificar la respuesta?",
+          "a": "No es obligatorio, porque el juego acepta cualquier fracción con el mismo valor: 2/4 cuenta igual que 1/2. Después de un fallo, la solución se muestra simplificada."
+        },
+        {
+          "q": "¿Cómo se escribe un resultado mayor que 1?",
+          "a": "De dos maneras: como 1 en la casilla del entero y 1/2 en las otras, o directamente como 3/2."
+        },
+        {
+          "q": "¿Por qué nivel empezar?",
+          "a": "Por el primero, que usa denominadores del 2 al 7. En el segundo, un denominador es siempre el doble del otro, así que basta con convertir una de las dos fracciones."
+        }
+      ]
+    },
+    "percentage": {
+      "answer": "En el juego de porcentajes hay que calcular qué parte de un total corresponde a un tanto por ciento, por ejemplo el 25 % de 80. Aparecen porcentajes como 10 %, 25 %, 50 % o 75 % y las demás decenas hasta 90 %, con totales de 10 a 200. Está orientado a 5.º y 6.º de primaria.",
+      "howToPlay": [
+        "Elegir Práctica libre para ir sin prisa o Quiz para jugar 60, 90 o 120 segundos.",
+        "Leer el porcentaje y el total.",
+        "Calcular mentalmente, empezando por el 10 % o por la mitad, y escribir el número.",
+        "Pulsar Verificar y pasar a la siguiente pregunta. En el Quiz, acertar da 2 segundos más."
+      ],
+      "skills": [
+        "Hallar el 10 % dividiendo entre 10",
+        "Usar fracciones conocidas: 25 % es un cuarto y 75 %, tres cuartos",
+        "Combinar porcentajes sencillos para obtener otros"
+      ],
+      "faqs": [
+        {
+          "q": "¿Los resultados son siempre enteros?",
+          "a": "Casi siempre, pero no todos: el 75 % de 10 es 7,5. En el juego, la parte decimal se escribe con la tecla de la coma, que aparece en el teclado de la pantalla."
+        },
+        {
+          "q": "¿Se puede cambiar la dificultad?",
+          "a": "No hay niveles; se regula con el modo de juego. Para empezar es mejor la práctica libre, y el reloj se reserva para cuando los aciertos sean habituales."
+        },
+        {
+          "q": "¿Cómo se consiguen más puntos?",
+          "a": "Encadenando aciertos, porque cada uno vale 10 puntos más los que lleve la racha. Una respuesta incorrecta reinicia la racha, pero no resta puntuación."
+        }
+      ]
+    }
+  }
+}

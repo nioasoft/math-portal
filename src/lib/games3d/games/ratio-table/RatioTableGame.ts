@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
+import { operatorSymbol } from '@/lib/math-notation';
+import type { Locale } from '@/i18n/config';
 import {
   applyClayLook,
   roundedBox,
@@ -35,6 +38,7 @@ export const ratioTableGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 2.6, halfHeight: 2.4 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(3.5, 0, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -49,7 +53,7 @@ export const ratioTableGame: Game3D = {
       fog: false,
     });
 
-    const generator = createRatioTableGenerator();
+    const generator = withoutRepeats(createRatioTableGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -69,8 +73,8 @@ export const ratioTableGame: Game3D = {
     tableCanvas.width = 512;
     tableCanvas.height = 320;
     const tableTex = new THREE.CanvasTexture(tableCanvas);
-    tableTex.needsUpdate = true;
-    const tableMat = new THREE.MeshBasicMaterial({ map: tableTex, transparent: true });
+    tableTex.colorSpace = THREE.SRGBColorSpace;
+    const tableMat = new THREE.MeshBasicMaterial({ map: tableTex, transparent: true, toneMapped: false });
     const tableGeo = new THREE.PlaneGeometry(5, 3);
 
     // Answer display
@@ -78,8 +82,8 @@ export const ratioTableGame: Game3D = {
     ansCanvas.width = 256;
     ansCanvas.height = 128;
     const ansTex = new THREE.CanvasTexture(ansCanvas);
-    ansTex.needsUpdate = true;
-    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true });
+    ansTex.colorSpace = THREE.SRGBColorSpace;
+    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true, toneMapped: false });
     const ansGeo = roundedBox(2.2, 1.0, 0.15, 0.1, 2);
     const ansBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -96,7 +100,8 @@ export const ratioTableGame: Game3D = {
     ansBg.castShadow = true;
     root.add(ansBg);
 
-    const ansText = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.8), ansMat);
+    const ansTextGeo = new THREE.PlaneGeometry(2.0, 0.8);
+    const ansText = new THREE.Mesh(ansTextGeo, ansMat);
     ansText.position.set(0, -1.2, 0.2);
     root.add(ansText);
 
@@ -151,11 +156,13 @@ export const ratioTableGame: Game3D = {
       if (showA) g.fillText(String(scaledA), 170, 230);
       if (showB) g.fillText(String(scaledB), 340, 230);
 
+      const times = operatorSymbol('*', ctx.locale as Locale);
+
       // Show multiplier
       if (showMult) {
         g.fillStyle = '#6a5a4a';
-        g.font = '32px sans-serif';
-        g.fillText(`×${state.problem.multiplier}`, 256, 180);
+        g.font = 'bold 44px sans-serif';
+        g.fillText(`${times}${state.problem.multiplier}`, 256, 180);
       }
 
       // Highlight missing cell
@@ -167,8 +174,8 @@ export const ratioTableGame: Game3D = {
         g.fillText('?', 340, 230);
       } else {
         g.fillStyle = '#6a5a4a';
-        g.font = '32px sans-serif';
-        g.fillText('×?', 256, 180);
+        g.font = 'bold 44px sans-serif';
+        g.fillText(`${times}?`, 256, 180);
       }
 
       tableTex.needsUpdate = true;
@@ -334,6 +341,7 @@ export const ratioTableGame: Game3D = {
         ansTex.dispose();
         ansMat.dispose();
         ansGeo.dispose();
+        ansTextGeo.dispose();
         ansBgMat.dispose();
       },
     };

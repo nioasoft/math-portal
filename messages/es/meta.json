@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Tirgul",
-    "title": "Hojas de Matemáticas y Juegos | Tirgul",
+    "title": "Fichas de matemáticas y juegos para primaria | Tirgul",
     "description": "Hojas de trabajo de matemáticas imprimibles gratuitas y juegos 3D interactivos para grados 1-6. Genera hojas personalizadas para aritmética, fracciones, geometría y más. ¡Sin registro!",
     "keywords": "hojas de matemáticas, hojas de matemáticas imprimibles, hojas de matemáticas para niños, generador gratuito de hojas de matemáticas, juegos de matemáticas, juegos de matemáticas interactivos, juegos 3D de matemáticas, hojas de multiplicación, hojas de fracciones, hojas de geometría"
   },
@@ -23,88 +23,88 @@
     "ratio": "Razón y Proporción",
     "units": "Unidades de Medida",
     "series": "Series",
-    "wordProblems": "Problemas de Palabras"
+    "wordProblems": "Problemas"
   },
   "pages": {
     "home": {
-      "title": "Hojas de Matemáticas y Juegos para Niños",
-      "description": "Hojas de trabajo de matemáticas imprimibles gratuitas y juegos 3D interactivos para grados 1-6. Crea hojas personalizadas y juega juegos educativos."
+      "title": "Fichas de matemáticas para imprimir y juegos de primaria",
+      "description": "Fichas de matemáticas para imprimir de 1.º a 6.º de primaria y juegos en 3D para el navegador. Sumas, tablas, divisiones y fracciones, con soluciones y sin registro."
     },
     "fractions": {
-      "title": "Crear Hoja de Trabajo de Fracciones para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de fracciones para imprimir. Define operación (sumar/restar/multiplicar/dividir), dificultad y cantidad. Grados 3-6."
+      "title": "Fichas de fracciones para imprimir: cinco niveles",
+      "description": "Generador de fichas de fracciones: sumar y restar, números mixtos, multiplicar, dividir y simplificar. Se elige el nivel y la cantidad, y se imprime con respuestas."
     },
     "geometry": {
-      "title": "Crear Hoja de Trabajo de Geometría para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de geometría para imprimir. Área y perímetro de rectángulos, triángulos y círculos. Imprime ahora."
+      "title": "Fichas de geometría para imprimir: área, perímetro, ángulos",
+      "description": "Ejercicios de geometría para imprimir: área y perímetro de rectángulos, área de triángulos, tipos de ángulos y círculos. Con medidas y respuestas."
     },
     "percentage": {
-      "title": "Crear Hoja de Trabajo de Porcentajes para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de porcentajes para imprimir. Calcular porcentaje, encontrar el total, problemas de descuento. Grado 6+."
+      "title": "Ejercicios de porcentajes para imprimir, 5.º y 6.º",
+      "description": "Hojas con ejercicios de porcentajes: calcular el 10 %, el 25 %, el 50 % y otros de un total. La cantidad de preguntas se ajusta y las soluciones se imprimen aparte."
     },
     "decimals": {
-      "title": "Crear Hoja de Trabajo de Decimales para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de decimales para imprimir. Suma, resta y conversión de fracciones. Define precisión e imprime."
+      "title": "Ejercicios de números decimales para imprimir",
+      "description": "Sumas y restas de números decimales en vertical, con centésimas y la coma alineada. Se elige cuántas operaciones lleva la hoja y se imprime en A4 con soluciones."
     },
     "games": {
-      "title": "Juegos de Matemáticas Interactivos para Niños",
-      "description": "Juegos de matemáticas online para practicar suma, resta, multiplicación, división, fracciones, geometría y más."
+      "title": "Juegos de matemáticas interactivos para niños",
+      "description": "Juegos de matemáticas en línea para practicar suma, resta, multiplicación, división, fracciones y geometría. Gratis en móvil, tableta y ordenador, sin crear cuenta."
     },
     "series": {
-      "title": "Crear Hoja de Trabajo de Secuencias para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de secuencias para imprimir. Reconocimiento de patrones y completar series. Define dificultad e imprime."
+      "title": "Secuencias numéricas para imprimir: completar la serie",
+      "description": "Fichas de secuencias y series numéricas: hallar la regla y escribir el número que falta. Tres niveles, de sumar una cantidad fija a multiplicar por 2 o por 3."
     },
     "ratio": {
-      "title": "Crear Hoja de Trabajo de Razón y Proporción para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de razón y proporción para imprimir. Encontrar valores faltantes, relaciones multiplicativas. Grado 6."
+      "title": "Razones y proporciones: ejercicios para 6.º de primaria",
+      "description": "Ejercicios de razones y proporciones para imprimir: completar el término que falta en dos razones iguales. Una buena preparación para la regla de tres en secundaria."
     },
     "units": {
-      "title": "Crear Hoja de Trabajo de Conversión de Unidades para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de conversión para imprimir. Longitud (m/cm), peso (kg/g) y tiempo. Selecciona e imprime."
+      "title": "Conversión de unidades para imprimir: metros, kilos y horas",
+      "description": "Fichas de conversión de unidades de medida: longitud, peso y tiempo. Pasar de metros a centímetros, de kilos a gramos o de horas a minutos, con hoja de respuestas."
     },
     "wordProblems": {
-      "title": "Crear Hoja de Trabajo de Problemas para Imprimir - Generador Gratis",
-      "description": "Genera hojas de trabajo de problemas de palabras para imprimir. Compras, distancias, vida real. Elige tema y nivel."
+      "title": "Problemas de matemáticas para imprimir, 1.º a 3.º",
+      "description": "Problemas de matemáticas con enunciado para primero, segundo y tercero de primaria: sumar, restar, multiplicar y repartir. Con espacio para la operación."
     },
     "worksheet": {
-      "title": "Crear Hoja de Trabajo de Matemáticas para Imprimir - Sumar Restar Multiplicar Dividir",
-      "description": "Genera hojas de trabajo de matemáticas para imprimir. Define operación (sumar/restar/multiplicar/dividir), rango y cantidad. ¡Gratis!"
+      "title": "Generador de fichas de sumas, restas y multiplicaciones",
+      "description": "Generador de fichas de cálculo a medida: se elige la operación, el rango de números y cuántos ejercicios lleva la hoja. Listo para imprimir en A4, con respuestas."
     },
     "about": {
       "title": "Sobre Nosotros",
       "description": "Sobre Tirgul - juegos de matemáticas interactivos y hojas inteligentes imprimibles para niños de grados 1-6."
     },
     "blog": {
-      "title": "Blog - Consejos para Padres",
-      "description": "Consejos prácticos para padres: ayudar a los niños con tareas de matemáticas, manejar dificultades, construir confianza y motivación."
+      "title": "Consejos para ayudar con las matemáticas en casa",
+      "description": "Artículos para familias: cómo ayudar con los deberes de matemáticas, aprender las tablas sin discusiones, perder el miedo a los números y repasar en vacaciones."
     },
     "help": {
-      "title": "Guía para Padres - Cómo Enseñar Matemáticas en Casa",
-      "description": "Guías prácticas para padres: explicaciones simples de conceptos matemáticos, errores comunes de niños y consejos para aprendizaje efectivo en casa."
+      "title": "Cómo enseñar matemáticas en casa: guías para familias",
+      "description": "Guías por temas para explicar la suma, la resta, las tablas, la división o las fracciones en casa: cómo empezar, errores frecuentes, ejemplos resueltos y consejos."
     },
     "privacy": {
       "title": "Política de Privacidad",
       "description": "Política de privacidad del sitio web Tirgul."
     },
     "contact": {
-      "title": "Contáctenos",
+      "title": "Contáctanos",
       "description": "Contacta al equipo de Tirgul - comentarios, sugerencias e informes de errores."
     },
     "play": {
-      "title": "Juegos de Matemáticas Online para Niños",
-      "description": "Una colección de juegos de matemáticas interactivos en 3D para niños - elige un tema y juega gratis."
+      "title": "Juegos de matemáticas online gratis para primaria",
+      "description": "Juegos de matemáticas en 3D para primaria, ordenados por tema y por curso, y juegos de cálculo contra el reloj. Se abren en el navegador, sin descargas ni registro."
     },
     "playMath": {
-      "title": "Juego de Matemáticas - Suma, Resta, Multiplicación y División",
-      "description": "Juego de matemáticas interactivo para practicar operaciones aritméticas básicas."
+      "title": "Juego de cálculo mental: sumas, restas y tablas",
+      "description": "Juego de cálculo mental con sumas, restas, multiplicaciones y divisiones. Permite elegir números hasta 20, 50, 100 o 1.000 y jugar sin prisa o contra el reloj."
     },
     "playFractions": {
-      "title": "Juego de Fracciones",
-      "description": "Juego interactivo para practicar fracciones - suma, resta y más."
+      "title": "Juego de fracciones online con cuatro niveles",
+      "description": "Juego de fracciones para 4.º, 5.º y 6.º: sumar y restar con denominadores iguales o distintos, números mixtos, multiplicar y dividir. Práctica libre o contrarreloj."
     },
     "playPercentage": {
-      "title": "Juego de Porcentajes",
-      "description": "Juego interactivo para practicar cálculos de porcentajes."
+      "title": "Juego de porcentajes: calcular el tanto por ciento",
+      "description": "Juego para calcular porcentajes de una cantidad, como el 25 % de 80. Práctica libre o partidas de 60, 90 y 120 segundos, con puntos por racha y récord guardado."
     },
     "editorial": {
       "title": "Directrices Editoriales",

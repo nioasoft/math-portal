@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -13,7 +14,7 @@ import {
   computeStars,
   PALETTE,
 } from '@/lib/games3d/kit';
-import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
+import { lockedCameraFrame, pointerWorld } from '@/lib/games3d/kit/camera';
 // `tweenTo` drives a numeric proxy on the kit's shared, engine-updated tween
 // group — we adapt it to animate a hand pivot's `rotation.z` (the kit's
 // popIn/punch/shake only touch scale/position).
@@ -83,6 +84,7 @@ export const clockBuilderGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.05, halfHeight: 5.05 });
     // A wall clock faces the viewer: lock the camera in front of the XY-plane face
     // looking at the origin, so "up" on screen is +Y and the clock reads naturally.
     function reframe(): void {
@@ -103,7 +105,7 @@ export const clockBuilderGame: Game3D = {
 
     // Grade band 2–3 → 5-minute marks (the harder end of the spec). Easier
     // o'clock/half-past is available via { minuteStep: 30 } if a grade is wired in.
-    const generator = createClockGenerator({ minuteStep: 5 });
+    const generator = withoutRepeats(createClockGenerator({ minuteStep: 5 }));
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -372,9 +374,11 @@ export const clockBuilderGame: Game3D = {
      * world (x, y): the pointer's clockwise angle from +Y is atan2(x, y).
      * Dragging clockwise advances the minutes — never inverted.
      */
-    function pointerToMinute(ndcX: number, ndcY: number): number {
+    function pointerToMinute(p: { x: number; y: number }): number {
+      // World units, because screen fractions are stretched on a non-square view.
+      const { x, y } = pointerWorld(p, ctx.camera);
       // atan2(x, y): 0 at +Y(up/12), +π/2 at +X(right/3), increasing CLOCKWISE.
-      let theta = Math.atan2(ndcX, ndcY);
+      let theta = Math.atan2(x, y);
       if (theta < 0) theta += Math.PI * 2; // 0..2π
       const exactMinute = (theta / (Math.PI * 2)) * MINUTES_IN_HOUR; // 0..60
       const snapped = Math.round(exactMinute / MINUTE_SNAP) * MINUTE_SNAP;
@@ -382,15 +386,13 @@ export const clockBuilderGame: Game3D = {
     }
 
     const offDrag = ctx.input.on('drag', (p) => {
-      const newMinute = pointerToMinute(p.x, p.y);
+      const newMinute = pointerToMinute(p);
       if (newMinute === state.minute) return;
       state.minute = newMinute;
       // While dragging, snap hands instantly so the minute hand tracks the finger;
       // the proportional hour hand follows on the same frame.
       renderHands(false);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: hands at 12:00, prompt + status + controls up.
     resetClock();
@@ -403,7 +405,6 @@ export const clockBuilderGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

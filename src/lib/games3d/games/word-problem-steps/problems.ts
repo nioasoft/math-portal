@@ -14,17 +14,19 @@ export interface MultiStepProblem {
   stepB: number;
   /** Second operation (always different from op1). */
   op2: 'add' | 'sub';
+  /** Third number; never equal to stepB, which would cancel out and give stepA back. */
+  stepC: number;
   /** Index for selecting story elements (name, item). */
   storyIndex: number;
 }
 
-function computeAnswer(p: MultiStepProblem): number {
-  let result = p.stepA;
-  if (p.op1 === 'add') result += p.stepB;
-  else result -= p.stepB;
-  if (p.op2 === 'add') result += p.stepB;
-  else result -= p.stepB;
-  return result;
+/** Names and items available in `wordProblemBar.name{i}` / `item{i}`. */
+export const STORY_COUNT = 6;
+
+const apply = (value: number, op: 'add' | 'sub', n: number): number => (op === 'add' ? value + n : value - n);
+
+export function answerOf(p: MultiStepProblem): number {
+  return apply(apply(p.stepA, p.op1, p.stepB), p.op2, p.stepC);
 }
 
 function isPositiveInt(value: unknown): value is number {
@@ -40,15 +42,17 @@ export function createMultiStepGenerator(): ProblemGenerator<MultiStepProblem> {
         const ops: Array<'add' | 'sub'> = ['add', 'sub'];
         const op1 = ops[Math.floor(Math.random() * 2)];
         const op2 = op1 === 'add' ? 'sub' : 'add';
-        const storyIndex = Math.floor(Math.random() * 5);
-        const problem: MultiStepProblem = { stepA, op1, stepB, op2, storyIndex };
-        const result = computeAnswer(problem);
-        if (result >= 1 && result <= 20) return problem;
+        const stepC = 2 + Math.floor(Math.random() * 8); // 2..9
+        const storyIndex = Math.floor(Math.random() * STORY_COUNT);
+        const problem: MultiStepProblem = { stepA, op1, stepB, op2, stepC, storyIndex };
+        const result = answerOf(problem);
+        const inHand = apply(stepA, op1, stepB); // nobody can give away more than they have
+        if (stepC !== stepB && inHand >= 1 && result >= 1 && result <= 20) return problem;
       }
     },
     check(problem: MultiStepProblem, answer: unknown): boolean {
       if (!isPositiveInt(answer)) return false;
-      return answer === computeAnswer(problem);
+      return answer === answerOf(problem);
     },
   };
 }

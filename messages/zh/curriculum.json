@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "{gradeTitle}数学 - 课程主题与学习路线",
-      "descriptionTemplate": "{gradeTitle}数学课程：{gradeDescription} 练习 {count} 个重点主题：{topicNames} 等等。与教学大纲对齐。",
-      "keywords": {
-        "worksheets": "{gradeTitle}课程",
-        "math": "{gradeTitle}数学主题",
-        "printable": "分年级学习",
-        "exercises": "{gradeTitle}要学什么"
-      }
-    },
     "breadcrumb": {
       "home": "首页"
     },
@@ -38,7 +28,7 @@
         "add-100": { "title": "100 以内加法", "description": "不进位加法" },
         "sub-100": { "title": "100 以内减法", "description": "不退位减法" },
         "mul-basic": { "title": "认识乘法", "description": "第一批乘法练习" },
-        "mul-table": { "title": "乘法口诀（1-5）", "description": "1 到 5 的乘法表" },
+        "mul-table": { "title": "乘法口诀（1-9）", "description": "1 到 9 的乘法口诀表" },
         "word-2": { "title": "应用题", "description": "包含乘法" },
         "series-easy": { "title": "简单数列", "description": "认识简单规律" }
       }
@@ -49,7 +39,7 @@
       "topics": {
         "add-1000": { "title": "1000 以内加法", "description": "竖式加法" },
         "sub-1000": { "title": "1000 以内减法", "description": "竖式减法" },
-        "mul-100": { "title": "完整乘法口诀", "description": "100 以内的乘法" },
+        "mul-100": { "title": "乘法口诀巩固", "description": "100 以内的乘法" },
         "div-basic": { "title": "无余数除法", "description": "认识除法" },
         "units-length": { "title": "长度单位换算", "description": "米、厘米、毫米" },
         "word-3": { "title": "应用题", "description": "包含除法" },
@@ -63,7 +53,7 @@
         "add-10000": { "title": "10000 以内加法", "description": "多位数加法" },
         "sub-10000": { "title": "10000 以内减法", "description": "多位数减法" },
         "mul-1000": { "title": "1000 以内乘法", "description": "大数相乘" },
-        "long-div": { "title": "长除法", "description": "长除法练习" },
+        "long-div": { "title": "除法竖式", "description": "除法竖式计算练习" },
         "area-rect": { "title": "长方形面积", "description": "面积与周长计算" },
         "units-time": { "title": "时间单位换算", "description": "时、分、秒" },
         "series-4": { "title": "等差数列", "description": "加法与减法" }

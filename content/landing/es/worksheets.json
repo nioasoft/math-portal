@@ -1,0 +1,1216 @@
+{
+  "addition-within-10": {
+    "name": "Sumas hasta 10",
+    "title": "Sumas hasta 10 para imprimir: fichas de 1.º de primaria",
+    "metaTitle": "Sumas hasta 10 para imprimir | Fichas de 1.º de primaria",
+    "metaDescription": "Ficha de sumas hasta 10 en A4 con 20 ejercicios por página, botón para cambiar los números y hoja de soluciones opcional. Gratis, sin registro y lista para imprimir.",
+    "answer": "Esta ficha reúne sumas de dos números cuyo resultado no pasa de 10, como 6 + 3 o 2 + 7. Está pensada para 1.º de primaria y también sirve al final de infantil o preescolar. Todos los sumandos van del 1 al 9, así que nunca aparece el cero.",
+    "skills": [
+      "Juntar dos cantidades pequeñas y decir cuántas hay",
+      "Seguir contando desde el número mayor sin volver al uno",
+      "Reconocer las parejas que forman 10",
+      "Comprobar que el orden de los sumandos no cambia el total"
+    ],
+    "steps": [
+      "Leer la suma en voz alta y buscar el número mayor.",
+      "Guardar ese número en la cabeza, sin contarlo otra vez.",
+      "Levantar tantos dedos como indique el número menor.",
+      "Contar hacia delante un número por cada dedo levantado.",
+      "Escribir el último número que se ha dicho."
+    ],
+    "example": "En 3 + 6 el número mayor es 6. Se dice «seis» y se levantan 3 dedos: siete, ocho, nueve. El último número es 9, por tanto 3 + 6 = 9.",
+    "mistakes": [
+      "En 5 + 3 sale 7. Ocurre porque se cuenta el 5 otra vez: «cinco, seis, siete». Conviene decir: «el cinco ya lo tenemos; el primer dedo es el seis».",
+      "En 2 + 7 se cuenta desde el 2 y se pierde la cuenta a mitad de camino. No es un fallo de cálculo, sino de estrategia. Una buena pregunta es: «¿por qué número sería más corto empezar?»."
+    ],
+    "tip": "Poner 10 garbanzos en la mesa y tapar unos cuantos con la mano. Quien juega mira los que quedan a la vista y adivina los escondidos. Cinco minutos bastan para repasar todas las parejas del 10.",
+    "faqs": [
+      {
+        "q": "¿A qué edad se aprenden las sumas hasta 10?",
+        "a": "Lo habitual es entre los 5 y los 7 años: se empieza con objetos en infantil y se pasa a los números escritos en 1.º de primaria."
+      },
+      {
+        "q": "¿Es malo que sume con los dedos?",
+        "a": "No, los dedos son un apoyo normal en esta etapa. Se van dejando solos cuando las sumas más repetidas, como 5 + 5 o 4 + 1, ya salen de memoria."
+      },
+      {
+        "q": "¿Cuántas sumas conviene hacer al día?",
+        "a": "Con 8 o 10 es suficiente al principio. La página trae 20, de modo que puede repartirse en dos días doblando la hoja por la mitad."
+      }
+    ]
+  },
+  "subtraction-within-10": {
+    "name": "Restas hasta 10",
+    "title": "Restas hasta 10 para imprimir en 1.º de primaria",
+    "metaTitle": "Restas hasta 10 para imprimir | Primero de primaria",
+    "metaDescription": "Restas sencillas hasta 10 para imprimir: 20 por página, sin resultados negativos y con soluciones aparte. Un botón genera números nuevos cada vez que haga falta.",
+    "answer": "Las restas hasta 10 son el primer contacto con la idea de quitar: 8 − 3 significa que de ocho cosas se van tres. La ficha es para 1.º de primaria y parte siempre de un número igual o menor que 10. El resultado es como mínimo 1, sin ceros ni números negativos.",
+    "skills": [
+      "Entender la resta como quitar y como buscar la diferencia",
+      "Contar hacia atrás desde un número menor o igual que 10",
+      "Relacionar cada resta con su suma"
+    ],
+    "steps": [
+      "Mirar el primer número: son las cosas que hay al empezar.",
+      "Leer el segundo: son las que se van.",
+      "Si se quitan pocas, contar hacia atrás tantos pasos como indique el segundo número.",
+      "Si se quitan muchas, contar desde el número pequeño hasta el grande.",
+      "Anotar el resultado y comprobarlo con una suma."
+    ],
+    "example": "Para 9 − 7 es más corto subir que bajar. Desde 7 se cuenta «ocho, nueve»: son 2 pasos. Entonces 9 − 7 = 2, y se comprueba con 7 + 2 = 9.",
+    "mistakes": [
+      "En 8 − 3 aparece un 6. Se ha contado el 8 como primer paso: «ocho, siete, seis». La frase que ayuda es: «al dar el primer paso ya estamos en el siete».",
+      "Se suma en lugar de restar, y en 6 − 2 se escribe 8. Suele pasar al venir de una ficha de sumas. Pedir que rodee el signo con un color antes de calcular frena ese automatismo."
+    ],
+    "tip": "Colocar 10 pinzas de la ropa en una percha, retirar algunas y preguntar cuántas quedan antes de contarlas. Después se devuelven las pinzas y se dice la suma contraria.",
+    "faqs": [
+      {
+        "q": "¿Cómo explicar la resta a un niño de 6 años?",
+        "a": "Con objetos que se puedan apartar: había siete uvas, nos comemos dos, ¿cuántas quedan? El signo menos se presenta después, como una forma corta de escribir esa historia."
+      },
+      {
+        "q": "¿Qué se enseña primero, la suma o la resta?",
+        "a": "La suma va un poco por delante, pero conviene unirlas pronto. Quien sabe que 4 + 3 = 7 ya tiene resueltas 7 − 3 y 7 − 4."
+      },
+      {
+        "q": "¿Puedo imprimir otra ficha con restas distintas?",
+        "a": "Sí, el botón de nuevos ejercicios cambia los números al momento. También se puede añadir una segunda página y la hoja de soluciones."
+      }
+    ]
+  },
+  "comparing-numbers-within-100": {
+    "name": "Comparar números hasta 100",
+    "title": "Mayor que, menor que e igual: comparar números hasta 100",
+    "metaTitle": "Mayor que y menor que hasta 100: fichas para imprimir",
+    "metaDescription": "Fichas de mayor que, menor que e igual con números de dos cifras. Incluye parejas con cifras cambiadas, como 47 y 74, y hoja de soluciones para corregir rápido.",
+    "answer": "En esta ficha se comparan dos números del 10 al 99 y se escribe el signo <, > o = en el hueco. Muchas parejas están elegidas para pensar: cifras intercambiadas como 47 y 74, o la misma decena como 47 y 42. Se trabaja normalmente al final de 1.º y al comienzo de 2.º de primaria.",
+    "skills": [
+      "Distinguir el valor de las decenas y el de las unidades",
+      "Usar los signos <, > e = en el sentido correcto",
+      "Leer una comparación completa de izquierda a derecha"
+    ],
+    "steps": [
+      "Fijarse en la cifra de las decenas de cada número.",
+      "Si son distintas, es mayor el que tiene más decenas.",
+      "Si coinciden, comparar las unidades.",
+      "Escribir el signo con la parte abierta hacia el número mayor.",
+      "Leer la frase entera: «treinta y seis es menor que sesenta y tres»."
+    ],
+    "example": "Comparar 58 y 53. Los dos tienen 5 decenas, así que hay que mirar las unidades: 8 es más que 3. El mayor es 58 y la abertura del signo queda a su lado: 58 > 53.",
+    "mistakes": [
+      "Se marca 39 como mayor que 42 porque el 9 llama la atención. La causa es comparar cifras sueltas y no decenas. Se puede preguntar: «si fueran billetes de 10, ¿quién tiene más billetes?».",
+      "Se acierta cuál es mayor, pero el signo queda al revés: 25 > 52. Falta leerlo entero. Al decir en voz alta «veinticinco es mayor que cincuenta y dos», el error se oye."
+    ],
+    "tip": "Sacar dos cartas del 1 al 9 y formar con ellas el número más grande y el más pequeño posibles. Con un 3 y un 8 salen 83 y 38. Luego se escribe la comparación en un papel.",
+    "faqs": [
+      {
+        "q": "¿Cómo recordar cuál es el signo de mayor que?",
+        "a": "La punta señala siempre al número pequeño y la abertura mira al grande. Es más seguro que memorizar «mayor» y «menor» por la mano que se usa."
+      },
+      {
+        "q": "¿Aparece también el signo igual?",
+        "a": "Sí, de vez en cuando los dos números coinciden. Sirve para que nadie complete la hoja alternando solo dos signos."
+      },
+      {
+        "q": "¿Por qué confunde 47 y 74?",
+        "a": "Porque ve las mismas cifras y aún no tiene en cuenta el lugar que ocupan. Representar ambos con decenas y unidades, con palillos en grupos de 10, suele aclararlo."
+      }
+    ]
+  },
+  "addition-within-20": {
+    "name": "Sumas hasta 20",
+    "title": "Sumas hasta 20 para imprimir: pasar por la decena",
+    "metaTitle": "Sumas hasta 20 para imprimir | Fichas de primer grado",
+    "metaDescription": "Sumas con resultado entre 11 y 20 para practicar el paso por la decena. Página A4 con 20 ejercicios, espacio para la respuesta, números nuevos y soluciones.",
+    "answer": "Las sumas de esta ficha dan siempre un resultado entre 11 y 20, por ejemplo 8 + 5 o 12 + 6. Son propias de la segunda mitad de 1.º de primaria. La estrategia que más conviene practicar es completar primero el 10 y añadir después lo que sobra.",
+    "skills": [
+      "Completar la decena para sumar más deprisa",
+      "Partir un número en dos trozos convenientes",
+      "Sumar un número de una cifra a otro como 12 o 15",
+      "Usar los dobles para resolver sumas cercanas"
+    ],
+    "steps": [
+      "Elegir el sumando más cercano a 10.",
+      "Pensar cuánto le falta para llegar a 10.",
+      "Tomar esa cantidad del otro sumando.",
+      "Sumar a 10 lo que ha quedado.",
+      "Si un número ya pasa de 10, dejar quieta la decena y sumar las unidades."
+    ],
+    "example": "En 8 + 5, al 8 le faltan 2 para llegar a 10. El 5 se parte en 2 y 3. Primero 8 + 2 = 10 y después 10 + 3 = 13. Resultado: 8 + 5 = 13.",
+    "mistakes": [
+      "En 9 + 6 se responde 16. Se completa el 10, pero se olvida que ese 1 ha salido del 6. Ayuda preguntar: «si le has dado uno al nueve, ¿cuántos te quedan?». Le quedan 5 y son 15.",
+      "En 13 + 4 se suma el 4 a la decena y aparece 53. No se distingue qué vale cada cifra. Decir «trece son diez y tres» antes de operar devuelve el 4 a las unidades."
+    ],
+    "tip": "Usar una huevera de 10 huecos y botones de dos colores. Se colocan 7 de un color, se llena la huevera con el otro y se dejan los sobrantes fuera. La suma se lee casi sin contar.",
+    "faqs": [
+      {
+        "q": "¿Qué es sumar pasando por la decena?",
+        "a": "Es llegar primero a 10 y sumar después el resto. En 7 + 6 se hace 7 + 3 = 10 y luego 10 + 3 = 13."
+      },
+      {
+        "q": "¿Todas las sumas de la ficha cruzan el 10?",
+        "a": "Todas terminan por encima de 10, aunque algunas ya parten de un número mayor, como 14 + 3. Esa mezcla obliga a mirar los números antes de elegir la estrategia."
+      },
+      {
+        "q": "¿Qué sumas hay que saber de memoria en 1.º?",
+        "a": "Las parejas del 10 y los dobles, de 1 + 1 a 10 + 10, son las más rentables. A partir de ellas se deducen muchas otras: si 7 + 7 = 14, entonces 7 + 8 = 15."
+      }
+    ]
+  },
+  "subtraction-within-20": {
+    "name": "Restas hasta 20",
+    "title": "Restas hasta 20 para imprimir, con y sin paso por el 10",
+    "metaTitle": "Restas hasta 20 para imprimir | Fichas con soluciones",
+    "metaDescription": "Restas que empiezan entre 11 y 20, para hacer mentalmente en 1.º de primaria. Veinte por hoja, resultado siempre positivo y página de respuestas opcional.",
+    "answer": "Aquí cada resta parte de un número entre 11 y 20, como 14 − 6 o 18 − 5, y nunca llega a cero. Corresponde al final de 1.º de primaria y es un buen repaso para arrancar 2.º. Se resuelven de cabeza, bajando primero hasta el 10 o buscando la diferencia.",
+    "skills": [
+      "Bajar hasta 10 y seguir restando",
+      "Pensar la resta como una suma incompleta",
+      "Decidir qué camino es más corto según los números"
+    ],
+    "steps": [
+      "Observar cuántas unidades pasan de 10 en el primer número.",
+      "Restar esas unidades para quedarse en 10.",
+      "Calcular cuánto falta todavía por quitar.",
+      "Quitar ese resto a 10.",
+      "Comprobar sumando el resultado y lo que se ha quitado."
+    ],
+    "example": "Calcular 14 − 6. Al 14 le sobran 4 unidades del 10: 14 − 4 = 10. De las 6 que había que quitar quedan 2, y 10 − 2 = 8. Por tanto 14 − 6 = 8; la prueba es 8 + 6 = 14.",
+    "mistakes": [
+      "En 13 − 7 se escribe 14, porque se restan las unidades al revés: 7 menos 3. Nace de creer que siempre se quita el número pequeño al grande. Se corrige preguntando: «¿puede quedar más de lo que teníamos?».",
+      "En 15 − 8 se baja hasta 10 y ahí se detiene la cuenta. Falta recordar que solo se han quitado 5. Anotar 8 como «5 y 3» encima de la operación evita perder la segunda parte."
+    ],
+    "tip": "Dibujar en el suelo con tiza una fila del 0 al 20. Se coloca un pie en el número de salida y se hace una parada obligatoria en el 10 antes de seguir retrocediendo.",
+    "faqs": [
+      {
+        "q": "¿Cómo hacer restas mentales hasta 20?",
+        "a": "Bajando al 10 en dos saltos o subiendo desde el número menor. En 16 − 9 se quitan 6 y luego 3; en 16 − 14 es más rápido subir 2."
+      },
+      {
+        "q": "¿Por qué le cuestan más las restas que las sumas?",
+        "a": "Porque contar hacia atrás exige más atención y se practica menos. Repasar juntas 9 + 4, 13 − 4 y 13 − 9 reduce mucho la dificultad."
+      },
+      {
+        "q": "¿Hay restas con resultado cero?",
+        "a": "No, en esta hoja siempre queda al menos 1. Tampoco aparecen resultados negativos."
+      }
+    ]
+  },
+  "missing-number-within-20": {
+    "name": "Número que falta hasta 20",
+    "title": "Encontrar el número que falta: sumas y restas hasta 20",
+    "metaTitle": "Número que falta en sumas y restas hasta 20 | Fichas",
+    "metaDescription": "Ejercicios de completar el número que falta, como 7 + __ = 12 o 15 − __ = 9. Ideales para unir suma y resta en 1.º de primaria. Con respuestas e impresión en A4.",
+    "answer": "Son igualdades con un hueco, del tipo 7 + __ = 12 o 15 − __ = 9, con totales entre 6 y 20. El hueco ocupa siempre el segundo lugar de la operación. Preparan a los niños y niñas de 1.º y 2.º de primaria para entender que el signo igual significa «vale lo mismo».",
+    "skills": [
+      "Interpretar el signo igual como equilibrio",
+      "Usar la resta para hallar un sumando",
+      "Descomponer un número en dos partes",
+      "Comprobar una respuesta colocándola en el hueco"
+    ],
+    "steps": [
+      "Leer la igualdad completa diciendo «algo» en el lugar del hueco.",
+      "Decidir si se conoce el total o una de las partes.",
+      "En una suma, contar desde el número escrito hasta el total.",
+      "En una resta, buscar cuánto hay entre el número final y el inicial.",
+      "Escribir el número y releer la operación para ver si es cierta."
+    ],
+    "example": "En 7 + __ = 12, el total es 12 y una parte es 7. De 7 a 10 van 3, y de 10 a 12 van 2; juntos son 5. Se comprueba: 7 + 5 = 12.",
+    "mistakes": [
+      "En 6 + __ = 14 se rellena con 20. Se han sumado los dos números visibles porque el signo + invita a hacerlo. La pregunta útil es: «si pones 20 ahí, ¿seis más veinte son catorce?».",
+      "En 17 − __ = 12 se escribe 29. El hueco detrás de un menos desconcierta. Contarlo como historia ayuda: «tenía diecisiete cromos, me quedan doce, ¿cuántos he dado?». Son 5."
+    ],
+    "tip": "Con una bolsa opaca y 15 tapones: se enseñan 9 y se esconden los demás en la bolsa. Hay que decir cuántos hay dentro y escribirlo como suma con hueco antes de abrirla.",
+    "faqs": [
+      {
+        "q": "¿Cómo se resuelve una suma con un número que falta?",
+        "a": "Restando la parte conocida al total. En 8 + __ = 13 se piensa 13 − 8 = 5, y también vale contar desde 8 hasta 13."
+      },
+      {
+        "q": "¿Esto ya es álgebra?",
+        "a": "Es su primer peldaño. El hueco cumple el papel que más adelante tendrá la letra x en una ecuación."
+      },
+      {
+        "q": "¿Qué hacer si se bloquea con el hueco?",
+        "a": "Volver a los objetos durante un par de días, con totales menores que 10. Cuando la historia de «tengo y me falta» sale sola, se retoma la forma escrita."
+      }
+    ]
+  },
+  "addition-within-100-without-regrouping": {
+    "name": "Sumas sin llevar hasta 100",
+    "title": "Sumas sin llevar de dos cifras para imprimir",
+    "metaTitle": "Sumas sin llevar de dos cifras para imprimir | 2.º primaria",
+    "metaDescription": "Sumas verticales sin llevadas con números de dos cifras. Doce por página, con hueco para colocar decenas y unidades, y hoja de soluciones. Fichas gratis en A4.",
+    "answer": "Las sumas sin llevar son aquellas en las que las unidades suman 9 o menos, como 43 + 25. Esta ficha las presenta en vertical, con dos números de dos cifras y total máximo de 99. Es el paso previo a las llevadas, a finales de 1.º o al comenzar 2.º de primaria.",
+    "skills": [
+      "Colocar unidades bajo unidades y decenas bajo decenas",
+      "Sumar por columnas empezando por la derecha",
+      "Leer el resultado como decenas y unidades"
+    ],
+    "steps": [
+      "Comprobar que las cifras están alineadas a la derecha.",
+      "Sumar la columna de las unidades y escribir el resultado debajo.",
+      "Sumar la columna de las decenas.",
+      "Leer el número completo y ver si tiene sentido."
+    ],
+    "example": "En 43 + 25, las unidades son 3 + 5 = 8 y se escribe 8. Las decenas son 4 + 2 = 6 y se escribe 6 a su izquierda. Queda 43 + 25 = 68. Mirado de otro modo: 60 y 8.",
+    "mistakes": [
+      "Al copiar 52 + 30 en un cuaderno, el 3 cae debajo del 2 y el total deja de ser 82. La alineación depende de saber qué vale cada cifra. Una línea vertical suave entre columnas y la pregunta «¿dónde viven las decenas?» bastan.",
+      "Se suman todas las cifras juntas y en 21 + 34 se contesta 10. Quien lo hace ve cuatro números sueltos. Leer «veintiuno más treinta y cuatro» en voz alta recuerda que solo hay dos."
+    ],
+    "tip": "Pagar cantidades imaginarias con monedas de 1 y billetes de 10. Para 32 + 24 se hacen dos montones, se juntan billetes con billetes y monedas con monedas, y se cuenta el resultado.",
+    "faqs": [
+      {
+        "q": "¿Por qué se empieza a sumar por las unidades?",
+        "a": "Por costumbre útil: sin llevadas da igual el orden, pero con llevadas es imprescindible. Es mejor adquirir el hábito desde ahora."
+      },
+      {
+        "q": "¿Cuándo pasar a las sumas llevando?",
+        "a": "Cuando una página completa sale con uno o dos fallos y el niño o la niña explica qué representa cada columna. La velocidad importa menos."
+      },
+      {
+        "q": "¿Sirven también para cálculo mental?",
+        "a": "Sí, son perfectas para ello. Basta sumar 40 + 20, después 3 + 5, y juntar 60 y 8."
+      }
+    ]
+  },
+  "subtraction-within-100-without-regrouping": {
+    "name": "Restas sin llevar hasta 100",
+    "title": "Restas sin llevar de dos cifras para imprimir",
+    "metaTitle": "Restas sin llevar de dos cifras | Fichas para imprimir",
+    "metaDescription": "Doce restas verticales sin llevadas por hoja, con números de dos cifras y resultado de 10 o más. Para afianzar la resta en columna antes de reagrupar.",
+    "answer": "Una resta sin llevar es la que se hace columna a columna porque cada cifra de arriba es igual o mayor que la de abajo, como 78 − 35. Todos los números de la ficha tienen dos cifras y el resultado es 10 o más. Se practica en 1.º y 2.º de primaria antes de las restas con llevadas.",
+    "skills": [
+      "Escribir el minuendo arriba y el sustraendo abajo",
+      "Restar unidades y decenas por separado",
+      "Comprobar una resta mediante la suma"
+    ],
+    "steps": [
+      "Localizar el número mayor, que va arriba.",
+      "Restar las unidades: arriba menos abajo.",
+      "Restar las decenas en el mismo sentido.",
+      "Sumar el resultado con el número de abajo.",
+      "Confirmar que se obtiene el número de arriba."
+    ],
+    "example": "Para 78 − 35 se empieza por las unidades: 8 − 5 = 3. En las decenas, 7 − 3 = 4. El resultado es 43. La comprobación, 43 + 35 = 78, coincide con el número de partida.",
+    "mistakes": [
+      "En 69 − 24 se restan las unidades y se suman las decenas, y sale 85. Suele ser cansancio o cambio de tarea. Conviene preguntar antes de empezar: «¿nos quedará más o menos de 69?».",
+      "En 47 − 27 se escribe 27: al llegar a 7 menos 7 se copia el 7 en lugar del 0. Quitar todo cuesta más de imaginar que quitar una parte. Con siete lápices que se guardan todos se ve que quedan 0, y el resultado es 20."
+    ],
+    "tip": "Formar 56 con palillos: 5 gomas de 10 y 6 sueltos. Pedir 23 y observar que se pueden entregar 2 gomas y 3 palillos sin romper ningún grupo.",
+    "faqs": [
+      {
+        "q": "¿Qué son el minuendo y el sustraendo?",
+        "a": "El minuendo es la cantidad inicial y el sustraendo, la que se quita. En 78 − 35, el minuendo es 78, el sustraendo 35 y la diferencia 43."
+      },
+      {
+        "q": "¿Cómo saber si una resta es con o sin llevadas?",
+        "a": "Se miran solo las unidades. Si la cifra de arriba es menor que la de abajo, habrá que reagrupar; en esta ficha eso no sucede nunca."
+      },
+      {
+        "q": "¿Cómo se comprueba una resta?",
+        "a": "Sumando la diferencia y el sustraendo: el resultado debe ser el minuendo. Es una costumbre que permite corregir sin ayuda."
+      }
+    ]
+  },
+  "addition-within-100-with-regrouping": {
+    "name": "Sumas llevando hasta 100",
+    "title": "Sumas llevando para imprimir: dos cifras, hasta 100",
+    "metaTitle": "Sumas llevando para imprimir | Fichas de 2.º de primaria",
+    "metaDescription": "Sumas con llevadas de dos cifras colocadas en vertical, con espacio para anotar la que se lleva. Doce por hoja, soluciones y números nuevos con un botón.",
+    "answer": "En las sumas llevando, las unidades suman 10 o más y hay que cambiar diez unidades por una decena, como en 38 + 25. La ficha trae solo sumas de este tipo, con dos números de dos cifras y resultado hasta 100. Es un contenido central de 2.º de primaria.",
+    "skills": [
+      "Cambiar 10 unidades por 1 decena",
+      "Anotar la llevada en la columna correcta",
+      "Sumar tres cifras en la columna de las decenas",
+      "Estimar el total antes de calcular"
+    ],
+    "steps": [
+      "Sumar las unidades.",
+      "Escribir abajo solo las unidades de ese resultado.",
+      "Apuntar un 1 pequeño encima de las decenas.",
+      "Sumar las decenas junto con ese 1.",
+      "Comparar el total con una estimación rápida."
+    ],
+    "example": "38 + 25. Unidades: 8 + 5 = 13, se escribe 3 y se lleva 1. Decenas: 3 + 2 = 5, y con la que se lleva, 5 + 1 = 6. El resultado es 63. Estimación: 40 + 25 = 65, muy cerca.",
+    "mistakes": [
+      "En 38 + 25 aparece 513, porque se escribe el 13 entero bajo las unidades. Falta el cambio de diez por una decena. Se puede preguntar: «¿caben trece en la casilla de las unidades?».",
+      "En 47 + 36 sale 73: la llevada se ha olvidado. Pasa cuando solo se retiene en la memoria. Escribir el 1 antes de tocar las decenas lo evita, y el resultado correcto es 83."
+    ],
+    "tip": "Jugar a la banca: se tira un dado varias veces, se cobran monedas de 1 y, al reunir diez, hay que cambiarlas por una de 10. Quien ha hecho ese cambio con las manos entiende qué es llevar.",
+    "faqs": [
+      {
+        "q": "¿Qué significa «me llevo una»?",
+        "a": "Que se han juntado diez unidades y pasan como una decena a la columna siguiente. En muchos países se llama también suma con reagrupación o con acarreo."
+      },
+      {
+        "q": "¿Todas las sumas de esta hoja llevan?",
+        "a": "Sí, en todas las unidades llegan a 10 o más. Para mezclar, puede imprimirse además una página de sumas sin llevar."
+      },
+      {
+        "q": "¿Dónde se escribe la llevada?",
+        "a": "Lo más común es ponerla pequeña encima de las decenas. Si en el colegio la colocan en otro sitio, conviene respetar esa forma en casa."
+      }
+    ]
+  },
+  "subtraction-within-100-with-regrouping": {
+    "name": "Restas con llevadas hasta 100",
+    "title": "Restas con llevadas para imprimir (con reagrupación)",
+    "metaTitle": "Restas con llevadas para imprimir | Dos cifras, 2.º primaria",
+    "metaDescription": "Restas llevando de dos cifras, en vertical y con sitio para reagrupar. Todas necesitan llevada. Incluye explicación de los dos métodos escolares y soluciones.",
+    "answer": "Las restas con llevadas, o con reagrupación, aparecen cuando la cifra de las unidades de arriba es menor que la de abajo, como en 52 − 27. En esta ficha ocurre en todas las operaciones, con números de dos cifras. Se enseñan sobre todo en 2.º de primaria y se siguen afianzando en 3.º.",
+    "skills": [
+      "Detectar cuándo faltan unidades",
+      "Cambiar una decena por diez unidades",
+      "Mantener el orden arriba menos abajo",
+      "Verificar el resultado con una suma"
+    ],
+    "steps": [
+      "Mirar las unidades y ver si se pueden restar.",
+      "Si no alcanza, tomar una decena del número de arriba.",
+      "Tachar esa decena y escribir una menos.",
+      "Añadir 10 a las unidades y restar.",
+      "Restar las decenas que quedan."
+    ],
+    "example": "52 − 27. De 2 no se pueden quitar 7, así que una decena se cambia: 5 decenas pasan a 4 y hay 12 unidades. Entonces 12 − 7 = 5 y 4 − 2 = 2. Resultado: 25. Prueba: 25 + 27 = 52.",
+    "mistakes": [
+      "En 52 − 27 se contesta 35, restando 7 menos 2 en las unidades. El niño o la niña ha dado la vuelta a la columna para que «se pueda». Hay que decir: «las cifras de arriba son lo que tenemos; no se cambian de sitio».",
+      "En 64 − 38 se obtiene 36. Se pidió la decena, pero no se descontó. Tachar el 6 y escribir 5 antes de calcular las unidades hace visible el cambio; así sale 26."
+    ],
+    "tip": "Dar 4 billetes de 10 y 3 monedas de 1 y pedir 18. Con lo que hay no se puede pagar justo: primero hay que cambiar un billete. Esa escena es exactamente la reagrupación.",
+    "faqs": [
+      {
+        "q": "¿Llevando o pidiendo prestado: qué método es mejor?",
+        "a": "Los dos son correctos. En muchos colegios de España se suma 1 a la decena de abajo, y en gran parte de América se descompone la decena de arriba. Lo importante es usar en casa el mismo que en clase."
+      },
+      {
+        "q": "¿Por qué funciona sumar 1 abajo?",
+        "a": "Porque se añaden 10 a los dos números y la diferencia no cambia. Arriba se suman como 10 unidades y abajo como 1 decena."
+      },
+      {
+        "q": "¿Cuántas restas con llevadas son razonables por día?",
+        "a": "Seis bien hechas y comprobadas valen más que doce con prisas. Media página diaria durante una semana es un buen ritmo."
+      }
+    ]
+  },
+  "mixed-addition-subtraction-within-100": {
+    "name": "Sumas y restas hasta 100",
+    "title": "Sumas y restas mezcladas hasta 100 para imprimir",
+    "metaTitle": "Sumas y restas hasta 100 para imprimir | Ficha de repaso",
+    "metaDescription": "Repaso de sumas y restas mezcladas con números hasta 100, con y sin llevadas. Veinte operaciones en horizontal por página, para calcular mentalmente o en papel.",
+    "answer": "Esta ficha de repaso mezcla sumas y restas con números de dos cifras, hasta llegar a 100, y algunas llevan y otras no. Las operaciones van en horizontal, así que cada niño o niña elige si calcula de cabeza o las coloca en vertical. Encaja en 2.º de primaria y al inicio de 3.º.",
+    "skills": [
+      "Fijarse en el signo antes de operar",
+      "Elegir entre cálculo mental y operación en columna",
+      "Resolver con y sin llevadas en la misma hoja"
+    ],
+    "steps": [
+      "Rodear el signo de cada operación.",
+      "Decidir si el resultado será mayor o menor que el primer número.",
+      "Descomponer el segundo número en decenas y unidades.",
+      "Sumar o restar primero las decenas y luego las unidades.",
+      "Revisar que el resultado cumple lo previsto."
+    ],
+    "example": "Para 72 − 38 se separa 38 en 30 y 8. Primero 72 − 30 = 42. Después se quitan 8 en dos saltos: 42 − 2 = 40 y 40 − 6 = 34. Así, 72 − 38 = 34.",
+    "mistakes": [
+      "Tras varias sumas seguidas, en 54 − 21 se contesta 75. Se sigue la inercia de la operación anterior. Repasar la hoja con dos colores, uno por signo, antes de calcular lo corrige casi siempre.",
+      "En 61 − 29 se resta 30 y luego se quita 1 más, con resultado 30. La compensación va al revés: se ha quitado uno de más y hay que devolverlo. La frase es «le debo uno»: 31 + 1 = 32."
+    ],
+    "tip": "Usar el tique o recibo de la compra: elegir dos precios redondeados sin céntimos ni centavos, sumarlos y calcular cuánto sobraría de 100. En un par de minutos aparecen las dos operaciones.",
+    "faqs": [
+      {
+        "q": "¿Por qué mezclar sumas y restas en una ficha?",
+        "a": "Porque obliga a leer el signo y a decidir, algo que no se practica con veinte operaciones iguales. Es el siguiente paso cuando ya se dominan por separado."
+      },
+      {
+        "q": "¿Se pueden hacer en vertical?",
+        "a": "Sí, aunque la hoja las muestra en horizontal. Se pueden copiar en un cuaderno cuadriculado, con las unidades bien alineadas."
+      },
+      {
+        "q": "¿Cuánto debería tardar en hacer la página?",
+        "a": "Entre 10 y 20 minutos es normal en 2.º. Más que el reloj, conviene observar si los fallos vienen del signo, de las llevadas o del despiste al copiar."
+      }
+    ]
+  },
+  "multiplication-facts": {
+    "name": "Tablas mezcladas",
+    "title": "Fichas de multiplicar: tablas del 2 al 10 mezcladas",
+    "metaTitle": "Fichas de multiplicar: tablas del 2 al 10 mezcladas",
+    "metaDescription": "Multiplicaciones sueltas de las tablas del 2 al 10 en orden aleatorio, veinte por página. Para repasar cuando ya se conocen las tablas por separado. Con soluciones.",
+    "answer": "La ficha propone multiplicaciones de las tablas del 2 al 10 en desorden, desde 2 × 2 hasta 10 × 10. Está dirigida a 3.º de primaria, cuando las tablas ya se han visto una a una y toca recordarlas sin recitar la serie. No incluye la tabla del 1 ni multiplicaciones por cero.",
+    "skills": [
+      "Recordar un producto sin recitar toda la tabla",
+      "Aprovechar que 6 × 8 y 8 × 6 valen lo mismo",
+      "Deducir un resultado olvidado a partir de otro conocido"
+    ],
+    "steps": [
+      "Leer los dos factores y ver si el resultado sale directamente.",
+      "Si no sale, cambiar el orden de los factores.",
+      "Si sigue sin salir, buscar un producto cercano que se sepa seguro.",
+      "Sumar o restar un grupo para llegar al que se pide.",
+      "Marcar con un punto los productos que han costado."
+    ],
+    "example": "Para 7 × 8 se puede partir de 7 × 7 = 49. Falta un grupo más de 7, y 49 + 7 = 56. Entonces 7 × 8 = 56, lo mismo que 8 × 7.",
+    "mistakes": [
+      "En 6 × 7 se responde 48, que en realidad es 6 × 8. Son vecinos en la tabla y se confunden al recordar de oído. Pedir que lo compruebe desde 6 × 5 = 30 y dos grupos más, 30 + 12 = 42, le da un modo de salir de dudas.",
+      "En 4 × 3 se escribe 7 porque se ha sumado. Ocurre sobre todo con números pequeños. Decir «cuatro grupos de tres» en vez de «cuatro por tres» recupera el sentido."
+    ],
+    "tip": "Recortar los productos marcados con un punto y pegarlos en la puerta de la nevera, tres como máximo. Cada vez que alguien la abre, dice uno. Al cabo de unos días se cambian.",
+    "faqs": [
+      {
+        "q": "¿En qué orden conviene aprender las tablas?",
+        "a": "Un orden cómodo es 2, 10, 5, 4, 3, 6, 9, 8 y 7. Al llegar a las últimas quedan muy pocos resultados realmente nuevos."
+      },
+      {
+        "q": "¿Cuándo se deben saber todas las tablas?",
+        "a": "En la mayoría de los países hispanohablantes se espera al terminar 3.º de primaria. Que en 4.º haga falta repasarlas es frecuente y no debe alarmar."
+      },
+      {
+        "q": "¿Sirve cronometrar la ficha?",
+        "a": "Solo cuando ya hay pocos errores y al niño o la niña le divierte. Con prisa y sin seguridad, el reloj fija respuestas inventadas."
+      }
+    ]
+  },
+  "division-facts": {
+    "name": "Divisiones exactas de las tablas",
+    "title": "Divisiones de una cifra exactas para imprimir",
+    "metaTitle": "Divisiones de una cifra exactas | Fichas para imprimir",
+    "metaDescription": "Divisiones sin resto basadas en las tablas de multiplicar, como 42 ÷ 6. Veinte por página, para 3.º de primaria, con hoja de resultados y números renovables.",
+    "answer": "Son divisiones exactas que se resuelven con las tablas de multiplicar, por ejemplo 42 ÷ 6 = 7. Tanto el divisor como el cociente van del 2 al 10 y el resto es siempre 0. Suelen trabajarse en 3.º de primaria, en cuanto las tablas empiezan a estar seguras.",
+    "skills": [
+      "Ver la división como la operación inversa de multiplicar",
+      "Distinguir repartir de formar grupos",
+      "Escribir la familia de operaciones de tres números"
+    ],
+    "steps": [
+      "Leer la división como una pregunta: ¿seis por cuánto da cuarenta y dos?",
+      "Recorrer la tabla del divisor desde un producto conocido.",
+      "Detenerse al llegar al dividendo.",
+      "Escribir el número de veces como cociente.",
+      "Multiplicar cociente por divisor para comprobar."
+    ],
+    "example": "En 42 ÷ 6 se busca en la tabla del 6. Se sabe que 6 × 5 = 30; sumando dos seises, 30 + 12 = 42. Son 5 + 2 = 7 veces. Luego 42 ÷ 6 = 7.",
+    "mistakes": [
+      "En 35 ÷ 5 se contesta 6. Al contar de cinco en cinco se ha empezado diciendo «cinco» sin levantar un dedo. Conviene insistir: «cada vez que dices un número, sube un dedo».",
+      "En 24 ÷ 8 se resta y se obtiene 16. El símbolo ÷ todavía no significa nada claro. Repartir 24 fichas en 8 platos una sola vez ayuda más que repetir la regla."
+    ],
+    "tip": "Al poner la mesa, preguntar: «hay 18 galletas para 3 personas, ¿cuántas tocan?». Después cambiar la pregunta: «si damos 6 a cada una, ¿para cuántas personas llega?».",
+    "faqs": [
+      {
+        "q": "¿Cómo aprender a dividir si aún no domina las tablas?",
+        "a": "Empezando por divisiones entre 2, 5 y 10, y dejando la tabla a la vista. Dividir también es una manera de repasar multiplicaciones."
+      },
+      {
+        "q": "¿Qué partes tiene una división?",
+        "a": "Dividendo, divisor, cociente y resto. En 42 ÷ 6, el dividendo es 42, el divisor 6, el cociente 7 y el resto 0; en algunos países el resto se llama residuo."
+      },
+      {
+        "q": "¿Se puede dividir entre 1 o entre 0 en esta ficha?",
+        "a": "No aparecen esos casos. Dividir entre 1 deja el número igual, y dividir entre 0 no es posible."
+      }
+    ]
+  },
+  "division-with-remainder": {
+    "name": "Divisiones con resto",
+    "title": "Divisiones con resto (o residuo) para imprimir",
+    "metaTitle": "Divisiones con resto o residuo de una cifra | Fichas",
+    "metaDescription": "Divisiones no exactas para 3.º y 4.º de primaria: se escribe el cociente y lo que sobra. Veinte por hoja, el resto nunca es cero y las soluciones van aparte.",
+    "answer": "En estas divisiones siempre sobra algo: 29 ÷ 4 da 7 y queda 1 de resto. Los divisores van del 2 al 10, los cocientes también, y el resto nunca es 0. Se introducen en 3.º de primaria, aunque en algunos países se dejan para 4.º, donde el resto se llama residuo.",
+    "skills": [
+      "Encontrar el múltiplo más cercano sin pasarse",
+      "Calcular lo que sobra",
+      "Comprobar que el resto es menor que el divisor",
+      "Interpretar el resto en un problema"
+    ],
+    "steps": [
+      "Pensar en la tabla del divisor.",
+      "Buscar el producto más grande que no supere el dividendo.",
+      "Anotar cuántas veces cabe: es el cociente.",
+      "Restar ese producto al dividendo.",
+      "Verificar que lo que queda es menor que el divisor."
+    ],
+    "example": "29 ÷ 4. En la tabla del 4 están 24, 28 y 32. El 32 se pasa, así que sirve 28, que es 4 × 7. Sobran 29 − 28 = 1. Cociente 7 y resto 1. Prueba: 7 × 4 = 28 y 28 + 1 = 29.",
+    "mistakes": [
+      "En 38 ÷ 5 se pone cociente 6 y resto 8. Se paró demasiado pronto en la tabla. Basta preguntar: «con ocho que sobran, ¿no puedes dar una vuelta más de cinco?». El cociente es 7 y el resto 3.",
+      "En 23 ÷ 6 se elige 24 porque está más cerca, y se responde 4. Se mezcla aproximar con repartir. No se pueden repartir 24 cosas si solo hay 23: el cociente es 3 y sobran 5."
+    ],
+    "tip": "Repartir una baraja de cartas entre 3, 5 o 6 jugadores y apartar las que sobran. Antes de repartir, cada persona apuesta cuántas quedarán fuera.",
+    "faqs": [
+      {
+        "q": "¿Puede ser el resto mayor que el divisor?",
+        "a": "No. Si sobra tanto o más que el divisor, todavía cabe otro grupo y hay que aumentar el cociente."
+      },
+      {
+        "q": "¿Cómo se comprueba una división con resto?",
+        "a": "Multiplicando cociente por divisor y sumando el resto. El resultado tiene que ser el dividendo."
+      },
+      {
+        "q": "¿Qué se hace con el resto en un problema?",
+        "a": "Depende de la pregunta. Con 29 personas en coches de 4 hacen falta 8 coches, pero con 29 euros o pesos y entradas a 4 solo se compran 7."
+      }
+    ]
+  },
+  "addition-within-1000": {
+    "name": "Sumas de tres cifras",
+    "title": "Sumas de tres cifras para imprimir, hasta 1.000",
+    "metaTitle": "Sumas de tres cifras para imprimir | 3.º de primaria",
+    "metaDescription": "Sumas en columna con números de tres cifras y total menor que 1.000. Algunas no llevan, otras llevan una o dos veces. Doce por página y soluciones opcionales.",
+    "answer": "Aquí se suman en vertical dos números de tres cifras, y el total queda siempre por debajo de 1.000, como 476 + 258. Hay sumas sin llevadas y otras con llevada en las unidades, en las decenas o en ambas. En España muchos centros las inician en 2.º y las consolidan en 3.º de primaria.",
+    "skills": [
+      "Alinear centenas, decenas y unidades",
+      "Encadenar dos llevadas seguidas",
+      "Prever la centena aproximada del resultado"
+    ],
+    "steps": [
+      "Estimar el total redondeando a centenas.",
+      "Sumar las unidades y anotar la llevada si la hay.",
+      "Sumar las decenas incluyendo la llevada.",
+      "Repetir en la columna de las centenas.",
+      "Comparar el resultado con la estimación."
+    ],
+    "example": "476 + 258. Unidades: 6 + 8 = 14, se escribe 4 y va 1. Decenas: 7 + 5 = 12, más 1 son 13; se escribe 3 y va 1. Centenas: 4 + 2 = 6, más 1 son 7. Total: 734. La estimación era 500 + 300 = 800, razonable.",
+    "mistakes": [
+      "En 365 + 172 se obtiene 437. Se suman 6 y 7, se escribe 3 y no se pasa la centena. Al acostumbrarse a llevar solo desde las unidades, la segunda llevada se escapa. Preguntar «¿trece decenas cuántas centenas son?» lleva al 537.",
+      "En 408 + 135 se salta el cero y las columnas se corren. Hay quien lee el 0 como «no hay nada que hacer». Decir «cero decenas más tres decenas» mantiene el hueco, y el total es 543."
+    ],
+    "tip": "Apuntar las páginas de dos libros de la estantería y calcular cuántas suman. Antes de hacer la cuenta, cada persona dice en voz alta entre qué dos centenas estará el total.",
+    "faqs": [
+      {
+        "q": "¿Las sumas llevan siempre?",
+        "a": "No, salen de forma mezclada. Así hay que revisar cada columna en lugar de escribir la llevada por costumbre."
+      },
+      {
+        "q": "¿Qué hacer si se equivoca al colocar los números?",
+        "a": "Usar papel cuadriculado con una cifra por cuadro y encabezar las columnas con C, D y U. En esta ficha las operaciones ya vienen colocadas."
+      },
+      {
+        "q": "¿Cuál es el resultado más alto posible?",
+        "a": "El total nunca pasa de 999, de modo que todas las respuestas tienen tres cifras."
+      }
+    ]
+  },
+  "subtraction-within-1000": {
+    "name": "Restas de tres cifras",
+    "title": "Restas de tres cifras para imprimir, con y sin llevadas",
+    "metaTitle": "Restas de tres cifras para imprimir | Con soluciones",
+    "metaDescription": "Doce restas en columna por página con números de tres cifras hasta 999. Combina restas directas y restas con reagrupación, incluidas algunas con ceros en medio.",
+    "answer": "La hoja contiene restas en vertical entre números de tres cifras, desde 101 hasta 999, con resultado siempre positivo. Unas se hacen directamente y otras piden reagrupar una o dos veces, como 623 − 257. Son habituales en 3.º de primaria.",
+    "skills": [
+      "Reagrupar desde las decenas y desde las centenas",
+      "Restar cuando hay un cero en el número de arriba",
+      "Corregirse con la suma inversa"
+    ],
+    "steps": [
+      "Empezar por las unidades y ver si alcanza.",
+      "Cuando no alcance, cambiar una decena por 10 unidades.",
+      "Pasar a las decenas y cambiar una centena si hace falta.",
+      "Restar las centenas que hayan quedado.",
+      "Sumar resultado y sustraendo para comprobar."
+    ],
+    "example": "623 − 257. Unidades: a 3 no se le quitan 7; se cambia una decena y 13 − 7 = 6. Queda 1 decena: tampoco alcanza para 5; se cambia una centena y 11 − 5 = 6. Quedan 5 centenas: 5 − 2 = 3. Resultado: 366. Prueba: 366 + 257 = 623.",
+    "mistakes": [
+      "En 504 − 236 se intenta tomar una decena donde hay un 0 y se escribe cualquier cosa. Hay que ir hasta las centenas: 504 son 4 centenas, 9 decenas y 14 unidades. Decirlo así, despacio, lleva a 268.",
+      "En 731 − 415 se escribe 324 por restar 5 menos 1 en las unidades. Aunque la reagrupación se sabe, con tres columnas vuelve el viejo atajo. Una flecha hacia abajo junto a la operación recuerda el sentido; el resultado es 316."
+    ],
+    "tip": "Abrir un libro largo por la página en la que va la lectura y mirar el número de la última. La resta dice cuántas páginas faltan; se puede repetir cada noche con números nuevos.",
+    "faqs": [
+      {
+        "q": "¿Cómo se hace una resta con ceros en medio?",
+        "a": "Se cambia primero una centena por 10 decenas y después una de esas decenas por 10 unidades. En 504 quedan 4 centenas, 9 decenas y 14 unidades."
+      },
+      {
+        "q": "¿Hay un método mental para estas restas?",
+        "a": "Sí, contar hacia arriba. De 257 a 300 van 43, de 300 a 623 van 323, y 43 + 323 = 366."
+      },
+      {
+        "q": "¿En qué curso se dan las restas de tres cifras?",
+        "a": "Por lo general entre 2.º y 3.º de primaria. En 4.º se amplían a números de cuatro o más cifras con el mismo procedimiento."
+      }
+    ]
+  },
+  "multiplying-by-tens-and-hundreds": {
+    "name": "Multiplicar por decenas y centenas",
+    "title": "Multiplicar por 10, 100, 20, 300: fichas para imprimir",
+    "metaTitle": "Multiplicar por 10, por 100 y por decenas | Fichas",
+    "metaDescription": "Multiplicaciones por 10, por 100 y por números como 40 o 300 para resolver sin columnas. Veinte por hoja, resultados de hasta cinco cifras y respuestas aparte.",
+    "answer": "Esta ficha practica multiplicaciones por 10, por 100 y por decenas o centenas completas, como 7 × 40 o 6 × 300. Se resuelven de cabeza con las tablas y el valor de cada cifra. Son adecuadas para 3.º y 4.º de primaria y preparan la multiplicación por dos cifras.",
+    "skills": [
+      "Multiplicar por la unidad seguida de ceros",
+      "Separar 300 en 3 y 100",
+      "Leer resultados de cuatro y cinco cifras"
+    ],
+    "steps": [
+      "Separar el número redondo: 40 es 4 por 10.",
+      "Multiplicar las cifras que no son cero con la tabla.",
+      "Multiplicar ese resultado por 10 o por 100.",
+      "Leer el número completo y pensar si el tamaño es razonable."
+    ],
+    "example": "En 6 × 300, el 300 se ve como 3 × 100. Primero 6 × 3 = 18. Después, 18 centenas son 18 × 100 = 1.800. Por tanto 6 × 300 = 1.800.",
+    "mistakes": [
+      "En 5 × 40 se escribe 20. El producto de las tablas ya trae un cero y parece que no hace falta otro. Decir «veinte decenas» en vez de «veinte» conduce a 200.",
+      "En 8 × 100 se pone 80. Se añade un cero de memoria sin mirar si se multiplica por 10 o por 100. Preguntar «¿cuánto suman ocho billetes de cien?» suele bastar para llegar a 800."
+    ],
+    "tip": "Con billetes de juguete, preguntar cuánto son 6 billetes de 20, luego 6 de 200. Escribir los dos resultados uno debajo del otro y observar qué cifras cambian de sitio.",
+    "faqs": [
+      {
+        "q": "¿Multiplicar por 10 es solo añadir un cero?",
+        "a": "Con números enteros se ve así, pero en realidad cada cifra pasa a valer diez veces más. Entenderlo evita errores con decimales, donde 2,5 × 10 = 25 y no 2,50."
+      },
+      {
+        "q": "¿Qué números salen en la ficha?",
+        "a": "Factores como 10, 100, las decenas de 20 a 90 y las centenas de 200 a 900, multiplicados por números pequeños. A veces el otro factor tiene dos o tres cifras, por ejemplo 36 × 100."
+      },
+      {
+        "q": "¿Para qué sirve antes de multiplicar por dos cifras?",
+        "a": "Para calcular los productos parciales. En 34 × 26 hace falta saber hacer 34 × 20 sin dudar."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-1-digit": {
+    "name": "Multiplicaciones por una cifra",
+    "title": "Multiplicaciones por una cifra para imprimir",
+    "metaTitle": "Multiplicaciones por una cifra para imprimir | Primaria",
+    "metaDescription": "Doce multiplicaciones verticales de dos cifras por una, como 47 × 6, con espacio para las llevadas. Fichas de 3.º y 4.º de primaria con soluciones aparte.",
+    "answer": "En cada ejercicio se multiplica un número de dos cifras, del 12 al 99, por otro del 3 al 9, colocados en vertical. La mayoría necesita llevadas, como 47 × 6. En España y en varios países se estudia ya en 3.º de primaria; en otros se consolida en 4.º.",
+    "skills": [
+      "Multiplicar primero unidades y después decenas",
+      "Sumar la llevada después de multiplicar",
+      "Descomponer un factor para calcular mentalmente"
+    ],
+    "steps": [
+      "Multiplicar las unidades por el número de abajo.",
+      "Escribir las unidades del resultado y guardar las decenas.",
+      "Multiplicar las decenas por el mismo número.",
+      "Sumar ahora lo que se había guardado.",
+      "Escribir el resultado y compararlo con un cálculo redondeado."
+    ],
+    "example": "47 × 6. Unidades: 7 × 6 = 42, se escribe 2 y se llevan 4. Decenas: 4 × 6 = 24, y 24 + 4 = 28. El resultado es 282. Con descomposición: 40 × 6 = 240 y 240 + 42 = 282.",
+    "mistakes": [
+      "En 36 × 4 aparece 204. La llevada 2 se suma al 3 antes de multiplicar, y se calcula 5 por 4. Una frase corta lo ordena: «primero multiplico, luego sumo lo que llevo». El resultado correcto es 144.",
+      "En 28 × 3 se escribe 624, con el 24 entero debajo de las unidades. Falta pasar las 2 decenas a su columna. Escribir 60 y 24 por separado y sumarlos muestra que son 84."
+    ],
+    "tip": "Calcular cuánto costarían 4 o 6 unidades de algo que vale 18 o 25. Primero con las decenas, luego con las unidades, y al final juntando ambas partes sin escribir nada.",
+    "faqs": [
+      {
+        "q": "¿Qué hay que saber antes de empezar?",
+        "a": "Las tablas con cierta soltura y las sumas llevando. Si las tablas aún fallan, conviene tenerlas delante para concentrarse en el procedimiento."
+      },
+      {
+        "q": "¿Dónde se anota la llevada en la multiplicación?",
+        "a": "Encima de las decenas o en un lateral, según la costumbre de la clase. Lo importante es tacharla después de usarla."
+      },
+      {
+        "q": "¿Por qué no hay multiplicaciones por 2?",
+        "a": "Porque suelen hacerse mentalmente como dobles. La ficha se centra en los factores del 3 al 9, que dan más práctica con llevadas."
+      }
+    ]
+  },
+  "long-division": {
+    "name": "Divisiones largas",
+    "title": "Divisiones largas de una cifra para imprimir",
+    "metaTitle": "Divisiones largas entre una cifra | Fichas para imprimir",
+    "metaDescription": "Ocho divisiones de tres cifras entre una por página, con mucho espacio para escribir los pasos. Todas son exactas. Fichas de 4.º de primaria con soluciones.",
+    "answer": "Las divisiones largas de esta ficha tienen un dividendo de tres cifras y un divisor del 3 al 9, como 738 ÷ 6. Todas son exactas, es decir, el resto final es 0. Caben ocho por página para dejar sitio a los pasos, y se practican sobre todo en 4.º de primaria.",
+    "skills": [
+      "Repetir en orden dividir, multiplicar, restar y bajar",
+      "Estimar cuántas cifras tendrá el cociente",
+      "Colocar cada cifra del cociente en su lugar",
+      "Comprobar con una multiplicación"
+    ],
+    "steps": [
+      "Tomar la primera cifra del dividendo, o las dos primeras si la primera es menor que el divisor.",
+      "Buscar cuántas veces cabe el divisor y escribirlo en el cociente.",
+      "Multiplicar y restar para saber cuánto sobra.",
+      "Bajar la cifra siguiente junto a lo que sobra.",
+      "Repetir hasta que no queden cifras por bajar."
+    ],
+    "example": "738 ÷ 6. El 6 cabe 1 vez en 7 y sobra 1. Se baja el 3: en 13 cabe 2 veces y sobra 1. Se baja el 8: en 18 cabe 3 veces y no sobra nada. Cociente: 123. Prueba: 123 × 6 = 738.",
+    "mistakes": [
+      "En 618 ÷ 6 se obtiene 13. Al bajar el 1, el 6 no cabe y ese paso se omite. Hay que escribir 0 en el cociente antes de bajar otra cifra: el resultado es 103. Preguntar «¿seiscientos entre seis puede dar trece?» despierta la duda.",
+      "Tras restar queda un número mayor que el divisor, por ejemplo 9 al dividir entre 7. La cifra elegida era pequeña. La regla para decir en voz alta es: «lo que sobra siempre es menor que el divisor»."
+    ],
+    "tip": "Escribir en una tira de papel los múltiplos del divisor, del 1 al 9, y tenerla al lado. Así la atención se va al orden de los pasos. Cuando el orden sea automático, se retira la tira.",
+    "faqs": [
+      {
+        "q": "¿Cómo se coloca la división: con caja o con galera?",
+        "a": "De las dos formas se llega a lo mismo. La ficha escribe la operación en horizontal y deja espacio libre, de modo que cada familia use la disposición de su escuela."
+      },
+      {
+        "q": "¿Cuántas cifras tendrá el cociente?",
+        "a": "Tres si la primera cifra del dividendo es igual o mayor que el divisor, y dos si es menor. Así, 738 ÷ 6 da tres cifras y 256 ÷ 8 da dos."
+      },
+      {
+        "q": "¿Hay divisiones con resto en esta página?",
+        "a": "No, todas terminan en 0, lo que permite detectar un fallo sin mirar las soluciones. Para practicar el resto hay otra ficha específica."
+      }
+    ]
+  },
+  "order-of-operations": {
+    "name": "Jerarquía de las operaciones",
+    "title": "Jerarquía de las operaciones: ejercicios para imprimir",
+    "metaTitle": "Jerarquía de las operaciones: ejercicios para imprimir",
+    "metaDescription": "Operaciones combinadas con y sin paréntesis para primaria: números pequeños, resultados enteros y positivos, veinte por hoja y soluciones para corregir.",
+    "answer": "La jerarquía de las operaciones es el orden acordado para calcular: primero los paréntesis, luego multiplicaciones y divisiones, y al final sumas y restas. La ficha trae operaciones combinadas breves, como 4 + 3 × 5 o (9 − 4) × 6, sin potencias ni negativos. Suele verse entre 4.º y 6.º de primaria.",
+    "skills": [
+      "Reconocer qué operación va primero",
+      "Respetar los paréntesis",
+      "Escribir una línea por cada paso"
+    ],
+    "steps": [
+      "Recorrer toda la expresión antes de calcular nada.",
+      "Resolver lo que hay dentro del paréntesis, si existe.",
+      "Hacer las multiplicaciones y divisiones de izquierda a derecha.",
+      "Copiar en la línea siguiente lo que no se ha tocado.",
+      "Terminar con las sumas y las restas."
+    ],
+    "example": "24 + 18 ÷ 6. No hay paréntesis, así que la división va primero: 18 ÷ 6 = 3. Se reescribe la expresión como 24 + 3. El resultado final es 27.",
+    "mistakes": [
+      "En 4 + 3 × 5 se responde 35, porque se lee de izquierda a derecha como un texto. Subrayar la multiplicación antes de empezar y pensar «cuatro más tres grupos de cinco» lleva a 4 + 15 = 19.",
+      "En (9 − 4) × 6 se calcula primero 4 por 6 y surge una resta imposible, 9 menos 24. Se recuerda que multiplicar va antes, pero se olvida que el paréntesis manda. Hay que resolver 9 − 4 = 5 y después 5 × 6 = 30."
+    ],
+    "tip": "Inventar una compra: una bolsa que cuesta 4 y 3 cuadernos a 5 cada uno. ¿Se pagan 35 o 19? La historia demuestra por qué la multiplicación se hace antes.",
+    "faqs": [
+      {
+        "q": "¿Qué se hace primero, la multiplicación o la división?",
+        "a": "La que aparezca antes, leyendo de izquierda a derecha, porque tienen la misma prioridad. Lo mismo sucede entre la suma y la resta."
+      },
+      {
+        "q": "¿Es lo mismo que PEMDAS?",
+        "a": "Sí, PEMDAS es una sigla que nombra ese mismo orden. En esta ficha solo hacen falta paréntesis, multiplicación, división, suma y resta."
+      },
+      {
+        "q": "¿Por qué la calculadora del teléfono da otro resultado?",
+        "a": "Porque algunas calculadoras sencillas operan según se teclea. Las que permiten escribir la expresión entera sí respetan la jerarquía."
+      }
+    ]
+  },
+  "rounding-numbers": {
+    "name": "Redondear números",
+    "title": "Redondear números a decenas, centenas y millares",
+    "metaTitle": "Redondeo a decenas, centenas y millares | Fichas",
+    "metaDescription": "Ejercicios de redondeo mezclados: a la decena, a la centena o al millar más cercano, con números de hasta cinco cifras. Veinte por página y con respuestas.",
+    "answer": "Redondear es sustituir un número por otro cercano más fácil de manejar, como 3.462 por 3.500. En la ficha se redondea a la decena números de hasta 999, a la centena números de hasta 9.999 y al millar números de hasta 99.999. Es un contenido habitual entre 3.º y 5.º de primaria.",
+    "skills": [
+      "Identificar la cifra que decide el redondeo",
+      "Situar un número entre dos decenas, centenas o millares",
+      "Usar el redondeo para estimar resultados"
+    ],
+    "steps": [
+      "Leer a qué hay que redondear: decena, centena o millar.",
+      "Señalar la cifra que ocupa ese lugar.",
+      "Mirar la cifra que está justo a su derecha.",
+      "Si es 5 o más, sumar 1 a la cifra señalada; si es menor, dejarla igual.",
+      "Cambiar por ceros todas las cifras que van detrás."
+    ],
+    "example": "Redondear 3.462 a la centena. En las centenas hay un 4 y a su derecha un 6. Como 6 es mayor que 5, el 4 pasa a 5. Las demás cifras se vuelven ceros: 3.500. De hecho, 3.462 está a 38 de 3.500 y a 62 de 3.400.",
+    "mistakes": [
+      "Al redondear 2.348 a la centena se responde 2.400. Se ha redondeado primero a 2.350 y luego otra vez. Hay que mirar una sola cifra, el 4, y el resultado es 2.300. Pregunta útil: «¿de qué centena está más cerca?».",
+      "Al redondear 796 a la decena se escribe 790 y queda la duda de qué hacer con el 9. Subir una decena desde 790 lleva a 800. Contar de diez en diez, «setecientos ochenta, setecientos noventa, ochocientos», lo hace evidente."
+    ],
+    "tip": "En el supermercado, redondear cada precio y llevar la suma aproximada mentalmente. Al pagar, comparar con el total real y comentar si la estimación quedó por encima o por debajo.",
+    "faqs": [
+      {
+        "q": "¿Qué pasa cuando la cifra es exactamente 5?",
+        "a": "En la escuela se redondea hacia arriba. Por eso 65 a la decena es 70, aunque esté a la misma distancia de 60."
+      },
+      {
+        "q": "¿Redondear y truncar es lo mismo?",
+        "a": "No. Truncar corta las cifras sin mirar cuál viene después: 478 truncado a la centena es 400, mientras que redondeado es 500."
+      },
+      {
+        "q": "¿Para qué se usa el redondeo?",
+        "a": "Para comprobar si un resultado es creíble y para comunicar cantidades grandes. Antes de sumar 398 + 205 ya se sabe que el total rondará 600."
+      }
+    ]
+  },
+  "equivalent-fractions": {
+    "name": "Fracciones equivalentes",
+    "title": "Fracciones equivalentes: ejercicios para imprimir",
+    "metaTitle": "Fracciones equivalentes: ejercicios para imprimir",
+    "metaDescription": "Ejercicios para completar fracciones equivalentes buscando el numerador que falta. Catorce por página, denominadores sencillos y hoja de soluciones. Desde 4.º.",
+    "answer": "Dos fracciones son equivalentes cuando representan la misma cantidad con distinto número de partes, como 2/3 y 8/12. En cada ejercicio se da la primera fracción y el denominador de la segunda, y hay que hallar el numerador. Se empiezan a trabajar en 4.º de primaria y se necesitan para sumar fracciones en 5.º y 6.º.",
+    "skills": [
+      "Multiplicar numerador y denominador por el mismo número",
+      "Encontrar el factor que relaciona dos denominadores",
+      "Justificar la igualdad con un dibujo"
+    ],
+    "steps": [
+      "Comparar los dos denominadores.",
+      "Preguntar por qué número se ha multiplicado el primero para obtener el segundo.",
+      "Multiplicar el numerador por ese mismo número.",
+      "Escribir el resultado en el hueco.",
+      "Dibujar ambas fracciones si queda alguna duda."
+    ],
+    "example": "Completar 2/3 = __/12. Para pasar de 3 a 12 se multiplica por 4, porque 3 × 4 = 12. El numerador recibe el mismo trato: 2 × 4 = 8. Así, 2/3 = 8/12.",
+    "mistakes": [
+      "En 2/3 = __/12 se escribe 11, porque se suman 9 arriba y abajo. Se piensa en diferencias y no en partes que se subdividen. Un dibujo de una tableta con 2 de 3 columnas pintadas y luego cortada en 12 trozos muestra que son 8.",
+      "En 3/4 = __/20 se copia el 3 sin cambiarlo. Se cree que solo cambia el tamaño de las partes. La pregunta es: «si cada parte se corta en cinco, ¿cuántos trozos pintados hay ahora?». Son 15."
+    ],
+    "tip": "Doblar una hoja en 4 partes y colorear 3. Sin desdoblarla del todo, doblarla otra vez por la mitad en el otro sentido y abrirla: hay 8 partes y 6 coloreadas, pero el color ocupa lo mismo.",
+    "faqs": [
+      {
+        "q": "¿Cómo saber si dos fracciones son equivalentes?",
+        "a": "Multiplicando en cruz: si los dos productos coinciden, lo son. En 2/3 y 8/12 se obtiene 2 × 12 = 24 y 3 × 8 = 24."
+      },
+      {
+        "q": "¿Qué diferencia hay entre amplificar y simplificar?",
+        "a": "Amplificar es multiplicar arriba y abajo por el mismo número, y simplificar es dividir. Esta hoja practica la amplificación."
+      },
+      {
+        "q": "¿Por qué son tan importantes?",
+        "a": "Porque permiten comparar, sumar y restar fracciones con denominadores distintos. Sin ellas, el denominador común parece un truco sin sentido."
+      }
+    ]
+  },
+  "comparing-fractions": {
+    "name": "Comparar fracciones",
+    "title": "Comparar fracciones: fichas de mayor que y menor que",
+    "metaTitle": "Comparar fracciones: fichas para imprimir de 4.º y 5.º",
+    "metaDescription": "Fichas para comparar fracciones con igual y distinto denominador usando los signos <, > e =. Catorce parejas por hoja, siempre menores que la unidad, y soluciones.",
+    "answer": "En cada ejercicio hay dos fracciones menores que 1 y un hueco para el signo <, > o =. Más o menos una de cada tres parejas comparte denominador y las demás no, con denominadores de 2 a 10. Es material para 4.º y 5.º de primaria, después de conocer las fracciones equivalentes.",
+    "skills": [
+      "Comparar fracciones con el mismo denominador o numerador",
+      "Usar 1/2 como referencia",
+      "Pasar a denominador común cuando hace falta"
+    ],
+    "steps": [
+      "Mirar si los denominadores son iguales.",
+      "Si lo son, comparar los numeradores.",
+      "Si no, ver si una fracción supera 1/2 y la otra no.",
+      "Cuando siga la duda, escribir las dos con un denominador común.",
+      "Poner el signo con la abertura hacia la mayor."
+    ],
+    "example": "Comparar 3/5 y 5/8. Las dos pasan un poco de la mitad, así que se busca un denominador común: 40. Entonces 3/5 = 24/40 y 5/8 = 25/40. Como 24 es menor que 25, queda 3/5 < 5/8.",
+    "mistakes": [
+      "Se afirma que 1/8 es mayor que 1/6 porque 8 es mayor que 6. Se trasladan a las fracciones las reglas de los números enteros. Imaginar la misma pizza para 8 y para 6 personas ayuda: a más personas, trozos más pequeños.",
+      "Se dice que 2/3 y 3/4 son iguales porque a las dos «les falta uno». Ese uno no tiene el mismo tamaño: falta 1/3 en un caso y 1/4 en el otro. Como 1/4 es menos, 3/4 es mayor."
+    ],
+    "tip": "Cortar tres tiras de papel del mismo largo y doblarlas en 2, 3 y 4 partes. Alineadas sobre la mesa, sirven para responder de un vistazo cuál es mayor, 2/3 o 3/4.",
+    "faqs": [
+      {
+        "q": "¿Cómo se comparan fracciones con distinto denominador?",
+        "a": "Se convierten en fracciones equivalentes con el mismo denominador y se comparan los numeradores. A menudo basta con situarlas respecto a 1/2."
+      },
+      {
+        "q": "¿Vale el método de multiplicar en cruz?",
+        "a": "Sí, da la respuesta correcta. Para 3/5 y 5/8 se comparan 3 × 8 = 24 y 5 × 5 = 25, aunque conviene saber que equivale a buscar un denominador común."
+      },
+      {
+        "q": "¿Qué fracción es mayor si tienen el mismo numerador?",
+        "a": "La de menor denominador, porque sus partes son más grandes: 3/4 es mayor que 3/8."
+      }
+    ]
+  },
+  "adding-fractions-same-denominator": {
+    "name": "Fracciones con igual denominador",
+    "title": "Suma y resta de fracciones con igual denominador",
+    "metaTitle": "Suma y resta de fracciones con igual denominador | Fichas",
+    "metaDescription": "Fichas de sumas y restas de fracciones con el mismo denominador, del 3 al 12. Catorce por página; las soluciones vienen simplificadas y en número mixto.",
+    "answer": "Para sumar o restar fracciones con el mismo denominador se operan los numeradores y el denominador se mantiene: 5/8 + 1/8 = 6/8, que simplificado es 3/4. La ficha usa denominadores del 3 al 12 y mezcla sumas y restas. Suele darse en 4.º de primaria y las soluciones aparecen ya simplificadas.",
+    "skills": [
+      "Operar solo con los numeradores",
+      "Simplificar el resultado",
+      "Convertir una fracción impropia en número mixto"
+    ],
+    "steps": [
+      "Comprobar que los denominadores coinciden.",
+      "Sumar o restar los numeradores según el signo.",
+      "Conservar el mismo denominador.",
+      "Simplificar si numerador y denominador tienen un divisor común.",
+      "Si el resultado pasa de 1, separar la parte entera."
+    ],
+    "example": "7/10 + 5/10. Los numeradores suman 7 + 5 = 12, y se mantiene el 10: 12/10. Se divide arriba y abajo entre 2 y queda 6/5. Como 5/5 es una unidad, el resultado es 1 y 1/5.",
+    "mistakes": [
+      "En 2/7 + 3/7 se escribe 5/14. Se suman también los denominadores, como si fueran dos cuentas separadas. Leerlo con palabras lo arregla: «dos séptimos más tres séptimos son cinco séptimos».",
+      "En 5/6 − 1/6 se deja 4/6 y al corregir se marca como error. El cálculo está bien, falta dividir entre 2 para llegar a 2/3. Mejor decir «vas por buen camino, ¿se puede hacer más sencilla?»."
+    ],
+    "tip": "Cortar una tortilla, una pizza o una arepa en 8 trozos y anotar cuántos octavos come cada persona. La suma de los anotados y los que quedan en el plato tiene que ser 8/8.",
+    "faqs": [
+      {
+        "q": "¿Por qué no se suman los denominadores?",
+        "a": "Porque el denominador solo dice de qué tamaño son las partes. Tres octavos y dos octavos son cinco trozos de ese mismo tamaño, no de otro."
+      },
+      {
+        "q": "¿Es obligatorio simplificar?",
+        "a": "Matemáticamente 6/8 y 3/4 valen lo mismo, pero en clase suele pedirse la forma más sencilla. La hoja de soluciones usa siempre esa forma."
+      },
+      {
+        "q": "¿Qué se hace si el numerador es mayor que el denominador?",
+        "a": "Se divide para sacar las unidades completas. Con 11/8 se obtiene 1 y sobran 3, así que se escribe 1 y 3/8."
+      }
+    ]
+  },
+  "adding-fractions-different-denominators": {
+    "name": "Fracciones con distinto denominador",
+    "title": "Suma y resta de fracciones con distinto denominador",
+    "metaTitle": "Suma y resta de fracciones con distinto denominador",
+    "metaDescription": "Ejercicios de suma y resta de fracciones heterogéneas para imprimir: denominadores de 2 a 10, catorce por hoja, con resultados simplificados en las soluciones.",
+    "answer": "Las fracciones con distinto denominador, o heterogéneas, se suman después de convertirlas a un denominador común: 1/2 + 1/3 pasa a 3/6 + 2/6 y da 5/6. La ficha combina sumas y restas con denominadores de 2 a 10. Es un tema de 5.º y 6.º de primaria, y ninguna resta sale negativa.",
+    "skills": [
+      "Hallar el mínimo común múltiplo de dos denominadores",
+      "Escribir fracciones equivalentes",
+      "Sumar y restar tras igualar denominadores",
+      "Simplificar y expresar en número mixto"
+    ],
+    "steps": [
+      "Buscar un número que esté en la tabla de los dos denominadores.",
+      "Convertir cada fracción a ese denominador.",
+      "Sumar o restar los numeradores.",
+      "Simplificar el resultado.",
+      "Extraer la parte entera cuando la haya."
+    ],
+    "example": "3/4 + 5/6. El primer múltiplo común de 4 y 6 es 12. Se convierten: 3/4 = 9/12 y 5/6 = 10/12. Se suma 9 + 10 = 19 y queda 19/12. Como 12/12 es 1, el resultado es 1 y 7/12.",
+    "mistakes": [
+      "En 1/2 + 1/3 se responde 2/5, sumando arriba y abajo. Una prueba rápida lo desmonta: 2/5 es menos que 1/2, y no se puede tener menos después de añadir algo.",
+      "En 2/3 + 1/4 se cambia el denominador a 12, pero los numeradores se quedan igual y sale 3/12. Se ha hecho la mitad de la conversión. Preguntar «¿dos tercios son dos doceavos?» lleva a 8/12 + 3/12, es decir, 11/12."
+    ],
+    "tip": "Seguir una receta con vasos medidores: verter 1/2 taza y 1/4 de taza de agua en un recipiente graduado y leer la marca. El 3/4 que aparece explica para qué se igualan las partes.",
+    "faqs": [
+      {
+        "q": "¿Hace falta usar el mínimo común múltiplo?",
+        "a": "No es imprescindible, vale cualquier múltiplo común. Con el mínimo los números son más pequeños y se simplifica menos al final."
+      },
+      {
+        "q": "¿Qué significa fracciones heterogéneas?",
+        "a": "Que tienen denominadores diferentes. Las que comparten denominador se llaman homogéneas."
+      },
+      {
+        "q": "¿Qué es el método de la mariposa?",
+        "a": "Es multiplicar en cruz y usar el producto de los denominadores. Funciona, pero conviene enseñarlo después de entender las fracciones equivalentes."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-2-digit": {
+    "name": "Multiplicaciones por dos cifras",
+    "title": "Multiplicaciones por dos cifras para imprimir",
+    "metaTitle": "Multiplicaciones por dos cifras para imprimir | Fichas",
+    "metaDescription": "Multiplicaciones en vertical de dos cifras por dos cifras, doce por página, con espacio para los productos parciales. Incluye soluciones y ejemplo explicado.",
+    "answer": "La ficha contiene multiplicaciones en columna de dos números entre 12 y 99, por ejemplo 34 × 26. Cada una se resuelve con dos productos parciales que después se suman, y el resultado tiene tres o cuatro cifras. Es un contenido de 4.º de primaria en muchos centros y de repaso en 5.º.",
+    "skills": [
+      "Separar el multiplicador en unidades y decenas",
+      "Colocar el segundo producto parcial en su lugar",
+      "Sumar productos parciales sin perder llevadas"
+    ],
+    "steps": [
+      "Multiplicar el número de arriba por las unidades del de abajo.",
+      "Escribir ese primer producto parcial.",
+      "Multiplicar por las decenas y empezar a escribir bajo las decenas, con un 0 o un hueco en las unidades.",
+      "Sumar los dos productos.",
+      "Comprobar con una estimación por decenas."
+    ],
+    "example": "34 × 26. Por las unidades: 34 × 6 = 204. Por las decenas: 34 × 20 = 680. Se suman: 204 + 680 = 884. Estimación: 30 × 30 = 900, así que el resultado es creíble.",
+    "mistakes": [
+      "En 34 × 26 se obtiene 272: el segundo producto, 68, se ha escrito sin desplazar. Se olvida que el 2 vale 20. Poner primero el 0 de las unidades, y decir «ahora multiplico por veinte», lo corrige.",
+      "Se multiplican solo unidades con unidades y decenas con decenas, y en 34 × 26 aparece 624, que es 600 más 24. Un rectángulo dividido en cuatro zonas muestra las dos que faltan: 30 por 6 y 4 por 20."
+    ],
+    "tip": "Dibujar en papel cuadriculado un rectángulo de 14 por 12 y partirlo en 10 y 4 por un lado, y en 10 y 2 por el otro. Contar cada zona, 100, 40, 20 y 8, y sumar hasta 168.",
+    "faqs": [
+      {
+        "q": "¿Qué es un producto parcial?",
+        "a": "Es el resultado de multiplicar por una sola de las cifras del multiplicador. En esta ficha siempre hay dos, el de las unidades y el de las decenas."
+      },
+      {
+        "q": "¿Se pone un cero o se deja un hueco?",
+        "a": "Las dos formas son válidas y dan el mismo resultado. El cero deja más claro que se multiplica por decenas."
+      },
+      {
+        "q": "¿Cómo detectar un resultado imposible?",
+        "a": "Redondeando los factores. Para 48 × 71 se espera algo cercano a 50 × 70 = 3.500; un resultado como 384 indica que falta desplazar un producto."
+      }
+    ]
+  },
+  "adding-subtracting-decimals": {
+    "name": "Sumas y restas con decimales",
+    "title": "Sumas y restas con decimales para imprimir",
+    "metaTitle": "Sumas y restas con decimales para imprimir | Fichas",
+    "metaDescription": "Sumas y restas de números decimales en columna, con décimas o centésimas y la coma ya alineada. Doce por hoja, para 5.º de primaria, y soluciones opcionales.",
+    "answer": "Esta ficha trae sumas y restas en vertical con números de una o dos cifras decimales, como 7,35 + 4,80. En cada operación los dos números tienen la misma cantidad de decimales, y ninguna resta es negativa. Se usa la coma decimal; en México y otros países se escribe un punto en su lugar. Suele verse entre 4.º y 5.º de primaria.",
+    "skills": [
+      "Alinear la coma y las cifras del mismo valor",
+      "Llevar de las centésimas a las décimas y de las décimas a las unidades",
+      "Colocar la coma en el resultado"
+    ],
+    "steps": [
+      "Revisar que las comas estén una debajo de otra.",
+      "Operar desde la columna de la derecha, como con números enteros.",
+      "Llevar o reagrupar cuando haga falta.",
+      "Bajar la coma en la misma vertical.",
+      "Leer el resultado y compararlo con una estimación en unidades."
+    ],
+    "example": "12,40 − 3,65. Centésimas: de 0 no se quitan 5; se cambia una décima y 10 − 5 = 5. Décimas: quedan 3, no alcanza para 6; se cambia una unidad y 13 − 6 = 7. Unidades: 11 − 3 = 8. Resultado: 8,75.",
+    "mistakes": [
+      "En 2,8 + 1,5 se escribe 3,13. Se trata la parte decimal como un número aparte: 8 más 5 son 13. Recordar que diez décimas forman una unidad conduce a 4,3.",
+      "Al copiar 6 − 2,4 en el cuaderno se alinea el 6 con el 4 y sale 1,8. La coma invisible del 6 no se tiene en cuenta. Escribir 6,0 antes de restar evita el problema: 6,0 − 2,4 = 3,6."
+    ],
+    "tip": "Tomar dos precios con céntimos o centavos de un folleto, estimar cuánto suman y calcularlo exactamente. Después, restar el total a un billete de 20 para saber la vuelta o el cambio.",
+    "faqs": [
+      {
+        "q": "¿Se usa coma o punto decimal?",
+        "a": "Depende del país: en España, Argentina, Chile o Colombia predomina la coma, y en México y Centroamérica se usa mucho el punto. El cálculo es exactamente el mismo."
+      },
+      {
+        "q": "¿Por qué se añaden ceros al final de un decimal?",
+        "a": "Porque 4,8 y 4,80 valen lo mismo y con dos cifras las columnas quedan completas. Es una ayuda para no descolocar números."
+      },
+      {
+        "q": "¿Qué debe saber antes de empezar?",
+        "a": "Leer décimas y centésimas, y sumar y restar con llevadas. Si falla en 45 − 28, conviene repasar eso primero."
+      }
+    ]
+  },
+  "multiplying-fractions": {
+    "name": "Multiplicación de fracciones",
+    "title": "Multiplicación de fracciones: ejercicios para imprimir",
+    "metaTitle": "Multiplicación de fracciones | Ejercicios para imprimir",
+    "metaDescription": "Multiplicar fracciones entre sí y enteros por fracciones. Catorce ejercicios por página, resultados simplificados en las soluciones. Para 6.º de primaria.",
+    "answer": "Para multiplicar fracciones se multiplican los numeradores entre sí y los denominadores entre sí: 2/3 × 3/5 = 6/15, que se simplifica en 2/5. La ficha incluye además números enteros del 2 al 12 multiplicados por una fracción. Es propia de 6.º de primaria, y a veces de 5.º o del comienzo de secundaria.",
+    "skills": [
+      "Multiplicar en línea numeradores y denominadores",
+      "Escribir un entero con denominador 1",
+      "Simplificar antes o después de multiplicar"
+    ],
+    "steps": [
+      "Si hay un número entero, escribirlo sobre 1.",
+      "Buscar un factor común entre algún numerador y algún denominador, y simplificar.",
+      "Multiplicar los numeradores.",
+      "Multiplicar los denominadores.",
+      "Revisar si el resultado admite otra simplificación o contiene unidades enteras."
+    ],
+    "example": "5/6 × 3/4. Numeradores: 5 × 3 = 15. Denominadores: 6 × 4 = 24. Queda 15/24, y dividiendo ambos entre 3 se llega a 5/8. Simplificando antes el 3 con el 6 se obtiene lo mismo: 5/2 × 1/4.",
+    "mistakes": [
+      "En 4 × 2/5 se escribe 8/20. Se multiplica el entero arriba y abajo, y eso no cambia la fracción: 8/20 sigue siendo 2/5. Preguntar «¿cuatro veces dos quintos es lo mismo que una vez?» lleva a 8/5, o sea, 1 y 3/5.",
+      "Ante 1/2 × 1/3 se busca denominador común y se multiplica después 3/6 por 2/6. No es incorrecto, da 6/36, pero complica la cuenta. Se puede decir: «eso lo necesitamos para sumar, no para multiplicar»."
+    ],
+    "tip": "Doblar un papel en 3 partes y rayar 2. Doblarlo luego en 2 partes en el otro sentido y rayar una con otro color. Los cuadros con los dos colores son 2 de 6: la mitad de 2/3 es 1/3.",
+    "faqs": [
+      {
+        "q": "¿Por qué el resultado es más pequeño que las fracciones?",
+        "a": "Porque se toma una parte de otra parte. La mitad de 3/4 es 3/8, que tiene que ser menos que 3/4."
+      },
+      {
+        "q": "¿Cómo se multiplica una fracción por un número entero?",
+        "a": "Se multiplica solo el numerador y se conserva el denominador. Por ejemplo, 6 × 3/4 da 18/4, que son 4 y 1/2."
+      },
+      {
+        "q": "¿Aparecen números mixtos en los ejercicios?",
+        "a": "No como datos de partida. Sí pueden salir en las soluciones cuando el resultado es mayor que 1."
+      }
+    ]
+  },
+  "dividing-fractions": {
+    "name": "División de fracciones",
+    "title": "División de fracciones: ejercicios para imprimir",
+    "metaTitle": "División de fracciones | Ejercicios con soluciones",
+    "metaDescription": "Fichas para dividir fracciones entre fracciones y enteros entre fracciones, con el método de la inversa explicado paso a paso. Catorce ejercicios por hoja.",
+    "answer": "Dividir entre una fracción equivale a multiplicar por su inversa: 3/4 ÷ 2/5 se convierte en 3/4 × 5/2 y da 15/8, es decir, 1 y 7/8. En la ficha hay fracciones entre fracciones y enteros del 2 al 6 divididos entre una fracción. Corresponde a 6.º de primaria o al primer curso de secundaria.",
+    "skills": [
+      "Escribir la inversa de una fracción",
+      "Transformar la división en multiplicación",
+      "Dar sentido al cociente como «cuántas veces cabe»"
+    ],
+    "steps": [
+      "Dejar la primera fracción como está.",
+      "Cambiar el signo de división por el de multiplicar.",
+      "Dar la vuelta a la segunda fracción.",
+      "Multiplicar numeradores y denominadores.",
+      "Simplificar y pasar a número mixto si corresponde."
+    ],
+    "example": "3 ÷ 3/4. El 3 se escribe 3/1. La inversa de 3/4 es 4/3. Se multiplica: 3/1 × 4/3 = 12/3, que es 4. Tiene sentido, porque en 3 litros caben 4 botellas de 3/4 de litro.",
+    "mistakes": [
+      "En 2/3 ÷ 4/5 se invierte la primera fracción y resulta 12/10. Se recuerda que «hay que dar la vuelta», pero no a cuál. La pregunta «¿entre qué estamos dividiendo?» señala la segunda; el resultado es 10/12, o 5/6.",
+      "En 4 ÷ 1/2 se contesta 2. La mente lee «la mitad de cuatro». Preguntar «¿cuántos medios vasos se llenan con cuatro vasos?» hace ver que son 8."
+    ],
+    "tip": "Llenar una jarra con 2 litros de agua y vaciarla en vasos de 1/4 de litro, contando cuántos se llenan. Son 8: se acaba de resolver 2 ÷ 1/4 sin escribir nada.",
+    "faqs": [
+      {
+        "q": "¿Por qué se invierte la segunda fracción?",
+        "a": "Porque dividir entre 1/4 es contar cuartos, y en cada unidad hay 4. Por eso dividir entre 1/4 da lo mismo que multiplicar por 4."
+      },
+      {
+        "q": "¿Se puede dividir en cruz?",
+        "a": "Sí: numerador de la primera por denominador de la segunda, y denominador por numerador. Es el mismo cálculo escrito de otro modo."
+      },
+      {
+        "q": "¿Cómo puede el resultado ser mayor que el número inicial?",
+        "a": "Porque se cuentan trozos más pequeños que la unidad. Cuanto menor es el trozo, más veces cabe."
+      }
+    ]
+  },
+  "percent-of-a-number": {
+    "name": "Porcentaje de un número",
+    "title": "Calcular el porcentaje de un número: ejercicios",
+    "metaTitle": "Porcentaje de un número: ejercicios para imprimir",
+    "metaDescription": "Ejercicios de porcentajes para 6.º de primaria: hallar el 10 %, 25 %, 40 % o 75 % de una cantidad. Todos dan resultado entero, con veinte por página y soluciones.",
+    "answer": "Calcular el porcentaje de un número es hallar cuántas partes le corresponden de cada 100: el 25 % de 80 es 20. La ficha usa porcentajes frecuentes, entre 5 % y 80 %, aplicados a cantidades de 20 a 400, y todos los resultados son enteros. Está pensada para 6.º de primaria, y también para 5.º avanzado.",
+    "skills": [
+      "Hallar mentalmente el 10 %, el 25 % y el 50 %",
+      "Construir otros porcentajes a partir del 10 %",
+      "Relacionar porcentaje, fracción y división"
+    ],
+    "steps": [
+      "Ver si el porcentaje es una fracción conocida, como 50 % o 25 %.",
+      "Si no, calcular el 10 % dividiendo la cantidad entre 10.",
+      "Multiplicar o partir ese 10 % hasta formar el porcentaje pedido.",
+      "Comprobar que el resultado es menor que la cantidad inicial."
+    ],
+    "example": "Hallar el 15 % de 240. El 10 % es 240 ÷ 10 = 24. El 5 % es la mitad: 24 ÷ 2 = 12. Se suman las dos partes: 24 + 12 = 36. Entonces el 15 % de 240 es 36.",
+    "mistakes": [
+      "Para el 20 % de 60 se divide 60 entre 20 y se responde 3. Se generaliza lo que funciona con el 10 %. Preguntar «¿cuánto es el 10 %?» da 6, y el doble es 12.",
+      "Para el 5 % de 80 se contesta 5, tratando el porcentaje como una cantidad fija. Eso solo sería cierto si el total fuera 100. Con 80, el 10 % es 8 y el 5 % es 4."
+    ],
+    "tip": "Buscar un cartel de rebajas o una etiqueta con descuento y calcular entre todos cuánto se ahorra. Quien obtiene el número explica si empezó por el 10 % o por la mitad.",
+    "faqs": [
+      {
+        "q": "¿Cuál es la fórmula para sacar un porcentaje?",
+        "a": "Se multiplica la cantidad por el porcentaje y se divide entre 100. Para el 30 % de 90 se hace 30 × 90 = 2.700 y 2.700 ÷ 100 = 27."
+      },
+      {
+        "q": "¿Cómo calcular el 25 % sin calculadora?",
+        "a": "Dividiendo la cantidad entre 4, o hallando la mitad de la mitad. El 25 % de 120 es 30."
+      },
+      {
+        "q": "¿Los resultados llevan decimales?",
+        "a": "No, los números están elegidos para que cada respuesta sea entera. Así la atención se queda en el razonamiento."
+      }
+    ]
+  },
+  "fractions-decimals-percents": {
+    "name": "Fracciones, decimales y porcentajes",
+    "title": "Pasar fracciones a decimales y porcentajes: fichas",
+    "metaTitle": "Fracciones a decimales y porcentajes | Fichas de 6.º",
+    "metaDescription": "Fichas para convertir fracciones en decimales o en porcentajes. Denominadores 2, 4, 5, 10, 20, 25 y 50, con resultados exactos y catorce ejercicios por hoja.",
+    "answer": "Una misma cantidad puede escribirse como fracción, como decimal o como porcentaje: 3/4 es 0,75 y también 75 %. En esta ficha se parte siempre de una fracción y se piden las otras dos formas. Todas las conversiones son exactas, y el nivel es el de 6.º de primaria.",
+    "skills": [
+      "Llevar una fracción a denominador 100",
+      "Leer centésimas como tanto por ciento",
+      "Reconocer las equivalencias más usadas"
+    ],
+    "steps": [
+      "Mirar los dos huecos: primero va el decimal y después el porcentaje.",
+      "Buscar por cuánto hay que multiplicar el denominador para llegar a 100.",
+      "Multiplicar el numerador por ese número.",
+      "Para el porcentaje, añadir el signo % al numerador obtenido.",
+      "Para el decimal, escribir esas centésimas con coma."
+    ],
+    "example": "Convertir 7/20. Como 20 × 5 = 100, se multiplica también el numerador: 7 × 5 = 35. La fracción es 35/100. En forma de porcentaje es 35 % y en forma decimal, 0,35.",
+    "mistakes": [
+      "De 1/5 se dice que es 5 % o 0,5. Se copia el denominador en lugar de calcular. Preguntar «si repartes 100 entre 5, ¿cuánto toca?» da 20, por tanto 20 % y 0,2.",
+      "3/50 se convierte en 0,6. El numerador equivalente, 6, se escribe como décimas y no como centésimas. Decirlo en voz alta, «seis centésimas», ayuda a escribir 0,06, que es el 6 %."
+    ],
+    "tip": "Hacer tarjetas con tríos como 1/2, 0,5 y 50 %, mezclarlas boca abajo y jugar a encontrar los tres. Con seis tríos hay partida para diez minutos.",
+    "faqs": [
+      {
+        "q": "¿Cómo se pasa una fracción a decimal?",
+        "a": "Dividiendo el numerador entre el denominador. Cuando el denominador divide a 100, resulta más rápido convertirla en centésimas."
+      },
+      {
+        "q": "¿Qué equivalencias conviene saber de memoria?",
+        "a": "Al menos 1/2, 1/4, 3/4, 1/5 y 1/10, que son 50 %, 25 %, 75 %, 20 % y 10 %. Las demás se construyen con ellas."
+      },
+      {
+        "q": "¿Por qué no aparece 1/3?",
+        "a": "Porque su decimal no termina nunca: 0,333 y así sucesivamente. La ficha usa solo denominadores que dan un resultado exacto."
+      }
+    ]
+  }
+}

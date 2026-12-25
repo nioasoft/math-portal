@@ -1,52 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
-import { Calculator, BookOpen, Newspaper, GraduationCap, MessageSquare, Quote, Gamepad2 } from 'lucide-react';
+import { Calculator, BookOpen, Newspaper, GraduationCap, MessageSquare, Gamepad2 } from 'lucide-react';
 import { FeedbackModal } from '@/components/FeedbackModal';
 import { useTranslations } from 'next-intl';
-
-interface Testimonial {
-    quote: string;
-    author: string;
-    role: string;
-}
 
 export function Footer() {
     const t = useTranslations('common');
     const tGames = useTranslations('games3d');
     const tQuiz = useTranslations('games.play.topics');
     const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
-    const [currentTestimonial, setCurrentTestimonial] = useState(0);
-    const [rotationPaused, setRotationPaused] = useState(false);
-
-    const testimonials: Testimonial[] = [
-        {
-            quote: t('testimonials.items.0.quote'),
-            author: t('testimonials.items.0.author'),
-            role: t('testimonials.items.0.role'),
-        },
-        {
-            quote: t('testimonials.items.1.quote'),
-            author: t('testimonials.items.1.author'),
-            role: t('testimonials.items.1.role'),
-        },
-        {
-            quote: t('testimonials.items.2.quote'),
-            author: t('testimonials.items.2.author'),
-            role: t('testimonials.items.2.role'),
-        },
-    ];
-
-    useEffect(() => {
-        if (rotationPaused) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const interval = setInterval(() => {
-            setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-        }, 5000);
-        return () => clearInterval(interval);
-    }, [rotationPaused, testimonials.length]);
-
     const grades = [
         { label: t('grades.grade1'), href: '/grade/1' },
         { label: t('grades.grade2'), href: '/grade/2' },
@@ -58,8 +22,8 @@ export function Footer() {
 
     const topics = [
         { label: t('nav.worksheets'), href: '/worksheet' },
-        { label: t('footer.addSubtract'), href: '/worksheet/math?op=add' },
-        { label: t('footer.mulDiv'), href: '/worksheet/math?op=mul&range=100' },
+        { label: t('footer.timesTables'), href: '/multiplication-table' },
+        { label: t('footer.addSubtract'), href: '/worksheet/math' },
         { label: t('footer.fractions'), href: '/fractions' },
         { label: t('footer.percentage'), href: '/percentage' },
         { label: t('footer.geometry'), href: '/geometry' },
@@ -215,49 +179,6 @@ export function Footer() {
                         <p className="text-sm text-slate-300 leading-relaxed">
                             <strong className="text-slate-300">{t('footer.aboutSite')}</strong> {t('footer.aboutDescription')}
                         </p>
-                    </div>
-
-                    {/* Testimonials */}
-                    <div className="mt-8 max-w-xl mx-auto">
-                        <div
-                            className="relative bg-slate-800/50 rounded-xl p-5 border border-slate-700/50"
-                            onMouseEnter={() => setRotationPaused(true)}
-                            onMouseLeave={() => setRotationPaused(false)}
-                            onFocus={() => setRotationPaused(true)}
-                            onBlur={() => setRotationPaused(false)}
-                        >
-                            <Quote size={16} className="absolute top-3 start-3 text-orange-500/40" />
-                            <div className="text-center">
-                                <p className="text-sm text-slate-300 italic mb-3 px-4">
-                                    &ldquo;{testimonials[currentTestimonial].quote}&rdquo;
-                                </p>
-                                <div className="text-xs text-slate-400">
-                                    <span className="font-medium text-slate-300">{testimonials[currentTestimonial].author}</span>
-                                    <span className="mx-1.5">·</span>
-                                    <span>{testimonials[currentTestimonial].role}</span>
-                                </div>
-                            </div>
-                            {/* Dots indicator */}
-                            <div className="flex justify-center mt-2">
-                                {testimonials.map((testimonial, index) => (
-                                    <button
-                                        key={index}
-                                        type="button"
-                                        onClick={() => setCurrentTestimonial(index)}
-                                        aria-label={testimonial.author}
-                                        aria-current={index === currentTestimonial}
-                                        className="flex h-11 w-11 items-center justify-center"
-                                    >
-                                        <span
-                                            aria-hidden="true"
-                                            className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                                                index === currentTestimonial ? 'bg-orange-500' : 'bg-slate-600 hover:bg-slate-500'
-                                            }`}
-                                        />
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
                     </div>
                 </div>
 

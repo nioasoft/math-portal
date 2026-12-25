@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, tweenTo, celebrate, bigCelebrate, computeStars } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import {
@@ -75,6 +76,7 @@ export const explodingDotsGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.5, halfHeight: 2 });
     // Straight-on locked camera (clock-builder pattern): keeps drag-x → world-x
     // monotonic and frames the three boxes head-on. Distance sized so all three
     // boxes (total width ≈ 2·BOX_GAP + BOX_W ≈ 12.6) FILL the viewport with margin.
@@ -97,7 +99,7 @@ export const explodingDotsGame: Game3D = {
 
     // Grade band 2–3 stays in tens+ones+small hundreds; targets 10..199 so an
     // explosion always matters. The shell passes no grade, so use the full range.
-    const generator = createExplodingDotsGenerator();
+    const generator = withoutRepeats(createExplodingDotsGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -471,8 +473,6 @@ export const explodingDotsGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a SECONDARY submit path; the בדוק (Check) button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -483,7 +483,6 @@ export const explodingDotsGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         pendingTimeouts.forEach((t) => clearTimeout(t));
         pendingTimeouts.clear();
         stopAllTweens();

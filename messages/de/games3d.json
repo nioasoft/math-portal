@@ -26,7 +26,13 @@
   "loadingTips": [
     "Wusstest du? Null ist gerade und nicht positiv!",
     "Ein Regenbogen ist immer rund — weil er Teil eines Kreises ist!",
-    "Die größte Zahl mit einem Namen ist Googolplex — 10 hoch Googol!",
+    "Könnte man ein Blatt Papier 42-mal falten, würde es bis zum Mond reichen!",
+    "Der Minutenzeiger dreht sich 24-mal am Tag ganz herum — das sind 8.760 Runden im Jahr!",
+    "Die Augen auf gegenüberliegenden Seiten eines Würfels ergeben zusammen immer 7!",
+    "Eine Figur mit 100 Seiten heißt Hektogon!",
+    "Die Neunerreihe hat einen Zaubertrick: Addiere die Ziffern des Ergebnisses, bis nur eine Ziffer übrig bleibt — es ist immer die 9!",
+    "Eine Bienenwabe ist ein perfektes Sechseck — eine der stabilsten Formen für ihre Größe!",
+    "Ein Googol ist eine 1 mit 100 Nullen — und ein Googolplex ist eine 1 mit einem Googol Nullen!",
     "Mathematik ist die einzige Wissenschaft, in der man zu 100% sicher sein kann!"
   ],
   "webglNotSupported": "Dein Browser unterstützt keine 3D-Grafik. Probier einen moderneren Browser oder ein neueres Gerät.",
@@ -93,19 +99,19 @@
     "title": "Multiplikations-Felder",
     "description": "Baue ein Würfelfeld, um eine Multiplikation zu lösen",
     "instructions": "Ziehe zum Bauen oder nutze die − / + Tasten für Reihen und Spalten, dann drücke Prüfen",
-    "prompt": "Baue ein Feld aus {rows} Reihen × {cols} Spalten",
-    "correct": "{rows} × {cols} = {product}!",
+    "prompt": "Baue ein Feld aus {rows} Reihen · {cols} Spalten",
+    "correct": "{rows} · {cols} = {product}!",
     "seo": {
       "intro": "Bei Multiplikationsfelder bauen die Lernenden selbst ein dreidimensionales Würfelgitter, indem sie Zeilen und Spalten wählen und anschließend Prüfen drücken. Im Gegensatz zum vorhandenen Malfeld-Spiel mit fertigem Obstgitter baut der Lernende hier das Rechteck selbst — und verknüpft Gleichung und Form in einem einzigen Schritt.",
       "howToPlay": [
-        "Lies die angezeigte Multiplikationsaufgabe (z. B. 3 Reihen × 4 Spalten).",
+        "Lies die angezeigte Multiplikationsaufgabe (z. B. 3 Reihen · 4 Spalten).",
         "Ziehe oder nutze −/+-Tasten, um die Anzahl der Reihen und Spalten einzustellen.",
         "Beobachte, wie das Würfelgitter wächst und sich füllt.",
-        "Drücke Prüfen, um zu bestätigen, dass Reihen × Spalten dem angegebenen Produkt entsprechen."
+        "Drücke Prüfen, um zu bestätigen, dass Reihen · Spalten dem angegebenen Produkt entsprechen."
       ],
       "skills": "Das Bauen des Feldes trainiert, Multiplikation als rechteckige Fläche zu sehen: Reihen mal Spalten. Indem sie beide Maße selbst wählen, entdecken die Lernenden, dass die Reihenfolge der Faktoren das Produkt nicht ändert — das Kommutativgesetz wird zur eigenen Erkenntnis, nicht zur auswendig gelernten Regel.",
-      "example": "Für 4×6 stellt das Kind 4 Reihen und 6 Spalten ein und füllt ein Rechteck mit 24 Würfeln. Die Ansicht auf 6 Reihen und 4 Spalten zu drehen zeigt sofort, dass 4×6=6×4 gilt — ohne jede Erklärung.",
-      "mistakes": "Schülerinnen und Schüler vertauschen manchmal Reihen und Spalten und legen 6 Reihen und 4 Spalten für eine 4×6-Aufgabe ein. Das Spiel akzeptiert beide Ausrichtungen, weil das Produkt identisch ist — und hilft so, das Kommutativgesetz zu entdecken statt es zu pauken.",
+      "example": "Für 4 · 6 stellt das Kind 4 Reihen und 6 Spalten ein und füllt ein Rechteck mit 24 Würfeln. Die Ansicht auf 6 Reihen und 4 Spalten zu drehen zeigt sofort, dass 4 · 6 = 6 · 4 gilt — ohne jede Erklärung.",
+      "mistakes": "Schülerinnen und Schüler vertauschen manchmal Reihen und Spalten und legen 6 Reihen und 4 Spalten für eine 4-mal-6-Aufgabe ein. Das Spiel akzeptiert beide Ausrichtungen, weil das Produkt identisch ist — und hilft so, das Kommutativgesetz zu entdecken statt es zu pauken.",
       "faqs": [
         {
           "q": "Worin unterscheidet sich das Bauen des Feldes vom Malfeld-Spiel (Obstgitter)?",
@@ -204,7 +210,7 @@
       "howToPlay": [
         "Lese, ob das Ziel eine Fläche (Quadrateinheiten) oder ein Umfang (Längeneinheiten) ist.",
         "Ziehe die Kante des Gartens oder nutze die Breite/Höhe-Tasten −/+, um die Größe zu ändern.",
-        "Beobachte die Live-Anzeigen: Fläche (Länge × Breite) und Umfang (2 × Länge + 2 × Breite) ändern sich gleichzeitig.",
+        "Beobachte die Live-Anzeigen: Fläche (Länge · Breite) und Umfang (2 · Länge + 2 · Breite) ändern sich gleichzeitig.",
         "Drücke Prüfen, wenn das gesuchte Maß dem Ziel entspricht."
       ],
       "skills": "Die Unterscheidung von Fläche und Umfang gehört zu den häufigsten Verwechslungen in der Grundschulgeometrie. Beide Maße am selben Objekt zu bearbeiten und ihre unabhängige Veränderung zu beobachten baut ein Verständnis auf, das Formeln allein nicht liefern.",
@@ -392,7 +398,7 @@
     }
   },
   "balanceScale": {
-    "title": "Waage",
+    "title": "Waage und Gleichungen",
     "description": "Baue die rechte Schale mit nummerierten Gewichten so, dass sie der linken gleicht",
     "instructions": "Lies die Gewichte auf den Würfeln in der linken Schale und addiere sie. Füge der rechten Schale mit den Plus- und Minus-Tasten (1, 2, 5, 10) nummerierte Gewichte hinzu, bis der Balken waagerecht ist — dann sind beide Seiten gleich. Dann auf Prüfen drücken",
     "prompt": "Bring die Waage ins Gleichgewicht",
@@ -418,10 +424,10 @@
   },
   "moneyShop": {
     "title": "Geldladen",
-    "description": "Zahle den genauen Betrag in Schekel am Marktstand",
-    "instructions": "Ziehe über dem Tablett nach oben, um eine ₪1-Münze hinzuzufügen, oder nutze die − / + Tasten jeder Münze und jedes Scheins (₪1, ₪2, ₪5, ₪10, ₪20, ₪50). Lege Münzen und Scheine, bis der Betrag erreicht ist, und drücke dann Prüfen",
-    "prompt": "Zahle ₪{amount}",
-    "correct": "Toll! Du hast genau ₪{amount} bezahlt",
+    "description": "Zahle den genauen Betrag in Euro am Marktstand",
+    "instructions": "Ziehe über dem Tablett nach oben, um eine 1-€-Münze hinzuzufügen, oder nutze die − / + Tasten jeder Münze und jedes Scheins (1 €, 2 €, 5 €, 10 €, 20 €, 50 €). Lege Münzen und Scheine, bis der Betrag erreicht ist, und drücke dann Prüfen",
+    "prompt": "Zahle {amount} €",
+    "correct": "Toll! Du hast genau {amount} € bezahlt",
     "wrong": "Fast! Prüfe den Betrag auf dem Tablett und korrigiere ihn",
     "seo": {
       "intro": "Im Geldladen stehen die Schülerinnen und Schüler an einem Marktstand und bezahlen genaue Beträge mit Münzen und Scheinen. Sie ziehen echtes Geld auf das Tablett und beobachten, wie die laufende Summe steigt, bis sie dem Preis entspricht — so werden abstrakte Münzwerte zu einer echten Einkaufssituation.",
@@ -432,7 +438,7 @@
         "Sobald das Tablett genau dem Preis entspricht, drücke Prüfen."
       ],
       "skills": "Der Geldladen fördert die Sicherheit im Umgang mit Münz- und Scheinstückelungen sowie das Addieren mehrerer Beträge. Die Schülerinnen und Schüler lernen, möglichst wenige Münzen zu verwenden, und üben das Herausgeben von Wechselgeld als Differenz zwischen gezahltem Betrag und Preis.",
-      "example": "Um ₪17 zu bezahlen, legt ein Kind einen ₪10-Schein, eine ₪5-Münze und zwei ₪1-Münzen. Das Tablett zeigt 10+5+1+1=17 und bestätigt die Kombination vor dem Drücken von Prüfen.",
+      "example": "Um 17 € zu bezahlen, legt ein Kind einen 10-€-Schein, einen 5-€-Schein und zwei 1-€-Münzen. Das Tablett zeigt 10+5+1+1=17 und bestätigt die Kombination vor dem Drücken von Prüfen.",
       "mistakes": "Häufig werden zu viele kleine Münzen gestapelt, anstatt größere Einheiten zu wählen. Der sofortige Gesamtbetrag auf dem Tablett motiviert dazu, kleine Münzen durch einen größeren Schein zu ersetzen, wenn der Betrag den Preis überschreitet.",
       "faqs": [
         {
@@ -444,8 +450,8 @@
           "a": "Klassen 2–4, von der grundlegenden Münzkenntnis in Klasse 2 bis zu mehrstufigen Wechselgeldberechnungen in Klasse 4."
         },
         {
-          "q": "Verwendet das Spiel echte israelische Währungseinheiten?",
-          "a": "Ja. Die Münzen und Scheine sind ₪1, ₪2, ₪5, ₪10, ₪20 und ₪50 — die Einheiten, mit denen die Schülerinnen und Schüler im Alltag in Israel umgehen."
+          "q": "Verwendet das Spiel echte Euro-Münzen und -Scheine?",
+          "a": "Ja, bei den Werten: Es gibt Münzen zu 1 € und 2 € sowie Scheine zu 5 €, 10 €, 20 € und 50 €. Cent-Münzen kommen nicht vor, damit alle Beträge ganze Zahlen bleiben."
         }
       ]
     }
@@ -517,14 +523,14 @@
     "correct": "Super! Das Volumen der Kiste ist {volume}",
     "wrong": "Fast! Ändere Länge, Breite oder Höhe und versuche es erneut",
     "seo": {
-      "intro": "Der Volumen-Baumeister füllt einen transparenten Tank Schicht für Schicht mit Einheitswürfeln, während Schüler Länge, Breite und Höhe einstellen. Das Ziel ist ein bestimmtes Volumen, und die Würfel stapeln sich sichtbar, sodass die abstrakte Formel V = l × b × h zu echten Objekten wird.",
+      "intro": "Der Volumen-Baumeister füllt einen transparenten Tank Schicht für Schicht mit Einheitswürfeln, während Schüler Länge, Breite und Höhe einstellen. Das Ziel ist ein bestimmtes Volumen, und die Würfel stapeln sich sichtbar, sodass die abstrakte Formel V = l · b · h zu echten Objekten wird.",
       "howToPlay": [
         "Lese das Zielvolumen, das über dem Tank angezeigt wird.",
         "Stelle Länge und Breite durch Ziehen oder mit den −/+-Tasten ein; die Grundschicht füllt den Boden des Tanks.",
         "Stelle die Höhe mit den Höhe-Tasten ein; der Tank füllt sich Schicht für Schicht nach oben.",
         "Drücke Prüfen, wenn die Würfelanzahl dem Zielvolumen entspricht."
       ],
-      "skills": "Das Einstellen von drei unabhängigen Maßen festigt die Idee, dass Volumen ein Produkt aus drei Längen ist (l × b × h) und keine Eigenschaft der Oberfläche. Dies bereitet auf Klasse 4-6 vor: zusammengesetzte Körper, Oberflächen und den Unterschied zwischen 2D-Fläche und 3D-Volumen.",
+      "skills": "Das Einstellen von drei unabhängigen Maßen festigt die Idee, dass Volumen ein Produkt aus drei Längen ist (l · b · h) und keine Eigenschaft der Oberfläche. Dies bereitet auf Klasse 4-6 vor: zusammengesetzte Körper, Oberflächen und den Unterschied zwischen 2D-Fläche und 3D-Volumen.",
       "example": "Für Volumen 24 kann man 4×3×2 wählen: vier Würfel breit, drei tief, zwei Schichten hoch. Wechseln zu 6×2×2 ergibt dasselbe Volumen mit anderer Form.",
       "mistakes": "Schüler verwechseln Volumen oft mit der Oberfläche und zählen die äußeren Flächen statt der Würfel innen. Das Füllen des Inneren Würfel für Würfel adressiert dies direkt.",
       "faqs": [
@@ -534,7 +540,7 @@
         },
         {
           "q": "Für welche Klassen ist dieses Spiel geeignet?",
-          "a": "Es passt zu den Klassen 4-6, wenn Schüler das Volumen als dreidimensionale Messung kennenlernen und die Formel l × b × h erarbeiten."
+          "a": "Es passt zu den Klassen 4-6, wenn Schüler das Volumen als dreidimensionale Messung kennenlernen und die Formel l · b · h erarbeiten."
         },
         {
           "q": "Wie unterscheidet sich der Volumen-Baumeister vom Geobrett?",
@@ -615,7 +621,7 @@
   "decimalNumberLine": {
     "title": "Dezimalzahl am Zahlenstrahl",
     "description": "Setze eine Dezimalzahl auf den Zahlenstrahl — Übung zu Reihenfolge und Größe von Dezimalzahlen",
-    "instructions": "Ziehe den Zug an die richtige Position auf dem Strahl (0 bis 1) und drücke dann Prüfen",
+    "instructions": "Ziehe den Zug an die richtige Position auf dem Strahl (0 bis 1) oder bewege ihn mit den Tasten − / + und drücke dann Prüfen",
     "prompt": "Setze {decimal} auf den Strahl",
     "correct": "Richtig! {decimal} liegt an der richtigen Position",
     "wrong": "Fast! Prüfe die Position und versuche es erneut",
@@ -780,19 +786,19 @@
     "description": "Forme einen Lager-Block-Stapel um, sodass er das leuchtende Regalfach genau ausfüllt",
     "instructions": "Ändere die Breite des Stapels mit den − / + Tasten (oder ziehe nach rechts zum Verbreitern, nach links zum Verschmälern), bis die Blöcke ein volles Rechteck bilden, das das leuchtende Regal genau ausfüllt. Passt die Breite nicht, bleibt die oberste Reihe unvollständig — das ist kein sauberes Rechteck. Drücke dann Prüfen.",
     "prompt": "Ordne {area} Blöcke an, um das Regal zu füllen",
-    "correct": "Super! {slotW} breit × {height} hoch = {area}",
+    "correct": "Super! {slotW} breit · {height} hoch = {area}",
     "wrong": "Fast! Ändere die Breite, bis die Blöcke das leuchtende Regal genau ausfüllen",
     "seo": {
       "intro": "Factris verleiht dem Multiplizieren und Faktorisieren einen Tetris-ähnlichen Dreh. Eine feste Anzahl von Lagerblöcken muss zu einem perfekten Rechteck geformt werden, das ein leuchtendes Regal exakt ausfüllt. Schüler suchen eine gültige Breite — also einen Teiler der Gesamtzahl — und die Höhe passt sich automatisch an.",
       "howToPlay": [
         "Lies die Gesamtanzahl der Blöcke in der Aufgabe.",
         "Nutze −/+ Tasten oder ziehe links/rechts, um die Breite des Stapels zu ändern.",
-        "Beobachte, wie sich die Höhe anpasst, sodass Breite × Höhe stets der Gesamtzahl entspricht.",
+        "Beobachte, wie sich die Höhe anpasst, sodass Breite · Höhe stets der Gesamtzahl entspricht.",
         "Finde eine Breite, die jede Zelle im leuchtenden Regal ohne Lücken füllt, und drücke Prüfen."
       ],
       "skills": "Factris baut Sicherheit mit Faktoren, Vielfachen und dem Zusammenhang zwischen Multiplikation und Fläche auf. Eine gültige Breite zu suchen ist identisch damit, ein Faktorpaar zu finden — Schüler verinnerlichen Faktorpaare durch räumliches Ausprobieren statt durch Auswendiglernen.",
       "example": "Das Regal fasst 12 Blöcke. Breite 3 ergibt Höhe 4 — das Rechteck ist voll. Breite 5 lässt 2 Blöcke in der obersten Reihe übrig — kein Faktor. Man erkennt schnell: 1, 2, 3, 4, 6, 12 funktionieren; 5, 7, 8, 9, 10, 11 nicht.",
-      "mistakes": "Schüler probieren manchmal alle Zahlen der Reihe nach statt über Faktoren nachzudenken. Die Einsicht, dass Breite × Höhe = Gesamt, ist der Aha-Moment, den das Spiel auslösen soll.",
+      "mistakes": "Schüler probieren manchmal alle Zahlen der Reihe nach statt über Faktoren nachzudenken. Die Einsicht, dass Breite · Höhe = Gesamt, ist der Aha-Moment, den das Spiel auslösen soll.",
       "faqs": [
         { "q": "Für welche Klassen ist Factris?", "a": "Klassen 3–5, die Faktorpaare, Vielfache und das Flächenmodell der Multiplikation behandeln." },
         { "q": "Wie unterscheidet sich das von der Multiplikations-Anordnung?", "a": "Die Multiplikations-Anordnung zeigt ein fertiges Gitter und fragt nach dem Gesamtprodukt. Factris gibt das Produkt und fragt nach einer Breite, die ein gültiges Rechteck ergibt — es kehrt das Anordnungsmodell um." },
@@ -801,7 +807,7 @@
     }
   },
   "skipCount": {
-    "title": "Skip-Count-Rennen",
+    "title": "Zahlensprünge-Rennen",
     "description": "Markiere jeden Sprung auf der Safari-Strecke und sieh zu, wie das Tier hinüberhüpft",
     "instructions": "Tippe auf die Felder, auf denen das Tier bei jedem Sprung landet. Markiere alle bis zum Ende und drücke dann Prüfen — das Tier hüpft über die Steine. Tippe ein Feld erneut an, um die Markierung zu entfernen, oder Zurücksetzen für einen Neustart.",
     "prompt": "Markiere jeden {step}er-Sprung bis {target}",
@@ -909,6 +915,7 @@
     "prompt": "Was ist {percent}% von {total}?",
     "correct": "Richtig! {percent}% von {total} ist {result}",
     "wrong": "Nicht ganz — versuche es noch einmal",
+    "sign": "{percent}% von {total}",
     "seo": {
       "intro": "Prozent einer Zahl zeigt ein Schild mit einem Prozentwert und einer Menge; Schüler stellen die numerische Antwort mit Tasten ein. Das Spiel trainiert die zweiteilige Kopfrechnung: den Prozentsatz in einen Bruch oder Dezimalwert umwandeln, dann mit dem Ganzen multiplizieren — so wird Prozentrechnung flüssig und schnell.",
       "howToPlay": [
@@ -940,8 +947,8 @@
     "title": "Shop-Rabatt",
     "description": "Berechne den Verkaufspreis nach Rabatt — Prozentrechnung aus dem Alltag",
     "instructions": "Lies den Originalpreis und den Rabatt, stelle den Verkaufspreis mit den Tasten − / + ein und drücke dann Prüfen",
-    "prompt": "Ein Artikel kostet ₪{original} mit {discount}% Rabatt. Was ist der Verkaufspreis?",
-    "correct": "Richtig! Der Verkaufspreis ist ₪{salePrice}",
+    "prompt": "Ein Artikel kostet {original} € mit {discount}% Rabatt. Was ist der Verkaufspreis?",
+    "correct": "Richtig! Der Verkaufspreis ist {salePrice} €",
     "wrong": "Nicht ganz — berechne den Rabattbetrag und ziehe ihn vom Originalpreis ab",
     "seo": {
       "intro": "Shop-Rabatt versetzt Schüler in einen virtuellen Laden, in dem sie den endgültigen Verkaufspreis nach einem prozentualen Rabatt berechnen müssen. Durch die Arbeit an einer realistischen Einkaufssituation üben Schüler den zweistufigen Prozess: Rabattbetrag berechnen, dann vom Originalpreis abziehen.",
@@ -1011,6 +1018,14 @@
     "prompt": "Passe das Rezept auf {servings} Portionen an. Wie viel {ingredient} wird benötigt?",
     "correct": "Richtig! Du brauchst {amount} {ingredient}",
     "wrong": "Fast! Multipliziere die Originalmenge mit dem Portionen-Verhältnis",
+    "card": "Rezept für {n} Portionen",
+    "sign": "{n} Portionen!",
+    "asked": "Mehl",
+    "ingredient0": "Mehl",
+    "ingredient1": "Zucker",
+    "ingredient2": "Butter",
+    "ingredient3": "Eier",
+    "ingredient4": "Milch",
     "seo": {
       "intro": "Rezept anpassen zeigt eine Rezeptkarte für eine bestimmte Portionszahl und fordert Schüler auf, jede Zutat für eine andere Portionszahl neu zu berechnen. Das Verdreifachen von 200 g Mehl auf 600 g verleiht dem Multiplizieren mit Verhältnissen einen realen Zweck, den abstraktes Üben nicht bieten kann.",
       "howToPlay": [
@@ -1021,7 +1036,7 @@
         "Drücke Prüfen."
       ],
       "skills": "Rezept anpassen übt multiplikatives Skalieren: den Faktor zwischen zwei Portionszahlen bestimmen und auf jede Zutat anwenden. Das ist der angewandte Kern des proportionalen Denkens — dieselbe Fähigkeit, die bei Einheitenumrechnung, Kartenmaßstab und Prozentaufgaben in den Klassen 5 und 6 gefragt ist.",
-      "example": "Ein Rezept für 4 Portionen braucht 200 g Mehl. Das Umrechnen auf 12 Portionen ergibt den Faktor 3 (12 ÷ 4), also werden aus 200 g Mehl 200 × 3 = 600 g. Schüler müssen zuerst den Faktor bestimmen und ihn dann anwenden — zwei getrennte Schritte.",
+      "example": "Ein Rezept für 4 Portionen braucht 200 g Mehl. Das Umrechnen auf 12 Portionen ergibt den Faktor 3 (12 ÷ 4), also werden aus 200 g Mehl 200 · 3 = 600 g. Schüler müssen zuerst den Faktor bestimmen und ihn dann anwenden — zwei getrennte Schritte.",
       "mistakes": "Schüler addieren häufig die Portionsdifferenz statt mit dem Faktor zu multiplizieren (z. B. 8 zu 200 g addieren statt mit 3 zu multiplizieren). Der Rezeptkontext macht den Fehler offensichtlich: Addition vergrößert das Rezept nur leicht statt es wirklich zu verdreifachen.",
       "faqs": [
         {
@@ -1055,7 +1070,7 @@
         "Gib den fehlenden Wert mit den Tasten − / + ein und drücke Prüfen."
       ],
       "skills": "Das Arbeiten mit einer Verhältnistabelle schult die Gewohnheit, Beziehungen über Zeilen hinweg zu lesen statt nur innerhalb eines einzelnen Paares. Dieses zeilenbasierte Denken bereitet direkt auf das Lösen von Proportionen, Einheitsraten und Funktionstabellen in den Klassen 4 bis 6 vor.",
-      "example": "In einer 3:5-Verhältnistabelle zeigt die erste Spalte 3 und 5, die zweite 6 und 10, die dritte 9 und eine Leerstelle. Der Skalierungsfaktor von Spalte 1 zu Spalte 3 ist 3, also ist der fehlende Wert 5 × 3 = 15.",
+      "example": "In einer 3:5-Verhältnistabelle zeigt die erste Spalte 3 und 5, die zweite 6 und 10, die dritte 9 und eine Leerstelle. Der Skalierungsfaktor von Spalte 1 zu Spalte 3 ist 3, also ist der fehlende Wert 5 · 3 = 15.",
       "mistakes": "Schüler addieren manchmal eine Konstante zu jedem Wert über die Zeilen hinweg statt zu multiplizieren. Das Tabellenlayout macht diesen Fehler sichtbar, weil das Muster in der anderen Zeile zusammenbricht — das strukturierte Raster korrigiert sich selbst.",
       "faqs": [
         {
@@ -1102,7 +1117,7 @@
         },
         {
           "q": "Wie unterscheidet sich Zahlenfolge von Geometrische Folge?",
-          "a": "Zahlenfolge mischt additive und einfache multiplikative Regeln; Geometrische Folge konzentriert sich ausschließlich auf die Multiplikation mit konstantem Verhältnis wie ×2 oder ×3 — die nächste Schwierigkeitsstufe."
+          "a": "Zahlenfolge mischt additive und einfache multiplikative Regeln; Geometrische Folge konzentriert sich ausschließlich auf die Multiplikation mit konstantem Verhältnis wie mal 2 oder mal 3 — die nächste Schwierigkeitsstufe."
         }
       ]
     }
@@ -1110,12 +1125,12 @@
   "geometricSequence": {
     "title": "Geometrische Folge",
     "description": "Finde die Multiplikationsregel und ergänze den fehlenden Stein — Multiplikationsfolgen",
-    "instructions": "Finde die Regel (×2 oder ×3), stelle den fehlenden Stein mit den Tasten − / + ein und drücke dann Prüfen",
+    "instructions": "Finde die Regel (mal 2 oder mal 3), stelle den fehlenden Stein mit den Tasten − / + ein und drücke dann Prüfen",
     "prompt": "Vervollständige die geometrische Folge",
     "correct": "Richtig! Die fehlende Zahl ist {value}",
     "wrong": "Fast! Suche den Multiplikator zwischen aufeinanderfolgenden Gliedern",
     "seo": {
-      "intro": "Geometrische Folge gibt Schülern eine Reihe nummerierter Steine, bei der jedes Glied durch Multiplikation des vorherigen mit einem festen Verhältnis entsteht — ×2, ×3 oder ähnlich. Diesen konstanten Multiplikator zu identifizieren und damit den fehlenden Stein zu füllen ist die bestimmende Fähigkeit dieses Spiels für Klassen 4–6.",
+      "intro": "Geometrische Folge gibt Schülern eine Reihe nummerierter Steine, bei der jedes Glied durch Multiplikation des vorherigen mit einem festen Verhältnis entsteht — mal 2, mal 3 oder ähnlich. Diesen konstanten Multiplikator zu identifizieren und damit den fehlenden Stein zu füllen ist die bestimmende Fähigkeit dieses Spiels für Klassen 4–6.",
       "howToPlay": [
         "Lies die sichtbaren Zahlen und dividiere ein Glied durch das vorherige, um das gemeinsame Verhältnis zu finden.",
         "Bestätige, dass das Verhältnis für jedes benachbarte Paar gilt — es muss durchgehend gleich sein.",
@@ -1127,7 +1142,7 @@
       "mistakes": "Schüler versuchen oft, eine konstante Differenz zu addieren, weil additives Denken einfacher ist. Geometrische Folge macht den Multiplikator zum einzigen, was funktioniert, und zwingt Schüler, vom additiven zum multiplikativen Denken zu wechseln.",
       "faqs": [
         {
-          "q": "Warum verwendet das Spiel Division, um die Regel zu finden, statt einfach eine ×2 oder ×3 Beschriftung zu lesen?",
+          "q": "Warum verwendet das Spiel Division, um die Regel zu finden, statt einfach eine Beschriftung „mal 2“ oder „mal 3“ zu lesen?",
           "a": "Das Ableiten des Verhältnisses durch Division aufeinanderfolgender Glieder — statt es mitzuteilen — trainiert die algebraische Gewohnheit, eine Regel aus Daten zu extrahieren. Dieses Denken überträgt sich direkt auf Tabellen, Graphen und spätere Potenzarbeit."
         },
         {
@@ -1225,7 +1240,7 @@
         "Drücke Prüfen, wenn jede Truhe gleich viel hat und der Beutel die übrigen Münzen enthält."
       ],
       "skills": "Gerecht Teilen baut das partitive Divisionsmodell (Aufteilen in gleiche Gruppen) auf und gibt dem Rest eine konkrete Bedeutung. Schüler hören auf, den Rest als Fehler zu sehen, und beginnen ihn als das zu verstehen, was nach gerechtem Teilen übrig bleibt — ein wesentlicher Schritt vor der schriftlichen Division.",
-      "example": "17 Münzen auf 5 Truhen verteilen: 5 × 3 = 15, also 3 Münzen in jede Truhe und 2 in den Beutel. Der Bildschirm zeigt 5 volle Truhen und einen Beutel mit 2 Münzen: 17 ÷ 5 = 3 Rest 2.",
+      "example": "17 Münzen auf 5 Truhen verteilen: 5 · 3 = 15, also 3 Münzen in jede Truhe und 2 in den Beutel. Der Bildschirm zeigt 5 volle Truhen und einen Beutel mit 2 Münzen: 17 ÷ 5 = 3 Rest 2.",
       "mistakes": "Schüler versuchen manchmal, alle Münzen aufzuteilen und den Beutel leer zu lassen, indem sie Münzen aufteilen. Das Spiel akzeptiert nur ganze Zahlen pro Truhe und führt so zum Konzept des Rests.",
       "faqs": [
         { "q": "Für welche Klassen ist Gerecht Teilen?", "a": "Klassen 3–4, wo Schüler Division als gleichmäßiges Aufteilen lernen und zum ersten Mal Resten begegnen." },
@@ -1272,9 +1287,13 @@
     "title": "Venn-Diagramm-Sortierung",
     "description": "Klassifiziere eine Zahl nach Teilbarkeitseigenschaften — logisches Denken mit sich überschneidenden Kreisen",
     "instructions": "Lies die Zahl und die zwei Eigenschaften, tippe dann auf die richtige Region: nur links, nur rechts, beides oder keines",
-    "prompt": "Klassifiziere {value}: ÷{a} und ÷{b}",
+    "prompt": "Ordne {value} ein: teilbar durch {a}? Durch {b}?",
     "correct": "Richtig! {value} ist richtig eingeordnet",
     "wrong": "Fast! Prüfe, ob die Zahl durch jede Eigenschaft einzeln teilbar ist",
+    "neither": "Keiner",
+    "leftOnly": "Nur links",
+    "rightOnly": "Nur rechts",
+    "both": "Beide",
     "seo": {
       "intro": "Die Venn-Diagramm-Sortierung zeigt zwei Kreise, jeweils mit einer Teilbarkeitsregel. Schüler erhalten eine Zahl und entscheiden, wohin sie gehört: nur linker Kreis, nur rechter Kreis, die überlappende Mitte (beide) oder ganz außen (keiner). Jede Wahl erfordert das gleichzeitige Auswerten zweier unabhängiger Bedingungen — die Kernkompetenz der Mengentheorie. Klassen 4–6.",
       "howToPlay": [
@@ -1339,21 +1358,21 @@
   "arrayMultiply": {
     "title": "Multiplikations-Feld",
     "description": "Zähle die im Feld angeordneten Früchte und finde heraus, wie viele es insgesamt sind",
-    "instructions": "Zähle, wie viele Früchte im Feld sind (Zeilen × Spalten). Nutze die − / + Tasten oder ziehe nach oben, um die Gesamtzahl einzugeben, drücke 'Schneiden', um es Reihe für Reihe zu sehen, und drücke dann Prüfen",
+    "instructions": "Zähle, wie viele Früchte im Feld sind (Zeilen · Spalten). Nutze die − / + Tasten oder ziehe nach oben, um die Gesamtzahl einzugeben, drücke 'Schneiden', um es Reihe für Reihe zu sehen, und drücke dann Prüfen",
     "prompt": "Wie viele insgesamt?",
-    "correct": "{rows} × {cols} = {product}!",
-    "wrong": "Zähle noch einmal — Zeilen × Spalten",
+    "correct": "{rows} · {cols} = {product}!",
+    "wrong": "Zähle noch einmal — Zeilen · Spalten",
     "seo": {
       "intro": "Das Multiplikations-Feld baut das wichtigste mentale Modell für Multiplikation: ein rechteckiges Gitter. Schüler zählen ein Feld mit Früchten, die in Zeilen und Spalten angeordnet sind, und drücken dann Schneiden, um zu sehen, wie das Feld Zeile für Zeile aufgeteilt wird — der Moment, in dem ein Gitter zur wiederholten Addition und dann zu einer Multiplikationstatsache wird.",
       "howToPlay": [
         "Betrachte das Früchte-Feld und zähle Zeilen und Spalten.",
         "Nutze −/+ Tasten oder ziehe nach oben, um die Gesamtzahl einzugeben.",
         "Drücke Schneiden, um zu sehen, wie das Feld Zeile für Zeile aufgeteilt wird.",
-        "Bestätige, dass Zeilen × Spalten = Gesamtzahl ist, dann drücke Prüfen."
+        "Bestätige, dass Zeilen · Spalten = Gesamtzahl ist, dann drücke Prüfen."
       ],
       "skills": "Das Multiplikations-Feld verankert das Kommutativgesetz und das Flächenmodell gleichzeitig. Zu sehen, dass ein 3×4-Feld und ein 4×3-Feld dieselben 12 Früchte enthalten, macht die Kommutativität offensichtlich und bereitet direkt auf Flächenberechnungen vor.",
       "example": "Eine 5-Zeilen-6-Spalten-Pflanzung hat 30 Orangen. Das Schneiden zeigt 5 Gruppen von je 6: 6, 12, 18, 24, 30. Multiplikation wird zu effizientem Zählen statt zu einer auswendig gelernten Tatsache.",
-      "mistakes": "Schüler zählen manchmal einzelne Früchte, anstatt Zeilen × Spalten zu nutzen. Die Schneid-Animation zeigt die Gruppierstrategie und belohnt den richtigen Ansatz.",
+      "mistakes": "Schüler zählen manchmal einzelne Früchte, anstatt Zeilen · Spalten zu nutzen. Die Schneid-Animation zeigt die Gruppierstrategie und belohnt den richtigen Ansatz.",
       "faqs": [
         { "q": "Für welche Klassen ist das Multiplikations-Feld?", "a": "Klassen 2–3, wo Schüler Multiplikation als wiederholte Addition kennenlernen und das Feld-Modell vor dem Auswendiglernen von Einmaleins brauchen." },
         { "q": "Wie unterscheidet sich das von Factris?", "a": "Das Multiplikations-Feld zeigt ein fertiges Gitter und fragt nach dem Gesamtprodukt. Factris gibt das Produkt und fragt nach einer Breite, die ein gültiges Rechteck ergibt — es kehrt das Feld-Modell um." },
@@ -1680,6 +1699,10 @@
     "prompt": "Löse die zweistufige Aufgabe",
     "correct": "Richtig! Die Antwort ist {result}",
     "wrong": "Fast! Berechne jeden Schritt einzeln, dann das Endergebnis",
+    "start": "{name} hatte {n} {item}.",
+    "add": "Dann kamen {n} dazu.",
+    "sub": "Dann wurden {n} verschenkt.",
+    "question": "Wie viele sind es jetzt?",
     "seo": {
       "intro": "Die Zweistufige Aufgabe präsentiert eine Textaufgabe, die nicht mit einer einzigen Rechnung gelöst werden kann. Schüler müssen zwei Operationen in der richtigen Reihenfolge identifizieren, jeden Schritt ausführen und das Zwischenergebnis für die endgültige Antwort verwenden. Das Bauplan-Layout hält die vollständige Aufgabe während der Arbeit auf dem Bildschirm. Klassen 3–5.",
       "howToPlay": [
@@ -1689,7 +1712,7 @@
         "Stelle die endgültige Antwort mit −/+ ein und drücke Prüfen."
       ],
       "skills": "Das Lösen mehrstufiger Textaufgaben erfordert die Planung der Operationsreihenfolge, das Behalten eines Zwischenergebnisses im Arbeitsgedächtnis und dessen Anwendung im nächsten Schritt. Dies sind dieselben Exekutivfunktions- und algebraischen Denk-Kompetenzen, die dem Lösen von Gleichungen, Verhältnisaufgaben und aller angewandten Mathematik ab Klasse 3 zugrunde liegen.",
-      "example": "Die Aufgabe: Omar hatte 24 Stifte, gab 8 an seine Klasse und kaufte dann 3 Packungen à 5. Schritt 1: 24-8=16. Schritt 2: 16+(3×5)=31. Beide Schritte müssen erkannt und der Reihe nach ausgeführt werden.",
+      "example": "Die Aufgabe: Omar hatte 24 Stifte, gab 8 an seine Klasse und kaufte dann 3 Packungen à 5. Schritt 1: 24-8=16. Schritt 2: 16 + (3 · 5) = 31. Beide Schritte müssen erkannt und der Reihe nach ausgeführt werden.",
       "mistakes": "Schüler reichen oft nur das Ergebnis des ersten Schritts als Endantwort ein oder kombinieren alle Zahlen in einem einzigen Schritt. Das Spiel zeigt den Fehler sofort und lädt dazu ein, die Aufgabe erneut zu lesen und zu identifizieren, was übersehen wurde.",
       "faqs": [
         {
@@ -1739,7 +1762,7 @@
     "description": "Zerlege eine Zahl in ein Produkt zweier Faktoren — ein Baum, der sich von der Zahl oben in zwei Äste teilt",
     "instructions": "Die Zahl steht an der Spitze des Baums und teilt sich in zwei Äste. Stelle mit den −/+ Tasten (oder ziehe nach rechts zum Erhöhen, nach links zum Verringern) den linken Faktor ein. Der rechte Ast zeigt den Partner, der sich durch Teilen ergibt. Teilt der Faktor die Zahl genau auf, wird er grün; sonst erscheint ein rotes Fragezeichen. Dann drücke Prüfen",
     "prompt": "Zerlege {n} in ein Produkt zweier Faktoren",
-    "correct": "Super! {a} × {b} = {n}",
+    "correct": "Super! {a} · {b} = {n}",
     "wrong": "Fast! Wähle einen Faktor, der {n} genau teilt (größer als 1 und kleiner als die Zahl), dann drücke Prüfen",
     "seo": {
       "intro": "Der Faktorenbaum fordert auf, eine zusammengesetzte Zahl zu zerlegen, indem zwei Faktoren gewählt werden, deren Produkt ihr entspricht, und dann Äste nach unten zu bauen, bis jedes Blatt eine Primzahl ist. Der visuelle Baum macht aus der abstrakten Idee der Primfaktorzerlegung einen greifbaren, handlungsorientierten Prozess.",
@@ -1750,7 +1773,7 @@
         "Drücke Prüfen, um die Zerlegung des aktuellen Knotens zu bestätigen."
       ],
       "skills": "Der Faktorenbaum baut das Verständnis für Teilbarkeit, Primzahlen und den Fundamentalsatz der Arithmetik auf: Jede natürliche Zahl hat genau eine Primfaktorzerlegung. Die Lernenden entwickeln systematisches Faktorpaar-Denken und verbinden Multiplikation und Division als Umkehroperationen.",
-      "example": "Für 24: Wähle 4 und 6. Zerlege 4 in 2×2 und 6 in 2×3. Alle Blätter sind prim (2, 2, 2, 3) und bestätigen 24=2³×3 — unabhängig davon, welches Faktorpaar zuerst gewählt wurde.",
+      "example": "Für 24: Wähle 4 und 6. Zerlege 4 in 2 · 2 und 6 in 2 · 3. Alle Blätter sind prim (2, 2, 2, 3) und bestätigen 24 = 2³ · 3 — unabhängig davon, welches Faktorpaar zuerst gewählt wurde.",
       "mistakes": "Lernende wählen häufig 1 als Faktor, was nicht erlaubt ist, oder hören bei einer zusammengesetzten Zahl auf. Der Baum hebt nicht-primäre Blätter farblich hervor und fordert weiteres Aufteilen, bis jeder Ast mit einer Primzahl endet.",
       "faqs": [
         {
@@ -1784,7 +1807,7 @@
         "Lass Rest-Bausteine im Vorrat und drücke Prüfen."
       ],
       "skills": "Teilertürme baut das quotitive Divisionsmodell (wie viele gleiche Gruppen passen hinein?) auf und gibt den Teilschritten der schriftlichen Division eine konkrete Bedeutung. Jedes Stockwerk des Turms entspricht einem Zyklus Teilen-Multiplizieren-Subtrahieren im formalen Algorithmus.",
-      "example": "Vorrat: 29 Bausteine, 4 Türme. Jeder Turm wächst auf 7 (4 × 7 = 28), 1 Baustein bleibt im Vorrat. 29 ÷ 4 = 7 Rest 1.",
+      "example": "Vorrat: 29 Bausteine, 4 Türme. Jeder Turm wächst auf 7 (4 · 7 = 28), 1 Baustein bleibt im Vorrat. 29 ÷ 4 = 7 Rest 1.",
       "mistakes": "Schüler bauen manchmal Türme in unterschiedlichen Höhen. Ungleiche Türme werden rot — das verstärkt, dass alle Gruppen gleich sein müssen: die Definition der Division.",
       "faqs": [
         { "q": "Für welche Klassen sind Teilertürme?", "a": "Klassen 3–5, die Division mit Rest üben und auf die mehrstellige schriftliche Division vorbereiten." },

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -147,6 +148,7 @@ export const tangramBuildGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.7, halfHeight: 4.7 });
     // Straight-on locked camera: content spans width ≈ 9.4 (tray) and y ∈ roughly
     // [-3.6, 3.4]. Fit the WIDTH with margin so the figure + tray both sit centred
     // and fully in view; pointer-x → world-x stays monotonic (no inversion).
@@ -165,7 +167,7 @@ export const tangramBuildGame: Game3D = {
       fog: false,
     });
 
-    const generator = createTangramGenerator();
+    const generator = withoutRepeats(createTangramGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })

@@ -1,8 +1,11 @@
 'use client';
 
-import { useState, useRef, useEffect, KeyboardEvent } from 'react';
+import { useState, useRef, useEffect, type KeyboardEvent, type ReactNode } from 'react';
 import { Delete, CornerDownLeft } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { getMathNotation } from '@/lib/math-notation';
+import { parseAnswer, parseFractionAnswer } from '@/lib/game/parse-answer';
+import type { Locale } from '@/i18n/config';
 
 interface AnswerInputProps {
     onSubmit: (answer: number) => void;
@@ -11,350 +14,160 @@ interface AnswerInputProps {
     showFractionInput?: boolean;
 }
 
+type Field = 'number' | 'whole' | 'numerator' | 'denominator';
+
+const EMPTY: Record<Field, string> = { number: '', whole: '', numerator: '', denominator: '' };
+
+const KEY_CLASS =
+    'p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50';
+
 export default function AnswerInput({ onSubmit, disabled = false, autoFocus = true, showFractionInput = false }: AnswerInputProps) {
     const t = useTranslations('games');
-    const [value, setValue] = useState('');
-    const [numerator, setNumerator] = useState('');
-    const [denominator, setDenominator] = useState('');
-    const [whole, setWhole] = useState('');
-    const [activeField, setActiveField] = useState<'numerator' | 'denominator' | 'whole'>('whole');
-    const inputRef = useRef<HTMLInputElement>(null);
-    const numeratorRef = useRef<HTMLInputElement>(null);
-    const denominatorRef = useRef<HTMLInputElement>(null);
-    const wholeRef = useRef<HTMLInputElement>(null);
+    const locale = useLocale() as Locale;
+    const firstField: Field = showFractionInput ? 'whole' : 'number';
+    const [values, setValues] = useState(EMPTY);
+    const [activeField, setActiveField] = useState<Field>(firstField);
+    const inputs = useRef<Partial<Record<Field, HTMLInputElement | null>>>({});
     const prevDisabledRef = useRef(disabled);
 
+    const answer = showFractionInput
+        ? parseFractionAnswer(values.whole, values.numerator, values.denominator)
+        : parseAnswer(values.number, locale);
+
     useEffect(() => {
-        if (autoFocus && inputRef.current) {
-            inputRef.current.focus();
-        }
-    }, [autoFocus]);
+        if (autoFocus) inputs.current[firstField]?.focus();
+    }, [autoFocus, firstField]);
 
     // Reset when transitioning from disabled to enabled (new problem)
     useEffect(() => {
         const wasDisabled = prevDisabledRef.current;
         prevDisabledRef.current = disabled;
-
-        // Only reset when going from disabled -> enabled (new problem ready)
-        if (wasDisabled && !disabled) {
-            // Use requestAnimationFrame to avoid synchronous setState in effect
-            requestAnimationFrame(() => {
-                setValue('');
-                setNumerator('');
-                setDenominator('');
-                setWhole('');
-                inputRef.current?.focus();
-            });
-        }
-    }, [disabled]);
+        if (!wasDisabled || disabled) return;
+        // Use requestAnimationFrame to avoid synchronous setState in effect
+        const frame = requestAnimationFrame(() => {
+            setValues(EMPTY);
+            inputs.current[firstField]?.focus();
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [disabled, firstField]);
 
     const handleSubmit = () => {
+        if (!disabled && answer !== null) onSubmit(answer);
+    };
+
+    /** Edit the box the child last touched, and keep the caret there. */
+    const edit = (change: (current: string) => string) => {
         if (disabled) return;
-
-        if (showFractionInput) {
-            // Calculate fraction value
-            const w = parseInt(whole) || 0;
-            const n = parseInt(numerator) || 0;
-            const d = parseInt(denominator) || 1;
-            if (d === 0) return;
-            const answer = w + (n / d);
-            if (!isNaN(answer)) {
-                onSubmit(answer);
-            }
-        } else {
-            const answer = parseFloat(value);
-            if (!isNaN(answer)) {
-                onSubmit(answer);
-            }
-        }
+        setValues((prev) => ({ ...prev, [activeField]: change(prev[activeField]) }));
+        inputs.current[activeField]?.focus();
     };
 
-    const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter') {
-            handleSubmit();
-        }
-    };
+    const field = (name: Field, placeholder: string, className: string) => (
+        <input
+            ref={(node) => { inputs.current[name] = node; }}
+            type="text"
+            // The keypad below replaces the phone keyboard, which would cover the problem.
+            inputMode="none"
+            autoComplete="off"
+            value={values[name]}
+            onChange={(e) => {
+                const { value } = e.target;
+                setValues((prev) => ({ ...prev, [name]: value }));
+            }}
+            onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
+                if (e.key === 'Enter') handleSubmit();
+            }}
+            onFocus={() => setActiveField(name)}
+            disabled={disabled}
+            placeholder={placeholder}
+            aria-label={placeholder}
+            className={`text-center font-bold bg-slate-700/50 border-2 focus:outline-none transition disabled:opacity-50 ${className}`}
+            dir="ltr"
+        />
+    );
 
-    const handleNumberClick = (num: string) => {
-        if (disabled) return;
-        setValue(prev => prev + num);
-        inputRef.current?.focus();
-    };
+    const key = (text: string, className = '') => (
+        <button key={text} type="button" onClick={() => edit((v) => v + text)} disabled={disabled} className={`${KEY_CLASS} ${className}`}>
+            {text}
+        </button>
+    );
 
-    const handleBackspace = () => {
-        if (disabled) return;
-        setValue(prev => prev.slice(0, -1));
-        inputRef.current?.focus();
-    };
+    const fractionField = (name: Field, label: string, size: string) =>
+        field(
+            name,
+            label,
+            `placeholder:text-base md:placeholder:text-lg px-2 ${size} ${
+                activeField === name ? 'border-yellow-400 ring-2 ring-yellow-400/50' : 'border-slate-600'
+            }`
+        );
 
-    const handleClear = () => {
-        setValue('');
-        inputRef.current?.focus();
-    };
-
-    // Fraction input handlers
-    const handleFractionNumberClick = (num: string) => {
-        if (disabled) return;
-        if (activeField === 'numerator') {
-            setNumerator(prev => prev + num);
-        } else if (activeField === 'denominator') {
-            setDenominator(prev => prev + num);
-        } else {
-            setWhole(prev => prev + num);
-        }
-    };
-
-    const handleFractionBackspace = () => {
-        if (disabled) return;
-        if (activeField === 'numerator') {
-            setNumerator(prev => prev.slice(0, -1));
-        } else if (activeField === 'denominator') {
-            setDenominator(prev => prev.slice(0, -1));
-        } else {
-            setWhole(prev => prev.slice(0, -1));
-        }
-    };
-
-    const handleFractionClear = () => {
-        if (activeField === 'numerator') setNumerator('');
-        else if (activeField === 'denominator') setDenominator('');
-        else setWhole('');
-    };
-
-    // Simple number input (for math and percentage)
-    if (!showFractionInput) {
-        return (
-            <div className="w-full max-w-sm mx-auto">
-                {/* Input Field */}
-                <div className="mb-4">
-                    <input
-                        ref={inputRef}
-                        type="text"
-                        inputMode="none"
-                        value={value}
-                        onChange={(e) => setValue(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        disabled={disabled}
-                        placeholder={t('input.placeholder')}
-                        aria-label={t('input.placeholder')}
-                        className="w-full text-center text-4xl font-bold py-4 px-6 bg-slate-700/50 border-2 border-slate-600 rounded-xl focus:border-yellow-400 focus:outline-none transition disabled:opacity-50 placeholder:text-slate-300"
-                        dir="ltr"
-                    />
+    let display: ReactNode;
+    if (showFractionInput) {
+        const partSize = 'w-32 md:w-36 text-xl md:text-2xl py-1.5 md:py-2 rounded-lg';
+        display = (
+            // A mixed number is written whole part first, in every language.
+            <div className="flex items-center justify-center gap-3 mb-4" dir="ltr">
+                {fractionField('whole', t('input.whole'), 'w-24 md:w-28 text-2xl md:text-3xl py-2 md:py-3 rounded-xl')}
+                <div className="flex flex-col items-center">
+                    {fractionField('numerator', t('input.numerator'), partSize)}
+                    <div className="w-32 md:w-36 h-0.5 md:h-1 bg-white my-0.5 md:my-1"></div>
+                    {fractionField('denominator', t('input.denominator'), partSize)}
                 </div>
-
-                {/* Number Pad (for mobile) - Phone-style layout */}
-                <div className="grid grid-cols-4 gap-2 mb-4" dir="ltr">
-                    {/* Row 1: 1 2 3 ⌫ */}
-                    {['1', '2', '3'].map((num) => (
-                        <button
-                            key={num}
-                            onClick={() => handleNumberClick(num)}
-                            disabled={disabled}
-                            className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                        >
-                            {num}
-                        </button>
-                    ))}
-                    <button
-                        onClick={handleBackspace}
-                        disabled={disabled}
-                        className="p-4 bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50 flex items-center justify-center"
-                        aria-label={t('input.backspace')}
-                    >
-                        <Delete className="w-6 h-6" aria-hidden="true" />
-                    </button>
-
-                    {/* Row 2: 4 5 6 C */}
-                    {['4', '5', '6'].map((num) => (
-                        <button
-                            key={num}
-                            onClick={() => handleNumberClick(num)}
-                            disabled={disabled}
-                            className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                        >
-                            {num}
-                        </button>
-                    ))}
-                    <button
-                        onClick={handleClear}
-                        disabled={disabled}
-                        className="p-4 text-xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                        aria-label={t('input.clear')}
-                    >
-                        C
-                    </button>
-
-                    {/* Row 3: 7 8 9 . */}
-                    {['7', '8', '9', '.'].map((num) => (
-                        <button
-                            key={num}
-                            onClick={() => handleNumberClick(num)}
-                            disabled={disabled}
-                            className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                        >
-                            {num}
-                        </button>
-                    ))}
-
-                    {/* Row 4: 0 - [בדוק] */}
-                    <button
-                        onClick={() => handleNumberClick('0')}
-                        disabled={disabled}
-                        className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                    >
-                        0
-                    </button>
-                    <button
-                        onClick={() => handleNumberClick('-')}
-                        disabled={disabled}
-                        className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                    >
-                        -
-                    </button>
-                    <button
-                        onClick={handleSubmit}
-                        disabled={disabled || !value}
-                        className="col-span-2 p-4 text-xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl hover:from-green-600 hover:to-emerald-700 active:from-green-700 active:to-emerald-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                        <span>{t('input.check')}</span>
-                        <CornerDownLeft className="w-5 h-5" />
-                    </button>
-                </div>
+            </div>
+        );
+    } else {
+        display = (
+            <div className="mb-4">
+                {field(
+                    'number',
+                    t('input.placeholder'),
+                    'w-full text-4xl py-4 px-6 border-slate-600 rounded-xl focus:border-yellow-400 placeholder:text-slate-300'
+                )}
             </div>
         );
     }
 
-    // Fraction input
     return (
         <div className="w-full max-w-sm mx-auto">
-            <div className="flex items-center justify-center gap-3 mb-4">
-                {/* Fraction */}
-                <div className="flex flex-col items-center">
-                    <input
-                        ref={numeratorRef}
-                        type="text"
-                        inputMode="none"
-                        value={numerator}
-                        onChange={(e) => setNumerator(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        onFocus={() => setActiveField('numerator')}
-                        disabled={disabled}
-                        placeholder={t('input.numerator')}
-                        aria-label={t('input.numerator')}
-                        className={`w-32 md:w-36 text-center text-xl md:text-2xl font-bold placeholder:text-base md:placeholder:text-lg py-1.5 md:py-2 px-2 bg-slate-700/50 border-2 rounded-lg focus:outline-none transition disabled:opacity-50 ${activeField === 'numerator' ? 'border-yellow-400 ring-2 ring-yellow-400/50' : 'border-slate-600'}`}
-                        dir="ltr"
-                    />
-                    <div className="w-32 md:w-36 h-0.5 md:h-1 bg-white my-0.5 md:my-1"></div>
-                    <input
-                        ref={denominatorRef}
-                        type="text"
-                        inputMode="none"
-                        value={denominator}
-                        onChange={(e) => setDenominator(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        onFocus={() => setActiveField('denominator')}
-                        disabled={disabled}
-                        placeholder={t('input.denominator')}
-                        aria-label={t('input.denominator')}
-                        className={`w-32 md:w-36 text-center text-xl md:text-2xl font-bold placeholder:text-base md:placeholder:text-lg py-1.5 md:py-2 px-2 bg-slate-700/50 border-2 rounded-lg focus:outline-none transition disabled:opacity-50 ${activeField === 'denominator' ? 'border-yellow-400 ring-2 ring-yellow-400/50' : 'border-slate-600'}`}
-                        dir="ltr"
-                    />
-                </div>
+            {display}
 
-                {/* Whole number */}
-                <input
-                    ref={wholeRef}
-                    type="text"
-                    inputMode="none"
-                    value={whole}
-                    onChange={(e) => setWhole(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    onFocus={() => setActiveField('whole')}
-                    disabled={disabled}
-                    placeholder={t('input.whole')}
-                    aria-label={t('input.whole')}
-                    className={`w-24 md:w-28 text-center text-2xl md:text-3xl font-bold placeholder:text-base md:placeholder:text-lg py-2 md:py-3 px-2 bg-slate-700/50 border-2 rounded-xl focus:outline-none transition disabled:opacity-50 ${activeField === 'whole' ? 'border-yellow-400 ring-2 ring-yellow-400/50' : 'border-slate-600'}`}
-                    dir="ltr"
-                />
-            </div>
-
-            {/* Number Pad (for mobile) - Phone-style layout */}
+            {/* Number pad, phone-style */}
             <div className="grid grid-cols-4 gap-2 mb-4" dir="ltr">
-                {/* Row 1: 1 2 3 ⌫ */}
-                {['1', '2', '3'].map((num) => (
-                    <button
-                        key={num}
-                        onClick={() => handleFractionNumberClick(num)}
-                        disabled={disabled}
-                        className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                    >
-                        {num}
-                    </button>
-                ))}
+                {['1', '2', '3'].map((num) => key(num))}
                 <button
-                    onClick={handleFractionBackspace}
+                    type="button"
+                    onClick={() => edit((v) => v.slice(0, -1))}
                     disabled={disabled}
-                    className="p-4 bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50 flex items-center justify-center"
+                    className={`${KEY_CLASS} flex items-center justify-center`}
                     aria-label={t('input.backspace')}
                 >
                     <Delete className="w-6 h-6" aria-hidden="true" />
                 </button>
 
-                {/* Row 2: 4 5 6 C */}
-                {['4', '5', '6'].map((num) => (
-                    <button
-                        key={num}
-                        onClick={() => handleFractionNumberClick(num)}
-                        disabled={disabled}
-                        className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                    >
-                        {num}
-                    </button>
-                ))}
+                {['4', '5', '6'].map((num) => key(num))}
                 <button
-                    onClick={handleFractionClear}
+                    type="button"
+                    onClick={() => edit(() => '')}
                     disabled={disabled}
-                    className="p-4 text-xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
+                    className={KEY_CLASS}
                     aria-label={t('input.clear')}
                 >
                     C
                 </button>
 
-                {/* Row 3: 7 8 9 (empty) */}
-                {['7', '8', '9'].map((num) => (
-                    <button
-                        key={num}
-                        onClick={() => handleFractionNumberClick(num)}
-                        disabled={disabled}
-                        className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                    >
-                        {num}
-                    </button>
-                ))}
-                <div></div>
+                {['7', '8', '9'].map((num) => key(num))}
+                {showFractionInput ? key('0') : key(getMathNotation(locale).decimal)}
 
-                {/* Row 4: 0 - [בדוק] */}
+                {!showFractionInput && key('0')}
+                {!showFractionInput && key('−')}
                 <button
-                    onClick={() => handleFractionNumberClick('0')}
-                    disabled={disabled}
-                    className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                >
-                    0
-                </button>
-                <button
-                    onClick={() => handleFractionNumberClick('-')}
-                    disabled={disabled}
-                    className="p-4 text-2xl font-bold bg-slate-700/50 rounded-xl hover:bg-slate-600 active:bg-slate-500 transition disabled:opacity-50"
-                >
-                    -
-                </button>
-                <button
+                    type="button"
                     onClick={handleSubmit}
-                    disabled={disabled || (!numerator && !whole)}
-                    className="col-span-2 p-4 text-xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl hover:from-green-600 hover:to-emerald-700 active:from-green-700 active:to-emerald-800 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                    disabled={disabled || answer === null}
+                    className={`${showFractionInput ? 'col-span-4' : 'col-span-2'} p-4 text-xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl hover:from-green-600 hover:to-emerald-700 active:from-green-700 active:to-emerald-800 transition disabled:opacity-50 flex items-center justify-center gap-2`}
                 >
                     <span>{t('input.check')}</span>
-                    <CornerDownLeft className="w-5 h-5" />
+                    <CornerDownLeft className="w-5 h-5" aria-hidden="true" />
                 </button>
             </div>
         </div>

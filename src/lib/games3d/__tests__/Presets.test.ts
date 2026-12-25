@@ -32,6 +32,32 @@ describe('CameraPresets', () => {
   });
 });
 
+describe('CameraPresets.fit', () => {
+  const visibleHalfWidth = (camera: THREE.PerspectiveCamera) =>
+    Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.position.z * camera.aspect;
+
+  it('backs away on a narrow screen until the declared width fits, and re-fits on resize', () => {
+    const camera = new THREE.PerspectiveCamera(60, 2);
+    const presets = createCameraPresets(camera);
+    presets.fit({ halfWidth: 5 });
+    presets.locked(new THREE.Vector3(0, 0, 8), new THREE.Vector3());
+    expect(camera.position.z).toBeCloseTo(8); // already wide enough
+
+    camera.aspect = 0.5;
+    presets.refit();
+    expect(visibleHalfWidth(camera)).toBeGreaterThanOrEqual(5);
+  });
+
+  it('moves in when both extents are known, but only to a point', () => {
+    const camera = new THREE.PerspectiveCamera(60, 2);
+    const presets = createCameraPresets(camera);
+    presets.locked(new THREE.Vector3(0, 0, 10), new THREE.Vector3());
+    presets.fit({ halfWidth: 1, halfHeight: 1 });
+    expect(camera.position.z).toBeLessThan(10);
+    expect(camera.position.z).toBeGreaterThan(7);
+  });
+});
+
 describe('LightingPresets', () => {
   it('daylight() adds at least one ambient and one directional light', () => {
     const scene = new THREE.Scene();

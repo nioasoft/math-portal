@@ -14,17 +14,17 @@
     {
       "problem": "A rectangle has length 5 and width 3. Find the area and perimeter.",
       "solution": "Area 15, Perimeter 16",
-      "explanation": "Area is length times width, so 5 x 3 is 15. Perimeter adds all four sides, which is 2 x (5 plus 3), giving 2 x 8 equals 16."
+      "explanation": "Area is length times width, so 5 × 3 is 15. Perimeter adds all four sides, which is 2 × (5 plus 3), giving 2 × 8 equals 16."
     },
     {
       "problem": "A triangle has base 8 and height 6. Find the area.",
       "solution": "24",
-      "explanation": "Triangle area is base times height divided by 2. So 8 x 6 is 48, and 48 divided by 2 is 24."
+      "explanation": "Triangle area is base times height divided by 2. So 8 × 6 is 48, and 48 divided by 2 is 24."
     },
     {
       "problem": "A square has a side of 7. Find the area and perimeter.",
       "solution": "Area 49, Perimeter 28",
-      "explanation": "A square has four equal sides. Area is side times side, so 7 x 7 is 49. Perimeter is 4 x 7, which is 28."
+      "explanation": "A square has four equal sides. Area is side times side, so 7 × 7 is 49. Perimeter is 4 × 7, which is 28."
     },
     {
       "problem": "A rectangle has area 24 and width 4. Find its length.",

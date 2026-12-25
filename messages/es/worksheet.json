@@ -2,7 +2,7 @@
   "generator": {
     "title": "Generador de Hojas de Trabajo",
     "defaultWorksheetTitle": "Hoja de Trabajo de Matemáticas",
-    "titleFormat": "{operation} en el rango de {range}"
+    "titleFormat": "{operation} hasta {range}"
   },
   "controls": {
     "print": "Imprimir",
@@ -31,7 +31,7 @@
     "division": "División",
     "mixed": "Mixto",
     "additionWithSymbol": "Suma (+)",
-    "subtractionWithSymbol": "Resta (-)",
+    "subtractionWithSymbol": "Resta (−)",
     "multiplicationWithSymbol": "Multiplicación (×)",
     "divisionWithSymbol": "División (÷)"
   },
@@ -41,12 +41,52 @@
     "min": "Mínimo",
     "max": "Máximo"
   },
+  "arithmetic": {
+    "mixed": {
+      "addSub": "Suma y resta",
+      "addSubWithSymbol": "Suma y resta (+, −)",
+      "mulDiv": "Multiplicación y división",
+      "mulDivWithSymbol": "Multiplicación y división (×, ÷)"
+    },
+    "carry": {
+      "label": "Llevadas:",
+      "any": "Con y sin llevadas",
+      "no": "Sin llevadas",
+      "yes": "Con llevadas",
+      "summaryNo": "Ningún ejercicio tiene llevadas.",
+      "summaryYes": "Todos los ejercicios tienen al menos una llevada."
+    },
+    "table": {
+      "label": "Tabla de multiplicar:",
+      "all": "Según el rango de números",
+      "low": "Tablas del 1 al 5",
+      "one": "Tabla del {table}",
+      "summary": "Ejercicios de las tablas de multiplicar: {table}."
+    },
+    "remainder": {
+      "label": "Resto:",
+      "no": "Sin resto",
+      "yes": "Con resto",
+      "answer": "<quotient></quotient> <rest>R <remainder></remainder></rest>",
+      "instruction": "Escribe el cociente y el resto (R).",
+      "summary": "El dividendo está entre {min} y {max}. Todas las divisiones tienen resto."
+    },
+    "format": {
+      "label": "Formato:",
+      "standard": "Normal",
+      "missing": "Número que falta",
+      "instruction": "Completa el número que falta en cada ejercicio."
+    },
+    "titleWithOption": "{title} – {option}"
+  },
   "content": {
     "title": "Hojas de Trabajo de Matemáticas Imprimibles - Suma, Resta, Multiplicación y División",
     "description": "Nuestro generador inteligente te permite crear hojas de trabajo de matemáticas personalizadas de forma rápida y fácil. Perfecto para estudiantes de grados 1-6 y práctica en casa.",
     "features": [
       "Practica las 4 operaciones: suma, resta, multiplicación y división",
       "Personaliza el nivel de dificultad y el rango de números (¡hasta un millón!)",
+      "Sumas y restas con llevadas o sin llevadas",
+      "Practica una sola tabla (del 2 al 10), divisiones con resto y ejercicios con un número que falta",
       "Crea hojas de trabajo ilimitadas - cada clic genera nuevos ejercicios",
       "Diseño limpio y claro optimizado para impresión económica (A4)",
       "Adecuado para maestros, padres y estudiantes por igual"
@@ -91,7 +131,7 @@
       "level2": "Sumar y Restar Fracciones - Diferentes Denominadores",
       "level3": "Números Mixtos",
       "level4": "Multiplicar y Dividir Fracciones",
-      "level5": "Simplificar Fracciones"
+      "level5": "Simplificar y ampliar fracciones"
     },
     "content": {
       "title": "Hojas de Trabajo de Fracciones - La Guía Completa",
@@ -120,25 +160,27 @@
     }
   },
   "wordProblems": {
-    "title": "Problemas de Palabras",
-    "worksheetTitle": "Problemas de Palabras Matemáticos",
-    "instruction": "Lee las preguntas cuidadosamente y escribe la ecuación y la respuesta",
+    "title": "Problemas",
+    "worksheetTitle": "Problemas de matemáticas",
+    "instruction": "Lee cada problema con atención y escribe la operación y la respuesta",
     "gradeLabel": "Grado:",
     "grades": {
       "grade1": "Grado 1",
       "grade2": "Grado 2",
-      "grade3": "Grado 3"
+      "grade3": "Grado 3",
+      "grade4": "Grado 4",
+      "grade5": "Grado 5",
+      "grade6": "Grado 6"
     },
-    "exercise": "Ecuación:",
+    "exercise": "Operación:",
     "answer": "Respuesta:",
     "content": {
-      "title": "Problemas de Palabras Matemáticos - Practicando la Vida Real",
+      "title": "Problemas de matemáticas - Practicando la vida real",
       "description": "Los problemas de palabras conectan los números con la realidad. Ayudan a los niños a entender por qué aprendemos matemáticas y cómo usarlas en la vida cotidiana.",
       "features": [
-        "Variedad de preguntas de la vida real: compras, repartir dulces, juegos y más",
-        "Equilibrio de género: nombres de niños y niñas, redacción apropiada",
-        "Niveles de dificultad variados: desde suma y resta simples hasta problemas de varios pasos (próximamente)",
-        "Espacio para escribir la ecuación y la respuesta de forma ordenada"
+        "Historias de la vida diaria: compras, repartos, viajes, deporte y más",
+        "Seis niveles: desde sumas y restas en 1.º hasta problemas de dos pasos, fracciones, porcentajes y razones en 5.º y 6.º",
+        "Espacio para escribir la operación y la respuesta de forma ordenada"
       ],
       "benefits": {
         "mathThinking": {
@@ -158,20 +200,96 @@
     },
     "engine": {
       "addition": [
-        "Una caja tiene {a} lápices. Añadimos {b} lápices. ¿Cuántos hay ahora?",
-        "Hay {a} libros en un estante. Añadimos {b} libros. ¿Cuántos hay ahora?"
+        "Una caja tiene {a} lápices. Añadimos {b} lápices más. ¿Cuántos lápices hay ahora en la caja?",
+        "Hay {a} libros en un estante. Añadimos {b} libros más. ¿Cuántos libros hay ahora?",
+        "Lucía tiene {a} pegatinas y Mateo tiene {b} pegatinas. ¿Cuántas pegatinas tienen entre los dos?",
+        "En el patio juegan {a} niñas y {b} niños. ¿Cuántos juegan en total?"
       ],
       "subtraction": [
-        "Una cesta tiene {a} manzanas. Sacamos {b}. ¿Cuántas quedan?",
-        "Una tienda tiene {a} pelotas y vende {b}. ¿Cuántas quedan?"
+        "Una cesta tiene {a} manzanas. Sacamos {b} manzanas. ¿Cuántas manzanas quedan?",
+        "Una tienda tiene {a} pelotas y vende {b}. ¿Cuántas pelotas quedan?",
+        "Hugo tenía {a} canicas. Le dio {b} canicas a Sofía. ¿Cuántas canicas le quedan?",
+        "En un autobús viajaban {a} pasajeros. En la parada bajaron {b}. ¿Cuántos pasajeros quedan en el autobús?"
       ],
       "multiplication": [
         "Hay {b} cajas con {a} lápices en cada una. ¿Cuántos lápices hay en total?",
-        "Una entrada cuesta {a} monedas. ¿Cuánto cuestan {b} entradas?"
+        "Una entrada cuesta {a} €. ¿Cuánto cuestan {b} entradas?",
+        "En cada fila de la sala hay {a} sillas. ¿Cuántas sillas hay en {b} filas?",
+        "Paula lee {a} páginas cada día. ¿Cuántas páginas lee en {b} días?"
       ],
       "division": [
-        "Repartimos {a} pegatinas por igual entre {b} niños. ¿Cuántas recibe cada uno?",
-        "Repartimos {a} libros por igual en {b} estantes. ¿Cuántos hay en cada estante?"
+        "Repartimos {a} pegatinas por igual entre {b} niños. ¿Cuántas pegatinas recibe cada uno?",
+        "Repartimos {a} libros por igual en {b} estantes. ¿Cuántos libros hay en cada estante?",
+        "Leo coloca {a} coches de juguete en {b} filas iguales. ¿Cuántos coches hay en cada fila?",
+        "Repartimos {a} galletas por igual en {b} platos. ¿Cuántas galletas hay en cada plato?"
+      ],
+      "largeSum": [
+        "Un museo recibió {a} visitantes en julio y {b} visitantes en agosto. ¿Cuántos visitantes recibió en los dos meses?",
+        "La biblioteca municipal tiene {a} libros infantiles y {b} libros para adultos. ¿Cuántos libros tiene en total?"
+      ],
+      "largeDifference": [
+        "Un estadio tiene {a} asientos y {b} ya están ocupados. ¿Cuántos asientos quedan libres?",
+        "Una fábrica produjo {a} cuadernos y ya envió {b} a las tiendas. ¿Cuántos cuadernos quedan en la fábrica?"
+      ],
+      "largeProduct": [
+        "En un almacén hay {b} cajas con {a} naranjas en cada una. ¿Cuántas naranjas hay en el almacén?",
+        "Una máquina prepara {a} paquetes por hora. ¿Cuántos paquetes prepara en {b} horas?"
+      ],
+      "largeQuotient": [
+        "Un agricultor reparte {a} tomates por igual en {b} cajas. ¿Cuántos tomates hay en cada caja?",
+        "Un colegio reparte {a} cuadernos por igual entre {b} clases. ¿Cuántos cuadernos recibe cada clase?"
+      ],
+      "multiplyAdd": [
+        "A la biblioteca llegan {b} cajas con {a} libros en cada una y {c} libros sueltos. ¿Cuántos libros llegan en total?",
+        "Carla compra {b} libros a {a} € cada uno y una mochila de {c} €. ¿Cuánto paga en total?"
+      ],
+      "multiplySubtract": [
+        "Diego compra {b} entradas a {a} € cada una y paga con {c} €. ¿Cuánto dinero le devuelven?",
+        "Elena tiene {c} €. Compra {b} cómics a {a} € cada uno. ¿Cuánto dinero le queda?"
+      ],
+      "addDivide": [
+        "En un campamento hay {a} niñas y {b} niños. Se reparten en {c} grupos iguales. ¿Cuántos hay en cada grupo?",
+        "Recogemos {a} manzanas rojas y {b} manzanas verdes y las repartimos todas por igual en {c} cestas. ¿Cuántas manzanas hay en cada cesta?"
+      ],
+      "fractionOf": [
+        "Un colegio tiene {a} estudiantes y {f} de ellos van en autobús. ¿Cuántos estudiantes van en autobús?",
+        "Un libro tiene {a} páginas. Pablo ha leído {f} del libro. ¿Cuántas páginas ha leído?"
+      ],
+      "fractionLeft": [
+        "Un paquete tenía {a} hojas. Usamos {f} de las hojas. ¿Cuántas hojas quedan?",
+        "Una panadería hizo {a} panecillos y vendió {f} de ellos. ¿Cuántos panecillos quedan?"
+      ],
+      "decimalSum": [
+        "Una sandía pesa {a} kg y otra pesa {b} kg. ¿Cuántos kilogramos pesan las dos juntas?",
+        "Marta corrió {a} km el lunes y {b} km el martes. ¿Cuántos kilómetros corrió en los dos días?"
+      ],
+      "decimalDifference": [
+        "Una cuerda mide {a} m. Cortamos un trozo de {b} m. ¿Cuántos metros de cuerda quedan?",
+        "En una caja había {a} kg de manzanas y se vendieron {b} kg. ¿Cuántos kilogramos de manzanas quedan?"
+      ],
+      "decimalProduct": [
+        "Cada saco contiene {a} kg de arroz. ¿Cuántos kilogramos de arroz hay en {b} sacos?",
+        "Un circuito mide {a} km. Irene lo recorre {b} veces. ¿Cuántos kilómetros recorre en total?"
+      ],
+      "percentOf": [
+        "Un colegio tiene {a} estudiantes y el {p} participa en talleres. ¿Cuántos estudiantes participan en talleres?",
+        "Un aparcamiento tiene {a} plazas y el {p} están ocupadas. ¿Cuántas plazas están ocupadas?"
+      ],
+      "percentDiscount": [
+        "Un abrigo cuesta {a} €. En las rebajas tiene un descuento del {p}. ¿Cuánto cuesta el abrigo con el descuento?",
+        "En un teatro había {a} personas. En el descanso se fue el {p}. ¿Cuántas personas se quedaron?"
+      ],
+      "ratioShare": [
+        "En una caja hay {a} cuentas azules y rojas. La razón entre cuentas azules y rojas es {m}:{n}. ¿Cuántas cuentas azules hay en la caja?",
+        "Mezclamos {a} cucharadas de pintura: por cada {m} cucharadas de amarillo ponemos {n} cucharadas de azul. ¿Cuántas cucharadas de amarillo hay en la mezcla?"
+      ],
+      "average": [
+        "Javier consiguió {a}, {b} y {c} puntos en tres partidas. ¿Cuántos puntos consiguió de media por partida?",
+        "Un cine vendió {a}, {b} y {c} entradas en tres días. ¿Cuántas entradas vendió de media al día?"
+      ],
+      "proportion": [
+        "{b} cuadernos cuestan {a} €. ¿Cuánto cuestan {c} de esos cuadernos?",
+        "Una ciclista recorre {a} km en {b} horas a velocidad constante. ¿Cuántos kilómetros recorre en {c} horas?"
       ]
     }
   },
@@ -219,7 +337,8 @@
         "Comprueba si la diferencia se mantiene para los pares siguientes. Si no, intenta multiplicación o división.",
         "En secuencias descendentes, el patrón suele ser resta o división."
       ]
-    }
+    },
+    "worksheetTitleHard": "Completa las secuencias"
   },
   "units": {
     "title": "Generador de Conversión de Unidades",
@@ -228,12 +347,14 @@
     "types": {
       "length": "Longitud",
       "weight": "Peso",
-      "time": "Tiempo"
+      "time": "Tiempo",
+      "mixed": "Mixto"
     },
     "worksheetTitles": {
       "length": "Conversiones de Unidades de Longitud",
       "weight": "Conversiones de Unidades de Peso",
-      "time": "Conversiones de Unidades de Tiempo"
+      "time": "Conversiones de Unidades de Tiempo",
+      "mixed": "Conversiones de unidades variadas"
     },
     "unitNames": {
       "cm": "cm",
@@ -348,6 +469,13 @@
         "Puedes agregar ceros al final de un número para 'alinear' las longitudes (por ejemplo, 0,5 se convierte en 0,50).",
         "En la resta, si falta un dígito arriba, debes agregar 0 para evitar errores al pedir prestado."
       ]
+    },
+    "operationLabel": "Operación:",
+    "digits": {
+      "label": "Cifras decimales:",
+      "one": "Una",
+      "two": "Dos",
+      "mixed": "Mixto"
     }
   },
   "percentage": {
@@ -441,7 +569,8 @@
         "Para ángulos: usa la esquina de una hoja de papel para verificar si el ángulo es mayor o menor que 90 grados.",
         "Para círculos: recuerda que el diámetro es exactamente el doble del radio."
       ]
-    }
+    },
+    "unitSquared": "cm²"
   },
   "ready": {
     "hint": "Tu hoja de ejercicios está lista — desplázate hacia abajo o imprímela"

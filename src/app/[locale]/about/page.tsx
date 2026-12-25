@@ -2,11 +2,11 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Brain, Printer, Settings, Sparkles, Heart, ArrowLeft, Calculator, Users, Target } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Script from 'next/script';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -38,7 +38,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
@@ -252,11 +252,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                                         {t('free.description')}
                                     </p>
                                     <Link
-                                        href={`/${locale}`}
+                                        href="/"
                                         className="inline-flex items-center gap-2 bg-white text-orange-600 px-6 py-3 rounded-xl font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all relative z-10"
                                     >
                                         <span>{t('free.cta')}</span>
-                                        <ArrowLeft size={18} />
+                                        <ArrowLeft size={18} aria-hidden="true" className="ltr:rotate-180" />
                                     </Link>
                                 </div>
                             </div>
@@ -358,11 +358,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                             {t('cta.description')}
                         </p>
                         <Link
-                            href={`/${locale}`}
+                            href="/"
                             className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-0.5 transition-all"
                         >
                             <span>{t('cta.button')}</span>
-                            <ArrowLeft size={20} />
+                            <ArrowLeft size={20} aria-hidden="true" className="ltr:rotate-180" />
                         </Link>
                     </div>
                 </section>

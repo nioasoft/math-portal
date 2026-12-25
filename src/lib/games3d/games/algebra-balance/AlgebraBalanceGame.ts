@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -96,6 +97,7 @@ export const algebraBalanceGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.8, halfHeight: 2.6 });
     // The balance faces the viewer: lock the camera in front of the XY-plane scene
     // looking at the beam, so "up" on screen is +Y and the tilt reads naturally.
     const lookY = BEAM_Y * 0.5;
@@ -115,7 +117,7 @@ export const algebraBalanceGame: Game3D = {
       fog: false,
     });
 
-    const generator = createAlgebraBalanceGenerator();
+    const generator = withoutRepeats(createAlgebraBalanceGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -449,11 +451,6 @@ export const algebraBalanceGame: Game3D = {
       }
     }
 
-    // Drag is skipped here (NOTED): the −/+ buttons per side are the interaction,
-    // matching the lesson (independent per-side moves so an unequal removal visibly
-    // tilts the beam). dragEnd is still wired as a SECONDARY submit path, like the
-    // gold template, so a sweep-then-release also checks.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial build: balanced start, prompt + status + controls up.
     refreshScene(false, 0, 0);
@@ -465,7 +462,6 @@ export const algebraBalanceGame: Game3D = {
     return {
       onResize() { reframe(); },
       dispose() {
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

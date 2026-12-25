@@ -2,11 +2,14 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatNumber } from '@/lib/math-notation';
+import type { Locale } from '@/i18n/config';
 
 interface FeedbackProps {
     correct: boolean | null;
-    correctAnswer?: number;
+    /** A number is written in the locale's notation; pass text for anything else, e.g. a fraction. */
+    correctAnswer?: number | string;
     onComplete?: () => void;
 }
 
@@ -16,6 +19,8 @@ const REVEAL_MS_WRONG = 2800;
 
 export default function Feedback({ correct, correctAnswer, onComplete }: FeedbackProps) {
     const t = useTranslations('games');
+    const locale = useLocale() as Locale;
+    const answerText = typeof correctAnswer === 'number' ? formatNumber(correctAnswer, locale) : correctAnswer;
     const [show, setShow] = useState(false);
     const [animating, setAnimating] = useState(false);
     const prevCorrectRef = useRef<boolean | null>(null);
@@ -58,10 +63,20 @@ export default function Feedback({ correct, correctAnswer, onComplete }: Feedbac
         return cleanup;
     }, [correct, onComplete]);
 
-    if (!show || correct === null) return null;
+    const visible = show && correct !== null;
+    let message = '';
+    if (visible) {
+        message = correct
+            ? t('feedback.correct')
+            : [t('feedback.incorrect'), answerText && `${t('feedback.theAnswer')} ${answerText}`].filter(Boolean).join('. ');
+    }
 
+    // The live region stays mounted: screen readers skip one that appears with its text.
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none" role="status" aria-live="polite">
+        <>
+            <div className="sr-only" role="status" aria-live="polite">{message}</div>
+            {visible && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none" aria-hidden="true">
             <div
                 className={`
                     transform transition-all duration-300
@@ -82,14 +97,16 @@ export default function Feedback({ correct, correctAnswer, onComplete }: Feedbac
                             <X className="w-16 h-16 text-white" strokeWidth={3} />
                         </div>
                         <span className="mt-4 text-3xl font-bold text-red-400">{t('feedback.incorrect')}</span>
-                        {correctAnswer !== undefined && (
+                        {answerText !== undefined && (
                             <span className="mt-2 text-xl text-slate-200">
-                                {t('feedback.theAnswer')} <span className="text-white font-bold">{correctAnswer}</span>
+                                {t('feedback.theAnswer')} <bdi dir="ltr" className="text-white font-bold">{answerText}</bdi>
                             </span>
                         )}
                     </div>
                 )}
             </div>
         </div>
+            )}
+        </>
     );
 }

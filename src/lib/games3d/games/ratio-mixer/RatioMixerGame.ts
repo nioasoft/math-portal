@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -72,6 +73,7 @@ export const ratioMixerGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.2, halfHeight: 3.4 });
     // Straight-on front view: glasses sit on the X axis centered at the origin,
     // camera looks down -Z so drag-x → world-x and drag-up → taller are natural.
     function reframe() {
@@ -91,7 +93,7 @@ export const ratioMixerGame: Game3D = {
       fog: false,
     });
 
-    const generator = createRatioGenerator();
+    const generator = withoutRepeats(createRatioGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -336,8 +338,6 @@ export const ratioMixerGame: Game3D = {
         if (amount !== state.a) setA(amount);
       }
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: empty glasses, prompt + status + controls up.
     renderLevels(false);
@@ -352,7 +352,6 @@ export const ratioMixerGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

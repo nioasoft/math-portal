@@ -2,12 +2,12 @@
   "slug": "division",
   "title": "Division",
   "shortDescription": "Ein Elternratgeber zur Division: vom fairen Aufteilen von Süßigkeiten bis zur schriftlichen Division, wie sie mit der Multiplikation zusammenhängt und an welchen Stellen die meisten Kinder stolpern.",
-  "importance": "Die Division ist, wie Kinder lernen, eine Menge in gleiche Teile zu zerlegen, und sie steckt hinter dem fairen Teilen, hinter Durchschnitten und hinter den späteren Brüchen und Prozenten. Wer sicher teilt, kann echte Fragen beantworten, etwa wie viele Kekse jeder Freund bekommt oder wie schnell ein Auto pro Stunde fährt. Da die Division das Spiegelbild der Multiplikation ist, macht ein wackeliges Einmaleins sie unmöglich, weshalb man beide am besten Hand in Hand lernt.",
+  "importance": "Die Division ist, wie Kinder lernen, eine Menge in gleiche Teile zu zerlegen, und sie steckt hinter dem fairen Teilen, hinter Durchschnitten und hinter den späteren Brüchen und Prozenten. Wer sicher teilt, kann echte Fragen beantworten, etwa wie viele Kekse jedes Kind bekommt oder wie viele Kilometer ein Auto in einer Stunde schafft. Da die Division das Spiegelbild der Multiplikation ist, macht ein wackeliges Einmaleins sie unmöglich, weshalb man beide am besten Hand in Hand lernt.",
   "howToTeach": [
     "Beginnen Sie mit handfestem Aufteilen, etwa 12 Bonbons gleichmäßig auf 3 Kinder, damit das Kind Division als Verteilen in gleiche Gruppen sieht.",
     "Zeigen Sie die enge Verbindung zur Multiplikation, indem Sie darauf hinweisen, dass aus 3 mal 4 gleich 12 folgt, dass 12 geteilt durch 3 gleich 4 ist.",
-    "Beherrschen Sie zuerst die Division ohne Rest und führen Sie den Rest erst danach ein, damit die neue Idee nicht auf einem wackeligen Fundament landet.",
-    "Lehren Sie die schriftliche Division Schritt für Schritt mit freundlichen Zahlen, bevor Sie zu größeren oder krummeren übergehen.",
+    "Üben Sie zuerst die Division ohne Rest und führen Sie den Rest erst danach ein, damit die neue Idee nicht auf einem wackeligen Fundament landet.",
+    "Lehren Sie die schriftliche Division Schritt für Schritt mit einfachen Zahlen, bevor größere oder schwierigere an die Reihe kommen.",
     "Schließen Sie immer mit der Probe durch Multiplikation ab, wodurch das Prüfen zur Gewohnheit statt zum nachträglichen Einfall wird."
   ],
   "examples": [
@@ -24,7 +24,7 @@
     {
       "problem": "84 : 7 = ?",
       "solution": "12",
-      "explanation": "Mit der schriftlichen Division passt 7 einmal in 8, Rest 1. Die 4 herunterholen ergibt 14, und 7 passt zweimal in 14. Die Ziffern gelesen ergeben 12."
+      "explanation": "Mit der schriftlichen Division passt 7 einmal in 8, Rest 1. Die 4 herunterholen ergibt 14, und 7 passt zweimal in 14. Die Ergebnisziffern 1 und 2 bilden zusammen die 12."
     },
     {
       "problem": "96 : 4 = ?",
@@ -34,17 +34,17 @@
   ],
   "commonMistakes": [
     "Dividend und Divisor werden vertauscht, sodass das Kind 6 durch 24 statt 24 durch 6 teilt und ein verwirrendes Ergebnis erhält.",
-    "Die Probe durch Multiplizieren wird vergessen, dabei ist sie der schnellste Weg, eine falsche Antwort vor dem Weitermachen zu fangen.",
+    "Die Probe durch Multiplizieren wird vergessen, dabei ist sie der schnellste Weg, eine falsche Antwort vor dem Weitermachen zu bemerken.",
     "Bei der schriftlichen Division entstehen Fehler, weil der Schritt Herunterholen übersprungen wird oder das Kind die Ziffer aus dem Blick verliert.",
     "Der Rest wird weggelassen oder als Teil des Ergebnisses geschrieben, sodass 15 geteilt durch 4 als 33 statt 3 Rest 3 herauskommt."
   ],
   "parentTips": [
     "Prüfen Sie immer gemeinsam mit der Multiplikation, denn wenn 24 geteilt durch 6 gleich 4 ist, muss 6 mal 4 gleich 24 sein.",
-    "Üben Sie mit echten Gegenständen wie Bonbons, Münzen oder Spielzeug, damit das Kind sie körperlich in gleiche Haufen verteilen kann.",
-    "Verlangsamen Sie bei der schriftlichen Division stark und arbeiten Sie Schritt für Schritt, denn Eile ist die Quelle der meisten Fehler.",
+    "Üben Sie mit echten Gegenständen wie Bonbons, Münzen oder Spielzeug, damit das Kind sie mit den Händen in gleiche Haufen verteilen kann.",
+    "Nehmen Sie sich bei der schriftlichen Division viel Zeit und arbeiten Sie Schritt für Schritt, denn Eile ist die Quelle der meisten Fehler.",
     "Verbinden Sie die Division mit dem Einmaleins, das Ihr Kind schon kennt, und behandeln Sie jede Division als Multiplikation mit einer fehlenden Zahl.",
     "Nutzen Sie Alltagsmomente, etwa eine Pizza teilen oder Snacks verteilen, um zu zeigen, dass Division etwas ist, das wir wirklich tun."
   ],
-  "relatedGeneratorHref": "/de/worksheet/math?op=div",
+  "relatedGeneratorHref": "/worksheet/math?op=div",
   "relatedGeneratorTitle": "Divisions-Arbeitsblatt-Generator"
 }

@@ -6,7 +6,8 @@
   "readTime": "5 Min. Lesezeit",
   "category": "games",
   "categoryLabel": "Spiele & Aktivitäten",
-  "image": "/blog/card-games-math.webp",
+  "image": "/images/blog/de/card-games-math.webp",
+  "imageAlt": "Zwei Kinder spielen mit Karten ein Malreihen-Duell: 7 · 8 = 56 schlägt 6 · 9 = 54.",
   "tags": [
     "Spiele",
     "Karten"

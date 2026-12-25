@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import { fitDistance } from '@/lib/games3d/kit/camera';
 import { createTenFrameGenerator, MAX_TARGET, type TenFrameProblem } from './problems';
@@ -84,7 +85,7 @@ export const tenFrameFillGame: Game3D = {
       fog: false,
     });
 
-    const generator = createTenFrameGenerator(MAX_TARGET);
+    const generator = withoutRepeats(createTenFrameGenerator(MAX_TARGET));
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -322,8 +323,6 @@ export const tenFrameFillGame: Game3D = {
       const target = Math.round(t * maxCells);
       if (target !== state.count) setCount(target, state.count);
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     layoutForProblem();
     setControls();
@@ -333,7 +332,6 @@ export const tenFrameFillGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

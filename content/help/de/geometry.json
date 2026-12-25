@@ -1,14 +1,14 @@
 {
   "slug": "geometry",
   "title": "Geometrie",
-  "shortDescription": "Ein Elternratgeber zur Geometrie: Fläche von Umfang unterscheiden, die Formeln für Rechteck, Dreieck und Kreis und die Verwechslungen, die die meisten Kinder erwischen.",
-  "importance": "Geometrie ist, wie Kinder lernen, über Formen, Größe und Raum nachzudenken, und sie trainiert das räumliche Vorstellungsvermögen, das später in Design, Architektur, Navigation und Technik gebraucht wird. Sie ist zugleich die sichtbarste Mathematik im Alltag, denn Räume, Fenster, Gärten und Pizzakartons sind Formen, die ein Kind messen und vergleichen kann. Die zwei großen Ideen, der Umfang als Strecke rundherum und die Fläche als Platz innen, geben Kindern eine Antwort auf praktische Fragen wie wie viel Zaun ein Garten braucht.",
+  "shortDescription": "Ein Elternratgeber zur Geometrie: Fläche von Umfang unterscheiden, die Formeln für Rechteck, Dreieck und Kreis und die Verwechslungen, die besonders häufig vorkommen.",
+  "importance": "Geometrie ist, wie Kinder lernen, über Formen, Größe und Raum nachzudenken, und sie trainiert das räumliche Vorstellungsvermögen, das später in Design, Architektur, Navigation und Technik gebraucht wird. Sie ist zugleich die sichtbarste Mathematik im Alltag, denn Räume, Fenster, Gärten und Pizzakartons sind Formen, die ein Kind messen und vergleichen kann. Die zwei großen Ideen, der Umfang als Strecke rundherum und die Fläche als Platz innen, geben Kindern Antworten auf praktische Fragen, etwa wie viel Zaun ein Garten braucht.",
   "howToTeach": [
     "Beginnen Sie damit, Formen im Haus zu entdecken, etwa quadratische Fenster, runde Uhren und dreieckige Dachgiebel, damit Geometrie vertraut wirkt.",
     "Machen Sie den Unterschied zwischen Fläche und Umfang anschaulich, indem Sie sagen, der Umfang ist der Zaun um den Garten und die Fläche der Rasen darin.",
     "Führen Sie die Formeln nach und nach ein, zuerst das Rechteck, dann das Dreieck und erst später den Kreis, sobald die anderen sitzen.",
-    "Nutzen Sie Kästchenpapier, damit das Kind die Fläche durch Zählen von Kästchen findet, bevor es einer Formel vertraut, was die Formel beweist statt nur behauptet.",
-    "Hängen Sie an Antworten immer Einheiten an und erinnern Sie daran, dass der Umfang in Länge und die Fläche in Quadraten gemessen wird."
+    "Nutzen Sie Kästchenpapier, damit das Kind die Fläche durch Zählen von Kästchen findet, bevor es einer Formel vertraut, so wird verständlich, warum die Formel stimmt.",
+    "Hängen Sie an Antworten immer Einheiten an und erinnern Sie daran, dass der Umfang in Länge und die Fläche in Quadrateinheiten gemessen wird."
   ],
   "examples": [
     {
@@ -42,9 +42,9 @@
     "Messen Sie gemeinsam Räume oder Möbel im Haus, damit Ihr Kind sieht, wie Fläche und Umfang eine echte Frage lösen.",
     "Zeichnen Sie Formen auf Kästchenpapier und zählen Sie die Kästchen innen, was die Flächenformel erarbeitet statt nur auswendig lernen lässt.",
     "Nutzen Sie Schachteln, Fliesen und Legosteine, um Formen zu bauen, die das Kind anfassen kann, und machen Sie Geometrie körperlich.",
-    "Fragen Sie, ob eine Antwort eine Länge oder eine Fläche ist, denn diese eine Frage stoppt die meisten Verwechslungen.",
-    "Gehen Sie um den Block oder durch den Garten und schätzen Sie den Umfang, dann prüfen Sie, um die Idee mit dem Draußen zu verbinden."
+    "Fragen Sie, ob eine Länge oder eine Fläche gesucht ist. Diese eine Frage verhindert viele Verwechslungen.",
+    "Gehen Sie einmal um den Spielplatz oder den Garten, schätzen Sie den Umfang und messen Sie dann mit Schritten nach."
   ],
-  "relatedGeneratorHref": "/de/geometry",
+  "relatedGeneratorHref": "/geometry",
   "relatedGeneratorTitle": "Geometrie-Arbeitsblatt-Generator"
 }

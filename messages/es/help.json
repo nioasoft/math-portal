@@ -12,14 +12,13 @@
   },
   "topic": {
     "notFound": "Tema no encontrado",
-    "metaTitle": "Cómo Explicar {title} a Niños - Guía Práctica para Padres con Ejemplos",
-    "metaDescription": "Guía completa para padres: por qué {title} es importante, cómo enseñarlo en casa, errores comunes de niños y consejos prácticos. Incluye ejemplos resueltos.",
+    "metaTitle": "{title}: cómo explicarlo en casa, guía para padres",
     "breadcrumb": {
       "home": "Inicio",
       "help": "Guía para padres"
     },
     "backToAll": "Volver a todas las guías",
-    "howToTeachTitle": "Cómo enseñar {title}",
+    "howToTeachTitle": "{title}: cómo explicarlo en casa",
     "sections": {
       "whyImportant": "¿Por qué es importante?",
       "howToTeach": "¿Cómo enseñar?",
@@ -29,7 +28,7 @@
     },
     "explanation": "Explicación:",
     "readyToPractice": "¿Listo para practicar?",
-    "readyToPracticeDesc": "Ahora que entiendes cómo enseñar {title}, es hora de crear hojas de trabajo personalizadas",
+    "readyToPracticeDesc": "Ahora que sabes cómo explicar el tema, crea una ficha a medida o elige una ya preparada",
     "otherTopics": "Otros temas",
     "allTopics": "Todos los temas"
   }

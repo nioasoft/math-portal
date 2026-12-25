@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { locales, defaultLocale, type Locale } from '@/i18n/config'
-import { toHreflang } from '@/lib/seo'
+import { getLocalizedUrl, getXDefaultLocale, toHreflang } from '@/lib/seo'
 import {
     getBlogContentLocales,
     getBlogPosts,
@@ -13,6 +13,10 @@ import {
     isSubstantialHelpTopic,
     isCompleteGameSeo,
 } from '@/lib/contentQuality'
+import { GRADE_IDS } from '@/lib/curriculum'
+import { LANDING_UPDATED } from '@/lib/landing/content'
+import { PLAY_TOPIC_IDS, TIMES_TABLES } from '@/lib/landing/hubs'
+import { WORKSHEET_SLUGS } from '@/lib/landing/worksheets'
 import { GAME_IDS } from '@/lib/games3d/games/loaders'
 import { getRegisteredGames } from '@/lib/games3d/games'
 import heGames3d from '../../messages/he/games3d.json'
@@ -22,8 +26,6 @@ import deGames3d from '../../messages/de/games3d.json'
 import esGames3d from '../../messages/es/games3d.json'
 import ruGames3d from '../../messages/ru/games3d.json'
 import zhGames3d from '../../messages/zh/games3d.json'
-
-const BASE_URL = 'https://www.tirgul.net'
 
 // A locale's blog/help index page is only worth indexing once it lists a few
 // substantial children — an index of thin pages is itself thin.
@@ -41,23 +43,15 @@ const gameMessagesByLocale: Record<Locale, GameSeoMessages> = {
     zh: zhGames3d as GameSeoMessages,
 }
 
-// Helper to generate URL for a path and locale
-function getUrl(path: string, locale: Locale): string {
-    if (locale === defaultLocale) {
-        return `${BASE_URL}${path}`
-    }
-    return `${BASE_URL}/${locale}${path === '/' ? '' : path}`
-}
-
 // Helper to generate language alternates for a path. Keys are BCP-47 hreflang
 // codes (zh → zh-Hans) and include x-default, matching the pages' hreflang head
 // links emitted by generateAlternates in src/lib/seo.ts.
 function getLanguageAlternates(path: string, availableLocales: readonly Locale[]): Record<string, string> {
     const alternates: Record<string, string> = {}
     for (const locale of availableLocales) {
-        alternates[toHreflang(locale)] = getUrl(path, locale)
+        alternates[toHreflang(locale)] = getLocalizedUrl(path, locale)
     }
-    alternates['x-default'] = getUrl(path, defaultLocale)
+    alternates['x-default'] = getLocalizedUrl(path, getXDefaultLocale(availableLocales))
     return alternates
 }
 
@@ -160,6 +154,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { path: '/word-problems', priority: 0.8, changeFrequency: 'weekly' as const },
     ]
 
+    // Landing pages: ready-made worksheets, times tables and games by grade/topic.
+    // Copy is complete in every locale (enforced by the landing content test).
+    const landingRoutes: SitemapRoute[] = [
+        ...WORKSHEET_SLUGS.map((slug) => `/worksheet/${slug}`),
+        '/multiplication-table',
+        ...TIMES_TABLES.map((n) => `/multiplication-table/${n}`),
+        ...GRADE_IDS.map((grade) => `/play/grade/${grade}`),
+        ...PLAY_TOPIC_IDS.map((topic) => `/play/topic/${topic}`),
+    ].map((path) => ({
+        path,
+        priority: 0.8,
+        changeFrequency: 'monthly' as const,
+        lastModified: new Date(LANDING_UPDATED),
+    }))
+
     // Play category pages (not individual games — those are gated below)
     const playCategoryRoutes: SitemapRoute[] = [
         { path: '/play', priority: 0.7, changeFrequency: 'weekly' as const },
@@ -210,6 +219,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...mainRoutes,
         ...gradeRoutes,
         ...worksheetRoutes,
+        ...landingRoutes,
         ...playCategoryRoutes,
         ...gameRoutes,
         ...blogRoutes,
@@ -222,7 +232,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const { path, priority, changeFrequency, availableLocales = locales, lastModified } of allRoutes) {
         for (const locale of availableLocales) {
             const entry: MetadataRoute.Sitemap[number] = {
-                url: getUrl(path, locale),
+                url: getLocalizedUrl(path, locale),
                 changeFrequency,
                 priority,
                 alternates: {

@@ -1,32 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { Calendar, Clock, ArrowLeft, Newspaper } from 'lucide-react';
 import type { BlogPostJSON, BlogCategory } from '@/lib/content';
 import { useTranslations } from 'next-intl';
 
 interface Props {
-    posts: BlogPostJSON[];
+    posts: Omit<BlogPostJSON, 'content'>[];
     categories: { id: BlogCategory; label: string }[];
 }
 
 export function BlogIndexClient({ posts, categories }: Props) {
     const t = useTranslations('blog');
-    const searchParams = useSearchParams();
-    const categoryParam = searchParams.get('category');
+    const [selectedCategory, setSelectedCategory] = useState<BlogCategory | 'all'>('all');
 
-    // Derive initial category from URL param
-    const initialCategory = useMemo(() => {
-        if (categoryParam && categories.some(c => c.id === categoryParam)) {
-            return categoryParam as BlogCategory;
-        }
-        return 'all' as const;
-    }, [categoryParam, categories]);
-
-    const [selectedCategory, setSelectedCategory] = useState<BlogCategory | 'all'>(initialCategory);
+    // `?category=` is applied after hydration: reading it with useSearchParams made
+    // the static HTML a skeleton, so no crawler ever saw the list of articles.
+    useEffect(() => {
+        const requested = new URLSearchParams(window.location.search).get('category');
+        const match = categories.find((c) => c.id === requested);
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (match) setSelectedCategory(match.id);
+    }, [categories]);
 
     const filteredPosts = selectedCategory === 'all'
         ? posts
@@ -74,10 +71,10 @@ export function BlogIndexClient({ posts, categories }: Props) {
                                 style={{ animationDelay: `${index * 50}ms` }}
                             >
                                 {/* Image */}
-                                <div className="h-48 bg-slate-100 relative overflow-hidden">
+                                <div className="aspect-video bg-slate-100 relative overflow-hidden">
                                     <Image
                                         src={post.image}
-                                        alt={post.title}
+                                        alt=""
                                         fill
                                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                         className="object-cover transform group-hover:scale-105 transition-transform duration-500"
@@ -109,7 +106,7 @@ export function BlogIndexClient({ posts, categories }: Props) {
                                     <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
                                         <Link href={`/blog/${post.slug}`} className="text-sky-600 font-bold text-sm flex items-center gap-1 group/btn hover:gap-2 transition-all">
                                             {t('readArticle')}
-                                            <ArrowLeft size={16} className="transition-transform" />
+                                            <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                                         </Link>
                                         <div className="flex gap-2">
                                             {post.tags.slice(0, 2).map(tag => (

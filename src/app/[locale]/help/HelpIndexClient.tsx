@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { BookOpen, ArrowLeft } from 'lucide-react';
 import { HelpTopicJSON } from '@/lib/content';
 import { useTranslations } from 'next-intl';
@@ -35,7 +35,7 @@ export function HelpIndexClient({ topics }: HelpIndexClientProps) {
                     </div>
                     <div className="mt-4 pt-4 border-t border-slate-100 flex items-center text-emerald-600 font-bold text-sm">
                         <span>{t('readMore')}</span>
-                        <ArrowLeft size={16} className="ms-2 opacity-0 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" />
+                        <ArrowLeft size={16} className="ms-2 opacity-0 group-hover:opacity-100 ltr:rotate-180 transition-all" />
                     </div>
                 </Link>
             ))}

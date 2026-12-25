@@ -1,0 +1,1223 @@
+{
+  "addition-within-10": {
+    "name": "Addition within 10",
+    "title": "Addition Within 10 Worksheets (Printable)",
+    "metaTitle": "Addition Within 10 Worksheets: Free Printable, Grade 1",
+    "metaDescription": "Two printable pages of addition facts with sums to 10, 20 problems a page. No zeros, optional answer key, and a button for a fresh set of numbers.",
+    "answer": "These worksheets practice adding two numbers from 1 to 9 with a total of 10 or less, the first facts children learn in Grade 1 (Year 1 in the UK). Each page has 20 problems, and Common Core expects fluency with these sums by the end of first grade.",
+    "skills": [
+      "Adding two small groups without recounting the first one",
+      "Spotting pairs that make 10, such as 7 and 3",
+      "Using the fact that 2 + 6 and 6 + 2 have the same total",
+      "Reading and writing a number sentence with + and ="
+    ],
+    "steps": [
+      "Find the larger of the two numbers and say it aloud.",
+      "Raise one finger for each unit of the smaller number.",
+      "Count on from the larger number, one finger at a time.",
+      "Write the last number you said after the equals sign."
+    ],
+    "example": "3 + 6. The larger number is 6, so start there. Hold up 3 fingers and count on: 7, 8, 9. The last number is 9, so 3 + 6 = 9.",
+    "mistakes": [
+      "Getting 7 for 5 + 3 because the count began on the starting number: “5, 6, 7”. Three fingers were used, but one was spent on 5. Ask the child to tap their head for “5 is already here”, then count the fingers 6, 7, 8.",
+      "Counting everything from 1 for every problem. The answer is right but slow, and it breaks down with bigger numbers. Cover the larger group with your hand and say, “You know there are 6 under here. What comes next?”"
+    ],
+    "tip": "Put 10 dried beans in a cup, tip some onto the table and ask how many are still hidden. Five minutes of this teaches the pairs that make 10 better than a second worksheet would.",
+    "faqs": [
+      {
+        "q": "What age is addition within 10 for?",
+        "a": "Usually ages 5 to 7. Kindergartners meet these sums with objects and drawings, and first graders learn to answer them from memory."
+      },
+      {
+        "q": "How many addition problems should a first grader do a day?",
+        "a": "Ten to twenty is plenty at this stage. One page can easily be split over two days, since a focused five minutes does more than a tired fifteen."
+      },
+      {
+        "q": "Is it okay to count on fingers?",
+        "a": "Yes, fingers are a sensible first tool. The goal is to move from counting all of them to counting on, and then to simply knowing the total."
+      }
+    ]
+  },
+  "subtraction-within-10": {
+    "name": "Subtraction within 10",
+    "title": "Subtraction Within 10 Worksheets for Grade 1",
+    "metaTitle": "Subtraction Within 10 Worksheets: Free Printable for Grade 1",
+    "metaDescription": "Printable subtraction practice from numbers up to 10. Every answer is at least 1, there are 20 problems on a page, and an answer sheet can be added.",
+    "answer": "Here a child takes a smaller number away from a number no larger than 10, for example 9 − 4. The page is meant for Grade 1 and late kindergarten, and the difference is always at least 1, so no problem ends in zero or goes below it.",
+    "skills": [
+      "Taking away with objects, fingers and then in the head",
+      "Counting back a small number of steps",
+      "Turning a subtraction into a missing addend: 9 − 7 asks what goes with 7 to make 9"
+    ],
+    "steps": [
+      "Read the first number: that is how many there are to begin with.",
+      "Look at the second number. Decide whether it is small or close to the first number.",
+      "If it is small, count back that many steps.",
+      "If the two numbers are close, count up from the smaller to the larger and keep track of the steps.",
+      "Write the result and check it by adding it to the number you took away."
+    ],
+    "example": "8 − 5. The numbers are close, so count up from 5: 6, 7, 8. That took 3 steps, so 8 − 5 = 3. Check: 3 + 5 = 8.",
+    "mistakes": [
+      "Answering 6 for 9 − 4. The child says “9, 8, 7, 6” and treats the starting number as the first step back. Have them put a finger on 9 on a number line and jump: the first landing is 8, and the fourth is 5.",
+      "Adding because addition feels safer, so 7 − 2 becomes 9. This is usually a reading slip rather than confusion. Ask the child to trace every minus sign in color before starting the row."
+    ],
+    "tip": "Line up 10 toy cars or blocks and hide a few behind a cereal box. Ask how many drove away and let the child lift the box to check their own answer.",
+    "faqs": [
+      {
+        "q": "How do you explain subtraction to a 6 year old?",
+        "a": "Act it out with things that disappear: eight grapes, eat three, how many are left. Say the number sentence after the action, so the symbols describe something that just happened."
+      },
+      {
+        "q": "Should a child learn addition or subtraction first?",
+        "a": "Addition usually comes a few weeks ahead, but the two belong together. Once 6 + 3 is secure, 9 − 3 and 9 − 6 are the same fact seen from the other side."
+      },
+      {
+        "q": "Why are there no zeros in these problems?",
+        "a": "The sheet keeps to numbers from 1 upward so that each problem calls for a real step. Taking away zero, or taking away everything, is better introduced aloud with objects."
+      }
+    ]
+  },
+  "comparing-numbers-within-100": {
+    "name": "Comparing numbers to 100",
+    "title": "Comparing Numbers to 100 Worksheets: Greater Than, Less Than",
+    "metaTitle": "Greater Than Less Than Worksheets: Comparing Numbers to 100",
+    "metaDescription": "Printable comparing numbers worksheets: write <, > or = between numbers below 100. Includes tricky pairs such as 47 and 74, with an optional answer page.",
+    "answer": "On these pages a child writes <, > or = between two numbers below 100. Many pairs are chosen to catch a hasty reader: they share the same tens, like 47 and 42, or the same digits in reverse, like 47 and 74. Comparing two-digit numbers is a Grade 1 standard in the Common Core.",
+    "skills": [
+      "Comparing tens before ones",
+      "Telling 36 from 63",
+      "Writing the symbols <, > and = the right way round",
+      "Reading a comparison aloud from left to right"
+    ],
+    "steps": [
+      "Look at the tens digit of each number.",
+      "If the tens are different, the number with more tens is greater, whatever the ones are.",
+      "If the tens match, compare the ones.",
+      "Write the symbol so its open side faces the greater number.",
+      "Read the whole line aloud to check that it is true."
+    ],
+    "example": "Compare 58 and 61. The tens digits are 5 and 6. Six tens is more than five tens, so 61 is greater and the 8 ones do not matter. The open side faces 61: 58 < 61, read as “58 is less than 61”.",
+    "mistakes": [
+      "Choosing 58 over 61 because 8 is the biggest digit in sight. The child is comparing digits, not numbers. Build both with bundles of ten straws and ask which pile you would rather have if each straw were a dollar.",
+      "Knowing that 74 is greater but writing 47 > 74. The idea is right and the symbol is backward. Ask the child to put two dots beside the greater number and one dot beside the smaller, then join the dots to draw the sign."
+    ],
+    "tip": "Each player turns over two playing cards from ace to 9 and arranges them into the largest number possible. The greater number wins the round, and the winner has to say why.",
+    "faqs": [
+      {
+        "q": "What is the trick for greater than and less than signs?",
+        "a": "The wide side always faces the greater number, and the point faces the smaller one. The hungry alligator story says the same thing, as long as the child can also read the sentence in words."
+      },
+      {
+        "q": "What grade compares two-digit numbers?",
+        "a": "First grade in most US states, using tens and ones. In England it is part of Year 2 work on numbers to 100."
+      },
+      {
+        "q": "Do any of the pairs come out equal?",
+        "a": "Now and then, yes. An occasional equal pair keeps children from assuming that every line needs an arrow."
+      }
+    ]
+  },
+  "addition-within-20": {
+    "name": "Addition within 20",
+    "title": "Addition Within 20 Worksheets: Making a Ten",
+    "metaTitle": "Addition Within 20 Worksheets: Free Printable, Sums 11 to 20",
+    "metaDescription": "Free printable addition within 20 worksheets with every sum between 11 and 20. Good practice for the make-a-ten strategy, 20 problems per page plus answers.",
+    "answer": "All the sums on this worksheet fall between 11 and 20, so easy totals under 10 do not pad the page. It suits children in Grade 1 or early Grade 2 who know their facts to 10 and are ready for the make-a-ten strategy in problems such as 8 + 5.",
+    "skills": [
+      "Bridging through 10",
+      "Splitting a number into two useful parts",
+      "Adding ones to a teen number, as in 13 + 4",
+      "Using doubles such as 7 + 7 to reach 7 + 8"
+    ],
+    "steps": [
+      "Find the number closest to 10.",
+      "Work out how much it needs to reach 10.",
+      "Take that amount from the other number.",
+      "Add what is left over to 10 and write the total."
+    ],
+    "example": "8 + 5. The 8 needs 2 more to make 10. Split 5 into 2 and 3. First 8 + 2 = 10, then 10 + 3 = 13. So 8 + 5 = 13.",
+    "mistakes": [
+      "Getting 15 for 8 + 5. The child fills up to 10 and then adds the whole 5 again instead of the 3 that remain. Draw the 5 as five dots and cross out the two that moved; only the rest are still waiting.",
+      "Losing count by ones and landing one off, for example reaching 14 for 9 + 6. Long finger counts slip easily. Remind the child that 9 is one short of ten: give it 1, and 5 are left, so the total is 15."
+    ],
+    "tip": "An egg carton cut down to 10 cups makes a ten frame. Put 8 buttons in it, hold 5 in your hand, and let the child fill the gaps before saying the total.",
+    "faqs": [
+      {
+        "q": "What is the make a ten strategy?",
+        "a": "It means filling one number up to 10 and then adding the leftover part. For 9 + 7, move 1 across to get 10 + 6, which is 16."
+      },
+      {
+        "q": "When should kids know addition facts to 20 by heart?",
+        "a": "By the end of Grade 2 under Common Core. First graders are expected to work them out with a strategy and to be quick with sums to 10."
+      },
+      {
+        "q": "Do all the problems cross ten?",
+        "a": "Most do, but some are a teen number plus a few ones, such as 12 + 6. Those show whether a child sees that the ten stays put."
+      }
+    ]
+  },
+  "subtraction-within-20": {
+    "name": "Subtraction within 20",
+    "title": "Subtraction Within 20 Worksheets (Teen Numbers)",
+    "metaTitle": "Subtraction Within 20 Worksheets: Teen Numbers, Printable",
+    "metaDescription": "Subtract from numbers 11 to 20 on these free printable worksheets. 20 problems per page, worked strategy for 13 − 5, common errors and an answer key.",
+    "answer": "Every problem here starts from a number between 11 and 20, as in 13 − 5 or 17 − 9. These are the facts first and second graders find hardest, because many of them pass back through 10 and counting back by ones becomes unreliable.",
+    "skills": [
+      "Subtracting in two hops with a stop at 10",
+      "Counting up to find a difference",
+      "Using a known addition fact backward",
+      "Choosing between two methods by looking at the numbers"
+    ],
+    "steps": [
+      "Look at how many ones the teen number has.",
+      "Take away those ones first to land on 10.",
+      "See how much of the second number is still left to subtract.",
+      "Subtract that part from 10.",
+      "Check by adding the answer to the number you took away."
+    ],
+    "example": "13 − 5. The 13 has 3 ones, so remove 3: 13 − 3 = 10. Of the 5, there are 2 still to take away: 10 − 2 = 8. So 13 − 5 = 8. Check: 8 + 5 = 13.",
+    "mistakes": [
+      "Writing 12 for 13 − 5 after subtracting “3 from 5”. The child has swapped the ones because 5 is bigger than 3. Show 13 as a full ten frame and three loose counters, and ask where the other two counters should come from.",
+      "Counting back nine steps for 17 − 9 and losing the thread. The method fits small numbers only. Say, “9 is nearly 10. Take away 10, then give one back,” which gives 7 and then 8."
+    ],
+    "tip": "Use the last pages of a book. If the chapter ends on page 16 and you are on page 9, how many pages to go? It is a real question that invites counting up.",
+    "faqs": [
+      {
+        "q": "How do you teach subtraction within 20 without counting?",
+        "a": "Teach a stop at 10. Subtract the ones to reach 10, then subtract the rest, so the child leans on facts within 10 that are already familiar."
+      },
+      {
+        "q": "Is subtraction within 20 first or second grade?",
+        "a": "Both. In the US it is introduced with strategies in Grade 1 and should be fluent by the end of Grade 2, which is roughly Year 2 to Year 3 in England."
+      },
+      {
+        "q": "My child knows 8 + 7 but not 15 − 7. What helps?",
+        "a": "Practice fact families together. Write 7, 8 and 15 on a card, cover one number at a time, and ask for the missing one; the subtraction then stops looking like a new fact."
+      }
+    ]
+  },
+  "missing-number-within-20": {
+    "name": "Missing number problems",
+    "title": "Missing Number Worksheets: Addition and Subtraction to 20",
+    "metaTitle": "Missing Number Addition and Subtraction Worksheets to 20",
+    "metaDescription": "Fill the blank in problems like 8 + __ = 13 and 15 − __ = 9. Free printable missing addend worksheets for Grade 1 with totals from 6 to 20 and answers.",
+    "answer": "Missing number problems put the blank in the middle: 8 + __ = 13 or 15 − __ = 9. They show a first grader that the equals sign means “the same amount as” and not “write the answer here”, and they are a child's first step toward algebra.",
+    "skills": [
+      "Finding a missing addend",
+      "Finding how much was taken away",
+      "Understanding what = really says",
+      "Linking addition and subtraction"
+    ],
+    "steps": [
+      "Read the whole line and say “something” where the blank is.",
+      "Find the total: in an addition it comes after =, in a subtraction it comes first.",
+      "Ask how far apart the total and the other number are.",
+      "Count up from the smaller to the larger, stopping at 10 if that helps.",
+      "Put the number in the blank and read the line again to see if it is true."
+    ],
+    "example": "15 − __ = 9. The total is 15, and 9 are left. Count up from 9: one step to 10, then five more to 15. That is 6 altogether. Check: 15 − 6 = 9.",
+    "mistakes": [
+      "Writing 21 in 8 + __ = 13. The child sees two numbers and a plus sign, so they add them. Cover the 13 and read, “8 and some more”, then uncover it: “makes 13”. Can “some more” be bigger than 13?",
+      "Writing 24 in 15 − __ = 9. Again the two visible numbers were added. Tell it as a story: you had 15 stickers, gave some away and have 9 now. Nobody can give away 24."
+    ],
+    "tip": "Place a paper cup over part of a row of coins. The child sees 8, you say there are 13 in all, and they work out what is under the cup before lifting it.",
+    "faqs": [
+      {
+        "q": "What is a missing addend?",
+        "a": "It is an unknown number in an addition, such as the 5 in 8 + __ = 13. Finding it uses the same thinking as 13 − 8."
+      },
+      {
+        "q": "Why does my child find missing numbers so hard?",
+        "a": "Usually because every earlier problem had the answer at the end. Rewriting a few known facts in odd orders, like 10 = 6 + 4, loosens that habit quickly."
+      },
+      {
+        "q": "Which number is missing on this worksheet?",
+        "a": "The second number is always the blank, either the part added or the part subtracted. About half the lines are additions and half are subtractions, so the sign has to be read each time."
+      }
+    ]
+  },
+  "addition-within-100-without-regrouping": {
+    "name": "2-digit addition, no regrouping",
+    "title": "Two-Digit Addition Without Regrouping Worksheets",
+    "metaTitle": "Two-Digit Addition Without Regrouping Worksheets (Free)",
+    "metaDescription": "Column addition with two-digit numbers and no carrying. 12 stacked problems per printable page with room to write, all sums under 100, answer key optional.",
+    "answer": "This worksheet has two-digit numbers stacked in columns, and the ones never add up to 10 or more, so nothing is carried. It is the right starting page for Grade 2 children who are new to column addition and need to get the layout right before regrouping begins.",
+    "skills": [
+      "Lining up tens under tens and ones under ones",
+      "Starting with the ones column",
+      "Seeing 43 as 4 tens and 3 ones",
+      "Estimating whether a sum is sensible"
+    ],
+    "steps": [
+      "Check that the ones digits are directly under each other.",
+      "Add the ones and write the result under the ones column.",
+      "Add the tens and write the result under the tens column.",
+      "Read the two digits together as one number."
+    ],
+    "example": "43 + 25. Ones: 3 + 5 = 8, so write 8 on the right. Tens: 4 + 2 = 6, so write 6 on the left. The sum is 68. In full, 40 + 20 is 60 and 60 + 8 = 68.",
+    "mistakes": [
+      "Adding across instead of down, for example turning 43 + 25 into 7 and 7 because 4 + 3 = 7 and 2 + 5 = 7. The columns mean nothing to the child yet. Shade the ones column lightly and ask what each digit is worth.",
+      "Working from left to right. It does no harm here, so nobody notices, but it causes trouble once carrying starts. Put a small green dot above the ones as the “start here” mark on every problem."
+    ],
+    "tip": "Give your child some dimes and pennies, or any two kinds of counters for tens and ones. Build 43 and 25, push them together, then count tens and ones separately.",
+    "faqs": [
+      {
+        "q": "What does without regrouping mean?",
+        "a": "It means the ones add up to 9 or less, so no ten has to be carried to the next column. In the UK the same thing is called adding without carrying or exchanging."
+      },
+      {
+        "q": "Which should come first, mental math or column addition?",
+        "a": "Mental strategies with tens and ones should come first. A child who can say that 43 and 20 is 63 understands what the columns are doing."
+      },
+      {
+        "q": "When is a child ready to move on to regrouping?",
+        "a": "When a whole page is correct and the child starts with the ones without a reminder. Two clean pages on different days is a good sign."
+      }
+    ]
+  },
+  "subtraction-within-100-without-regrouping": {
+    "name": "2-digit subtraction, no regrouping",
+    "title": "Two-Digit Subtraction Without Regrouping Worksheets",
+    "metaTitle": "Two-Digit Subtraction Without Regrouping Worksheets",
+    "metaDescription": "Printable column subtraction with no borrowing: 12 two-digit problems a page, answers of 10 or more, space to work, and a separate answer sheet if you want it.",
+    "answer": "In these column subtractions each top digit is large enough to subtract the one below it, so no borrowing is needed. The answers are always two-digit numbers. Second graders use this page to learn the written layout for problems like 78 − 35 before the harder kind arrives.",
+    "skills": [
+      "Subtracting ones from ones and tens from tens",
+      "Keeping the larger number on top",
+      "Checking a subtraction by adding"
+    ],
+    "steps": [
+      "Point to the ones column and subtract the bottom digit from the top digit.",
+      "Write the difference in the ones place, even when it is 0.",
+      "Do the same in the tens column.",
+      "Add your answer to the bottom number. You should get the top number back."
+    ],
+    "example": "78 − 35. Ones: 8 − 5 = 3. Tens: 7 − 3 = 4, which means 4 tens. The difference is 43. Check by adding: 43 + 35 = 78.",
+    "mistakes": [
+      "Leaving a blank when the ones come to zero, so 57 − 27 turns into 3. To the child, nothing is left and so nothing is written. Ask, “How many ones? None. Which digit says none?” The answer is 30.",
+      "Switching to addition halfway: 78 − 35 gives 13 in the ones because 8 and 5 were added. It happens when the sign sits to the side and is forgotten. Circle the minus sign before starting each problem."
+    ],
+    "tip": "Read two prices under $100 from a flyer and ask how much more one item costs. Choose pairs that need no borrowing, such as $68 and $45, so the child can do it aloud.",
+    "faqs": [
+      {
+        "q": "Is this the same as subtraction without borrowing?",
+        "a": "Yes. Borrowing, regrouping, renaming and the UK term exchanging all describe the same move, and none of these problems needs it."
+      },
+      {
+        "q": "How can I tell whether my child understands or just follows steps?",
+        "a": "Ask what the 7 in 78 is worth. If the answer is 70 or seven tens, the columns make sense; if it is just seven, spend a day with bundles of ten before more written work."
+      },
+      {
+        "q": "How long should one page take?",
+        "a": "About ten minutes for most second graders. If twelve problems take far longer, facts within 10 are probably the bottleneck and deserve a separate warm-up."
+      }
+    ]
+  },
+  "addition-within-100-with-regrouping": {
+    "name": "2-digit addition with regrouping",
+    "title": "Two-Digit Addition With Regrouping Worksheets",
+    "metaTitle": "Two-Digit Addition With Regrouping Worksheets (Printable)",
+    "metaDescription": "Every problem on these printable Grade 2 worksheets needs carrying. 12 column additions per page with sums to 100, working space and an optional answer key.",
+    "answer": "Every problem on this page needs regrouping: the ones add up to 10 or more, so a ten moves to the tens column. Sums stay at or below 100. It is core Grade 2 work in the US and is known as column addition with carrying, or exchanging, in UK schools.",
+    "skills": [
+      "Trading ten ones for one ten",
+      "Recording the carried ten in a consistent place",
+      "Adding three digits in the tens column",
+      "Explaining what the small 1 stands for"
+    ],
+    "steps": [
+      "Add the ones.",
+      "Break the result into a ten and some ones.",
+      "Write the ones digit under the ones column and a small 1 above the tens.",
+      "Add the tens, including the small 1.",
+      "Compare with a rough estimate to see that the size makes sense."
+    ],
+    "example": "47 + 38. Ones: 7 + 8 = 15, which is 1 ten and 5 ones. Write 5 and carry 1 ten. Tens: 4 + 3 = 7, and the carried ten makes 8. The sum is 85.",
+    "mistakes": [
+      "Writing 715 for 47 + 38. Both columns were added correctly and written side by side. Ask the child to estimate first: 40 and 30 is 70, so can the answer really be over 700?",
+      "Getting 75 because the carried ten was never added. The 1 was written and then overlooked. Make a habit of saying it aloud: “4 tens, 3 tens and the new ten.”"
+    ],
+    "tip": "Play first to 100: roll two dice, take that many straws, and put a rubber band around every ten. The rubber band is the regrouping, done by hand.",
+    "faqs": [
+      {
+        "q": "What is the difference between carrying and regrouping?",
+        "a": "There is no difference in the math. Regrouping is the usual word in US classrooms now because it says what happens: ten ones are grouped as one ten."
+      },
+      {
+        "q": "Where should the carried 1 go?",
+        "a": "Above the tens column in most US classrooms, and often below the line in UK ones. Either is fine as long as it is always the same place; follow what the teacher uses."
+      },
+      {
+        "q": "What should a child know before two-digit addition with regrouping?",
+        "a": "Addition facts to 18 and the idea that 15 is one ten and five ones. If 7 + 8 still takes a long count, practice sums to 20 alongside this page."
+      }
+    ]
+  },
+  "subtraction-within-100-with-regrouping": {
+    "name": "2-digit subtraction with regrouping",
+    "title": "Two-Digit Subtraction With Regrouping Worksheets",
+    "metaTitle": "Two-Digit Subtraction With Regrouping Worksheets, Grade 2",
+    "metaDescription": "Subtraction with borrowing on every problem: 12 two-digit column problems per page, clear steps for 62 − 27, typical errors explained, answers included.",
+    "answer": "Each subtraction on this worksheet has a top ones digit that is too small, so a ten must be broken into ten ones. Many second graders find this the hardest skill of the year. One page of 12 problems gives enough repetition without wearing a child out.",
+    "skills": [
+      "Deciding whether a trade is needed",
+      "Breaking a ten into 10 ones",
+      "Crossing out and rewriting neatly",
+      "Checking the difference with addition"
+    ],
+    "steps": [
+      "Look at the ones: is the top digit smaller than the bottom digit?",
+      "If so, cross out the top tens digit and write one less above it.",
+      "Add 10 to the top ones digit.",
+      "Subtract the ones, then subtract the tens.",
+      "Add the answer to the bottom number to check."
+    ],
+    "example": "62 − 27. You cannot take 7 ones from 2 ones, so break a ten: 6 tens become 5 tens, and 2 ones become 12. Ones: 12 − 7 = 5. Tens: 5 − 2 = 3. The answer is 35, and 35 + 27 = 62.",
+    "mistakes": [
+      "Writing 45 for 62 − 27 by taking 2 from 7 in the ones. The child always subtracts the smaller digit from the larger. Put out 6 tens and 2 ones and ask them to hand you 7 ones; the need for a trade becomes obvious.",
+      "Borrowing but leaving the tens unchanged, which also gives 45. The ten was used twice. Ask, “Where did the ten extra ones come from, and how many tens are still there?”"
+    ],
+    "tip": "Give your child six $10 bills and two $1 bills from a board game, then ask to be paid $27. They will have to change a ten at the bank, which is the whole method.",
+    "faqs": [
+      {
+        "q": "How do I explain borrowing in subtraction?",
+        "a": "Say that you are changing a ten for ten ones, like changing a bill at the store. The amount is still 62; it is just arranged as 5 tens and 12 ones."
+      },
+      {
+        "q": "Why did my child's teacher use a number line instead?",
+        "a": "Counting up on a number line is a valid method and shows what a difference means. Schools often teach it first and bring in the column method later."
+      },
+      {
+        "q": "What if the ones digit on top is zero?",
+        "a": "The same trade works. In 50 − 18, change 50 into 4 tens and 10 ones, then subtract to get 32."
+      }
+    ]
+  },
+  "mixed-addition-subtraction-within-100": {
+    "name": "Mixed add and subtract to 100",
+    "title": "Mixed Addition and Subtraction Worksheets Within 100",
+    "metaTitle": "Mixed Addition and Subtraction Within 100 Worksheets",
+    "metaDescription": "Plus and minus mixed on one page, with two-digit numbers written across. 20 problems, some with regrouping and some without. Free to print, with answers.",
+    "answer": "Additions and subtractions appear here in random order, written across the page and using numbers from 11 to 100. The mix makes a child read each sign and choose a method, which is a better test of Grade 2 fluency than a page where every problem is the same kind.",
+    "skills": [
+      "Reading the operation sign every time",
+      "Adding and subtracting two-digit numbers in the head or with jottings",
+      "Deciding for each problem whether to regroup",
+      "Estimating before calculating"
+    ],
+    "steps": [
+      "Circle or trace the sign.",
+      "Decide whether the answer will be larger or smaller than the first number.",
+      "Break the second number into tens and ones.",
+      "Add or subtract the tens first, then the ones.",
+      "Compare the result with your prediction."
+    ],
+    "example": "73 − 28. It is a subtraction, so the answer is less than 73. Subtract the tens: 73 − 20 = 53. Subtract 3 ones to reach 50, then the other 5: 50 − 5 = 45. So 73 − 28 = 45.",
+    "mistakes": [
+      "Sliding into one operation after two or three additions and doing 54 − 21 as 75. Attention, not knowledge, is the problem. Have the child color all plus signs one color and all minus signs another before calculating.",
+      "Flipping the ones to avoid a hard step: 73 − 28 becomes 55 because the child takes 3 from 8. Draw an empty number line and write each landing point: 53, 50, 45."
+    ],
+    "tip": "At the grocery store, start with a budget of $100. Your child subtracts each item to the nearest dollar and adds back anything you return to the shelf.",
+    "faqs": [
+      {
+        "q": "Why mix addition and subtraction on one sheet?",
+        "a": "Mixed practice trains children to choose an operation as well as carry it out. It also shows whether a skill holds up when the page no longer gives the method away."
+      },
+      {
+        "q": "Can my child rewrite these problems in columns?",
+        "a": "Yes. Copying a problem into columns on scratch paper is useful practice in lining up digits, though many of these are quicker in the head."
+      },
+      {
+        "q": "What does fluent within 100 mean in second grade?",
+        "a": "It means getting correct answers with reasonable speed using methods the child understands. It does not mean memorizing two-digit sums."
+      }
+    ]
+  },
+  "multiplication-facts": {
+    "name": "Multiplication facts",
+    "title": "Multiplication Facts Worksheets: Mixed 2 to 10",
+    "metaTitle": "Mixed Multiplication Facts Worksheets 2-10, Free Printable",
+    "metaDescription": "Random-order times tables practice from 2 × 2 to 10 × 10. 20 facts per page, a new set at the press of a button, and an answer key for quick checking.",
+    "answer": "This is mixed times tables practice: both factors run from 2 to 10 and the facts come in random order, so skip counting down a list will not help. In the US, children are expected to know products of one-digit numbers from memory by the end of Grade 3.",
+    "skills": [
+      "Recalling products up to 10 × 10",
+      "Swapping the factors when one order is easier",
+      "Building a hard fact from an easy one",
+      "Working accurately across different tables"
+    ],
+    "steps": [
+      "Look at both numbers and pick the table you know better.",
+      "If the fact comes to mind, write it and move on.",
+      "If it does not, start from a nearby fact you are sure of.",
+      "Add or subtract one group to reach the fact you need."
+    ],
+    "example": "7 × 8. Suppose 7 × 7 = 49 is known. One more group of 7 is needed: 49 + 7 = 56. So 7 × 8 = 56.",
+    "mistakes": [
+      "Mixing up neighbors, such as answering 54 for 6 × 8. The number does belong to a nearby table, which is why it feels right. Ask for 5 × 8 first: 40 and one more 8 is 48.",
+      "Adding instead of multiplying when both numbers are small: 3 × 4 turns into 7. Read the sign as “groups of”. Three groups of 4 is 4, 8, 12."
+    ],
+    "tip": "Mark the facts that took more than three seconds and write just those on sticky notes. One on the fridge, one on the bathroom mirror, changed every few days, beats running the whole table again.",
+    "faqs": [
+      {
+        "q": "What order should times tables be learned in?",
+        "a": "A common order is 2, 10 and 5, then 4 and 3, then 9, 6, 8 and 7. Each new table reuses facts from the earlier ones, so by the end only a handful are truly new."
+      },
+      {
+        "q": "Should times tables practice be timed?",
+        "a": "Only once the facts are mostly known. Timing a child who is still working them out rewards guessing, so go for accuracy first and measure speed later."
+      },
+      {
+        "q": "Are the 11 and 12 times tables included?",
+        "a": "Not on this sheet, which stops at 10 × 10. The chart on the times tables page goes up to 12 × 12."
+      }
+    ]
+  },
+  "division-facts": {
+    "name": "Division facts",
+    "title": "Division Facts Worksheets (No Remainders)",
+    "metaTitle": "Division Facts Worksheets: Basic Division, No Remainders",
+    "metaDescription": "Basic division facts from 4 ÷ 2 to 100 ÷ 10, all without remainders. 20 mixed problems on each free printable page for Grade 3, answer page optional.",
+    "answer": "Basic division facts are the times tables in reverse: 56 ÷ 7 asks which number times 7 makes 56. This Grade 3 page uses divisors and answers from 2 to 10, every division comes out even, and the facts are shuffled across all the tables.",
+    "skills": [
+      "Turning a division into a multiplication question",
+      "Recalling fact families such as 7, 8 and 56",
+      "Telling the dividend from the divisor"
+    ],
+    "steps": [
+      "Read the problem as a question: how many groups of the second number fit into the first?",
+      "Think of the times table of the second number.",
+      "Find the product that matches the first number.",
+      "Write the other factor and check by multiplying."
+    ],
+    "example": "42 ÷ 6. Ask what times 6 makes 42. Start from 6 × 5 = 30, then 6 × 6 = 36, then 6 × 7 = 42. So 42 ÷ 6 = 7.",
+    "mistakes": [
+      "Subtracting instead of dividing: 18 ÷ 3 gives 15. The ÷ sign is still unfamiliar and gets read as a minus. Say it as sharing: 18 cookies for 3 people. Would each of them get 15?",
+      "Giving a product from the wrong row, such as 8 for 54 ÷ 6. The child remembers that 6 and 8 go together, but 6 × 8 is 48. Checking each answer with one multiplication catches this every time."
+    ],
+    "tip": "Deal out part of a deck of cards: 24 cards to 4 players. Before dealing, everyone predicts how many each will get, then the cards show who was right.",
+    "faqs": [
+      {
+        "q": "How are multiplication and division facts related?",
+        "a": "They are the same facts. If 7 × 8 = 56, then 56 ÷ 7 = 8 and 56 ÷ 8 = 7, so one multiplication gives two divisions for free."
+      },
+      {
+        "q": "Which grade learns division facts?",
+        "a": "Usually third grade in the US, alongside multiplication. In England it runs through Years 3 and 4 together with the times tables."
+      },
+      {
+        "q": "What if my child knows multiplication but freezes on division?",
+        "a": "Write the division as a multiplication with a gap, such as 7 × __ = 56. After a week of that rewrite, most children start doing it in their heads."
+      }
+    ]
+  },
+  "division-with-remainder": {
+    "name": "Division with remainders",
+    "title": "Division With Remainders Worksheets",
+    "metaTitle": "Division With Remainders Worksheets (Basic Facts, Printable)",
+    "metaDescription": "Short division practice where every answer has a remainder, such as 17 ÷ 5 = 3 R2. 20 problems per page based on the times tables, with an answer sheet.",
+    "answer": "Every division on this page leaves something over: 17 ÷ 5 is 3 with a remainder of 2. The divisors go from 2 to 10 and the quotients stay in the times tables, so a child in Grade 3 or 4 can focus on what a remainder means and not on long calculations.",
+    "skills": [
+      "Finding the largest multiple that fits",
+      "Working out what is left over",
+      "Keeping the remainder smaller than the divisor",
+      "Checking with multiply, then add"
+    ],
+    "steps": [
+      "Say the multiples of the divisor until the next one would be too big.",
+      "Write how many groups that was.",
+      "Subtract the multiple from the starting number to get the remainder.",
+      "Check that the remainder is less than the divisor."
+    ],
+    "example": "38 ÷ 6. Multiples of 6: 30, 36, 42. The last one that fits is 36, which is 6 groups. What is left: 38 − 36 = 2. The answer is 6 remainder 2. Check: 6 × 6 = 36, and 36 + 2 = 38.",
+    "mistakes": [
+      "Leaving a remainder that is too large, such as 5 remainder 8 for 38 ÷ 6. The count stopped one group early. Ask, “You have 8 left and each group needs 6. Can you make another group?”",
+      "Going past the number: choosing 42 for 38 ÷ 6 and writing 7, since 42 is the first multiple that comes to mind. Remind the child that you cannot hand out what you do not have, so the multiple must be 38 or less."
+    ],
+    "tip": "Pack 23 small toys into bags of 4 together. Count the full bags and the leftovers, then talk about what happens in real life: do we need one more bag for the rest?",
+    "faqs": [
+      {
+        "q": "How do you write a remainder?",
+        "a": "In elementary school as a whole number after the quotient, for example 6 R2. Later the same leftover can be written as a fraction or a decimal."
+      },
+      {
+        "q": "Can a remainder be bigger than the divisor?",
+        "a": "No. If the leftover is as big as the divisor or bigger, another full group fits, so the quotient should go up."
+      },
+      {
+        "q": "Can the remainder be zero on this worksheet?",
+        "a": "It is never zero here, so each problem practices the leftover step. For divisions that come out even, use the division facts page."
+      }
+    ]
+  },
+  "addition-within-1000": {
+    "name": "3-digit addition",
+    "title": "Three-Digit Addition Worksheets Within 1,000",
+    "metaTitle": "3-Digit Addition Worksheets With and Without Regrouping",
+    "metaDescription": "Add three-digit numbers in columns with totals under 1,000. A mix of problems with one, two or no regroupings, 12 to a printable page, answer key optional.",
+    "answer": "This worksheet practices adding two three-digit numbers in columns, with every total below 1,000. Some problems need no regrouping, some need it once and some twice, so a third grader has to check each column. Common Core places fluency with this skill in Grade 3.",
+    "skills": [
+      "Aligning hundreds, tens and ones",
+      "Regrouping in the ones, the tens or both",
+      "Estimating a total by rounding",
+      "Keeping carried digits tidy"
+    ],
+    "steps": [
+      "Round both numbers to the nearest hundred and predict the total.",
+      "Add the ones; carry a ten if you reach 10 or more.",
+      "Add the tens with any carried ten; carry a hundred if needed.",
+      "Add the hundreds with any carried hundred.",
+      "Compare the answer with your prediction."
+    ],
+    "example": "376 + 258. Ones: 6 + 8 = 14, write 4 and carry 1. Tens: 7 + 5 = 12, plus the carried 1 is 13; write 3 and carry 1. Hundreds: 3 + 2 = 5, plus 1 is 6. The sum is 634. Estimate: 400 and 300 is about 700, so 634 is reasonable.",
+    "mistakes": [
+      "Carrying in every column out of habit, so 324 + 142 comes out as 476 when it should be 466. The child has learned a motion and not a rule. Before carrying, they should answer one question: did this column reach ten?",
+      "Forgetting the second carry, so that 376 + 258 gives 534. Two trades in a row are a lot to hold in mind. Write both small 1s down and tick each when it has been added."
+    ],
+    "tip": "Look up the distances for two legs of a trip in miles or kilometers and have your child find the total. Then check it against the route planner.",
+    "faqs": [
+      {
+        "q": "What grade does 3-digit addition?",
+        "a": "Second graders meet it with drawings and base-ten blocks, and third graders are expected to do it fluently. In England, columnar addition of three-digit numbers is taught in Year 3."
+      },
+      {
+        "q": "Do children need to show their carrying?",
+        "a": "It helps at first, because it lets both of you find where an error began. A child who is reliably correct can start leaving it out."
+      },
+      {
+        "q": "Why should they estimate if they are going to calculate anyway?",
+        "a": "An estimate catches big slips such as a skipped column. It takes five seconds and is the only check that does not repeat the same steps."
+      }
+    ]
+  },
+  "subtraction-within-1000": {
+    "name": "3-digit subtraction",
+    "title": "Three-Digit Subtraction Worksheets Within 1,000",
+    "metaTitle": "3-Digit Subtraction With Regrouping Worksheets, Grade 3",
+    "metaDescription": "Column subtraction with three-digit numbers, including subtracting across zeros. 12 problems per page, worked example for 503 − 168, printable answers.",
+    "answer": "Both numbers in each problem have three digits, and the set is random, so a child will meet easy subtractions, ones that need borrowing once or twice, and sometimes a zero in the middle. It is Grade 3 work in the US and matches Year 3 column subtraction in England.",
+    "skills": [
+      "Regrouping from tens and from hundreds",
+      "Subtracting across a zero",
+      "Checking by adding back",
+      "Judging the size of a difference"
+    ],
+    "steps": [
+      "Start with the ones. If the top digit is too small, trade a ten.",
+      "If there are no tens to trade, break a hundred into 10 tens first.",
+      "Subtract the ones, then the tens, then the hundreds.",
+      "Add the answer to the number you subtracted and look for the top number."
+    ],
+    "example": "503 − 168. There are 3 ones and 0 tens, so break a hundred: 5 hundreds become 4 hundreds and 10 tens. Then break a ten: 9 tens and 13 ones. Ones: 13 − 8 = 5. Tens: 9 − 6 = 3. Hundreds: 4 − 1 = 3. The answer is 335, and 335 + 168 = 503.",
+    "mistakes": [
+      "Borrowing past the zero and leaving it as 10 tens, which gives 345 for 503 − 168. The child forgot that one of those tens was used for the ones. Say the new top row aloud before subtracting: 4 hundreds, 9 tens, 13 ones.",
+      "Subtracting up in columns where the bottom digit is larger: 452 − 187 becomes 335. Each digit was handled on its own. Ask for an estimate first: 450 take away about 190 is around 260, so 335 is too big."
+    ],
+    "tip": "Page numbers make good problems. A novel has 412 pages and the bookmark is at page 187: how many pages are left? Let your child invent the next one from a book on the shelf.",
+    "faqs": [
+      {
+        "q": "How do you subtract across zeros?",
+        "a": "Break the hundred first, then a ten. For 503, rewrite it as 4 hundreds, 9 tens and 13 ones, and after that no column needs any more borrowing."
+      },
+      {
+        "q": "Is there an easier way than borrowing for numbers like 500 − 168?",
+        "a": "Yes, subtract one from both numbers: 499 − 167 has the same difference and needs no trades. Both give 332."
+      },
+      {
+        "q": "How can my child check 3-digit subtraction alone?",
+        "a": "By adding the answer to the number that was subtracted. If the sum matches the top number, the subtraction is right."
+      }
+    ]
+  },
+  "multiplying-by-tens-and-hundreds": {
+    "name": "Multiplying by tens and hundreds",
+    "title": "Multiplying by Multiples of 10 and 100 Worksheets",
+    "metaTitle": "Multiplying by Multiples of 10 and 100 Worksheets (Grade 3)",
+    "metaDescription": "Practice 6 × 40, 7 × 300 and 24 × 100 with free printable worksheets. 20 problems per page that turn times tables into mental math, with an answer page.",
+    "answer": "These problems multiply a number by 10, by 100 or by a multiple such as 40 or 300. The page builds directly on the times tables: once a child knows 6 × 4, they can find 6 × 40 and 6 × 400 in their head. Grade 3 standards cover the tens, and the hundreds follow naturally.",
+    "skills": [
+      "Using a basic fact to solve a larger one",
+      "Explaining why the digits move one or two places",
+      "Keeping track of zeros",
+      "Preparing to estimate bigger products"
+    ],
+    "steps": [
+      "Cover the zeros at the end of the second number.",
+      "Multiply the digits that are left.",
+      "Say the unit: are these tens or hundreds?",
+      "Write the product with that many tens or hundreds."
+    ],
+    "example": "6 × 40. Forty is 4 tens. 6 × 4 = 24, so there are 24 tens. Twenty-four tens is 240, and 6 × 40 = 240. For 6 × 400 the same fact gives 24 hundreds, which is 2,400.",
+    "mistakes": [
+      "Losing a zero when the basic fact already ends in one: 5 × 60 becomes 30. The child sees the 0 in 30 and thinks it has been dealt with. Ask, “30 what?” Thirty tens is 300.",
+      "Adding zeros by rule without thinking about size, so 8 × 300 becomes 240. Compare with an easier fact: 8 × 100 is already 800, so 240 is too small. The answer is 2,400."
+    ],
+    "tip": "Count money in stacks. Three stacks with four $10 bills each is 3 × 40. Lay it out with board game cash and let the child say how many tens there are before giving the total.",
+    "faqs": [
+      {
+        "q": "Is it wrong to tell kids to just add a zero?",
+        "a": "It works for whole numbers but fails later with decimals, since 2.5 × 10 is not 2.50. Saying that each digit moves one place to the left is true in both cases."
+      },
+      {
+        "q": "How is this useful for harder multiplication?",
+        "a": "Long multiplication is made of these small products. To find 34 × 6, a child uses 30 × 6 and 4 × 6, so quick work with tens saves time."
+      },
+      {
+        "q": "How large do the answers get?",
+        "a": "Mostly into the hundreds and thousands, with a few just above 10,000. That makes it natural to practice writing the comma in 2,400."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-1-digit": {
+    "name": "2-digit by 1-digit multiplication",
+    "title": "2-Digit by 1-Digit Multiplication Worksheets",
+    "metaTitle": "2-Digit by 1-Digit Multiplication Worksheets, Grade 4",
+    "metaDescription": "Printable multiplication of two-digit numbers by 3 to 9, set out in columns. 12 problems on a page, worked example with regrouping, optional answer key.",
+    "answer": "A two-digit number from 12 to 99 is multiplied by a single digit from 3 to 9, with the problem already set out in columns. This is where the times tables start doing real work, usually in Grade 4, and most of the problems need a ten to be carried.",
+    "skills": [
+      "Splitting 47 into 40 and 7",
+      "Multiplying the ones and then the tens",
+      "Adding the carried tens after multiplying",
+      "Checking with a rounded estimate"
+    ],
+    "steps": [
+      "Multiply the ones digit by the bottom number.",
+      "Write the ones of that product and note the tens above the tens column.",
+      "Multiply the tens digit by the bottom number.",
+      "Add the tens you noted and write the result.",
+      "Round the top number to a ten and multiply to see that your answer is close."
+    ],
+    "example": "47 × 6. Ones: 6 × 7 = 42; write 2 and note 4 tens. Tens: 6 × 4 = 24 tens, plus the 4 noted is 28 tens. The product is 282. Estimate: 50 × 6 = 300, so 282 fits.",
+    "mistakes": [
+      "Adding the carried digit too early. For 47 × 6 the child does 4 + 4 = 8 and then 8 × 6, ending at 482. Those 4 tens were already multiplied. Say, “Multiply first, then pick up what was waiting.”",
+      "Dropping the carried tens and writing 242. Compare the two methods side by side: 40 × 6 = 240 and 7 × 6 = 42, so where did the 40 from the 42 go?"
+    ],
+    "tip": "Ask multiplication questions with a purpose: a pack holds 24 crackers, we buy 3 packs. Let your child choose between splitting the 24 and doing it in columns.",
+    "faqs": [
+      {
+        "q": "What is the area model for 2-digit by 1-digit multiplication?",
+        "a": "It is a rectangle split into tens and ones. For 47 × 6 one part is 40 by 6 and the other 7 by 6, and the two areas, 240 and 42, are added."
+      },
+      {
+        "q": "Does my child need to know all the times tables first?",
+        "a": "Nearly all of them, yes. If a few facts are shaky, keep a times tables chart next to the page so the practice stays on the new method."
+      },
+      {
+        "q": "What is short multiplication?",
+        "a": "It is the UK name for multiplying by a single digit in columns, exactly the method used here. In England it is taught in Year 4."
+      }
+    ]
+  },
+  "long-division": {
+    "name": "Long division",
+    "title": "Long Division Worksheets: 3-Digit by 1-Digit",
+    "metaTitle": "Long Division Worksheets 3-Digit by 1-Digit, No Remainders",
+    "metaDescription": "Eight long division problems per page with plenty of room for each step. Three-digit numbers divided by 3 to 9, no remainders, printable answer key.",
+    "answer": "On this long division worksheet, three-digit numbers are divided by a single digit from 3 to 9 and every answer is a whole number. There are only 8 problems on a page, so a fourth or fifth grader has space to write out each divide, multiply, subtract and bring down.",
+    "skills": [
+      "Dividing one place at a time",
+      "Multiplying and subtracting to find what is left",
+      "Bringing down the next digit",
+      "Placing a zero in the quotient when it is needed"
+    ],
+    "steps": [
+      "Divide: see how many times the divisor fits into the first digit, or into the first two digits if the first is too small.",
+      "Multiply that number by the divisor and write the product underneath.",
+      "Subtract.",
+      "Bring down the next digit and repeat until no digits are left.",
+      "Multiply the answer by the divisor to check."
+    ],
+    "example": "476 ÷ 4. Hundreds: 4 goes into 4 once, nothing left. Bring down 7: 4 goes into 7 once, 1 × 4 = 4, and 7 − 4 = 3 is left. Bring down 6 to make 36: 36 ÷ 4 = 9. The quotient is 119, and 119 × 4 = 476.",
+    "mistakes": [
+      "Skipping the zero, so 618 ÷ 6 turns out as 13. After the 6 hundreds, the 1 ten is too small to share, and the child just moves on. Every digit that is brought down must leave a digit on top, even if it is 0. The answer is 103.",
+      "Leaving too much after subtracting: 7 left when dividing by 4. The digit on top was too small. Teach one quick check: the number left over must be less than the divisor."
+    ],
+    "tip": "Share $476 in play money among 4 people, starting with the hundreds. When a ten cannot be shared, change it for ones. The written steps record exactly those moves.",
+    "faqs": [
+      {
+        "q": "What are the steps of long division in order?",
+        "a": "Divide, multiply, subtract, bring down, then repeat. Many classrooms use a sentence such as “Does McDonald's Sell Burgers” to remember the order."
+      },
+      {
+        "q": "What grade is long division taught?",
+        "a": "Fourth and fifth graders usually learn to divide by one digit, often with partial quotients first. Common Core expects fluency with the standard algorithm in Grade 6."
+      },
+      {
+        "q": "Is this the same as short division or the bus stop method?",
+        "a": "It is the same calculation with more of it written down. UK pupils often do these with the bus stop method, noting only the remainders between digits, and that works on this page too."
+      }
+    ]
+  },
+  "order-of-operations": {
+    "name": "Order of operations",
+    "title": "Order of Operations Worksheets Without Exponents",
+    "metaTitle": "Order of Operations Worksheets, No Exponents (Grades 3-5)",
+    "metaDescription": "Short expressions such as 5 + 3 × 4 and (9 − 4) × 6, with small numbers so the focus stays on the order. 20 per page, free to print, answers included.",
+    "answer": "Each expression has three numbers and two operations, some with parentheses, and there are no exponents or negative results. The numbers are small on purpose: the thing being practiced is which step comes first, as in 5 + 3 × 4, where the multiplication goes before the addition.",
+    "skills": [
+      "Doing multiplication and division before addition and subtraction",
+      "Working inside parentheses first",
+      "Rewriting an expression one step at a time"
+    ],
+    "steps": [
+      "Look for parentheses and work those out first.",
+      "Next find any × or ÷ and calculate that part.",
+      "Copy the rest of the line with the new number in place.",
+      "Finish with the addition or subtraction."
+    ],
+    "example": "7 + 24 ÷ 6. There are no parentheses. Division comes before addition, so 24 ÷ 6 = 4. The line becomes 7 + 4, which is 11.",
+    "mistakes": [
+      "Working from left to right and answering 32 for 5 + 3 × 4. That is how we read, so it feels natural. Turn it into a story: one $5 ticket and three $4 snacks. Nobody would pay 8 times 4. The total is 17.",
+      "Ignoring the parentheses in (9 − 4) × 6 and starting with 4 × 6. Ask the child to put a finger on each side of the parentheses and treat what is inside as one number, 5. Then 5 × 6 = 30."
+    ],
+    "tip": "Write three numbers on scraps of paper, such as 2, 3 and 5, and see how many different results you can make by changing the signs and moving the parentheses.",
+    "faqs": [
+      {
+        "q": "What does PEMDAS mean?",
+        "a": "Parentheses, exponents, multiplication and division, addition and subtraction. Multiplication and division share a level, as do addition and subtraction, and are done from left to right within it."
+      },
+      {
+        "q": "Is BODMAS different from PEMDAS?",
+        "a": "No, only the words differ. BODMAS and BIDMAS are the UK versions, with brackets for parentheses and orders or indices for exponents, and they give the same answer."
+      },
+      {
+        "q": "Which grade learns the order of operations?",
+        "a": "Many children meet the rule without parentheses in Grade 3 and add parentheses by Grade 5. Exponents join in Grade 6, which is why they are left out here."
+      }
+    ]
+  },
+  "rounding-numbers": {
+    "name": "Rounding numbers",
+    "title": "Rounding to the Nearest 10, 100 and 1,000 Worksheets",
+    "metaTitle": "Rounding to the Nearest 10, 100 and 1,000 Worksheets",
+    "metaDescription": "Mixed rounding practice with numbers up to 99,999. Each line says which place to round to. 20 per printable page, number line method, optional answers.",
+    "answer": "Every line gives a number and tells the child to round it to the nearest ten, hundred or thousand. The three kinds are mixed, with numbers up to 999 for tens, 9,999 for hundreds and 99,999 for thousands. Rounding to 10 and 100 is a Grade 3 skill, and larger places follow in Grade 4.",
+    "skills": [
+      "Naming the two round numbers on either side",
+      "Checking the digit to the right of the rounding place",
+      "Rounding up from the halfway point",
+      "Matching the answer to the place that was asked for"
+    ],
+    "steps": [
+      "Underline the digit in the place you are rounding to.",
+      "Name the round number below and the round number above.",
+      "Look at the next digit to the right.",
+      "If it is 5 or more, choose the higher one. If it is 4 or less, choose the lower one.",
+      "Write zeros in all the places to the right."
+    ],
+    "example": "Round 3,482 to the nearest hundred. It lies between 3,400 and 3,500. The digit after the hundreds is 8, which is more than 5, so it is closer to 3,500. The answer is 3,500.",
+    "mistakes": [
+      "Rounding in stages: 4,473 becomes 4,500 and then 5,000 to the nearest thousand. Each step looks correct. Go straight to the hundreds digit, which is 4, so the answer is 4,000. A number line from 4,000 to 5,000 with 4,500 marked settles it.",
+      "Lowering the digit when rounding down, so 62 to the nearest ten becomes 50. “Down” sounds like taking one away. Ask between which two tens 62 lives; 50 is not one of them."
+    ],
+    "tip": "While shopping, round each price to the nearest ten or the nearest dollar and keep a running total together. See how close you are when the receipt comes.",
+    "faqs": [
+      {
+        "q": "Why does 5 round up?",
+        "a": "It is a shared agreement, because 5 is exactly halfway. Having one rule means that everyone who rounds 45 to the nearest ten writes 50."
+      },
+      {
+        "q": "Can rounding change more than one digit?",
+        "a": "Yes. Rounding 1,996 to the nearest ten gives 2,000, since the tens digit goes from 9 to 10 and passes the change along."
+      },
+      {
+        "q": "How do you teach rounding without a rhyme?",
+        "a": "Use a number line with the two neighboring round numbers at the ends and mark the middle. Children who see which end is closer rarely need the rhyme."
+      }
+    ]
+  },
+  "equivalent-fractions": {
+    "name": "Equivalent fractions",
+    "title": "Equivalent Fractions Worksheets: Find the Missing Numerator",
+    "metaTitle": "Equivalent Fractions Worksheets: Find the Missing Numerator",
+    "metaDescription": "Complete lines like 3/4 = ?/20 on free printable equivalent fractions worksheets. 14 problems per page, clear method, common errors and an answer key.",
+    "answer": "In each problem a fraction such as 3/4 has to be rewritten with a larger denominator, and the new numerator is missing. The multiplier is always a whole number from 2 to 6. Equivalent fractions name the same amount, and fourth graders need them before adding fractions with unlike denominators.",
+    "skills": [
+      "Finding what the denominator was multiplied by",
+      "Multiplying top and bottom by the same number",
+      "Seeing that the amount has not changed",
+      "Using times tables in a new setting"
+    ],
+    "steps": [
+      "Compare the two denominators.",
+      "Divide the larger by the smaller to find the multiplier.",
+      "Multiply the known numerator by the same number.",
+      "Write it in the empty numerator and simplify back to check."
+    ],
+    "example": "3/4 = ?/20. The denominator went from 4 to 20, and 20 ÷ 4 = 5. Multiply the numerator by 5 as well: 3 × 5 = 15. So 3/4 = 15/20.",
+    "mistakes": [
+      "Adding the same amount to both parts: 4 + 16 is 20, so the child writes 19 on top. 19/20 is almost a whole and 3/4 is not. Fold a strip into quarters, fold again, and count how both numbers grow by multiplying.",
+      "Copying the numerator, so 3/4 turns into 3/20. The child has cut the pieces smaller but kept the same count. Ask, “Would you swap three big slices for three tiny ones?”"
+    ],
+    "tip": "Fold a sheet of paper in half and color one half. Fold it again and again, and each time ask what fraction is colored: 1/2, 2/4, 4/8. The colored part never moves.",
+    "faqs": [
+      {
+        "q": "What are equivalent fractions in simple words?",
+        "a": "They are fractions that look different but are the same size, like 1/2 and 2/4. The whole is cut into more pieces, and you take more of them."
+      },
+      {
+        "q": "How do you check if two fractions are equivalent?",
+        "a": "Simplify both and compare. If 15/20 and 9/12 both reduce to 3/4, they are equal."
+      },
+      {
+        "q": "Is the missing number ever in the denominator?",
+        "a": "Not on this page: it is always the top number. Once that is easy, cover a denominator in the answers with a coin and work backward."
+      }
+    ]
+  },
+  "comparing-fractions": {
+    "name": "Comparing fractions",
+    "title": "Comparing Fractions Worksheets With <, > and =",
+    "metaTitle": "Comparing Fractions Worksheets: Like and Unlike Denominators",
+    "metaDescription": "Decide which fraction is greater and write <, > or =. Denominators up to 10, some alike and most different. 14 per printable page, answers optional.",
+    "answer": "A child decides which of two fractions is greater and writes <, > or = between them. About a third of the pairs share a denominator and the rest do not, using halves, thirds, fourths, fifths, sixths, eighths and tenths. It fits Grade 4, when unlike denominators come in.",
+    "skills": [
+      "Comparing fractions with the same denominator at a glance",
+      "Using 1/2 and 1 as benchmarks",
+      "Finding a common denominator",
+      "Giving a reason for the choice"
+    ],
+    "steps": [
+      "Check the denominators. If they match, the bigger numerator wins.",
+      "If the numerators match, the fraction with the smaller denominator is greater.",
+      "Otherwise compare each fraction with 1/2.",
+      "Still unsure? Rewrite both with a common denominator and compare the numerators."
+    ],
+    "example": "Compare 3/5 and 2/3. Both are more than 1/2, so use fifteenths. 3/5 is 9/15 and 2/3 is 10/15. Since 9 is less than 10, 3/5 < 2/3.",
+    "mistakes": [
+      "Saying 1/8 is greater than 1/4 because 8 is greater than 4. Whole-number habits take over. Ask whether you would share a pizza with 4 people or with 8 if you were hungry.",
+      "Calling 5/6 and 3/4 equal since each is “one piece short”. The missing pieces differ in size: a sixth is smaller than a fourth, so 5/6 is closer to a whole and is greater."
+    ],
+    "tip": "Pour water to different levels in two identical glasses, name each level as a fraction, and guess which is greater before standing them side by side.",
+    "faqs": [
+      {
+        "q": "What is the easiest way to compare fractions?",
+        "a": "Try 1/2 first. If one fraction is below a half and the other is above, no calculation is needed, as with 2/5 and 5/8."
+      },
+      {
+        "q": "Does cross multiplication work for comparing fractions?",
+        "a": "Yes. For 3/5 and 2/3, 3 × 3 = 9 and 2 × 5 = 10, so the second is greater. It is a shortcut for the common denominator, so teach that idea first."
+      },
+      {
+        "q": "How do you compare fractions with different denominators in 4th grade?",
+        "a": "With drawings, benchmarks such as 1/2, or a common denominator. Students should also be able to explain the result, not only write the sign."
+      }
+    ]
+  },
+  "adding-fractions-same-denominator": {
+    "name": "Fractions with like denominators",
+    "title": "Adding and Subtracting Fractions With Like Denominators",
+    "metaTitle": "Adding and Subtracting Fractions With Like Denominators",
+    "metaDescription": "Free printable worksheets for fractions with the same denominator, thirds to twelfths. Adding and subtracting mixed, 14 problems a page, simplified answers.",
+    "answer": "Both fractions in each problem have the same denominator, from 3 up to 12, and additions are mixed with subtractions. Since the pieces are the same size, only the numerators are added or subtracted. Some sums go past one whole, and the answer page gives results in simplest form.",
+    "skills": [
+      "Adding and subtracting numerators only",
+      "Keeping the denominator",
+      "Changing an improper fraction into a mixed number",
+      "Simplifying the result"
+    ],
+    "steps": [
+      "Check that the denominators are the same.",
+      "Add or subtract the numerators and keep the denominator.",
+      "If the top is larger than the bottom, take out the whole.",
+      "Divide top and bottom by a common factor if there is one."
+    ],
+    "example": "5/8 + 7/8. Add the eighths: 5 + 7 = 12, so there are 12 eighths, 12/8. Eight of them make one whole and 4 are left: 1 4/8. Simplify 4/8 to 1/2. The answer is 1 1/2.",
+    "mistakes": [
+      "Adding the denominators too, so 2/7 and 3/7 become 5/14. It looks consistent to the child. Read it in words: two sevenths and three sevenths, like two apples and three apples. The result is five sevenths.",
+      "Stopping at 6/9 when the simplest form is wanted. The sum is correct, just not finished. Ask, “Is there a number that goes into both?” Three does, which gives 2/3."
+    ],
+    "tip": "Cut a tortilla or pancake into 8 equal pieces. Take 3 pieces, then 2 more, and say the sentence aloud in eighths. Hearing the word eighths keeps the denominator in place.",
+    "faqs": [
+      {
+        "q": "Why don't you add the denominators?",
+        "a": "The denominator is the name of the piece, not a count of pieces. Three eighths and two eighths are five pieces, and each one is still an eighth."
+      },
+      {
+        "q": "Do answers have to be simplified?",
+        "a": "The answer page shows simplest form, but 12/8 and 1 1/2 are the same amount. Follow the rule your child's teacher uses about how far to simplify."
+      },
+      {
+        "q": "What is the UK term for like denominators?",
+        "a": "UK schools simply say fractions with the same denominator. Pupils there begin adding them within one whole in Year 3."
+      }
+    ]
+  },
+  "adding-fractions-different-denominators": {
+    "name": "Fractions with unlike denominators",
+    "title": "Adding and Subtracting Fractions With Unlike Denominators",
+    "metaTitle": "Adding & Subtracting Fractions With Unlike Denominators",
+    "metaDescription": "Printable Grade 5 fraction practice with different denominators, halves to tenths. Plus and minus mixed, 14 per page, with simplified answers to check.",
+    "answer": "The two fractions in each problem have different denominators, so they must be rewritten with a common one before adding or subtracting. Denominators run from 2 to 10, which keeps the common multiples manageable. This is one of the main Grade 5 fraction skills in the Common Core.",
+    "skills": [
+      "Finding the least common denominator",
+      "Rewriting fractions as equivalents",
+      "Adding or subtracting once the pieces match",
+      "Checking the answer against 1/2 and 1"
+    ],
+    "steps": [
+      "List multiples of the larger denominator until one also fits the smaller.",
+      "Rewrite both fractions with that denominator.",
+      "Add or subtract the numerators.",
+      "Simplify, and write a mixed number if the result is more than 1."
+    ],
+    "example": "3/4 + 1/6. Multiples of 6 are 6 and 12, and 12 is also a multiple of 4. 3/4 is 9/12 and 1/6 is 2/12. Together that makes 11/12, which cannot be simplified. It is a little under 1, as expected.",
+    "mistakes": [
+      "Adding straight across, so 1/2 and 1/3 give 2/5. That is less than the 1/2 they started with, which cannot happen when something is added. Let the child discover the contradiction on a number line.",
+      "Changing the denominators but not the numerators: 3/4 and 1/6 become 3/12 and 1/12. The bottom was multiplied and the top was forgotten. Write the small × 3 beside both parts of the fraction."
+    ],
+    "tip": "Use a ruler marked in inches. Find 1/2 inch, move on by 1/4 inch and read where you land, then try 3/8 more. The marks show why halves and fourths need a shared unit.",
+    "faqs": [
+      {
+        "q": "Do you need the least common denominator?",
+        "a": "No, any common denominator works. Multiplying the two denominators always gives one, though the smaller choice means less simplifying at the end."
+      },
+      {
+        "q": "What should a child know before unlike denominators?",
+        "a": "Equivalent fractions and times tables. If turning 3/4 into 9/12 is slow, spend a few days on equivalent fractions first."
+      },
+      {
+        "q": "Are there mixed numbers in these problems?",
+        "a": "The questions use proper fractions only, but some answers come out above 1 and are written as mixed numbers. For questions that contain mixed numbers, use the fractions worksheet generator."
+      }
+    ]
+  },
+  "multiplying-2-digit-by-2-digit": {
+    "name": "2-digit by 2-digit multiplication",
+    "title": "2-Digit by 2-Digit Multiplication Worksheets",
+    "metaTitle": "2-Digit by 2-Digit Multiplication Worksheets (Printable)",
+    "metaDescription": "Long multiplication with two-digit numbers, 12 problems per page and room for both partial products. Worked example for 47 × 36, answers on a separate page.",
+    "answer": "Two-digit numbers from 12 to 99 are multiplied together, with products that can reach the thousands. Each problem needs two partial products, one for the ones and one for the tens. US students usually start this in Grade 4 with area models and are expected to use the standard method fluently in Grade 5.",
+    "skills": [
+      "Multiplying by the ones and by the tens",
+      "Writing the second partial product in the right place",
+      "Adding partial products accurately",
+      "Estimating by rounding both numbers"
+    ],
+    "steps": [
+      "Multiply the top number by the ones digit below.",
+      "Start a second row and write a 0 in the ones place, because now you are multiplying by tens.",
+      "Multiply the top number by the tens digit.",
+      "Add the two rows.",
+      "Round both numbers to tens, multiply, and compare."
+    ],
+    "example": "47 × 36. First row: 47 × 6 = 282. Second row: 47 × 30 = 1,410. Add them: 282 + 1,410 = 1,692. Estimate: 50 × 40 = 2,000, so the answer is in the right range.",
+    "mistakes": [
+      "Leaving out the placeholder zero. The second row becomes 141 in place of 1,410 and the total is only 423. Ask, “Is it 3 or 30 that you are multiplying by?” 47 × 30 must be more than a thousand.",
+      "Multiplying only tens by tens and ones by ones: 1,200 and 42, for 1,242. Two of the four parts are missing. Draw a rectangle split into 40 and 7 by 30 and 6 and fill in every box."
+    ],
+    "tip": "Measure a room or a rug in whole feet or in decimeters and work out its area together. Your child can round first, guess the area, and then calculate it exactly.",
+    "faqs": [
+      {
+        "q": "What is the box method for multiplication?",
+        "a": "It splits both numbers into tens and ones and puts each product in its own box. For 47 × 36 the boxes hold 1,200, 240, 210 and 42, which add up to 1,692."
+      },
+      {
+        "q": "Why do you put a zero in the second row?",
+        "a": "Because that row counts tens. The 3 in 36 stands for 30, so its product always ends in at least one zero."
+      },
+      {
+        "q": "How many of these should a child do at once?",
+        "a": "Four to six is enough on a school night. Each problem contains several small steps, and accuracy drops quickly when the hand gets tired."
+      }
+    ]
+  },
+  "adding-subtracting-decimals": {
+    "name": "Adding and subtracting decimals",
+    "title": "Adding and Subtracting Decimals Worksheets",
+    "metaTitle": "Adding and Subtracting Decimals Worksheets, Grade 5",
+    "metaDescription": "Decimals in columns with tenths or hundredths, plus and minus mixed. 12 problems per page, no negative answers, free to print with an optional answer key.",
+    "answer": "This page mixes addition and subtraction of decimals with one or two decimal places, stacked in columns with room to regroup. Within a problem both numbers have the same number of decimal places, and no answer goes above 30. In the US, decimals to hundredths are Grade 5 work.",
+    "skills": [
+      "Lining up decimal points",
+      "Regrouping across the decimal point",
+      "Reading 12.4 as 12 and 4 tenths",
+      "Checking with whole-number estimates"
+    ],
+    "steps": [
+      "Check that the decimal points are directly under each other.",
+      "Bring the point straight down into the answer line.",
+      "Add or subtract from the right, just as with whole numbers.",
+      "Regroup where needed, including from ones to tenths.",
+      "Estimate with whole numbers to check the position of the point."
+    ],
+    "example": "12.40 − 3.75. Hundredths: 0 is less than 5, so trade a tenth: 10 − 5 = 5. Tenths: 3 is less than 7, so trade a one: 13 − 7 = 6. Ones: 11 − 3 = 8. The answer is 8.65. Estimate: 12 − 4 = 8.",
+    "mistakes": [
+      "Treating the two sides of the point as separate numbers, so 4.6 and 2.7 add up to 6.13. Thirteen tenths cannot stay in the tenths place: ten of them make a whole. The sum is 7.3.",
+      "Lining up the left edges when copying a problem. Then 12.5 and 3.4 give 46.5, because the 3 sits under the 1. Have the child draw a vertical line, put every point on it, and fill in the digits afterward."
+    ],
+    "tip": "Keep a few receipts. Cover the total, add two prices together, then uncover it. Money makes it clear that 0.40 and 0.4 of a dollar are the same.",
+    "faqs": [
+      {
+        "q": "Do you have to add zeros when subtracting decimals?",
+        "a": "Only when the numbers have different lengths, as in 5 − 2.35, which is easier as 5.00 − 2.35. On this sheet the lengths already match."
+      },
+      {
+        "q": "Why line up the decimal points and not the last digits?",
+        "a": "Because lining up the points puts tenths under tenths and ones under ones. Matching the last digits can put tenths under hundredths."
+      },
+      {
+        "q": "What comes after adding and subtracting decimals?",
+        "a": "Multiplying decimals, usually starting with a decimal times a whole number. Rounding decimals is a useful bridge, since it helps with placing the point."
+      }
+    ]
+  },
+  "multiplying-fractions": {
+    "name": "Multiplying fractions",
+    "title": "Multiplying Fractions Worksheets (With Whole Numbers Too)",
+    "metaTitle": "Multiplying Fractions Worksheets: Fractions & Whole Numbers",
+    "metaDescription": "Fraction times fraction and whole number times fraction on one printable page. 14 problems, worked example with canceling, and answers in simplest form.",
+    "answer": "These worksheets mix fraction times fraction, such as 3/4 × 2/9, with whole number times fraction, such as 5 × 2/3. All the fractions are proper and the answers are given in simplest form. The skill is introduced in Grade 5 in many US schools and still needs practice in Grade 6.",
+    "skills": [
+      "Multiplying numerators and denominators",
+      "Writing a whole number as a fraction over 1",
+      "Canceling common factors before multiplying",
+      "Predicting whether a product grows or shrinks"
+    ],
+    "steps": [
+      "Write any whole number over 1.",
+      "Look for a factor shared by a top number and a bottom number, and cancel it.",
+      "Multiply the tops, then multiply the bottoms.",
+      "Simplify, or change to a mixed number if the top is larger."
+    ],
+    "example": "3/4 × 2/9. Cancel 3 with 9 to get 1 and 3. Cancel 2 with 4 to get 1 and 2. What is left is 1/2 × 1/3, which is 1/6. Without canceling you get 6/36, which also simplifies to 1/6.",
+    "mistakes": [
+      "Multiplying the whole number by both parts, so 5 × 2/3 becomes 10/15. That equals 2/3 again, as if the 5 did nothing. Five groups of two thirds is ten thirds, or 3 1/3.",
+      "Finding a common denominator first and then keeping it, so 1/2 × 3/4 becomes 2/4 × 3/4 with the answer 6/4. The addition rule has leaked in. Half of three quarters has to be less than 3/4; it is 3/8."
+    ],
+    "tip": "Halve a recipe that uses 3/4 cup of something. Work out half of 3/4 on paper, then measure 3/8 cup as a quarter cup and two tablespoons.",
+    "faqs": [
+      {
+        "q": "Do you need common denominators to multiply fractions?",
+        "a": "No. Common denominators are for adding, subtracting and comparing. For multiplication, go straight to tops and bottoms."
+      },
+      {
+        "q": "Why does multiplying by a fraction make a number smaller?",
+        "a": "Because you are taking part of it. 1/2 × 8 means half of 8, and any proper fraction of a number is less than the number."
+      },
+      {
+        "q": "What does the word of mean in fraction problems?",
+        "a": "It means multiply. Two thirds of 12 is 2/3 × 12, which is 8."
+      }
+    ]
+  },
+  "dividing-fractions": {
+    "name": "Dividing fractions",
+    "title": "Dividing Fractions Worksheets: Fractions and Whole Numbers",
+    "metaTitle": "Dividing Fractions Worksheets, Grade 6 (Keep Change Flip)",
+    "metaDescription": "Divide fractions by fractions and whole numbers by fractions. 14 printable problems per page, the reason behind keep change flip, and simplified answers.",
+    "answer": "Dividing by a fraction asks how many of that fraction fit: 4 ÷ 2/3 is 6, because six pieces of two thirds make 4. The page has fractions divided by fractions and whole numbers divided by fractions, which is a Grade 6 standard in the Common Core.",
+    "skills": [
+      "Interpreting division as “how many fit”",
+      "Using the reciprocal of the divisor",
+      "Working with improper results",
+      "Checking by multiplying back"
+    ],
+    "steps": [
+      "Keep the first number, writing a whole number over 1.",
+      "Change ÷ to ×.",
+      "Flip the second fraction only.",
+      "Multiply, canceling where you can.",
+      "Write the result in simplest form, as a mixed number if it is above 1."
+    ],
+    "example": "3/4 ÷ 2/5. Keep 3/4 and multiply by the reciprocal, 5/2. Tops: 3 × 5 = 15. Bottoms: 4 × 2 = 8. The result is 15/8, or 1 7/8. That means 2/5 fits into 3/4 nearly twice.",
+    "mistakes": [
+      "Flipping the first fraction instead of the second, so 3/4 ÷ 2/5 comes out as 8/15. A size check helps: 2/5 is smaller than 3/4, so it fits more than once and the answer must be above 1.",
+      "Assuming division always makes things smaller and distrusting 4 ÷ 2/3 = 6. Children who doubt a right answer often change it. Ask how many half pizzas there are in 4 pizzas and let them see the number grow."
+    ],
+    "tip": "Fill a pitcher with 2 cups of water and ask how many 1/3-cup scoops it holds. Predict, scoop and count: 2 ÷ 1/3 is 6, and nobody has to take the rule on trust.",
+    "faqs": [
+      {
+        "q": "Why do you flip the second fraction when dividing?",
+        "a": "Because dividing by 2/5 is the same as asking how many fifths there are and then grouping them in twos. That is multiplying by 5 and dividing by 2, which is multiplying by 5/2."
+      },
+      {
+        "q": "What does keep, change, flip mean?",
+        "a": "Keep the first fraction, change division to multiplication, and flip the second fraction. In UK classrooms the same rule is often called KFC: keep, flip, change."
+      },
+      {
+        "q": "Can you divide fractions with a common denominator instead?",
+        "a": "Yes, and it makes good sense. 3/4 ÷ 2/5 is 15/20 ÷ 8/20, and 15 twentieths divided by 8 twentieths is 15/8."
+      }
+    ]
+  },
+  "percent-of-a-number": {
+    "name": "Percent of a number",
+    "title": "Percent of a Number Worksheets (Mental Math)",
+    "metaTitle": "Percent of a Number Worksheets: Free Printable, Grade 6",
+    "metaDescription": "Find 15% of 80 or 75% of 120 with friendly percents and whole-number answers. 20 problems per page, a no-calculator method and an optional answer sheet.",
+    "answer": "Each problem asks for a percentage of a whole number between 20 and 400, using friendly percents such as 5%, 25%, 40% and 75%. The answers are always whole numbers, so everything can be done without a calculator. Sixth graders in the US learn this as part of ratios and rates.",
+    "skills": [
+      "Finding 10% and building from it",
+      "Using 50%, 25% and 75% as fractions",
+      "Combining parts, such as 15% from 10% and 5%",
+      "Judging whether an answer is reasonable"
+    ],
+    "steps": [
+      "Decide whether the percent is a simple fraction: 50% is 1/2, 25% is 1/4, 20% is 1/5.",
+      "If not, find 10% by dividing the number by 10.",
+      "Halve that for 5%, or multiply it for 20%, 30% and so on.",
+      "Add the parts you need.",
+      "Compare with 50% to see that the size is right."
+    ],
+    "example": "15% of 80. First 10% of 80 is 8. Half of that is 5%, which is 4. Add them: 8 + 4 = 12. So 15% of 80 is 12.",
+    "mistakes": [
+      "Dividing by the percent: finding 20% of 60 as 3 because 60 ÷ 20 is 3. It works for 10% by coincidence, so children extend it. Point out that 20% is twice 10%, so the answer is twice 6, which is 12.",
+      "Subtracting the percent as if it were a number: 25% of 80 becomes 55. A percent is a part of 80, not 25 things. Draw a bar, split it into four, and shade one quarter: 20."
+    ],
+    "tip": "Read a sale sign together and work out the discount before reaching the register. Start with 10% and 50%, then try 30%.",
+    "faqs": [
+      {
+        "q": "How do you find the percent of a number without a calculator?",
+        "a": "Find 10% by dividing by 10 and build the rest from it. For 40% of 90, 10% is 9, so 40% is 4 times that, or 36."
+      },
+      {
+        "q": "Is 20% of 50 the same as 50% of 20?",
+        "a": "Yes, both are 10. Swapping the two numbers never changes the result, which turns 4% of 25 into the much easier 25% of 4."
+      },
+      {
+        "q": "What is the difference between percent and percentage?",
+        "a": "Percent follows a number, as in 15 percent, while percentage is the general word for a part out of a hundred. UK pupils usually meet this topic as percentages of amounts."
+      }
+    ]
+  },
+  "fractions-decimals-percents": {
+    "name": "Fractions, decimals and percents",
+    "title": "Converting Fractions to Decimals and Percents Worksheets",
+    "metaTitle": "Fractions to Decimals and Percents Worksheets (Printable)",
+    "metaDescription": "Turn 7/20 into 0.35 or 35% on these printable conversion worksheets. Denominators that go into 100 evenly, 14 per page, with a conversion method and answers.",
+    "answer": "Fractions, decimals and percents are three ways to write the same number: 3/4, 0.75 and 75%. This page starts from proper fractions whose denominators divide evenly into 100, such as 4, 5, 20 and 25, so no answer needs more than two decimal places. It suits Grades 5 and 6.",
+    "skills": [
+      "Rewriting a fraction with denominator 100",
+      "Reading hundredths as a percent",
+      "Moving between 0.4 and 40%",
+      "Remembering common equivalents"
+    ],
+    "steps": [
+      "Ask what the denominator must be multiplied by to make 100.",
+      "Multiply the numerator by the same number.",
+      "Read the new numerator as a percent.",
+      "For the decimal, write that many hundredths, with a zero if there is only one digit. Fill in both lines: the decimal first, then the percent.",
+      "Check the size against 1/2, which is 0.5 or 50%."
+    ],
+    "example": "7/20. Since 20 × 5 = 100, multiply the top too: 7 × 5 = 35. That gives 35/100, which is 35% and also 0.35. It is less than 50%, just as 7 is less than half of 20.",
+    "mistakes": [
+      "Reading the digits straight across, so 1/4 turns into 1.4 or 14%. The fraction bar is seen as punctuation. Go back to money: a quarter of a dollar is 25 cents, so 1/4 is 0.25.",
+      "Losing the zero in small values: 1/20 is 5%, but it is written as 0.5. Compare with a half. If 0.5 is 50%, then 5% must be ten times smaller, 0.05."
+    ],
+    "tip": "Make a matching game from index cards: 1/2, 0.5 and 50% form one set, then add fourths, fifths and tenths. Turn them face down and collect sets of three.",
+    "faqs": [
+      {
+        "q": "Which fraction, decimal and percent equivalents should kids memorize?",
+        "a": "Halves, fourths, fifths and tenths cover most everyday cases. From 1/5 = 20% a child can get 2/5, 3/5 and 4/5 by multiplying."
+      },
+      {
+        "q": "How do you turn a fraction into a decimal when the denominator does not go into 100?",
+        "a": "Divide the numerator by the denominator. For 1/8, dividing 1.000 by 8 gives 0.125. Fractions like that are not on this sheet."
+      },
+      {
+        "q": "How do you change a decimal to a percent?",
+        "a": "Multiply by 100, which moves each digit two places to the left. So 0.6 is 60% and 0.06 is 6%."
+      }
+    ]
+  }
+}

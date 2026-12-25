@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -89,6 +90,7 @@ export const subtractionBridgeGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.3 });
     // Straight-on locked camera (like clock-builder): front-facing scene, keeps
     // drag-x → world-x monotonic (natural directions) and frames the three wide
     // columns centered. Distance sized for the bridge's WIDTH (the limiting extent).
@@ -104,7 +106,7 @@ export const subtractionBridgeGame: Game3D = {
       fog: true,
     });
 
-    const generator = createSubtractionGenerator();
+    const generator = withoutRepeats(createSubtractionGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -464,8 +466,6 @@ export const subtractionBridgeGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -476,7 +476,6 @@ export const subtractionBridgeGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         pendingTimeouts.forEach((t) => clearTimeout(t));
         pendingTimeouts.clear();
         stopAllTweens();

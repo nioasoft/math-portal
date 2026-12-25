@@ -36,7 +36,9 @@ export function createRatioTableGenerator(): ProblemGenerator<RatioTableProblem>
   return {
     next(): RatioTableProblem {
       const baseA = BASE_A[Math.floor(Math.random() * BASE_A.length)];
-      const baseB = BASE_B[Math.floor(Math.random() * BASE_B.length)];
+      // 3:3 or 5:5 is not a ratio worth scaling: both columns would read the same.
+      const partners = BASE_B.filter((b) => b !== baseA);
+      const baseB = partners[Math.floor(Math.random() * partners.length)];
       const multiplier = MULTIPLIERS[Math.floor(Math.random() * MULTIPLIERS.length)];
       const askForOptions: RatioTableProblem['askFor'][] = ['multiplier', 'scaledA', 'scaledB'];
       const askFor = askForOptions[Math.floor(Math.random() * askForOptions.length)];

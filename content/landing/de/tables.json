@@ -1,0 +1,273 @@
+{
+  "hub": {
+    "name": "Einmaleins-Tabelle",
+    "title": "Einmaleins-Tabelle zum Ausdrucken: kleines Einmaleins bis 10 · 10",
+    "metaTitle": "Einmaleins-Tabelle zum Ausdrucken: ausgefüllt und leer",
+    "metaDescription": "Kleines Einmaleins als Tabelle bis 10 · 10, ausgefüllt zum Nachschlagen und leer zum Üben. Dazu eigene Seiten für die Reihen von 2 bis 10 mit Merkhilfen.",
+    "answer": "Die Einmaleins-Tabelle zeigt alle 100 Malaufgaben von 1 · 1 bis 10 · 10 auf einer A4-Seite. Es gibt sie ausgefüllt zum Nachschlagen und leer zum Selbstausfüllen. Kinder brauchen sie vor allem in Klasse 2 und 3, wenn die Reihen nacheinander eingeführt und dann auswendig gelernt werden.",
+    "howTo": [
+      "Eine Zahl links in der Tabelle suchen und den Finger in dieser Zeile lassen.",
+      "Die zweite Zahl oben suchen und die Spalte hinunterfahren, bis sich beide Finger treffen. Bei Zeile 6 und Spalte 7 steht dort 42.",
+      "Alle Aufgaben mit 1, 2, 5 und 10 bunt anmalen. Diese Kernaufgaben zuerst sicher lernen.",
+      "Zahlenpaare suchen, die doppelt vorkommen, zum Beispiel 3 · 8 und 8 · 3. Rechts oben und links unten stehen dieselben Ergebnisse.",
+      "Mit der leeren Tabelle beginnen, sobald etwa die Hälfte der Felder ohne Nachschauen klappt. Lücken zeigen, was noch geübt werden muss."
+    ],
+    "faqs": [
+      {
+        "q": "In welcher Reihenfolge lernt man die Einmaleinsreihen?",
+        "a": "Häufig beginnt man mit 10, 5 und 2, dann folgen 4 und 8, danach 3, 6 und 9, zuletzt 7. Schulbücher weichen davon ab, entscheidend ist, dass verwandte Reihen aufeinander aufbauen."
+      },
+      {
+        "q": "Was ist der Unterschied zwischen kleinem und großem Einmaleins?",
+        "a": "Das kleine Einmaleins reicht bis 10 · 10, das große bis 20 · 20. In der Grundschule wird das kleine auswendig gelernt, das große rechnet man eher mit Zerlegen aus."
+      },
+      {
+        "q": "Wie viele Aufgaben muss ein Kind wirklich auswendig lernen?",
+        "a": "Viel weniger als 100. Ohne die leichten Aufgaben mit 1, 2, 5 und 10 und ohne die doppelten Tauschaufgaben bleiben 21 übrig, darunter 3 · 7, 6 · 8 und 9 · 4."
+      },
+      {
+        "q": "Darf die Tabelle bei den Hausaufgaben daneben liegen?",
+        "a": "Ja, wenn gerade etwas anderes geübt wird, zum Beispiel schriftliches Teilen. Beim eigentlichen Einmaleinstraining sollte sie umgedreht liegen und erst nach dem Antworten zur Kontrolle dienen."
+      },
+      {
+        "q": "Wo stehen die Quadratzahlen?",
+        "a": "Auf der Diagonalen von links oben nach rechts unten: 1, 4, 9, 16, 25, 36, 49, 64, 81 und 100. Sie teilen die Tabelle in zwei spiegelbildliche Hälften."
+      }
+    ]
+  },
+  "2": {
+    "name": "2er-Reihe",
+    "title": "2er-Reihe: Einmaleins mit 2 üben und ausdrucken",
+    "metaTitle": "2er-Reihe üben: Einmaleins mit 2 zum Ausdrucken",
+    "metaDescription": "Die 2er-Reihe von 1 · 2 bis 10 · 2 mit Übungsblatt, Merkhilfen und Quiz am Bildschirm. Mal 2 ist nichts anderes als verdoppeln, das können viele schon.",
+    "answer": "Die 2er-Reihe lautet 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. Mal 2 nehmen bedeutet verdoppeln, deshalb ist sie für die meisten Kinder die leichteste Reihe nach der 10er-Reihe. Sie wird in der Regel in Klasse 2 zuerst oder als zweite Reihe behandelt.",
+    "tricks": [
+      "Verdopplungen aus Klasse 1 wiederverwenden: Wer 7 + 7 = 14 weiß, weiß auch 7 · 2 = 14.",
+      "Alles, was paarweise vorkommt, hilft beim Vorstellen: Schuhe, Augen, Fahrradreifen. Acht Paar Schuhe sind 16 Schuhe.",
+      "Die letzte Ziffer ist immer 2, 4, 6, 8 oder 0. Eine ungerade Zahl kann also nie stimmen."
+    ],
+    "mistake": "Statt zu verdoppeln, wird 2 addiert: Für 6 · 2 sagt das Kind 8. Legen Sie sechs Paar Socken hin und lassen Sie zu jedem Paar „zwei“ sagen. Es entstehen sechs Zweier, also 12, und nicht 6 und noch 2.",
+    "faqs": [
+      {
+        "q": "Heißt es 3 · 2 oder 2 · 3 in der 2er-Reihe?",
+        "a": "In den meisten Schulbüchern steht die Reihenzahl hinten: 1 · 2, 2 · 2, 3 · 2. So liest man „drei Zweier“, das Ergebnis ist bei beiden Schreibweisen 6."
+      },
+      {
+        "q": "Womit übt man die 2er-Reihe im Alltag?",
+        "a": "Beim Treppensteigen zwei Stufen auf einmal nehmen und mitzählen: 2, 4, 6. Rückwärts beim Hinuntergehen ist es schon deutlich anspruchsvoller."
+      },
+      {
+        "q": "Welche Reihe kommt als Nächstes?",
+        "a": "Gut passt die 4er-Reihe, weil jedes Ergebnis das Doppelte aus der 2er-Reihe ist. Viele Bücher schieben vorher die 5er-Reihe ein."
+      }
+    ]
+  },
+  "3": {
+    "name": "3er-Reihe",
+    "title": "3er-Reihe: Einmaleins mit 3 lernen",
+    "metaTitle": "3er-Reihe lernen: Einmaleins mit 3, Übungsblatt und Tricks",
+    "metaDescription": "3, 6, 9 bis 30: Die 3er-Reihe mit druckbarem Übungsblatt, Malaufgaben, Lücken und Geteiltaufgaben. Mit dem Trick „verdoppeln und noch eins dazu“.",
+    "answer": "Zur 3er-Reihe gehören 3, 6, 9, 12, 15, 18, 21, 24, 27 und 30. Jede Aufgabe lässt sich als Doppeltes plus noch einmal dieselbe Zahl rechnen: 7 · 3 ist 14 + 7, also 21. Die Reihe steht meist in der zweiten Hälfte der Klasse 2 auf dem Plan.",
+    "tricks": [
+      "Aus zwei mach drei: 8 · 2 = 16 kennt man schon, einmal die 8 dazu ergibt 8 · 3 = 24.",
+      "Quersumme prüfen: Bei jeder Zahl der Reihe ergibt die Summe der Ziffern 3, 6 oder 9. Bei 27 sind das 2 + 7 = 9.",
+      "Einen Dreiertakt klatschen, leise, leise, laut. Die laute Zahl gehört zur Reihe: 3, 6, 9, 12."
+    ],
+    "mistake": "Zwischen 21 und 27 geht oft eine Zahl verloren, das Kind sagt „21, 25, 28“. Der Übergang über einen vollen Zehner bringt den Dreierschritt durcheinander. Lassen Sie von der festen Stütze 10 · 3 = 30 rückwärts gehen: 30, 27, 24.",
+    "faqs": [
+      {
+        "q": "Wie hängen die 3er-, die 6er- und die 9er-Reihe zusammen?",
+        "a": "Verdoppelt man ein Ergebnis der 3er-Reihe, erhält man die 6er-Reihe, verdreifacht man es, die 9er-Reihe. Aus 4 · 3 = 12 werden so 24 und 36."
+      },
+      {
+        "q": "Wie lange braucht ein Kind für eine Reihe?",
+        "a": "Ein bis zwei Wochen mit täglich fünf Minuten sind ein realistischer Rahmen. Danach muss die Reihe gemischt mit den alten weiter vorkommen, sonst verblasst sie."
+      },
+      {
+        "q": "Gibt es Gegenstände, die beim Vorstellen helfen?",
+        "a": "Dreiräder, Kleeblätter und Ampeln haben jeweils drei Teile. Fünf Ampeln haben zusammen 15 Lichter, das lässt sich sogar schnell aufmalen."
+      }
+    ]
+  },
+  "4": {
+    "name": "4er-Reihe",
+    "title": "4er-Reihe: Einmaleins mit 4 durch doppeltes Verdoppeln",
+    "metaTitle": "4er-Reihe: Einmaleins mit 4 üben, Blatt zum Ausdrucken",
+    "metaDescription": "Zweimal verdoppeln und fertig: So wird die 4er-Reihe leicht. Übungsblatt mit Malaufgaben, Umkehraufgaben und Lücken, dazu ein kurzes Quiz und ein Lösungsblatt.",
+    "answer": "Die Zahlen der 4er-Reihe sind 4, 8, 12, 16, 20, 24, 28, 32, 36 und 40. Weil 4 das Doppelte von 2 ist, erhält man jedes Ergebnis durch zweimaliges Verdoppeln, bei 6 · 4 also 12 und dann 24. Sinnvoll ist sie direkt nach der 2er-Reihe.",
+    "tricks": [
+      "Zwei Schritte statt einem: 7 verdoppeln ist 14, noch einmal verdoppeln ist 28. Damit ist 7 · 4 = 28 gelöst.",
+      "An Autos denken: Eines hat vier Räder, sechs Autos haben zusammen 24.",
+      "Von der Mitte aus rechnen: 5 · 4 = 20 sitzt schnell, 6 · 4 ist einen Vierer mehr, 4 · 4 einen weniger."
+    ],
+    "mistake": "Es wird nur einmal verdoppelt, bei 8 · 4 lautet die Antwort 16. Lassen Sie das Zwischenergebnis laut nennen: „Acht mal zwei ist sechzehn, und davon das Doppelte ist zweiunddreißig.“ Mit zwei gleichen Reihen aus Bausteinen wird der zweite Schritt sichtbar.",
+    "faqs": [
+      {
+        "q": "Warum stehen 12, 16 und 24 in mehreren Reihen?",
+        "a": "Weil sich diese Zahlen auf verschiedene Arten zerlegen lassen. 24 ist 6 · 4, 3 · 8 und auch 12 · 2, genau das macht sie später beim Kürzen von Brüchen nützlich."
+      },
+      {
+        "q": "Wie teilt man geschickt durch 4?",
+        "a": "Zweimal halbieren. Die Hälfte von 36 ist 18, die Hälfte von 18 ist 9, also gilt 36 : 4 = 9."
+      }
+    ]
+  },
+  "5": {
+    "name": "5er-Reihe",
+    "title": "5er-Reihe: Einmaleins mit 5 und die Uhr",
+    "metaTitle": "5er-Reihe: Einmaleins mit 5 zum Ausdrucken und Üben",
+    "metaDescription": "Die 5er-Reihe von 5 bis 50 mit Arbeitsblatt zum Ausdrucken. Warum sie halb so groß wie die 10er-Reihe ist und wie sie beim Lesen der Uhr weiterhilft.",
+    "answer": "5, 10, 15, 20, 25, 30, 35, 40, 45, 50: Alle Zahlen der 5er-Reihe enden auf 5 oder 0. Jedes Ergebnis ist genau die Hälfte der passenden Aufgabe mit 10. Mal 5 zählt zu den Kernaufgaben, aus denen später die Reihen mit 6, 7 und 8 abgeleitet werden.",
+    "tricks": [
+      "Mal 10 rechnen und halbieren: 8 · 10 = 80, die Hälfte ist 40, also 8 · 5 = 40.",
+      "Auf der Uhr steht die 5er-Reihe schon da. Zeigt der große Zeiger auf die 7, sind 35 Minuten vergangen.",
+      "Gerade Zahl mal 5 endet auf 0, ungerade Zahl mal 5 endet auf 5."
+    ],
+    "mistake": "Beim Aufzählen klappt alles, bei 7 · 5 allein kommt 30 oder 40. Das Kind kennt den Rhythmus, aber nicht die Position. Fragen Sie die Aufgaben durcheinander ab und lassen Sie von 5 · 5 = 25 aus zwei Fünfer weitergehen: 30, 35.",
+    "faqs": [
+      {
+        "q": "Warum gilt die 5er-Reihe als Kernreihe?",
+        "a": "Weil man von ihr aus schnell zu schwierigen Aufgaben kommt. 6 · 8 ist zum Beispiel 5 · 8 = 40 und noch eine 8, also 48."
+      },
+      {
+        "q": "Wie übt man die Reihe mit Münzen?",
+        "a": "Fünf-Cent-Münzen stapeln und den Betrag mitsprechen. Danach nennt eine Person einen Betrag wie 45 Cent, die andere sagt, wie viele Münzen dafür nötig sind."
+      },
+      {
+        "q": "Was gehört zum Übungsblatt der 5er-Reihe?",
+        "a": "Malaufgaben in beiden Richtungen, Aufgaben mit einer fehlenden Zahl und passende Geteiltaufgaben bis 50 : 5. Alles steht durcheinander, damit nicht nur weitergezählt wird."
+      }
+    ]
+  },
+  "6": {
+    "name": "6er-Reihe",
+    "title": "6er-Reihe: Einmaleins mit 6 sicher lernen",
+    "metaTitle": "6er-Reihe lernen: Einmaleins mit 6, Tricks und Arbeitsblatt",
+    "metaDescription": "6, 12, 18 bis 60: Die 6er-Reihe in kleinen Schritten lernen, mit Ableitung aus der 5er-Reihe, druckbarem Übungsblatt samt Lösungen und Aufgaben am Bildschirm.",
+    "answer": "Die 6er-Reihe umfasst 6, 12, 18, 24, 30, 36, 42, 48, 54 und 60. Wer mal 5 rechnen kann, legt nur noch einmal die Zahl dazu: 7 · 6 ist 35 + 7, also 42. Wirklich neu zu lernen sind nach den leichteren Reihen vor allem 6 · 6, 7 · 6, 8 · 6 und 9 · 6.",
+    "tricks": [
+      "Fünf Sechser plus einen: 8 · 5 = 40, dazu die 8 ergibt 8 · 6 = 48.",
+      "Bei geraden Zahlen endet das Ergebnis auf dieselbe Ziffer: 4 · 6 = 24, 6 · 6 = 36, 8 · 6 = 48.",
+      "Das Doppelte der 3er-Reihe nehmen: 9 · 3 = 27, verdoppelt 54."
+    ],
+    "mistake": "7 · 6 und 8 · 6 werden vertauscht, einmal heißt es 48, einmal 42. Beide Zahlen klingen ähnlich vertraut. Hängen Sie nur diese beiden Aufgaben für ein paar Tage an die Badezimmertür und verknüpfen Sie 42 fest mit dem Rechenweg 35 + 7.",
+    "faqs": [
+      {
+        "q": "Warum bereitet die 6er-Reihe vielen Kindern Mühe?",
+        "a": "Weil ihre Ergebnisse kein so auffälliges Muster haben wie die der 5er- oder 10er-Reihe. Mit dem Umweg über mal 5 lässt sich aber jede Aufgabe in wenigen Sekunden herleiten."
+      },
+      {
+        "q": "Welches Spiel passt zur 6er-Reihe?",
+        "a": "Einen Würfel werfen und die Augenzahl mit 6 malnehmen, für größere Zahlen zwei Würfel addieren. Bei 11 und 12 darf zusammen überlegt werden, denn diese Aufgaben liegen jenseits der Reihe."
+      }
+    ]
+  },
+  "7": {
+    "name": "7er-Reihe",
+    "title": "7er-Reihe: Einmaleins mit 7 ohne Auswendigfrust",
+    "metaTitle": "7er-Reihe: Einmaleins mit 7 lernen und ausdrucken",
+    "metaDescription": "Die 7er-Reihe gilt als die schwerste. Mit Tauschaufgaben, Wochentagen und dem Merksatz 5, 6, 7, 8 wird sie übersichtlich. Arbeitsblatt zum Ausdrucken, kostenlos.",
+    "answer": "7, 14, 21, 28, 35, 42, 49, 56, 63, 70 bilden die 7er-Reihe. Sie kommt oft als letzte dran, und das ist ein Vorteil: Dank der Tauschaufgaben ist dann fast alles schon bekannt, neu ist nur noch 7 · 7 = 49. Zerlegen lässt sich jede Aufgabe in mal 5 und mal 2.",
+    "tricks": [
+      "Sieben ist fünf und zwei: 6 · 5 = 30 und 6 · 2 = 12, zusammen 6 · 7 = 42.",
+      "Die Ziffernfolge 5, 6, 7, 8 merken: 56 = 7 · 8.",
+      "In Wochen denken: Drei Wochen sind 21 Tage, vier Wochen sind 28 Tage."
+    ],
+    "mistake": "8 · 7 wird mit 54 beantwortet, einer Zahl aus der 6er- und 9er-Reihe. Das passiert, wenn unter Zeitdruck geraten wird. Nehmen Sie das Tempo heraus und fragen Sie nach dem Weg: „Was sind 8 · 5, was sind 8 · 2?“ 40 und 16 ergeben 56.",
+    "faqs": [
+      {
+        "q": "Gibt es einen einfachen Trick für die 7er-Reihe?",
+        "a": "Ja, die Aufgabe in mal 5 und mal 2 aufteilen. Beide Teile gehören zu den leichtesten Reihen und müssen nur noch addiert werden."
+      },
+      {
+        "q": "Muss mein Kind die Zahlen 7, 14, 21 flüssig aufsagen können?",
+        "a": "Das ist hilfreich zur Kontrolle, aber nicht das Ziel. Nützlicher ist, dass 4 · 7 und 63 : 7 einzeln und ohne Anlauf beantwortet werden."
+      },
+      {
+        "q": "Was tun, wenn bei der 7 immer Tränen fließen?",
+        "a": "Die Menge auf drei Aufgaben pro Tag verkleinern und mit einer beginnen, die schon sitzt. Eine Tabelle zum Nachsehen darf dabei liegen, bis das Selbstvertrauen zurück ist."
+      }
+    ]
+  },
+  "8": {
+    "name": "8er-Reihe",
+    "title": "8er-Reihe: Einmaleins mit 8 üben",
+    "metaTitle": "8er-Reihe üben: Einmaleins mit 8 in drei Verdopplungen",
+    "metaDescription": "Dreimal verdoppeln oder von der 10 zwei abziehen: zwei Wege durch die 8er-Reihe von 8 bis 80. Mit Übungsblatt in A4, Umkehraufgaben und Lösungen zur Kontrolle.",
+    "answer": "In der 8er-Reihe stehen 8, 16, 24, 32, 40, 48, 56, 64, 72 und 80. Man kann sie durch dreimaliges Verdoppeln bilden, denn 8 ist 2 · 2 · 2. Alternativ rechnet man mal 10 und zieht das Doppelte ab. Üblicherweise folgt sie im Unterricht auf die 4er-Reihe.",
+    "tricks": [
+      "Dreimal verdoppeln: Aus 6 werden 12, dann 24, dann 48. Somit ist 6 · 8 = 48.",
+      "Von der 10 herunterrechnen: 9 · 10 = 90, minus 18 sind 72, also 9 · 8 = 72.",
+      "Auf die Einer achten: 8, 6, 4, 2, 0 und wieder von vorn. So verrät die letzte Ziffer viele Fehler."
+    ],
+    "mistake": "Beim Weg über die 10 wird nur einmal abgezogen: 7 · 8 wird zu 70 − 7 = 63. Das ist aber 7 · 9. Lassen Sie zehn Türme mit je sieben Steinen bauen und zwei ganze Türme wegnehmen, dann bleiben acht Türme und 56 Steine.",
+    "faqs": [
+      {
+        "q": "Wie merkt man sich 8 · 8 = 64?",
+        "a": "Über das Schachbrett: Es hat acht Reihen mit je acht Feldern, insgesamt 64. Wer ein Brett zu Hause hat, kann die Hälfte abdecken und 4 · 8 = 32 ablesen."
+      },
+      {
+        "q": "Hilft die 4er-Reihe wirklich bei der 8er-Reihe?",
+        "a": "Ja, jedes Ergebnis ist genau doppelt so groß. Aus 7 · 4 = 28 wird durch Verdoppeln 56, also die Lösung von 7 · 8."
+      },
+      {
+        "q": "Welche Zahlen der 8er-Reihe werden am häufigsten verwechselt?",
+        "a": "Erfahrungsgemäß geraten 48, 54 und 56 durcheinander. Von diesen dreien gehört nur die 54 nicht hierher, sie ist kein Vielfaches von 8."
+      }
+    ]
+  },
+  "9": {
+    "name": "9er-Reihe",
+    "title": "9er-Reihe: Einmaleins mit 9 und der Fingertrick",
+    "metaTitle": "9er-Reihe mit Fingertrick: Einmaleins mit 9 üben",
+    "metaDescription": "Zehnerzahl minus eins, Quersumme 9 oder die Finger zu Hilfe nehmen: So gelingt die 9er-Reihe. Dazu ein Aufgabenblatt mit Mal, Geteilt und Lücken zum Drucken.",
+    "answer": "Die 9er-Reihe heißt 9, 18, 27, 36, 45, 54, 63, 72, 81, 90. Addiert man bei diesen Zahlen die beiden Ziffern, kommt jedes Mal 9 heraus. Am schnellsten rechnet man mal 10 und nimmt die Zahl einmal weg: 6 · 9 ist 60 minus 6, also 54.",
+    "tricks": [
+      "Zehnmal minus einmal: 8 · 10 = 80 und 80 − 8 = 72, das ist 8 · 9.",
+      "Fingertrick: Beide Hände hinlegen, für 4 · 9 den vierten Finger von links einklappen. Links davon stehen 3 Zehner, rechts 6 Einer, also 36.",
+      "Der Zehner ist immer um eins kleiner als die Zahl, die mit 9 malgenommen wird: Bei 7 · 9 beginnt das Ergebnis mit 6."
+    ],
+    "mistake": "Nach dem Rechnen mit 10 wird 9 statt der anderen Zahl abgezogen: 6 · 9 wird zu 60 − 9 = 51. Die Quersumme von 51 ist 6 und nicht 9, daran erkennt das Kind den Fehler selbst. Sagen Sie: „Zehn Sechser, aber einer davon ist zu viel.“",
+    "faqs": [
+      {
+        "q": "Funktioniert der Fingertrick auch bei anderen Reihen?",
+        "a": "Nein, in dieser Form nur bei der 9. Er klappt, weil bei jedem Schritt ein Zehner dazukommt und ein Einer wegfällt."
+      },
+      {
+        "q": "Ist der Fingertrick in der Schule erlaubt?",
+        "a": "Meist spricht nichts dagegen. Für schriftliches Rechnen ist er auf Dauer zu langsam, deshalb sollte der Weg über die 10 mitgelernt werden."
+      },
+      {
+        "q": "Warum enthält die Reihe Zahlen und ihre Spiegelbilder?",
+        "a": "Weil der Zehner wächst, während der Einer schrumpft. So entstehen Paare wie 18 und 81, 27 und 72, 36 und 63 sowie 45 und 54."
+      }
+    ]
+  },
+  "10": {
+    "name": "10er-Reihe",
+    "title": "10er-Reihe: Einmaleins mit 10 und Stellenwert",
+    "metaTitle": "10er-Reihe: Einmaleins mit 10 verstehen und üben",
+    "metaDescription": "Die 10er-Reihe ist der Einstieg ins Einmaleins. Lesen Sie, warum mehr dahintersteckt als eine angehängte Null, und drucken Sie passende Aufgaben mit Lösungen.",
+    "answer": "Die 10er-Reihe geht in Zehnerschritten bis 100: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100. Beim Malnehmen mit 10 wird aus jedem Einer ein Zehner, darum rückt die Ziffer eine Stelle nach links. Viele Schulen beginnen in Klasse 2 mit dieser Reihe, weil die Zehnerzahlen schon bekannt sind.",
+    "tricks": [
+      "In Zehnern sprechen: 6 · 10 sind sechs Zehner, und sechs Zehner heißen sechzig.",
+      "Zehn-Cent-Münzen oder Eierkartons mit zehn Eiern hinlegen und die Gesamtzahl laut mitzählen.",
+      "Aus mal 10 andere Reihen gewinnen: Die Hälfte ergibt mal 5, einmal weniger ergibt mal 9."
+    ],
+    "mistake": "„Einfach eine Null dranhängen“ wird auf Plus übertragen, aus 6 + 10 wird 60. Lassen Sie beide Aufgaben nebeneinander legen: einmal sechs Zehnerstangen, einmal sechs Würfel und eine Stange. Der Unterschied zwischen 60 und 16 ist dann mit Händen zu greifen.",
+    "faqs": [
+      {
+        "q": "Warum wird beim Malnehmen mit 10 eine Null angehängt?",
+        "a": "Weil die Einerstelle leer wird, wenn alle Ziffern eine Stelle nach links rücken. Die Null zeigt an, dass keine einzelnen Einer übrig sind."
+      },
+      {
+        "q": "Wie teilt man durch 10?",
+        "a": "Man fragt nach der Anzahl der Zehner: 80 besteht aus 8 Zehnern, also ist 80 : 10 = 8. Bei vollen Zehnerzahlen fällt die letzte Null weg."
+      },
+      {
+        "q": "Lohnt sich ein Übungsblatt für so eine leichte Reihe?",
+        "a": "Einmal ja, vor allem wegen der Geteiltaufgaben und der Lücken wie 10 · □ = 70. Danach genügt es, die Zehn unter die anderen Reihen zu mischen."
+      }
+    ]
+  }
+}

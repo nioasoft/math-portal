@@ -20,6 +20,7 @@ import {
 } from './SceneContext';
 import { createPerformanceMonitor } from './PerformanceMonitor';
 import { tweenGroup, setReducedMotion } from '../kit/juice';
+import { isolateMath } from '../kit/bidi';
 
 /**
  * Safety net under each game's own `dispose()`: a game that forgets one mesh would
@@ -58,6 +59,14 @@ export interface SceneEngineOptions {
   onLoadProgress?: (fraction: number) => void;
 }
 
+export interface ViewInsets {
+  top: number;
+  bottom: number;
+}
+
+/** The scene never shrinks below this share of the canvas, even on a landscape phone. */
+const MIN_FREE_SHARE = 0.5;
+
 export interface SceneEngineInstance {
   start(game: Game3D): Promise<void>;
   pause(): void;
@@ -65,6 +74,8 @@ export interface SceneEngineInstance {
   dispose(): void;
   /** Re-fit camera + drawing buffer. Pass explicit CSS pixel size to skip measuring the canvas. */
   resize(width?: number, height?: number): void;
+  /** CSS pixels covered by the HUD at the top and bottom of the canvas. */
+  setInsets(insets: ViewInsets): void;
   /** Live audio bus — lets the shell apply mute/volume changes mid-session. */
   getAudio(): AudioManager;
   getScoreController(): ScoreController;
@@ -120,7 +131,10 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
   let startTime = 0;
   let isRunning = false;
   let isPaused = false;
+  /** The round is over: focus/visibility must not restart the game behind the summary. */
+  let completed = false;
   let disposed = false;
+  let insets: ViewInsets = { top: 0, bottom: 0 };
   let pixelRatio = renderer.getPixelRatio?.() ?? 1;
 
   const perfMonitor = createPerformanceMonitor({
@@ -165,14 +179,41 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
     else resume();
   }
 
+  /**
+   * Centre the scene in the area the HUD leaves free. The camera sees that area as
+   * its full view and the canvas as a slightly larger window onto it, so the
+   * background still fills the space behind the prompt and the buttons.
+   */
+  function applyView(w: number, h: number): void {
+    const covered = insets.top + insets.bottom;
+    const scale = covered > 0 ? Math.min(1, (h * (1 - MIN_FREE_SHARE)) / covered) : 0;
+    const top = insets.top * scale;
+    const freeHeight = h - covered * scale;
+    if (covered > 0) {
+      camera.setViewOffset(w, freeHeight, 0, -top, w, h);
+    } else {
+      camera.clearViewOffset();
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    cameraPresets.refit();
+  }
+
+  function setInsets(next: ViewInsets): void {
+    if (next.top === insets.top && next.bottom === insets.bottom) return;
+    insets = next;
+    resize();
+  }
+
   function resize(width?: number, height?: number): void {
     const w = width ?? opts.canvas.clientWidth ?? opts.canvas.width;
     const h = height ?? opts.canvas.clientHeight ?? opts.canvas.height;
     if (!w || !h) return;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    applyView(w, h);
     renderer.setSize(w, h, false);
     instance?.onResize?.(w, h);
+    // Resizing clears the drawing buffer, and a paused loop would leave it blank.
+    if (isPaused && instance) renderer.render(scene, camera);
   }
 
   function onWindowResize(): void {
@@ -215,6 +256,9 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
       }
     }
     await preloadSharedSfx(audio);
+    // The player may have left while assets loaded; starting now would leak a scene
+    // that nothing disposes.
+    if (disposed) return;
 
     const prefersReducedMotion = opts.prefersReducedMotion ?? false;
     // Must happen before `g.init`: games build their opening tweens there, and
@@ -230,8 +274,9 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
       mode: opts.mode ?? 'practice',
       prefersReducedMotion,
       score, feedback, prompt, controls, status,
-      t: opts.t,
+      t: opts.isRTL ? (key, params) => isolateMath(opts.t(key, params)) : opts.t,
       onComplete: (summary) => {
+        completed = true;
         pause();
         opts.onComplete?.(summary);
       },
@@ -243,6 +288,7 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
     isPaused = false;
     startTime = performance.now();
     startLoop();
+    if (document.hidden) pause();
     // Signal "fully loaded" once the scene is initialized. Games without an asset
     // manifest never trigger per-asset progress, so report completion here to clear
     // the loading overlay.
@@ -257,7 +303,7 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
   }
 
   function resume(): void {
-    if (!isRunning || !isPaused) return;
+    if (!isRunning || !isPaused || completed || document.hidden) return;
     isPaused = false;
     instance?.onResume?.();
     startLoop();
@@ -286,7 +332,7 @@ export function createSceneEngine(opts: SceneEngineOptions): SceneEngineInstance
   }
 
   return {
-    start, pause, resume, dispose, resize,
+    start, pause, resume, dispose, resize, setInsets,
     getAudio: () => audio,
     getScoreController: () => score,
     subscribeScore: (o) => score.subscribe(o),

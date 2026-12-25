@@ -1,268 +1,166 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import { MathEngine, MathOperation, MathProblem } from '@/lib/math-engine';
-import { Printer, RefreshCw, ArrowLeft, Eye, EyeOff, HelpCircle } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import ContentSection from '@/components/ContentSection';
-import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { trackGenerateEvent } from '@/lib/analytics';
-import { useWorksheetPrint } from '@/lib/useWorksheetPrint';
-import { WorksheetDocument } from './WorksheetDocument';
-import { useTranslations, useLocale } from 'next-intl';
-import { getDivisionSymbol, formatNumber } from '@/lib/math-notation';
 import type { Locale } from '@/i18n/config';
-import { WorksheetActionBar } from './WorksheetActionBar';
+import { useWorksheetGenerator } from '@/lib/useWorksheetParams';
+import {
+    ARITHMETIC_RANGES, DEFAULT_ARITHMETIC, MathEngine, TIMES_TABLES, arithmeticControls, arithmeticToParams, parseArithmeticParams,
+    type ArithmeticSettings, type TimesTable, type WorksheetOperation, type WorksheetProblem,
+} from '@/lib/math-engine';
+import { trackGenerateEvent } from '@/lib/analytics';
+import { WorksheetDocument } from './WorksheetDocument';
+import { ToolbarSelect, WorksheetWorkspace } from './WorksheetWorkspace';
+import { worksheetNotation } from './notation';
 
-export default function WorksheetClient() {
+/** Three standard pages, or two compact ones. Small spaces of exercises yield fewer. */
+const MAX_PROBLEMS = 36;
+const OPERATIONS: { value: WorksheetOperation; label: string; name: string; help: string }[] = [
+    { value: '+', label: 'operations.additionWithSymbol', name: 'operations.addition', help: '/help/addition' },
+    { value: '-', label: 'operations.subtractionWithSymbol', name: 'operations.subtraction', help: '/help/subtraction' },
+    { value: '+-', label: 'arithmetic.mixed.addSubWithSymbol', name: 'arithmetic.mixed.addSub', help: '/help/addition' },
+    { value: '*', label: 'operations.multiplicationWithSymbol', name: 'operations.multiplication', help: '/help/multiplication' },
+    { value: ':', label: 'operations.divisionWithSymbol', name: 'operations.division', help: '/help/division' },
+    { value: '*:', label: 'arithmetic.mixed.mulDivWithSymbol', name: 'arithmetic.mixed.mulDiv', help: '/help/multiplication' },
+];
+const createProblems = (settings: ArithmeticSettings) => MathEngine.generateWorksheet(MAX_PROBLEMS, settings);
+
+export default function WorksheetClient(): React.ReactElement {
     const t = useTranslations('worksheet');
     const locale = useLocale() as Locale;
-    const metaT = useTranslations('meta');
-    const searchParams = useSearchParams();
-    const router = useRouter();
-    const pathname = usePathname();
-
-    // State
-    const [problems, setProblems] = useState<MathProblem[]>([]);
-    const [operation, setOperation] = useState<MathOperation>('+');
-    const [range, setRange] = useState<number>(10);
-    const [count] = useState<number>(20); // Problems per page
-    const [title, setTitle] = useState<string>(t('generator.defaultWorksheetTitle'));
+    const notation = worksheetNotation(locale);
     const [showAnswers, setShowAnswers] = useState(false);
+    const { settings, problems, update, regenerate } = useWorksheetGenerator({
+        defaults: DEFAULT_ARITHMETIC,
+        parse: parseArithmeticParams,
+        toParams: arithmeticToParams,
+        create: createProblems,
+    });
+    const { operation, range, carry, table, remainder, format } = settings;
+    const shown = arithmeticControls(settings);
+    const current = OPERATIONS.find(option => option.value === operation) ?? OPERATIONS[0];
 
-    const updateUrl = (newOp: MathOperation, newRange: number) => {
-        const params = new URLSearchParams(searchParams);
-        let opStr = 'add';
-        if (newOp === '-') opStr = 'sub';
-        if (newOp === '*') opStr = 'mul';
-        if (newOp === ':') opStr = 'div';
+    const tableName = (value: TimesTable) => value === 'all' ? t('arithmetic.table.all')
+        : value === '1-5' ? t('arithmetic.table.low') : t('arithmetic.table.one', { table: value });
+    const withOption = (title: string, option: string) => t('arithmetic.titleWithOption', { title, option });
 
-        params.set('op', opStr);
-        params.set('range', newRange.toString());
-        router.push(`${pathname}?${params.toString()}`);
+    let title = shown.range
+        ? t('generator.titleFormat', { operation: t(current.name), range: notation.number(range) })
+        : withOption(t(current.name), tableName(table));
+    if (carry !== 'any') title = withOption(title, t(`arithmetic.carry.${carry}`));
+    if (remainder) title = withOption(title, t('arithmetic.remainder.yes'));
+    if (format === 'missing') title = withOption(title, t('arithmetic.format.missing'));
+
+    const bounds = { min: notation.number(MathEngine.difficultyFloor(range)), max: notation.number(range) };
+    const has = (sign: string) => operation.includes(sign);
+    const note = [
+        has('+') && t('document.difficultyAddition', bounds),
+        has('-') && t('document.difficultySubtraction', bounds),
+        !shown.range && t('arithmetic.table.summary', { table: tableName(table) }),
+        shown.range && has('*') && t('document.difficultyMultiplication', bounds),
+        shown.range && has(':') && t(remainder ? 'arithmetic.remainder.summary' : 'document.difficultyDivision', bounds),
+        carry === 'no' && t('arithmetic.carry.summaryNo'),
+        carry === 'yes' && t('arithmetic.carry.summaryYes'),
+    ].filter(Boolean).join(' ');
+
+    const refresh = () => {
+        regenerate();
+        // Only a deliberate refresh counts as generating a worksheet; loading the page does not.
+        trackGenerateEvent({ worksheet_type: 'math', operation, range, trigger: 'manual' });
     };
 
-    const getOperationText = (op: MathOperation): string => {
-        switch (op) {
-            case '+': return t('operations.addition');
-            case '-': return t('operations.subtraction');
-            case '*': return t('operations.multiplication');
-            case ':': return t('operations.division');
-            default: return t('operations.addition');
+    const renderProblem = (problem: WorksheetProblem, answers: boolean) => {
+        const blank = (value: number, key?: string) => (
+            <span key={key} className="inline-block min-w-12 border-b border-slate-600 text-center font-bold text-red-600">{answers ? notation.number(value) : '\u00a0'}</span>
+        );
+        if (problem.missing) {
+            return (
+                <div className="font-mono flex flex-wrap items-center justify-center gap-x-2 gap-y-1" dir="ltr">
+                    {problem.missing === 'num1' ? blank(problem.num1) : <span>{notation.number(problem.num1)}</span>}
+                    <span>{notation.operator(problem.operator)}</span>
+                    {problem.missing === 'num2' ? blank(problem.num2) : <span>{notation.number(problem.num2)}</span>}
+                    <span className="whitespace-nowrap">= {notation.number(problem.answer)}</span>
+                </div>
+            );
         }
-    };
-
-    const updateTitle = (op: MathOperation, r: number) => {
-        const opText = getOperationText(op);
-        setTitle(t('generator.titleFormat', { operation: opText, range: formatNumber(r, locale) }));
-    };
-
-    const handleGenerate = (op: MathOperation, r: number, c: number, trackEvent = false) => {
-        const newProblems = MathEngine.generateProblems(c, op, r);
-        setProblems(newProblems);
-        updateTitle(op, r);
-        if (trackEvent) {
-            // ponytail: only the manual refresh passes trackEvent=true; auto-load never fires this.
-            trackGenerateEvent({
-                worksheet_type: 'math',
-                operation: op,
-                range: r,
-                trigger: 'manual',
-            });
+        if (problem.operator === ':') {
+            return (
+                <div className="font-mono flex flex-wrap items-center justify-center gap-2" dir="ltr">
+                    <span>{notation.number(problem.num1)} {notation.operator(':')} <span className="whitespace-nowrap">{notation.number(problem.num2)} =</span></span>
+                    {problem.remainder > 0
+                        ? <span className="text-center">{t.rich('arithmetic.remainder.answer', {
+                            quotient: () => blank(problem.answer, 'quotient'),
+                            // The remainder may move to its own line, but never loses its label or bracket.
+                            rest: chunks => <span key="rest" className="inline-block whitespace-nowrap">{chunks}</span>,
+                            remainder: () => blank(problem.remainder, 'remainder'),
+                        })}</span>
+                        : blank(problem.answer)}
+                </div>
+            );
         }
+        return (
+            <div className="inline-grid grid-cols-[auto_1fr] font-medium font-mono leading-none me-auto content-end w-fit">
+                <div></div>
+                <div className="text-right pb-1">{notation.number(problem.num1)}</div>
+                <div className="pt-1 pe-3 border-b-2 border-slate-900 pb-2">{notation.operator(problem.operator)}</div>
+                <div className="text-right border-b-2 border-slate-900 pb-2">{notation.number(problem.num2)}</div>
+                {/* Always rendered, so practice and answer pages share one layout. */}
+                <div></div>
+                <div className={`text-right pt-2 text-red-600 font-bold min-h-[1.5em] ${answers ? 'visible' : 'invisible'}`}>{notation.number(problem.answer)}</div>
+            </div>
+        );
     };
-
-    // Effect to parse params on load
-    useEffect(() => {
-        const opParam = searchParams.get('op');
-        const rangeParam = searchParams.get('range');
-
-        let initialOp: MathOperation = '+';
-        if (opParam === 'sub') initialOp = '-';
-        if (opParam === 'mul') initialOp = '*';
-        if (opParam === 'div') initialOp = ':';
-
-        const parsedRange = Number(rangeParam);
-        const initialRange = [10, 20, 100, 1000, 10000, 100000, 1000000].includes(parsedRange) ? parsedRange : 10;
-
-        setOperation(initialOp);
-        setRange(initialRange);
-
-        // Auto generate on load
-        handleGenerate(initialOp, initialRange, count);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams, count]);
-
-    const difficultyKey = operation === '+' ? 'difficultyAddition' : operation === '-' ? 'difficultySubtraction' : operation === '*' ? 'difficultyMultiplication' : 'difficultyDivision';
-
-    const { onPrint, printing, printError } = useWorksheetPrint({
-            worksheet_type: 'math',
-            operation: operation,
-            range: range,
-        });
 
     return (
-        <div className="worksheet-workspace min-h-screen bg-slate-100 text-slate-900 pb-20 print:bg-white">
-
-            {/* Configure Toolbar (Hidden on Print) */}
-            <div className="bg-white border-b border-slate-200 sticky top-0 z-40 print:hidden shadow-sm">
-                <div className="container-custom py-4 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                        <Link href="/worksheet" aria-label={metaT('breadcrumb.worksheets')} className="bg-slate-100 p-2 rounded-lg hover:bg-slate-200 transition">
-                            <ArrowLeft size={20} className="rtl:rotate-180" />
-                        </Link>
-                        <h1 className="text-xl font-bold text-slate-800 hidden sm:block">{t('generator.title')}</h1>
-                    </div>
-
-                    <div className="flex items-center gap-2 sm:gap-4 flex-1 justify-center">
-                        {/* Controls */}
-                        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 p-1.5 rounded-lg">
-                            <select
-                                className="bg-transparent text-sm font-medium px-2 py-1 outline-none cursor-pointer"
-                                value={operation}
-                                onChange={(e) => {
-                                    const newOp = e.target.value as MathOperation;
-                                    setOperation(newOp);
-                                    updateUrl(newOp, range);
-                                }}
-                                aria-label={t('controls.selectOperation')}
-                            >
-                                <option value="+">{t('operations.additionWithSymbol')}</option>
-                                <option value="-">{t('operations.subtractionWithSymbol')}</option>
-                                <option value="*">{t('operations.multiplicationWithSymbol')}</option>
-                                <option value=":">{t('operations.divisionWithSymbol')}</option>
-                            </select>
-                        </div>
-
-                        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 p-1.5 rounded-lg">
-                            <span className="text-xs text-slate-400 ms-2" id="range-label">{t('range.label')}</span>
-                            <select
-                                className="bg-transparent text-sm font-medium px-2 py-1 outline-none cursor-pointer"
-                                value={range}
-                                onChange={(e) => {
-                                    const newRange = parseInt(e.target.value);
-                                    setRange(newRange);
-                                    updateUrl(operation, newRange);
-                                }}
-                                aria-labelledby="range-label"
-                            >
-                                <option value="10">{t('range.upTo', { value: '10' })}</option>
-                                <option value="20">{t('range.upTo', { value: '20' })}</option>
-                                <option value="100">{t('range.upTo', { value: '100' })}</option>
-                                <option value="1000">{t('range.upTo', { value: '1,000' })}</option>
-                                <option value="10000">{t('range.upTo', { value: '10,000' })}</option>
-                                <option value="100000">{t('range.upTo', { value: '100,000' })}</option>
-                                <option value="1000000">{t('range.upTo', { value: '1,000,000' })}</option>
-                            </select>
-                        </div>
-
-                        <button
-                            onClick={() => handleGenerate(operation, range, count, true)}
-                            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-blue-700 transition shadow-sm"
-                        >
-                            <RefreshCw size={16} />
-                            <span>{t('controls.refresh')}</span>
-                        </button>
-
-                        <button
-                            onClick={() => setShowAnswers(!showAnswers)}
-                            className={`px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition shadow-sm ${showAnswers ? 'bg-amber-100 text-amber-700 border border-amber-200' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}
-                            aria-pressed={showAnswers}
-                            aria-label={showAnswers ? t('controls.hideAnswers') : t('controls.showAnswers')}
-                        >
-                            {showAnswers ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
-                            <span>{showAnswers ? t('controls.hideAnswers') : t('controls.showAnswers')}</span>
-                        </button>
-                    </div>
-
-                    <Link
-                        href={operation === '+' ? '/help/addition' : operation === '-' ? '/help/subtraction' : operation === '*' ? '/help/multiplication' : '/help/division'}
-                        className="bg-emerald-100 text-emerald-700 px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-emerald-200 transition shadow-sm"
-                    >
-                        <HelpCircle size={16} />
-                        <span>{t('controls.helpForParents')}</span>
-                    </Link>
-                    <button
-                        onClick={onPrint} disabled={printing || problems.length === 0}
-                        className="bg-slate-900 text-white px-6 py-2 rounded-lg text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition shadow-sm"
-                    >
-                        <Printer size={16} />
-                        <span>{t('controls.print')}</span>
-                    </button>
-                </div>
-            </div>
-
-            {printError && <p role="alert" className="container-custom py-3 text-red-700 print:hidden">{t('document.printError')}</p>}
-            {/* Breadcrumbs */}
-            <div className="container-custom py-3 print:hidden">
-                <Breadcrumb
-                    items={pathname.includes('/worksheet/math')
-                        ? [
-                            { label: metaT('breadcrumb.home'), href: '/' },
-                            { label: metaT('breadcrumb.worksheets'), href: '/worksheet' },
-                            { label: metaT('breadcrumb.math') },
-                        ]
-                        : [
-                            { label: metaT('breadcrumb.home'), href: '/' },
-                            { label: metaT('breadcrumb.worksheets') },
-                        ]
-                    }
-                />
-            </div>
-
-            {/* A4 Paper Preview Wrapper */}
-            <p className="container-custom mt-4 text-sm text-slate-700 print:hidden" aria-live="polite">
-                {t(`document.${difficultyKey}`, { min: formatNumber(MathEngine.difficultyFloor(range), locale), max: formatNumber(range, locale) })}
-            </p>
-            <WorksheetActionBar count={problems.length} onRefresh={() => handleGenerate(operation, range, count, true)} />
+        <WorksheetWorkspace
+            title={t('generator.title')}
+            breadcrumb="math"
+            helpHref={current.help}
+            analytics={{ worksheet_type: 'math', operation, range }}
+            count={problems.length}
+            onRefresh={refresh}
+            showAnswers={showAnswers}
+            onToggleAnswers={() => setShowAnswers(!showAnswers)}
+            note={note}
+            controls={<>
+                <ToolbarSelect id="operation" hideLabel label={t('controls.selectOperation')} value={operation}
+                    options={OPERATIONS.map(option => ({ value: option.value, label: t(option.label) }))}
+                    onChange={value => update({ operation: value })} />
+                {shown.table && <ToolbarSelect id="table" label={t('arithmetic.table.label')} value={String(table)}
+                    options={TIMES_TABLES.map(value => ({ value: String(value), label: tableName(value) }))}
+                    // Leaving a table lands on the full 10 × 10 range, not on the few facts within 10.
+                    onChange={value => update({ table: TIMES_TABLES.find(item => String(item) === value) ?? 'all', range: value === 'all' ? 100 : range })} />}
+                {shown.range && <ToolbarSelect id="range" label={t('range.label')} value={String(range)}
+                    options={ARITHMETIC_RANGES.map(value => ({ value: String(value), label: t('range.upTo', { value: notation.number(value) }) }))}
+                    onChange={value => update({ range: Number(value) })} />}
+                {shown.carry && <ToolbarSelect id="carry" label={t('arithmetic.carry.label')} value={carry}
+                    options={(['any', 'no', 'yes'] as const).map(value => ({ value, label: t(`arithmetic.carry.${value}`) }))}
+                    onChange={value => update({ carry: value })} />}
+                {shown.remainder && <ToolbarSelect id="remainder" label={t('arithmetic.remainder.label')} value={remainder ? 'yes' : 'no'}
+                    options={(['no', 'yes'] as const).map(value => ({ value, label: t(`arithmetic.remainder.${value}`) }))}
+                    onChange={value => update({ remainder: value === 'yes' })} />}
+                {shown.format && <ToolbarSelect id="format" label={t('arithmetic.format.label')} value={format}
+                    options={(['standard', 'missing'] as const).map(value => ({ value, label: t(`arithmetic.format.${value}`) }))}
+                    onChange={value => update({ format: value })} />}
+            </>}
+        >
             <WorksheetDocument title={title}
+                instruction={remainder ? t('arithmetic.remainder.instruction') : format === 'missing' ? t('arithmetic.format.instruction') : undefined}
                 items={problems} perPage={12} variant="math" includeAnswers={showAnswers}
-                renderPage={(pageItems, showAnswers, offset) => (
+                renderPage={(pageItems, answers, offset) => (
                     <div className="worksheet-grid">
-                        {pageItems.map((prob, index) => {
-                            let result = 0;
-                            switch (prob.operator) {
-                                case '+': result = prob.num1 + prob.num2; break;
-                                case '-': result = prob.num1 - prob.num2; break;
-                                case '*': result = prob.num1 * prob.num2; break;
-                                case ':': result = prob.num1 / prob.num2; break;
-                            }
-
-                            return (
-                                <div key={prob.id} dir="ltr" className="worksheet-problem">
-                                    <span className="worksheet-number">{offset + index + 1}</span>
-                                    {prob.operator === ':' || prob.operator === '/' ? (
-                                        <div className="text-xl font-mono flex flex-wrap items-center gap-2" dir="ltr">
-                                            <span>{formatNumber(prob.num1, locale)} {getDivisionSymbol(locale)} {formatNumber(prob.num2, locale)} =</span>
-                                            <span className="inline-block min-w-12 border-b border-slate-600">{showAnswers ? formatNumber(result, locale) : '\u00a0'}</span>
-                                        </div>
-                                    ) : <div className="inline-grid grid-cols-[auto_1fr] text-3xl font-medium font-mono leading-none me-auto content-end w-fit">
-                                        {/* Row 1 */}
-                                        <div></div>
-                                        <div className="text-right pb-1">{formatNumber(prob.num1, locale)}</div>
-
-                                        {/* Row 2 */}
-                                        <div className="text-2xl pt-1 pe-3 border-b-2 border-slate-900 pb-2">{prob.operator === '*' ? '×' : prob.operator}</div>
-                                        <div className="text-right border-b-2 border-slate-900 pb-2">{formatNumber(prob.num2, locale)}</div>
-
-                                        {/* Result Row (Answer Key) - always rendered to prevent CLS */}
-                                        <div></div>
-                                        <div className={`text-right pt-2 text-red-600 font-bold min-h-[1.5em] ${showAnswers ? 'visible' : 'invisible'}`}>
-                                            {formatNumber(result, locale)}
-                                        </div>
-                                    </div>}
-                                </div>
-                            );
-                        })}
+                        {pageItems.map((problem, index) => (
+                            <div key={problem.id} dir="ltr" className="worksheet-problem">
+                                <span className="worksheet-number">{offset + index + 1}</span>
+                                {renderProblem(problem, answers)}
+                            </div>
+                        ))}
                     </div>
                 )}
             />
 
-            {/* Helper Text */}
-            <div className="text-center mt-8 text-slate-500 text-sm print:hidden">
-                {t('print.hint')}
-            </div>
+            <p className="text-center mt-8 text-slate-600 text-sm print:hidden">{t('print.hint')}</p>
 
             <ContentSection
                 title={t('content.title')}
@@ -284,8 +182,6 @@ export default function WorksheetClient() {
                 ]}
                 tips={t.raw('content.tips') as string[]}
             />
-        </div>
+        </WorksheetWorkspace>
     );
 }
-
-

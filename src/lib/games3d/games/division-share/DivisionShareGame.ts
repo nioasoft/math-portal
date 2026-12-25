@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -14,6 +15,8 @@ import {
 } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import {
+  MAX_TOTAL,
+  MIN_K,
   createDivisionShareGenerator,
   quotientOf,
   remainderOf,
@@ -46,6 +49,9 @@ const COIN_GAP = 0.04; // vertical gap so a stack reads as discrete coins
 const COIN_STEP = COIN_THICK + COIN_GAP;
 const CHEST_LIP_Y = CHEST_H / 2; // coins stack up from the chest's open top
 const CHEST_BASE_Y = 0.0; // chest centers sit on the y-axis (above ground at y≈0)
+/** The dial goes past every possible answer: stopping it at the right one would give
+ * the answer away to a child who only drags to the top. */
+const MAX_PER_CHEST = MAX_TOTAL / MIN_K;
 const CUP_X_MARGIN = 1.7; // how far the remainder cup sits past the last chest
 
 // Pirate palette: saturated GOLD coins (high contrast on the light clay
@@ -87,7 +93,7 @@ export const divisionShareGame: Game3D = {
       fog: false,
     });
 
-    const generator = createDivisionShareGenerator();
+    const generator = withoutRepeats(createDivisionShareGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -114,6 +120,8 @@ export const divisionShareGame: Game3D = {
     // One coin geometry reused for every coin (chests + cup). A flat gold disc.
     const coinGeo = new THREE.CylinderGeometry(COIN_RADIUS, COIN_RADIUS, COIN_THICK, 22);
     const coinMat = new THREE.MeshStandardMaterial({ color: GOLD_COLOR, roughness: 0.35, metalness: 0.6 });
+    // More coins than the purse holds: shown red so the over-share is visible.
+    const overdrawnMat = new THREE.MeshStandardMaterial({ color: 0xd9534f, roughness: 0.5, metalness: 0.2 });
 
     // Remainder cup: an open leather pouch (a short wide cylinder shell look via a
     // rounded box) sitting to the right of the chests.
@@ -148,9 +156,6 @@ export const divisionShareGame: Game3D = {
     };
 
     /** Max coins that can be placed per chest = floor(total / k) (clamp ceiling). */
-    function maxPerChest(): number {
-      return quotientOf(state.problem);
-    }
 
     /** Total x-extent of K chests so we can center them at the origin. */
     function chestSpan(k: number): number {
@@ -204,6 +209,7 @@ export const divisionShareGame: Game3D = {
 
       // Remainder cup just past the last chest on the right.
       const cupX = chestSpan(k) / 2 + CUP_X_MARGIN;
+      ctx.presets.camera.fit({ halfWidth: cupX + 1.8, halfHeight: 2.6 });
       const cup = new THREE.Group();
       cup.position.set(cupX, CHEST_BASE_Y - 0.05, 0);
       const cupBody = new THREE.Mesh(cupGeo, cupMat);
@@ -230,13 +236,14 @@ export const divisionShareGame: Game3D = {
     function renderCoins(animateNew: boolean): void {
       const k = state.problem.k;
       const perChest = state.perChest;
+      const overdrawn = perChest * k > state.problem.total;
 
       for (let i = 0; i < chestNodes.length; i++) {
         const { stack } = chestNodes[i];
         const prev = stack.children.length;
         stack.clear();
         for (let c = 0; c < perChest; c++) {
-          const coin = new THREE.Mesh(coinGeo, coinMat);
+          const coin = new THREE.Mesh(coinGeo, overdrawn ? overdrawnMat : coinMat);
           // Stack upward from the chest lip; tiny x/z jitter for a loose-pile feel.
           const jitterX = ((c * 37) % 7 - 3) * 0.03;
           const jitterZ = ((c * 53) % 5 - 2) * 0.04;
@@ -248,7 +255,7 @@ export const divisionShareGame: Game3D = {
       }
 
       // Remainder cup: leftover coins.
-      const leftover = state.problem.total - perChest * k;
+      const leftover = Math.max(0, state.problem.total - perChest * k);
       if (cupCoins) {
         cupCoins.clear();
         for (let c = 0; c < leftover; c++) {
@@ -265,7 +272,7 @@ export const divisionShareGame: Game3D = {
 
     /** Set the per-chest amount, clamped to 0..floor(total/k), then re-render. */
     function setPerChest(value: number, animate: boolean): void {
-      const clamped = Math.max(0, Math.min(maxPerChest(), value));
+      const clamped = Math.max(0, Math.min(MAX_PER_CHEST, value));
       const changed = clamped !== state.perChest;
       state.perChest = clamped;
       renderCoins(animate && changed);
@@ -390,15 +397,13 @@ export const divisionShareGame: Game3D = {
      * keeps NDC-y → world-y monotonic.
      */
     function pointerToPerChest(ndcY: number): number {
-      const max = maxPerChest();
+      const max = MAX_PER_CHEST;
       const t = (ndcY + 1) / 2; // 0..1, bottom→top
       return Math.max(0, Math.min(max, Math.round(t * max)));
     }
     const offDrag = ctx.input.on('drag', (p) => {
       setPerChest(pointerToPerChest(p.y), true);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial build.
     buildChests();
@@ -411,7 +416,6 @@ export const divisionShareGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -434,6 +438,7 @@ export const divisionShareGame: Game3D = {
         trimMat.dispose();
         coinGeo.dispose();
         coinMat.dispose();
+        overdrawnMat.dispose();
         cupGeo.dispose();
         cupMat.dispose();
         cupBaseGeo.dispose();

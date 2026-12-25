@@ -33,7 +33,7 @@
     }
   ],
   "commonMistakes": [
-    "Adding instead of multiplying, so for a ratio that doubles, the child adds a fixed number to both sides.",
+    "Adding instead of multiplying, so in 2 : 3 = 6 : ? the child sees that 2 grew by 4, adds 4 to the 3, and writes 7 instead of 9.",
     "Changing only one side, and forgetting that the ratio stays the same only when both sides change together.",
     "Mixing up which number changed, and not working out how many times the ratio grew.",
     "Reaching for a complicated method when the ratio is simple and clear."

@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "{gradeTitle} по математике - Темы программы и план обучения",
-      "descriptionTemplate": "Программа по математике для {gradeTitle}: {gradeDescription} Изучите {count} ключевых тем: {topicNames} и другие. Соответствует образовательным стандартам.",
-      "keywords": {
-        "worksheets": "программа {gradeTitle}",
-        "math": "темы математики {gradeTitle}",
-        "printable": "обучение по классам",
-        "exercises": "что учить в {gradeTitle}"
-      }
-    },
     "breadcrumb": {
       "home": "Главная"
     },

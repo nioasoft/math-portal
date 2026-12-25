@@ -1,0 +1,66 @@
+{
+  "sheet": {
+    "of": "of",
+    "remainder": "remainder",
+    "toTen": "to the nearest ten",
+    "toHundred": "to the nearest hundred",
+    "toThousand": "to the nearest thousand",
+    "solve": "Solve the exercises.",
+    "compare": "Write <, > or = in each box.",
+    "missing": "Write the missing number in each box."
+  },
+  "page": {
+    "newExercises": "New exercises",
+    "showAnswers": "Add answer page",
+    "hideAnswers": "Remove answer page",
+    "print": "Print",
+    "skills": "What this sheet practices",
+    "steps": "How to solve it, step by step",
+    "example": "Worked example",
+    "mistakes": "Common mistakes",
+    "tip": "Try this at home",
+    "faq": "Questions and answers",
+    "previous": "Previous sheet",
+    "next": "Next sheet",
+    "moreForGrade": "More worksheets for the same grade",
+    "customize": "Choose your own numbers",
+    "customizeText": "Open the generator to change the range, the number of exercises and the title.",
+    "games": "Games that practice the same skill",
+    "guide": "Parent guide to this topic",
+    "breadcrumb": "Worksheets",
+    "pageCount": "Pages"
+  },
+  "tables": {
+    "chart": "Multiplication chart",
+    "filled": "Filled chart",
+    "blank": "Blank chart",
+    "practiceSheet": "Practice sheet",
+    "quiz": "Practice on screen",
+    "quizIntro": "Type the answer and check it. Facts you miss come back a little later.",
+    "check": "Check",
+    "nextQuestion": "Next question",
+    "correct": "Correct",
+    "wrong": "Not yet: {fact}",
+    "score": "{correct} correct out of {total}",
+    "all": "All times tables",
+    "howTo": "How to use the chart",
+    "tricks": "Ways to remember it",
+    "mistake": "A typical mistake"
+  },
+  "play": {
+    "gameMetaTitle": "{title}: Math Game for Grades {from}–{to}",
+    "worksheets": "Printable worksheets on this topic",
+    "byGrade": "Games by grade",
+    "byTopic": "Games by topic",
+    "howToPlay": "How to play",
+    "skills": "What it practices"
+  },
+  "grade": {
+    "goals": "What children should manage by the end of the year",
+    "routine": "A weekly practice plan",
+    "ready": "Ready-to-print worksheets",
+    "catalogTitle": "Ready-to-print worksheets by grade",
+    "catalogIntro": "Each sheet covers one skill, with a worked example and an answer page.",
+    "all": "All worksheets"
+  }
+}

@@ -48,9 +48,8 @@ export function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 setSubmitStatus('success');
                 setFormData({ type: '', message: '', email: '' });
             } else {
-                const data = await response.json();
                 setSubmitStatus('error');
-                setErrorMessage(data.error || t('errorSubmit'));
+                setErrorMessage(t('errorSubmit'));
             }
         } catch {
             setSubmitStatus('error');

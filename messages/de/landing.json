@@ -1,0 +1,66 @@
+{
+  "sheet": {
+    "of": "von",
+    "remainder": "Rest",
+    "toTen": "auf Zehner runden",
+    "toHundred": "auf Hunderter runden",
+    "toThousand": "auf Tausender runden",
+    "solve": "Rechne aus.",
+    "compare": "Setze in jedes Kästchen <, > oder = ein.",
+    "missing": "Schreibe die fehlende Zahl in das Kästchen."
+  },
+  "page": {
+    "newExercises": "Neue Aufgaben",
+    "showAnswers": "Lösungsblatt hinzufügen",
+    "hideAnswers": "Lösungsblatt entfernen",
+    "print": "Drucken",
+    "skills": "Das wird geübt",
+    "steps": "So wird gerechnet: Schritt für Schritt",
+    "example": "Beispiel mit Lösung",
+    "mistakes": "Typische Fehler",
+    "tip": "Idee für zu Hause",
+    "faq": "Fragen und Antworten",
+    "previous": "Vorheriges Blatt",
+    "next": "Nächstes Blatt",
+    "moreForGrade": "Weitere Arbeitsblätter für diese Klasse",
+    "customize": "Eigene Zahlen wählen",
+    "customizeText": "Im Generator lassen sich Zahlenraum, Anzahl der Aufgaben und Überschrift ändern.",
+    "games": "Spiele zum gleichen Thema",
+    "guide": "Elternratgeber zu diesem Thema",
+    "breadcrumb": "Arbeitsblätter",
+    "pageCount": "Seiten"
+  },
+  "tables": {
+    "chart": "Einmaleins-Tafel",
+    "filled": "Ausgefüllte Tafel",
+    "blank": "Leere Tafel",
+    "practiceSheet": "Übungsblatt",
+    "quiz": "Am Bildschirm üben",
+    "quizIntro": "Ergebnis eintippen und prüfen. Aufgaben, die nicht geklappt haben, kommen später noch einmal.",
+    "check": "Prüfen",
+    "nextQuestion": "Nächste Aufgabe",
+    "correct": "Richtig",
+    "wrong": "Noch nicht: {fact}",
+    "score": "{correct} von {total} richtig",
+    "all": "Alle Einmaleinsreihen",
+    "howTo": "So wird die Tafel genutzt",
+    "tricks": "Merkhilfen",
+    "mistake": "Ein typischer Fehler"
+  },
+  "play": {
+    "gameMetaTitle": "{title}: Mathespiel für Klasse {from}–{to}",
+    "worksheets": "Arbeitsblätter zu diesem Thema",
+    "byGrade": "Spiele nach Klasse",
+    "byTopic": "Spiele nach Thema",
+    "howToPlay": "So wird gespielt",
+    "skills": "Das wird geübt"
+  },
+  "grade": {
+    "goals": "Was Kinder am Ende des Schuljahres können sollten",
+    "routine": "Übungsplan für eine Woche",
+    "ready": "Fertige Arbeitsblätter zum Ausdrucken",
+    "catalogTitle": "Fertige Arbeitsblätter nach Klasse",
+    "catalogIntro": "Jedes Blatt übt genau eine Fertigkeit, mit Beispiel und Lösungsblatt.",
+    "all": "Alle Arbeitsblätter"
+  }
+}

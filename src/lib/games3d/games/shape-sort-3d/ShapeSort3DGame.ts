@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -108,7 +109,7 @@ function makeLabelTexture(text: string): THREE.CanvasTexture {
     g.fillText(text, w / 2, h / 2 + 6);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -123,6 +124,7 @@ export const shapeSort3DGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.4, halfHeight: 2.6 });
     // Straight-on, slightly elevated locked camera: drag/tap-x → world-x is
     // monotonic (no inversion), and the small elevation lets the bins read as
     // containers while keeping picking stable. Content spans width ≈ 9 units and
@@ -141,7 +143,7 @@ export const shapeSort3DGame: Game3D = {
       fog: false,
     });
 
-    const generator = createShapeSortGenerator();
+    const generator = withoutRepeats(createShapeSortGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -191,8 +193,8 @@ export const shapeSort3DGame: Game3D = {
 
     const labelRollTex = makeLabelTexture(ctx.t('shapeSort.binRoll'));
     const labelFlatTex = makeLabelTexture(ctx.t('shapeSort.binFlat'));
-    const labelRollMat = new THREE.MeshBasicMaterial({ map: labelRollTex, transparent: true });
-    const labelFlatMat = new THREE.MeshBasicMaterial({ map: labelFlatTex, transparent: true });
+    const labelRollMat = new THREE.MeshBasicMaterial({ map: labelRollTex, transparent: true, toneMapped: false });
+    const labelFlatMat = new THREE.MeshBasicMaterial({ map: labelFlatTex, transparent: true, toneMapped: false });
 
     const binGroup = new THREE.Group();
     binGroup.scale.setScalar(1);
@@ -214,7 +216,7 @@ export const shapeSort3DGame: Game3D = {
       body.add(rim);
 
       const label = new THREE.Mesh(labelGeo, bin === 'roll' ? labelRollMat : labelFlatMat);
-      label.position.set(cx, BIN_Y + 0.05, BIN_DEPTH_Z + 0.88);
+      label.position.set(cx, BIN_Y - 0.55, BIN_DEPTH_Z + 0.87); // on the bin's front, below the rim that would cover it
       label.userData.bin = bin;
       binGroup.add(label);
     }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -85,6 +86,7 @@ export const fractionStripCompareGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.3, halfHeight: 3.8 });
     // Front-on locked camera (clock-builder pattern): straight-on at (0,0,D) so
     // drag-x → world-x stays monotonic and both strips + lever fill the viewport.
     // Content spans ~8 wide × ~7 tall; D≈12.5 frames it with a little margin.
@@ -100,7 +102,7 @@ export const fractionStripCompareGame: Game3D = {
       fog: false,
     });
 
-    const generator = createFractionStripGenerator();
+    const generator = withoutRepeats(createFractionStripGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -381,8 +383,6 @@ export const fractionStripCompareGame: Game3D = {
       const num = Math.round(((p.x + 1) / 2) * clampedDen);
       setRight(num, clampedDen, false);
     });
-    // dragEnd is a secondary submit; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // ---- Initial build ----
     buildTop(true);
@@ -395,7 +395,6 @@ export const fractionStripCompareGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

@@ -17,6 +17,15 @@ export function toHreflang(locale: Locale): string {
 }
 
 /**
+ * x-default is what searchers get when none of our languages match theirs
+ * (French, Portuguese…). English serves them better than the Hebrew root.
+ */
+export function getXDefaultLocale(availableLocales: readonly Locale[]): Locale {
+  if (availableLocales.includes('en')) return 'en';
+  return availableLocales.includes(defaultLocale) ? defaultLocale : (availableLocales[0] ?? defaultLocale);
+}
+
+/**
  * Generates alternate URLs and hreflang tags for a given path
  * @param path - The current path (with or without locale prefix)
  * @param currentLocale - The current locale
@@ -31,7 +40,7 @@ export function generateAlternates(
   // locale list (minus the unprefixed default) so adding a locale can't leave
   // this regex behind and emit wrong canonicals/hreflang.
   const prefixed = locales.filter((l) => l !== defaultLocale).join('|');
-  const cleanPath = path.replace(new RegExp(`^\\/(${prefixed})`), '') || '/';
+  const cleanPath = path.replace(new RegExp(`^\\/(${prefixed})(?=\\/|$)`), '') || '/';
   const eligibleLocales = availableLocales.length > 0 ? [...availableLocales] : [defaultLocale];
   const canonicalLocale = eligibleLocales.includes(currentLocale)
     ? currentLocale
@@ -54,11 +63,7 @@ export function generateAlternates(
     }
   }
 
-  // x-default points to the default language (Hebrew)
-  languages['x-default'] = getLocalizedUrl(
-    cleanPath,
-    eligibleLocales.includes(defaultLocale) ? defaultLocale : canonicalLocale
-  );
+  languages['x-default'] = getLocalizedUrl(cleanPath, getXDefaultLocale(eligibleLocales));
 
   // Calculate canonical URL for current locale
   const canonical = canonicalLocale === defaultLocale
@@ -72,23 +77,11 @@ export function generateAlternates(
 }
 
 /**
- * Generates hreflang link elements for SSR
- * @param path - The current path
- * @param currentLocale - The current locale
- * @returns Array of hreflang link element attributes
+ * Path of a page in another language, for links that switch language. The i18n
+ * `<Link locale>` writes /he/… for Hebrew, which only redirects to the bare path.
  */
-export function generateHreflangLinks(path: string, currentLocale: Locale): Array<{
-  rel: 'alternate';
-  hrefLang: string;
-  href: string;
-}> {
-  const { languages } = generateAlternates(path, currentLocale);
-
-  return Object.entries(languages).map(([lang, href]) => ({
-    rel: 'alternate' as const,
-    hrefLang: lang,
-    href,
-  }));
+export function getLocalizedPath(path: string, locale: Locale): string {
+  return getLocalizedUrl(path, locale).slice(BASE_URL.length);
 }
 
 /**
@@ -105,6 +98,20 @@ export function getLocalizedUrl(path: string, locale: Locale): string {
   }
 
   return `${BASE_URL}/${locale}${cleanPath === '/' ? '' : cleanPath}`;
+}
+
+/** Share image for a page, in the page's language. Rendered by `npm run images`. */
+export function getShareImage(locale: Locale, path: string): string {
+  const kind = path.startsWith('/multiplication-table')
+    ? 'times-table'
+    : path.startsWith('/worksheet') || path.startsWith('/grade')
+      ? 'worksheets'
+      : path.startsWith('/play')
+        ? 'games'
+        : path.startsWith('/help')
+          ? 'help'
+          : 'default';
+  return `${BASE_URL}/images/og/${locale}/${kind}.jpg`;
 }
 
 /**
@@ -133,9 +140,9 @@ export function generateOpenGraphMeta(
     type: 'website',
     images: [
       {
-        url: `${BASE_URL}/opengraph-image.jpg`,
-        width: 1424,
-        height: 752,
+        url: getShareImage(locale, path),
+        width: 1200,
+        height: 630,
         alt: title,
       },
     ],
@@ -143,7 +150,8 @@ export function generateOpenGraphMeta(
 }
 
 /**
- * Generates Twitter card metadata for a page
+ * Generates Twitter card metadata for a page.
+ * Next.js copies the image from the page's OpenGraph metadata.
  * @param title - The page title
  * @param description - The page description
  * @returns Twitter metadata object
@@ -156,7 +164,6 @@ export function generateTwitterMeta(
     card: 'summary_large_image',
     title,
     description,
-    images: [`${BASE_URL}/opengraph-image.jpg`],
   };
 }
 

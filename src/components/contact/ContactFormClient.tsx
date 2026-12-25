@@ -50,9 +50,8 @@ export default function ContactFormClient() {
                 setSubmitStatus('success');
                 setFormData({ type: '', message: '', email: '' });
             } else {
-                const data = await response.json();
                 setSubmitStatus('error');
-                setErrorMessage(data.error || t('contact.errorSubmit'));
+                setErrorMessage(t('contact.errorSubmit'));
             }
         } catch {
             setSubmitStatus('error');

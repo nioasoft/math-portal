@@ -50,17 +50,17 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                         <p className="text-slate-600">{t('featuredPosts.subtitle')}</p>
                     </div>
                     <Link href="/blog" className="hidden sm:flex items-center gap-1 font-bold text-blue-600 hover:gap-2 transition-all">
-                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" />
+                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                     </Link>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-8">
                     {displayPosts.map((post) => (
                         <Link key={post.slug} href={`/blog/${post.slug}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col h-full">
-                            <div className="h-48 bg-slate-100 relative overflow-hidden group-hover:opacity-90 transition-opacity">
+                            <div className="aspect-video bg-slate-100 relative overflow-hidden group-hover:opacity-90 transition-opacity">
                                 <Image
                                     src={post.image}
-                                    alt={post.title}
+                                    alt=""
                                     fill
                                     sizes="(max-width: 768px) 100vw, 33vw"
                                     className="object-cover transform group-hover:scale-105 transition-transform duration-500"
@@ -88,7 +88,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
 
                 <div className="mt-8 text-center sm:hidden">
                     <Link href="/blog" className="inline-flex items-center gap-2 font-bold text-blue-600">
-                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" />
+                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                     </Link>
                 </div>
             </div>

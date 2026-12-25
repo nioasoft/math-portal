@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -14,7 +15,7 @@ import {
   PALETTE,
 } from '@/lib/games3d/kit';
 import { tweenTo } from '@/lib/games3d/kit/juice';
-import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
+import { lockedCameraFrame, pointerWorld } from '@/lib/games3d/kit/camera';
 import {
   createRulerMeasureGenerator,
   RULER_MAX,
@@ -88,13 +89,9 @@ function cmToX(cm: number): number {
 }
 
 /** Pointer NDC-x (−1..1) → nearest cm (0..RULER_MAX). Right = larger (never inverted). */
-function pointerToCm(ndcX: number): number {
-  // The locked camera looks straight down −Z with no roll, so world-x increases
-  // monotonically with NDC-x. The ruler fills most of the horizontal view, so we
-  // map the NDC span linearly onto 0..RULER_MAX and snap to the nearest cm.
-  const t = (ndcX + 1) / 2; // 0..1 left→right
-  const cm = Math.round(t * RULER_MAX);
-  return Math.max(0, Math.min(RULER_MAX, cm));
+/** Nearest whole centimetre on the ruler to a world x. */
+function worldXToCm(x: number): number {
+  return Math.max(0, Math.min(RULER_MAX, Math.round((x + LINE_HALF) / CM)));
 }
 
 export const rulerMeasureGame: Game3D = {
@@ -108,6 +105,7 @@ export const rulerMeasureGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.1, halfHeight: 2.8 });
     // Front view of the ruler: lock the camera in front of the XY plane so "right"
     // on screen is +X (larger cm) and the ruler reads horizontally, undistorted.
     const RULER_HALF_W = 5.6; // 20cm ruler ≈ 11.2 units wide
@@ -127,7 +125,7 @@ export const rulerMeasureGame: Game3D = {
       fog: false,
     });
 
-    const generator = createRulerMeasureGenerator();
+    const generator = withoutRepeats(createRulerMeasureGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -160,7 +158,7 @@ export const rulerMeasureGame: Game3D = {
     for (let n = 0; n <= RULER_MAX; n++) {
       const tex = makeNumberTexture(n);
       labelTextures.push(tex);
-      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
     }
 
     // Pencil: a body (scaled per problem) + a fixed tip cone. Body is a unit-length
@@ -421,7 +419,7 @@ export const rulerMeasureGame: Game3D = {
     // Drag = grab the NEAREST flag and slide it to the pointer's cm. NDC-x maps
     // monotonically to cm (right → larger); snaps to whole cm. Never inverted.
     const offDrag = ctx.input.on('drag', (p) => {
-      const cm = pointerToCm(p.x);
+      const cm = worldXToCm(pointerWorld(p, ctx.camera).x);
       // Pick whichever flag is closest to the pointer so a single drag controls it.
       const dLeft = Math.abs(cm - state.left);
       const dRight = Math.abs(cm - state.right);
@@ -431,8 +429,6 @@ export const rulerMeasureGame: Game3D = {
         setRight(cm, false);
       }
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: pencil laid, flags at 0/0 (misaligned), controls + status up.
     layPencil(false);
@@ -447,7 +443,6 @@ export const rulerMeasureGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -503,6 +498,6 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

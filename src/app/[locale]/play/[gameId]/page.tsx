@@ -1,12 +1,15 @@
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { LinkGrid, Section } from '@/components/landing/Landing';
+import { getLandingCopy } from '@/lib/landing/content';
+import { WORKSHEET_TOPICS } from '@/lib/landing/worksheets';
+import { ExtraClientMessages } from '@/components/ExtraClientMessages';
 import type { Metadata } from 'next';
 import { Game3DShell } from '@/components/games3d/Game3DShell';
 import { GameSeoContent } from '@/components/games3d/GameSeoContent';
 import { getRegisteredGames } from '@/lib/games3d/games';
 import { gameLoaders, GAME_IDS } from '@/lib/games3d/games/loaders';
 import type { Locale } from '@/i18n/config';
-import type { GameMode3D } from '@/lib/games3d/types';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
 import { buildGameBreadcrumbJsonLd, buildGameFaqJsonLd, buildGameJsonLd } from '@/lib/games3d/seo';
 import { isCompleteGameSeo, type GameSeo } from '@/lib/games3d/gameSeo';
@@ -27,7 +30,10 @@ export async function generateMetadata({
   if (!meta) return {};
   const t = await getTranslations({ locale, namespace: meta.i18nKey });
   const games3dT = await getTranslations({ locale, namespace: 'games3d' });
-  const title = t('title');
+  const landingT = await getTranslations({ locale, namespace: 'landing.play' });
+  const [from, to] = meta.gradeRange;
+  // A bare "Factris" says nothing in a search result: add what it is and for whom.
+  const title = landingT('gameMetaTitle', { title: t('title'), from, to });
   const uiDescription = t('description');
 
   const seoRaw = (() => {
@@ -47,7 +53,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords: [title, description, games3dT(`topics.${meta.topic}`)],
+    keywords: [t('title'), description, games3dT(`topics.${meta.topic}`)],
     alternates: generateAlternates(`/play/${gameId}`, locale as Locale),
     openGraph: generateOpenGraphMeta(locale as Locale, title, description, `/play/${gameId}`),
     twitter: generateTwitterMeta(title, description),
@@ -57,12 +63,11 @@ export async function generateMetadata({
 
 export default async function GamePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string; gameId: string }>;
-  searchParams?: Promise<{ mode?: string }>;
 }) {
   const { locale, gameId } = await params;
+  setRequestLocale(locale);
   const meta = findMeta(gameId);
   if (!meta || !gameLoaders[gameId]) notFound();
 
@@ -95,6 +100,10 @@ export default async function GamePage({
     topicLabel,
   });
   const faqJsonLd = gameSeo ? buildGameFaqJsonLd({ faqs: gameSeo.faqs }) : null;
+  const landingT = await getTranslations({ locale, namespace: 'landing.play' });
+  const sheets = getLandingCopy(locale as Locale, 'worksheets');
+  const worksheets = WORKSHEET_TOPICS.filter((topic) => topic.games.includes(gameId)).slice(0, 3)
+    .map((topic) => ({ href: `/worksheet/${topic.slug}`, label: sheets[topic.slug].name }));
   const breadcrumbJsonLd = buildGameBreadcrumbJsonLd({
     locale: locale as Locale,
     title,
@@ -102,15 +111,6 @@ export default async function GamePage({
     homeName: metaT('breadcrumb.home'),
     playName: metaT('breadcrumb.play'),
   });
-
-  // Optional `?mode=` deep link: pre-select a mode and skip the picker, but only
-  // if it's a valid mode this game actually supports.
-  const { mode: rawMode } = (await searchParams) ?? {};
-  const initialMode: GameMode3D | undefined =
-    (rawMode === 'practice' || rawMode === 'quiz') &&
-    meta.supportedModes.includes(rawMode)
-      ? rawMode
-      : undefined;
 
   return (
     <>
@@ -128,19 +128,20 @@ export default async function GamePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <ExtraClientMessages locale={locale} paths={[meta.i18nKey, ...(meta.sharedCopy ?? [])]}>
       <Game3DShell
         gameId={gameId}
         meta={meta}
         title={title}
         instructions={instructions}
-        initialMode={initialMode}
         relatedGames={relatedGames}
         breadcrumbItems={[
           { label: metaT('breadcrumb.home'), href: '/' },
-          { label: metaT('pages.play.title'), href: '/play' },
+          { label: metaT('breadcrumb.play'), href: '/play' },
           { label: title },
         ]}
       />
+      </ExtraClientMessages>
       {gameSeo && (
         <GameSeoContent
           locale={locale as Locale}
@@ -150,6 +151,13 @@ export default async function GamePage({
           relatedGames={relatedGames}
           seo={gameSeo}
         />
+      )}
+      {worksheets.length > 0 && (
+        <div className="bg-white pb-14">
+          <div className="container-custom">
+            <Section title={landingT('worksheets')} className="!mt-0"><LinkGrid source="game" links={worksheets} /></Section>
+          </div>
+        </div>
       )}
     </>
   );

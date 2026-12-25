@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -113,6 +114,7 @@ export const estimationLandGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 7, halfHeight: 4.9 });
     // Front-facing locked camera sized to fit the field's WIDTH (~13) with margin:
     // a wide scene is width-bound, so distance ≈ halfWidth / (tan(fov/2)*aspect).
     ctx.presets.camera.locked(new THREE.Vector3(0, 0, 13.5), new THREE.Vector3(0, 0, 0));
@@ -127,7 +129,7 @@ export const estimationLandGame: Game3D = {
       fog: false,
     });
 
-    const generator = createEstimationGenerator();
+    const generator = withoutRepeats(createEstimationGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -176,7 +178,7 @@ export const estimationLandGame: Game3D = {
 
     // "10" label above the reference plot (dark-on-light decal → strong contrast).
     const labelTex = makeLabelTexture(String(REFERENCE_COUNT), '#f4f0e2', '#241a33');
-    const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
+    const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true, toneMapped: false });
     const labelGeo = new THREE.PlaneGeometry(1.5, 0.8);
     const label = new THREE.Mesh(labelGeo, labelMat);
     label.position.set(REF_CENTER_X, REF_CENTER_Y + refPlotH / 2 + 0.7, FIELD_Z + 0.4);
@@ -195,7 +197,7 @@ export const estimationLandGame: Game3D = {
     // Digit decal sits on the slate; its texture is regenerated (and the old one
     // disposed) whenever the guess changes — only ONE texture is alive at a time.
     let digitTex: THREE.CanvasTexture = makeLabelTexture('0', '#241a33', '#fdf3c2');
-    const digitMat = new THREE.MeshBasicMaterial({ map: digitTex, transparent: true });
+    const digitMat = new THREE.MeshBasicMaterial({ map: digitTex, transparent: true, toneMapped: false });
     const digitGeo = new THREE.PlaneGeometry(BOARD_W * 0.82, BOARD_H * 0.72);
     const digit = new THREE.Mesh(digitGeo, digitMat);
     digit.position.set(0, BOARD_Y, BOARD_Z + 0.18);
@@ -392,8 +394,6 @@ export const estimationLandGame: Game3D = {
       const t = Math.max(0, Math.min(1, (tx + ty) / 2));
       setGuess(t * MAX_GUESS);
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: build both berry sets, controls, prompt, status. Static props
     // (field, ref plot, label, board, digit) have explicit scale 1 — NOT popIn —
@@ -413,7 +413,6 @@ export const estimationLandGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -486,6 +485,6 @@ function makeLabelTexture(text: string, bg: string, fg: string): THREE.CanvasTex
     g.fillText(text, w / 2, h / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

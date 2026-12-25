@@ -6,7 +6,9 @@ const intlProxy = createMiddleware({
   locales,
   defaultLocale,
   localePrefix: 'as-needed',
-  localeDetection: true,
+  // Redirecting by Accept-Language sent visitors away from the very result they
+  // clicked in search; <LanguageSuggestion> offers the other language instead.
+  localeDetection: false,
 });
 
 export function proxy(request: NextRequest) {

@@ -8,20 +8,26 @@ Next.js App Router, static-first, React Compiler on. Two product surfaces for gr
 - **The worksheet deliverable is print**: A4 via `print:` Tailwind utilities and `@media print`
   in `globals.css` — check the print preview, not just the screen.
 - **Never hardcode math symbols.** Division, decimal and thousands separators are per-locale in
-  `src/lib/math-notation.ts` (a `Record<Locale, …>`). `:` for division is Israeli notation
+  `src/lib/math-notation.ts` (a `Record<Locale, …>`), as are the multiplication sign (`·` in de
+  and ru, `×` elsewhere) and the gap before `%`. `:` for division is Israeli notation
   (`he`, plus `de`); `en, ar, es, ru, zh` use `÷`. zh follows mainland primary-school notation:
   `÷`, decimal `.`, thousands `,`.
-- Worksheet generators are client components in `src/components/worksheet/` and all follow one
-  pattern: problem engine from `src/lib/` (`math-engine.ts`, `word-problem-engine.ts`,
-  `curriculum.ts` for grade topics) + URL query-param sync for settings + show/hide answers
-  toggle. New generators copy an existing one.
+- Worksheet generators are client components in `src/components/worksheet/`: problem engine
+  (`src/lib/math-engine.ts`, `word-problem-engine.ts`, `generators.ts`) + `useWorksheetParams`
+  (settings live in the URL) + `WorksheetWorkspace` (toolbar) + `WorksheetDocument` (A4 pages).
+  Their routes sit in the `(generators)` route group, which adds the header and footer.
+- **Landing pages** (one intent per URL) are data-driven: `src/lib/landing/worksheets.ts` lists the
+  ready-made sheets (`/worksheet/[slug]`), `exercises.ts` generates them from a seed, `hubs.ts`
+  drives `/multiplication-table/[n]`, `/play/grade/[grade]` and `/play/topic/[topic]`. Copy is
+  `content/landing/{locale}/*.json`; `content.test.ts` checks it (`LANDING_LOCALE=xx` for one).
+  Adding a sheet = one entry in `worksheets.ts` + a generator case + copy in all 7 locales.
 - Grade ids are the numeric strings `'1'`–`'6'` (`GRADE_IDS` in `src/lib/curriculum.ts`).
   The Hebrew labels in `curriculum.ts` are a fallback; what renders comes from
   `messages/{locale}/curriculum.json`.
 - Blog and help content is **JSON on disk**, not TS: `content/{blog,help}/{locale}/*.json`,
-  read by `src/lib/content.ts` with `locale → en → he` fallback. A locale without content
-  (zh today, by design) serves English and is marked `noindex`. `src/lib/blog-data.ts` now
-  only supplies the category list — its `blogPosts` array is dead.
+  read by `src/lib/content.ts` with `locale → en → he` fallback. A locale without
+  content serves English and is marked `noindex` (all 7 have content today). Links inside the
+  HTML are written without a locale prefix; `renderArticleHtml` adds it.
 - Fonts are per-locale in `fontByLocale` (`src/app/[locale]/layout.tsx`): Assistant (he),
   Noto Sans Arabic (ar), Inter (en/de/es/ru), Noto Sans SC (zh).
 
@@ -39,7 +45,12 @@ Next.js App Router, static-first, React Compiler on. Two product surfaces for gr
 
 ## i18n
 
-- 14 namespace files per locale in `messages/{locale}/`; `npm run i18n:check` enforces key
+- Every page is static: the UI language comes only from the URL, never from a cookie or
+  `Accept-Language` (`LanguageSuggestion` offers a switch instead). Client components receive
+  only the namespaces in `src/i18n/clientMessages.ts`; a page that needs more wraps its client
+  part in `<ExtraClientMessages paths={[…]}>`, otherwise it shows raw keys.
+- Equations inside Hebrew or Arabic copy go through `<MathText>`, or they display back to front.
+- 15 namespace files per locale in `messages/{locale}/`; `npm run i18n:check` enforces key
   parity, topic labels and per-game `seo` blocks. Run it after any copy change.
 - `games.json` and `home.json` are plain 2-space JSON and safe to rewrite with a script.
   **`games3d.json` is hand-formatted** (inline `{ "q": …, "a": … }` objects in `faqs` arrays),
@@ -50,6 +61,15 @@ Next.js App Router, static-first, React Compiler on. Two product surfaces for gr
 - `Record<Locale, …>` is the compile gate for a new locale (`fontByLocale`, `math-notation`,
   the maps in `src/lib/seo.ts` and `src/lib/games3d/seo.ts`, `scriptTypography`). `localeConfig`
   in `src/i18n/config.ts` is a plain literal, so TS will *not* catch an omission there.
+
+## Images
+
+- **Raster images: use Codex image generation first**, always — not Higgsfield. If Codex is not
+  available in the session, say so rather than switching to another generator.
+- Blog and share images are drawn in code, one per language: `scripts/illustrations/`
+  (`npm run images`; text in `copy/`, alt text in `copy/alt.mjs`, then `sync-content.mjs`).
+- High-quality hand-built SVG illustration is equally welcome and needs no generator. It is the
+  right choice whenever an image carries text or maths, since every locale gets its own version.
 
 ## Commands
 

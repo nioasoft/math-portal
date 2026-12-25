@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
-import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars } from '@/lib/games3d/kit';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
+import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, formatMoney, isCoin } from '@/lib/games3d/kit';
 import {
   createMoneyShopGenerator,
   trayTotal,
@@ -19,7 +20,7 @@ import {
 // distinct sizes per denomination) and bills (flat rounded rectangles, colored
 // per denomination) accumulate on it as the child pays. Each denomination has its
 // own column of stacked money on the tray plus a −/+ control labelled with the
-// shekel amount (e.g. "₪10 +"). Dragging UP over the tray adds a ₪1 coin (fast,
+// amount in the locale's currency (e.g. "₪10 +"). Dragging UP over the tray adds a 1-unit coin (fast,
 // natural: up = more). The prompt only ever shows the amount to pay — never the
 // running total; the 3D pile shows progress. בדוק grades the tray total exactly.
 
@@ -31,7 +32,6 @@ const MAX_PER_DENOM = 30; // cap pieces per column (a tray of ₪1 to 99 fits ea
 // Coins are short cylinders; bills are thin flat slabs. Size encodes value so the
 // pile reads at a glance. Radii/half-widths grow with the denomination.
 interface MoneySpec {
-  denom: Denomination;
   kind: 'coin' | 'bill';
   color: number; // saturated metallic/paper tint (dark enough to read on light clay)
   // coin: radius + thickness; bill: width/depth + thickness (a flat rectangle).
@@ -41,15 +41,23 @@ interface MoneySpec {
   thickness: number;
 }
 
-// Israeli-flavoured tints: coins in gold/silver/bronze, bills in their real-ish
-// note colors (₪20 brown-orange, ₪50 green). All saturated so they read on clay.
-const SPECS: Record<Denomination, MoneySpec> = {
-  1: { denom: 1, kind: 'coin', color: 0xc9a227, radius: 0.42, thickness: 0.16 }, // gold ₪1
-  2: { denom: 2, kind: 'coin', color: 0xb8b8c0, radius: 0.5, thickness: 0.18 }, // silver ₪2
-  5: { denom: 5, kind: 'coin', color: 0x9a9aa2, radius: 0.58, thickness: 0.22 }, // bigger silver ₪5
-  10: { denom: 10, kind: 'coin', color: 0xb87333, radius: 0.66, thickness: 0.2 }, // bronze ₪10
-  20: { denom: 20, kind: 'bill', color: 0xc25a2b, width: 1.7, depth: 0.95, thickness: 0.05 }, // orange ₪20 note
-  50: { denom: 50, kind: 'bill', color: 0x2e8b57, width: 1.8, depth: 1.0, thickness: 0.05 }, // green ₪50 note
+// Which values are coins and which are banknotes depends on the currency (5 is a coin
+// in shekels, a note in euros), so both shapes exist where they can be needed.
+const COINS: Record<Denomination, MoneySpec> = {
+  1: { kind: 'coin', color: 0xc9a227, radius: 0.42, thickness: 0.16 },
+  2: { kind: 'coin', color: 0xb8b8c0, radius: 0.5, thickness: 0.18 },
+  5: { kind: 'coin', color: 0x9a9aa2, radius: 0.58, thickness: 0.22 },
+  10: { kind: 'coin', color: 0xb87333, radius: 0.66, thickness: 0.2 },
+  20: { kind: 'coin', color: 0xc9a227, radius: 0.72, thickness: 0.2 },
+  50: { kind: 'coin', color: 0xb8b8c0, radius: 0.78, thickness: 0.2 },
+};
+const BILLS: Record<Denomination, MoneySpec> = {
+  1: { kind: 'bill', color: 0x8a8f98, width: 1.3, depth: 0.75, thickness: 0.05 },
+  2: { kind: 'bill', color: 0x7a5fa8, width: 1.4, depth: 0.8, thickness: 0.05 },
+  5: { kind: 'bill', color: 0x5f7fa8, width: 1.5, depth: 0.85, thickness: 0.05 },
+  10: { kind: 'bill', color: 0xb8485a, width: 1.6, depth: 0.9, thickness: 0.05 },
+  20: { kind: 'bill', color: 0xc25a2b, width: 1.7, depth: 0.95, thickness: 0.05 },
+  50: { kind: 'bill', color: 0x2e8b57, width: 1.8, depth: 1.0, thickness: 0.05 },
 };
 
 const TRAY_COLOR = 0x7a5230; // warm market-wood tray
@@ -78,6 +86,7 @@ export const moneyShopGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.2, halfHeight: 4.2 });
     // Orbit slightly above the tray so the stacks have depth and the pile reads.
     ctx.presets.camera.orbit(new THREE.Vector3(0, 0.8, 0), 11);
 
@@ -89,7 +98,7 @@ export const moneyShopGame: Game3D = {
       fog: false,
     });
 
-    const generator = createMoneyShopGenerator();
+    const generator = withoutRepeats(createMoneyShopGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -126,7 +135,7 @@ export const moneyShopGame: Game3D = {
 
     // Build one column per denomination, left→right in ascending value.
     DENOMINATIONS.forEach((denom, i) => {
-      const spec = SPECS[denom];
+      const spec = isCoin(denom, ctx.locale) ? COINS[denom] : BILLS[denom];
       const x = -((DENOMINATIONS.length - 1) * COLUMN_GAP) / 2 + i * COLUMN_GAP;
       const geo =
         spec.kind === 'coin'
@@ -216,9 +225,8 @@ export const moneyShopGame: Game3D = {
     function setControls(): void {
       const buttons: ControlButton[] = [];
       for (const denom of DENOMINATIONS) {
-        // Label literally with the ₪ glyph + number (reads across all locales).
-        buttons.push({ id: `d${denom}-dec`, label: `₪${denom} −`, onPress: () => changeDenom(denom, -1) });
-        buttons.push({ id: `d${denom}-inc`, label: `₪${denom} +`, onPress: () => changeDenom(denom, 1) });
+        buttons.push({ id: `d${denom}-dec`, label: `${formatMoney(denom, ctx.locale)} −`, onPress: () => changeDenom(denom, -1) });
+        buttons.push({ id: `d${denom}-inc`, label: `${formatMoney(denom, ctx.locale)} +`, onPress: () => changeDenom(denom, 1) });
       }
       buttons.push({ id: 'reset', label: ctx.t('controls.reset'), variant: 'reset', onPress: resetTray });
       buttons.push({ id: 'check', label: ctx.t('controls.check'), variant: 'confirm', onPress: confirm });
@@ -345,8 +353,6 @@ export const moneyShopGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -357,7 +363,6 @@ export const moneyShopGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

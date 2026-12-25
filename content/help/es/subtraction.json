@@ -1,49 +1,49 @@
 {
   "slug": "subtraction",
   "title": "Resta",
-  "shortDescription": "Una guia para que los padres ensenen la resta, entiendan como funciona el pedir prestado cuando faltan unidades y reconozcan el error mas comun con numeros grandes.",
-  "importance": "La resta se necesita todos los dias, al calcular el cambio en la tienda, al saber cuanto falta para llegar a una meta o al hallar la diferencia entre dos numeros. Tambien es la imagen reflejada de la suma, y el nino que entiende el vinculo entre ambas se ahorra la mitad del trabajo. El gran obstaculo de la resta es pedir prestado, y el nino que de verdad lo comprende deja de tenerle miedo a los numeros grandes. Vale la pena invertir aqui, porque una resta solida es requisito para la division larga y para lo mas complejo que vendra luego.",
+  "shortDescription": "Una guía para que los padres enseñen la resta, entiendan cómo funciona el pedir prestado cuando faltan unidades y reconozcan el error más común con números grandes.",
+  "importance": "La resta se necesita todos los días, al calcular el cambio en la tienda, al saber cuánto falta para llegar a una meta o al hallar la diferencia entre dos números. También es la imagen reflejada de la suma, y el niño que entiende el vínculo entre ambas se ahorra mucho trabajo. El gran obstáculo de la resta es pedir prestado, y el niño que de verdad lo comprende deja de tenerle miedo a los números grandes. Vale la pena invertir aquí, porque una resta sólida es requisito para la división larga y para lo más complejo que vendrá luego.",
   "howToTeach": [
-    "Empieza con una demostracion fisica: habia 7 manzanas, comimos 3, cuantas quedan?",
-    "Explica que restar significa quitar y que el resultado siempre es menor que el numero con el que empezaste.",
-    "Muestra el vinculo con la suma, ya que si 3 + 4 = 7 entonces 7 - 4 = 3, la misma historia contada al reves.",
-    "Cuando llegues a pedir prestado, explicalo con decenas y unidades, tomando una decena y convirtiendola en diez unidades.",
-    "Practica primero la resta sin pedir prestado y pasa a pedir prestado solo cuando eso este firme."
+    "Empieza con una demostración física: había 7 manzanas, comimos 3, ¿cuántas quedan?",
+    "Explica que restar significa quitar y que el resultado es menor que el número con el que empezaste, salvo si restas 0, que lo deja igual.",
+    "Muestra el vínculo con la suma, ya que si 3 + 4 = 7 entonces 7 − 4 = 3, la misma historia contada al revés.",
+    "Cuando llegues a pedir prestado, explícalo con decenas y unidades, tomando una decena y convirtiéndola en diez unidades.",
+    "Practica primero la resta sin pedir prestado y pasa a pedir prestado solo cuando eso esté firme."
   ],
   "examples": [
     {
-      "problem": "12 - 5 = ?",
+      "problem": "12 − 5 = ?",
       "solution": "7",
-      "explanation": "Empieza en 12 y cuenta cinco hacia atras: 11, 10, 9, 8, 7. O toma 12 - 2 = 10 y luego baja 3 mas para llegar a 7."
+      "explanation": "Empieza en 12 y cuenta cinco hacia atrás: 11, 10, 9, 8, 7. O toma 12 − 2 = 10 y luego baja 3 más para llegar a 7."
     },
     {
-      "problem": "53 - 27 = ?",
+      "problem": "53 − 27 = ?",
       "solution": "26",
-      "explanation": "En las unidades, 3 - 7 no se puede, asi que pides prestado a las decenas. Ahora 13 - 7 = 6. En las decenas, 4 - 2 = 2. La respuesta es 26."
+      "explanation": "En las unidades, 3 − 7 no se puede, así que pides prestado a las decenas. Ahora 13 − 7 = 6. En las decenas, 4 − 2 = 2. La respuesta es 26."
     },
     {
-      "problem": "100 - 1 = ?",
+      "problem": "100 − 1 = ?",
       "solution": "99",
-      "explanation": "Aqui se pide prestado en cadena, porque hay que seguir pidiendo a traves de los ceros. Muchos ninos tropiezan porque hay que pedir varias veces seguidas. La respuesta es 99."
+      "explanation": "Aquí se pide prestado en cadena, porque hay que seguir pidiendo a través de los ceros. Muchos niños tropiezan porque hay que pedir varias veces seguidas. La respuesta es 99."
     },
     {
-      "problem": "40 - 15 = ?",
+      "problem": "40 − 15 = ?",
       "solution": "25",
-      "explanation": "En las unidades, 0 - 5 no se puede, asi que pides prestado a las decenas. Entonces 10 - 5 = 5. En las decenas, 3 - 1 = 2. La respuesta es 25."
+      "explanation": "En las unidades, 0 − 5 no se puede, así que pides prestado a las decenas. Entonces 10 − 5 = 5. En las decenas, 3 − 1 = 2. La respuesta es 25."
     }
   ],
   "commonMistakes": [
-    "Restar siempre el digito menor del mayor aunque haga falta pedir prestado, de modo que 53 - 27 sale mal como 34.",
-    "Olvidar el prestamo y no quitar 1 al digito de las decenas despues de haberle pedido prestado.",
-    "Confundir el orden e intentar restar el numero mayor del menor, ya que la resta no se puede dar vuelta como la suma.",
-    "Atascarse al pedir prestado a traves de los ceros, como en 100 menos un numero, donde hay que pedir varias veces."
+    "Restar siempre el dígito menor del mayor aunque haga falta pedir prestado, de modo que 53 − 27 sale mal como 34.",
+    "Olvidar el préstamo y no quitar 1 al dígito de las decenas después de haberle pedido prestado.",
+    "Confundir el orden e intentar restar el número mayor del menor, ya que la resta no se puede dar vuelta como la suma.",
+    "Atascarse al pedir prestado a través de los ceros, como en 100 menos un número, donde hay que pedir varias veces."
   ],
   "parentTips": [
-    "Usa juegos: tenias 10 puntos y perdiste 3, cuantos te quedan ahora?",
-    "Practica con dinero, ya que calcular el cambio es concreto y de verdad le interesa al nino.",
-    "Si tu hijo se confunde al pedir prestado, vuelve a los bloques de decenas y unidades y rompe una decena fisicamente en diez.",
-    "Recuerdale comprobar con la suma: si 53 - 27 = 26, entonces 26 + 27 debe volver a dar 53.",
-    "Dale tiempo, porque pedir prestado tiene varios pasos y la rapidez solo llega cuando la comprension es estable."
+    "Usa juegos: tenías 10 puntos y perdiste 3, ¿cuántos te quedan ahora?",
+    "Practica con dinero, ya que calcular el cambio es concreto y de verdad le interesa al niño.",
+    "Si tu hijo se confunde al pedir prestado, vuelve a los bloques de decenas y unidades y rompe una decena físicamente en diez.",
+    "Recuérdale comprobar con la suma: si 53 − 27 = 26, entonces 26 + 27 debe volver a dar 53.",
+    "Dale tiempo, porque pedir prestado tiene varios pasos y la rapidez solo llega cuando la comprensión es estable."
   ],
   "relatedGeneratorHref": "/worksheet/math?op=sub",
   "relatedGeneratorTitle": "Generador de Hojas de Resta"

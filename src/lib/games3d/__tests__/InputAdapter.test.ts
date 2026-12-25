@@ -155,3 +155,32 @@ describe('InputAdapter — multi-touch', () => {
     document.body.removeChild(canvas);
   });
 });
+
+describe('InputAdapter — children and small screens', () => {
+  it('accepts the slow press of a young child as a tap', () => {
+    const canvas = makeCanvas();
+    const adapter = createInputAdapter(canvas, new THREE.PerspectiveCamera(), new THREE.Scene());
+    const onTap = vi.fn();
+    adapter.on('tap', onTap);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    canvas.dispatchEvent(pointerEvent('pointerdown', { clientX: 100, clientY: 100, pointerId: 1 }));
+    now.mockReturnValue(1600);
+    canvas.dispatchEvent(pointerEvent('pointerup', { clientX: 100, clientY: 100, pointerId: 1 }));
+    expect(onTap).toHaveBeenCalledOnce();
+    now.mockRestore();
+  });
+
+  it('reports y across the area the HUD leaves free', () => {
+    const canvas = makeCanvas(); // 800 × 600
+    const camera = new THREE.PerspectiveCamera();
+    camera.setViewOffset(800, 400, 0, -100, 800, 600); // 100 px covered at each end
+    const adapter = createInputAdapter(canvas, camera, new THREE.Scene());
+    const onTap = vi.fn();
+    adapter.on('tap', onTap);
+    for (const clientY of [100, 300, 500]) {
+      canvas.dispatchEvent(pointerEvent('pointerdown', { clientX: 400, clientY, pointerId: 1 }));
+      canvas.dispatchEvent(pointerEvent('pointerup', { clientX: 400, clientY, pointerId: 1 }));
+    }
+    [1, 0, -1].forEach((y, i) => expect(onTap.mock.calls[i][0].y).toBeCloseTo(y));
+  });
+});

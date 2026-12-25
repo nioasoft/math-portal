@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Tirgul",
-    "title": "Mathe Arbeitsblätter & Spiele | Tirgul",
+    "title": "Mathe-Arbeitsblätter zum Ausdrucken & Mathespiele | Tirgul",
     "description": "Kostenlose druckbare Mathe-Arbeitsblätter und interaktive 3D-Mathe-Spiele für die Klassen 1-6. Erstellen Sie individuelle Übungsblätter für Rechnen, Brüche, Geometrie und mehr. Ohne Registrierung!",
     "keywords": "Mathe Arbeitsblätter, druckbare Mathe Arbeitsblätter, Mathe Arbeitsblätter für Kinder, kostenloser Mathe Arbeitsblatt Generator, Mathe Spiele, interaktive Mathe Spiele, 3D Mathe Spiele, Multiplikationsarbeitsblätter, Bruch Arbeitsblätter, Geometrie Arbeitsblätter"
   },
@@ -27,60 +27,60 @@
   },
   "pages": {
     "home": {
-      "title": "Mathe Arbeitsblätter & Spiele für Kinder",
-      "description": "Kostenlose druckbare Mathe-Arbeitsblätter und interaktive 3D-Mathe-Spiele für die Klassen 1-6. Erstellen Sie individuelle Übungsblätter und spielen Sie Lernspiele."
+      "title": "Mathe-Arbeitsblätter zum Ausdrucken und Spiele, Klasse 1–6",
+      "description": "Kostenlose Mathe-Arbeitsblätter für Klasse 1 bis 6 zum Ausdrucken, mit Lösungen und immer neuen Aufgaben. Dazu Mathespiele für den Browser, ohne Anmeldung."
     },
     "fractions": {
-      "title": "Bruch-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Bruch-Arbeitsblätter zum Drucken generieren. Operationstyp (addieren/subtrahieren/multiplizieren/dividieren), Schwierigkeit und Aufgabenzahl festlegen. Klassen 3-6."
+      "title": "Brüche Arbeitsblätter mit Lösungen: Bruchrechnen üben",
+      "description": "Bruchrechnen auf Papier üben: gleiche und verschiedene Nenner, gemischte Zahlen, Mal und Geteilt, Kürzen und Erweitern. Stufe wählen, ausdrucken, vergleichen."
     },
     "geometry": {
-      "title": "Geometrie-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Geometrie-Arbeitsblätter zum sofortigen Drucken generieren. Fläche und Umfang für Rechtecke, Dreiecke und Kreise. Jetzt drucken."
+      "title": "Geometrie Arbeitsblätter: Fläche, Umfang, Winkel, Kreis",
+      "description": "Geometrie-Aufgaben zum Ausdrucken: Fläche und Umfang von Rechtecken, Dreiecksflächen, Winkelarten und Kreise. Thema auswählen und mit Lösungsseite drucken."
     },
     "percentage": {
-      "title": "Prozent-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Prozent-Arbeitsblätter zum Drucken generieren. Prozent von einer Zahl berechnen, Grundwert finden, Rabattaufgaben. Klasse 6+."
+      "title": "Prozentrechnung Arbeitsblätter: Prozentwert berechnen",
+      "description": "Übungsblätter zur Prozentrechnung mit frei wählbarer Aufgabenzahl: Prozentwert von Zehnerzahlen bis 200 bestimmen, Lösungen auf Extraseiten. Ab Klasse 6."
     },
     "decimals": {
-      "title": "Dezimalzahl-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Dezimalzahl-Arbeitsblätter zum Drucken generieren. Addition, Subtraktion und Bruchumrechnung. Präzision festlegen und drucken."
+      "title": "Dezimalzahlen Arbeitsblätter: Kommazahlen Plus und Minus",
+      "description": "Kommazahlen schriftlich addieren und subtrahieren, Komma unter Komma. Anzahl der Aufgaben selbst bestimmen, Blatt drucken und mit den Lösungen vergleichen."
     },
     "games": {
-      "title": "Interaktive Mathe-Spiele für Kinder",
-      "description": "Online-Mathe-Spiele zum Üben von Addition, Subtraktion, Multiplikation, Division, Brüchen, Geometrie und mehr."
+      "title": "Mathe-Lernspiele für Kinder: rechnen, messen, knobeln",
+      "description": "Lernspiele zu Rechnen, Brüchen, Größen und Geometrie für Grundschulkinder und die Klassen 5 und 6. Im eigenen Tempo spielen, kostenlos und direkt im Browser."
     },
     "series": {
-      "title": "Zahlenfolgen-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Zahlenfolgen-Arbeitsblätter zum Drucken generieren. Mustererkennung und Folgenergänzung. Schwierigkeit festlegen und drucken."
+      "title": "Zahlenfolgen Arbeitsblätter: Zahlenreihen fortsetzen",
+      "description": "Zahlenreihen mit einer Lücke zum Ausdrucken: Regel finden und fehlende Zahl ergänzen. Drei Stufen von leicht bis schwer, mit aufsteigenden und fallenden Folgen."
     },
     "ratio": {
-      "title": "Verhältnis-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Verhältnis und Proportion-Arbeitsblätter zum Drucken generieren. Fehlende Werte finden, multiplikative Beziehungen. Klasse 6."
+      "title": "Verhältnisse berechnen: Arbeitsblätter mit Lösungen, Klasse 6",
+      "description": "Verhältnisgleichungen zum Ausdrucken: die fehlende Zahl finden, sodass beide Verhältnisse gleich bleiben. Vorbereitung auf Dreisatz und Maßstab, mit Lösungen."
     },
     "units": {
-      "title": "Einheiten-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Einheiten-Umrechnung-Arbeitsblätter zum Drucken generieren. Länge (m/cm), Gewicht (kg/g) und Zeit. Auswählen und drucken."
+      "title": "Einheiten umrechnen: Arbeitsblätter Länge, Gewicht, Zeit",
+      "description": "Maßeinheiten umrechnen üben: Millimeter bis Kilometer, Gramm bis Tonne, Sekunden bis Tage. Arbeitsblätter für Klasse 3 bis 5 zum Ausdrucken, mit Lösungsseiten."
     },
     "wordProblems": {
-      "title": "Textaufgaben-Arbeitsblatt zum Drucken erstellen - Kostenloser Generator",
-      "description": "Textaufgaben-Arbeitsblätter zum Drucken generieren. Einkaufen, Entfernungen, Alltagssituationen. Thema und Niveau wählen."
+      "title": "Textaufgaben Klasse 1, 2 und 3: Sachaufgaben zum Drucken",
+      "description": "Sachaufgaben für die Grundschule mit Platz für Rechnung und Antwort. Klasse 1, 2 oder 3 auswählen, ausdrucken und auf Wunsch eine Lösungsseite anhängen."
     },
     "worksheet": {
-      "title": "Mathe-Arbeitsblatt zum Drucken erstellen - Addieren Subtrahieren Multiplizieren Dividieren",
-      "description": "Mathe-Arbeitsblätter zum sofortigen Drucken generieren. Operation (addieren/subtrahieren/multiplizieren/dividieren), Zahlenbereich und Menge festlegen. Kostenlos!"
+      "title": "Matheaufgaben erstellen: Generator für eigene Arbeitsblätter",
+      "description": "Rechenart und Zahlenraum von 10 bis 1 Million selbst einstellen, Aufgabenzahl festlegen und drucken. Der Generator für Plus, Minus, Mal und Geteilt, mit Lösungen."
     },
     "about": {
       "title": "Über uns",
       "description": "Über Tirgul - interaktive Mathe-Spiele und clevere Arbeitsblätter zum Drucken für Kinder in den Klassen 1-6."
     },
     "blog": {
-      "title": "Blog - Tipps für Eltern",
-      "description": "Praktische Tipps für Eltern: Kindern bei Mathe-Hausaufgaben helfen, mit Schwierigkeiten umgehen, Mathe-Vertrauen und Motivation aufbauen."
+      "title": "Mathe lernen mit Kindern: Tipps für Eltern im Blog",
+      "description": "Wie Eltern bei Mathe-Hausaufgaben helfen, ohne vorzusagen, was gegen Rechenfrust hilft und wie kurzes Üben im Alltag gelingt. Artikel für die Grundschulzeit."
     },
     "help": {
-      "title": "Elternratgeber - Mathe zu Hause unterrichten",
-      "description": "Praktische Ratgeber für Eltern: einfache Erklärungen von Mathe-Konzepten, häufige Kinderfehler und Tipps für effektives Lernen zu Hause."
+      "title": "Mathe einfach erklärt: Elternratgeber für Klasse 1 bis 6",
+      "description": "Plus, Minus, Einmaleins, Brüche und Prozente so erklärt, dass Sie zu Hause helfen können: mit Beispielen, typischen Kinderfehlern und Ideen zum Üben."
     },
     "privacy": {
       "title": "Datenschutzrichtlinie",
@@ -91,20 +91,20 @@
       "description": "Kontaktieren Sie das Tirgul-Team - Feedback, Vorschläge und Fehlermeldungen."
     },
     "play": {
-      "title": "Online-Mathe-Spiele für Kinder",
-      "description": "Eine Sammlung interaktiver 3D-Mathe-Spiele für Kinder - wählen Sie ein Thema und spielen Sie kostenlos."
+      "title": "Mathespiele online kostenlos für Klasse 1 bis 6",
+      "description": "Mathespiele nach Klasse und Thema: Einmaleins, Plus und Minus, Brüche, Geometrie, Uhr und Logik. Läuft auf Handy, Tablet und PC, ohne App und ohne Konto."
     },
     "playMath": {
-      "title": "Mathe-Spiel - Addition, Subtraktion, Multiplikation & Division",
-      "description": "Interaktives Mathe-Spiel zum Üben grundlegender Rechenoperationen."
+      "title": "Kopfrechnen online üben: Plus, Minus, Mal und Geteilt",
+      "description": "Kopfrechnen im Zahlenbereich bis 20, 50, 100 oder 1000. In Ruhe üben oder 60 bis 120 Sekunden gegen die Uhr rechnen und den eigenen Rekord verbessern."
     },
     "playFractions": {
-      "title": "Bruch-Spiel",
-      "description": "Interaktives Spiel zum Üben von Brüchen - Addition, Subtraktion und mehr."
+      "title": "Bruchrechnen online üben: Quiz mit vier Stufen",
+      "description": "Brüche addieren, subtrahieren, multiplizieren und dividieren. Vier Stufen von gleichen Nennern bis zum Kehrwert, mit oder ohne Zeitlimit, Ergebnis sofort geprüft."
     },
     "playPercentage": {
-      "title": "Prozent-Spiel",
-      "description": "Interaktives Spiel zum Üben von Prozentberechnungen."
+      "title": "Prozentrechnung online üben: Prozentwert im Kopf",
+      "description": "Quiz zum Prozentwert: Aufgaben wie 25 % von 80 im Kopf lösen, frei üben oder auf Zeit spielen. Mit Zehnerprozenten, Vierteln und direkter Rückmeldung."
     },
     "editorial": {
       "title": "Redaktionelle Richtlinien",

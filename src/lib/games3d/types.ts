@@ -28,6 +28,8 @@ export interface GameMeta {
   topic: GameTopic3D;
   difficulty: 1 | 2 | 3 | 4 | 5;
   gradeRange: [number, number];
+  /** Other games' copy this one reads; the page sends only the game's own block otherwise. */
+  sharedCopy?: string[];
   estimatedSeconds: number;
   assets?: AssetManifest;
   supportedModes: GameMode3D[];
@@ -171,7 +173,9 @@ export interface ControlsController {
 export type Unsubscribe = () => void;
 
 export interface PointerInfo {
+  /** −1 (left) .. 1 (right) across the part of the canvas the HUD leaves free. */
   x: number;
+  /** −1 (bottom) .. 1 (top) of that free part; beyond ±1 under the HUD. */
   y: number;
   pixelX: number;
   pixelY: number;
@@ -235,6 +239,12 @@ export interface CameraPresetsAPI {
   topDown(target: THREE.Vector3, distance: number): void;
   side(target: THREE.Vector3, distance: number): void;
   locked(position: THREE.Vector3, lookAt: THREE.Vector3): void;
+  /**
+   * World units around the look-at point that must stay on screen, measured across
+   * the view. With both given, the camera also moves in
+   * (to a point) so that area fills the view. Holds for every later preset call and for resizes.
+   */
+  fit(extent: { halfWidth?: number; halfHeight?: number }): void;
 }
 
 export interface LightingPresetsAPI {

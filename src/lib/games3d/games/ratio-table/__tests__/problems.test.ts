@@ -48,3 +48,13 @@ describe('ratio-table generator', () => {
     expect(g.check(p, -8)).toBe(false);
   });
 });
+
+describe('ratio-table columns', () => {
+  it('never uses the same number in both columns', () => {
+    const g = createRatioTableGenerator();
+    for (let i = 0; i < 300; i++) {
+      const p = g.next();
+      expect(p.baseA).not.toBe(p.baseB);
+    }
+  });
+});

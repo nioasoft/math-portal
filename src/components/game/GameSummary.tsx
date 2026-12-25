@@ -90,7 +90,8 @@ export default function GameSummary({
                     {/* Problems Solved */}
                     <div className="bg-slate-800/50 rounded-xl p-4 text-center">
                         <div className="flex items-center justify-center gap-2 text-blue-400 mb-1">
-                            <span className="text-2xl font-bold">
+                            {/* flex: as plain text, `3/1` stays left-to-right under a right-to-left label */}
+                            <span className="flex text-2xl font-bold">
                                 <span className="text-green-400">{correctCount}</span>
                                 <span className="text-slate-600">/</span>
                                 <span className="text-red-400">{wrongCount}</span>

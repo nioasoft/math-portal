@@ -56,7 +56,8 @@ export default function ScoreDisplay({ score, streak, correctCount, wrongCount, 
                 <div className="flex flex-col items-center">
                     <div className="flex items-center gap-1.5 md:gap-2 text-slate-400">
                         <Target className="w-6 h-6 md:w-8 md:h-8" />
-                        <span className="font-bold text-2xl md:text-3xl">
+                        {/* flex: as plain text, `3/1` stays left-to-right under a right-to-left label */}
+                        <span className="flex font-bold text-2xl md:text-3xl">
                             <span className="text-green-400">{correctCount || 0}</span>
                             <span className="text-slate-600 mx-0.5 md:mx-1">/</span>
                             <span className="text-red-400">{wrongCount || 0}</span>

@@ -6,7 +6,8 @@
   "readTime": "6 Min. Lesezeit",
   "category": "tips",
   "categoryLabel": "Tipps & Lernmethoden",
-  "image": "/blog/summer-vacation-math.webp",
+  "image": "/images/blog/de/summer-vacation-math.webp",
+  "imageAlt": "Ein Junge mit Sonnenbrille und Eis sitzt am Strand, neben ihm ein 10-Minuten-Timer und ein kurzes Blatt mit drei gelösten Malaufgaben.",
   "tags": [
     "Sommerferien",
     "Üben"

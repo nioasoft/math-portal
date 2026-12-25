@@ -6,7 +6,8 @@
   "readTime": "6 Min. Lesezeit",
   "category": "tips",
   "categoryLabel": "Tipps & Lernmethoden",
-  "image": "/blog/percentage-shopping.webp",
+  "image": "/images/blog/de/percentage-shopping.webp",
+  "imageAlt": "Ein Mädchen zeigt auf ein T-Shirt mit 30 % Rabatt: 80 ist durchgestrichen, darunter steht 56. Zehn Blöcke zu je 8 zeigen, dass drei wegfallen, also 24.",
   "tags": [
     "Prozentrechnung",
     "Verbraucherkunde"

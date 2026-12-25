@@ -6,7 +6,8 @@
   "readTime": "5 Min. Lesezeit",
   "category": "anxiety",
   "categoryLabel": "Umgang mit Schwierigkeiten",
-  "image": "/blog/overcoming-multiplication-fear.webp",
+  "image": "/images/blog/de/overcoming-multiplication-fear.webp",
+  "imageAlt": "Ein fröhlicher Junge neben einer Einmaleins-Tafel, die die Diagonale in zwei gleiche Hälften teilt; 7 × 8 und 8 × 7 sind markiert, beide ergeben 56.",
   "tags": [
     "Einmaleins",
     "Angst"

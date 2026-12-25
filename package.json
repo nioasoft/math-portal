@@ -11,6 +11,7 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
+    "images": "node scripts/illustrations/render.mjs",
     "perf:games3d": "tsx scripts/games3d-perf.ts",
     "i18n:check": "node scripts/check-i18n-parity.mjs",
     "e2e": "playwright test"
@@ -27,6 +28,10 @@
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@fontsource-variable/assistant": "^5.3.1",
+    "@fontsource-variable/noto-sans-arabic": "^5.3.1",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
     "@playwright/test": "^1.60.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.5.0",

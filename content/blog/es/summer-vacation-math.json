@@ -6,7 +6,8 @@
   "readTime": "6 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/summer-vacation-math.webp",
+  "image": "/images/blog/es/summer-vacation-math.webp",
+  "imageAlt": "Un niño con gafas de sol y un helado está sentado en la playa junto a un temporizador de 10 minutos y una hoja corta con tres multiplicaciones resueltas.",
   "tags": [
     "vacaciones de verano",
     "practica"

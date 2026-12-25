@@ -6,7 +6,8 @@
   "readTime": "7 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/long-division-steps.webp",
+  "image": "/images/blog/es/long-division-steps.webp",
+  "imageAlt": "División larga resuelta paso a paso en papel cuadriculado, 752 ÷ 4 = 188, junto a los cuatro pasos: dividir, multiplicar, restar y bajar.",
   "tags": [
     "division larga",
     "grado 4"

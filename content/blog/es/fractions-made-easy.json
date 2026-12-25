@@ -6,7 +6,8 @@
   "readTime": "6 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/fractions-made-easy.webp",
+  "image": "/images/blog/es/fractions-made-easy.webp",
+  "imageAlt": "Una niña con gorro de chef detrás de una pizza cortada en octavos: un cuarto está separado y quedan tres cuartos. Al lado hay chocolate dividido en tercios y una taza medidora llena hasta la mitad.",
   "tags": [
     "fracciones",
     "visualizacion"

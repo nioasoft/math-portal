@@ -6,7 +6,8 @@
   "readTime": "6 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/word-problems-strategies.webp",
+  "image": "/images/blog/es/word-problems-strategies.webp",
+  "imageAlt": "Una niña con lupa junto a un problema sobre 28 alumnos en grupos de 4: los números están encerrados en círculos, hay siete grupos dibujados y debajo dice 28 ÷ 4 = 7.",
   "tags": [
     "problemas de palabras",
     "estrategia"

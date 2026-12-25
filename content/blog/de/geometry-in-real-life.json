@@ -6,7 +6,8 @@
   "readTime": "5 Min. Lesezeit",
   "category": "games",
   "categoryLabel": "Spiele & Aktivitäten",
-  "image": "/blog/geometry-in-real-life.webp",
+  "image": "/images/blog/de/geometry-in-real-life.webp",
+  "imageAlt": "Ein Junge mit Lupe sucht im Wohnzimmer nach Formen: ein rechteckiges Fenster, eine runde Uhr, ein dreieckiges Zelt und ein Teppich von 3 mal 2 Metern.",
   "tags": [
     "Geometrie",
     "Aktivität"

@@ -6,7 +6,8 @@
   "readTime": "6 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/percentage-shopping.webp",
+  "image": "/images/blog/es/percentage-shopping.webp",
+  "imageAlt": "Una chica señala una camiseta con 30% de descuento: el 80 está tachado y debajo dice 56; diez bloques de 8 muestran que se quitan tres, es decir, 24.",
   "tags": [
     "porcentajes",
     "consumismo"

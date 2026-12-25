@@ -6,7 +6,8 @@
   "readTime": "6 Min. Lesezeit",
   "category": "tips",
   "categoryLabel": "Tipps & Lernmethoden",
-  "image": "/blog/fractions-made-easy.webp",
+  "image": "/images/blog/de/fractions-made-easy.webp",
+  "imageAlt": "Ein Mädchen mit Kochmütze hinter einer in Achtel geschnittenen Pizza: Ein Viertel ist herausgezogen, drei Viertel bleiben. Daneben liegen Schokolade in Dritteln und ein halb voller Messbecher.",
   "tags": [
     "Brüche",
     "Visualisierung"

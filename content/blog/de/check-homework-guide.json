@@ -6,7 +6,8 @@
   "readTime": "5 Min. Lesezeit",
   "category": "homework",
   "categoryLabel": "Hausaufgaben",
-  "image": "/blog/check-homework-guide.webp",
+  "image": "/images/blog/de/check-homework-guide.webp",
+  "imageAlt": "Mutter und Sohn prüfen gemeinsam ein Aufgabenblatt: Zwei Aufgaben sind abgehakt, eine falsche ist orange eingekreist und mit einem Fragezeichen versehen.",
   "tags": [
     "Kontrolle",
     "Eltern"

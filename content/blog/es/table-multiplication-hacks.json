@@ -6,7 +6,8 @@
   "readTime": "6 min de lectura",
   "category": "tips",
   "categoryLabel": "Consejos y Metodos de Aprendizaje",
-  "image": "/blog/table-multiplication-hacks.webp",
+  "image": "/images/blog/es/table-multiplication-hacks.webp",
+  "imageAlt": "El truco de los dedos para 9 × 4: el cuarto dedo está doblado, a su izquierda quedan 3 dedos (decenas) y a su derecha 6 (unidades), así que da 36.",
   "tags": [
     "tabla de multiplicar",
     "memoria"

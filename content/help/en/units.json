@@ -8,7 +8,7 @@
     "Explain that the word kilo means a thousand, so a kilometer is a thousand meters and a kilogram is a thousand grams.",
     "Practice multiplying and dividing by 10, 100, and 1000, because that is the heart of every decimal conversion.",
     "Teach the direction rule: moving to a smaller unit makes the number bigger, and moving to a larger unit makes the number smaller.",
-    "Stress the time exception, since hours and minutes work in sixties rather than tens, which is confusing if you do not point it out."
+    "Stress the time exception, since an hour has 60 minutes rather than 100, which is confusing if you do not point it out."
   ],
   "examples": [
     {
@@ -34,7 +34,7 @@
   ],
   "commonMistakes": [
     "Mixing up the length units, and being unsure whether meters to centimeters means multiplying by 10 or by 100.",
-    "Forgetting that time runs in sixties rather than tens, and figuring two hours as 100 minutes.",
+    "Forgetting that an hour has 60 minutes and not 100, and figuring two hours as 200 minutes instead of 120.",
     "Multiplying when they should divide or the reverse, because they did not pause to think about which direction they are going.",
     "Not checking whether the answer makes sense, and ending up with a person 100 meters tall without noticing."
   ],

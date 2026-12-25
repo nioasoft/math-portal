@@ -4,7 +4,7 @@ import { getBlogPosts, blogCategories, getBlogContentLocales, hasLocalizedBlogCo
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
-import { Newspaper, Sparkles, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Locale } from '@/i18n/config';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE, getLocalizedUrl } from '@/lib/seo';
@@ -74,7 +74,7 @@ export default async function BlogIndexPage({ params }: Props) {
             />
             <Header />
 
-            <main className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1">
                 {/* Breadcrumbs */}
                 <div className="container-custom py-4">
                     <Breadcrumb
@@ -86,7 +86,7 @@ export default async function BlogIndexPage({ params }: Props) {
                 </div>
 
                 {/* Hero Section */}
-                <section className="relative py-20 overflow-hidden">
+                <section className="relative py-12 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-b from-sky-50 to-[#fffbf5]"></div>
                     <div className="absolute inset-0 dot-pattern opacity-30"></div>
 
@@ -95,15 +95,6 @@ export default async function BlogIndexPage({ params }: Props) {
                     <div className="absolute bottom-0 left-[10%] w-48 h-48 bg-orange-200/20 rounded-full blur-2xl"></div>
 
                     <div className="container-custom relative z-10 text-center max-w-3xl mx-auto">
-                        <div className="inline-flex items-center gap-2 bg-white border border-sky-200 rounded-full px-5 py-2.5 shadow-sm mb-6">
-                            <Sparkles size={16} className="text-sky-500" />
-                            <span className="text-sm font-bold text-slate-700">{t('badge')}</span>
-                        </div>
-
-                        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-sky-500 to-sky-600 rounded-3xl mb-6 shadow-lg shadow-sky-200">
-                            <Newspaper size={40} className="text-white" />
-                        </div>
-
                         <h1 className="text-4xl md:text-5xl font-black text-slate-800 mb-6">
                             {t('title')}
                         </h1>

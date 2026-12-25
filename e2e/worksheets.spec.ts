@@ -51,7 +51,7 @@ test('personalization, extra space, answers-only and print errors', async ({ pag
     await expect(page.locator('.worksheet-problem').first()).toBeVisible();
     await page.getByLabel('כותרת אישית').fill('התרגול של נועה');
     await page.getByLabel('שם הילד או הילדה').fill('נועה');
-    await expect(page.locator('.worksheet-page-header h2').first()).toHaveText('התרגול של נועה');
+    await expect(page.locator('.worksheet-page-title').first()).toHaveText('התרגול של נועה');
     await expect(page.locator('.worksheet-personal').first()).toContainText('נועה');
     await page.getByLabel('מספר תרגילים').selectOption('0');
     const before = await page.locator('.worksheet-page').count();
@@ -159,3 +159,86 @@ test('one-page quantity follows density while explicit quantities stay fixed', a
     await expect(problems).toHaveCount(12);
     await expect(page.locator('.worksheet-page')).toHaveCount(1);
 });
+
+test('the h1 and the article are in the static HTML, without HowTo markup', async ({ request }) => {
+    for (const route of routes) {
+        const html = await (await request.get(`/en/${route}`)).text();
+        expect(html, route).toMatch(/<h1[^>]*>[^<]+<\/h1>/);
+        expect(html, route).toMatch(/<article[^>]*>[\s\S]*<h2/);
+        expect(html, route).not.toContain('"HowTo"');
+    }
+});
+
+// The selected value is read from the control, the promise from the sheet itself.
+const deepLinks: [string, string, string][] = [
+    ['geometry?topic=circle', '#topic-label + select', 'circle'],
+    ['fractions?level=3', '#difficulty-label + select', '3'],
+    ['word-problems?grade=6', '#grade-label + select', '6'],
+    ['decimals?op=sub&digits=1', '#decimal-digits-label + select', '1'],
+    ['worksheet/math?op=add&range=100&carry=no', '#carry-label + select', 'no'],
+    ['worksheet/math?op=mul&table=7', '#table-label + select', '7'],
+    ['worksheet/math?op=div&range=100&rem=1', '#remainder-label + select', 'yes'],
+    ['worksheet/math?op=muldiv&range=10000&format=missing', '#format-label + select', 'missing'],
+];
+for (const [url, control, value] of deepLinks) {
+    test(`${url} opens the promised settings`, async ({ page }) => {
+        await page.goto(`/${url}`);
+        await expect(page.locator('.worksheet-problem').first()).toBeVisible();
+        await expect(page.locator(control)).toHaveValue(value);
+    });
+}
+
+test('units, series and percentage links select their tab', async ({ page }) => {
+    for (const [url, index] of [['units?type=time', 2], ['series?level=hard', 2], ['percentage?level=easy', 0], ['ratio?level=hard', 2]] as const) {
+        await page.goto(`/${url}`);
+        await expect(page.locator('.worksheet-problem').first()).toBeVisible();
+        await expect(page.getByRole('tab').nth(index)).toHaveAttribute('aria-selected', 'true');
+    }
+});
+
+test('changing settings updates the URL in place and survives a reload', async ({ page }) => {
+    await page.goto('/worksheet/math?op=add&range=100&utm_source=test');
+    await expect(page.locator('.worksheet-problem').first()).toBeVisible();
+    await page.locator('#carry-label + select').selectOption('yes');
+    await expect(page).toHaveURL(/op=add&range=100&utm_source=test&carry=yes$/);
+    await page.locator('#operation-label + select').selectOption('*');
+    await expect(page.locator('#carry-label')).toHaveCount(0);
+    await page.locator('#table-label + select').selectOption('7');
+    await expect(page.locator('#range-label')).toHaveCount(0);
+    await expect(page).toHaveURL(/\?op=mul&utm_source=test&table=7$/);
+    await page.reload();
+    await expect(page.locator('#table-label + select')).toHaveValue('7');
+    await page.locator('#table-label + select').selectOption('all');
+    await expect(page.locator('#range-label + select')).toHaveValue('100');
+});
+
+for (const locale of ['', '/en', '/ar', '/de', '/es', '/ru', '/zh']) {
+    test(`${locale || '/he'}: remainder, missing-number and upper-grade sheets fit A4 with answers`, async ({ page }) => {
+        test.setTimeout(120_000);
+        const errors: string[] = [];
+        page.on('pageerror', error => errors.push(error.message));
+        for (const url of ['worksheet/math?op=div&range=1000000&rem=1', 'worksheet/math?op=addsub&range=1000000&format=missing', 'worksheet/math?op=sub&range=1000000&carry=yes', 'word-problems?grade=4', 'word-problems?grade=5', 'word-problems?grade=6', 'geometry?topic=triangle', 'geometry?topic=circle', 'units?type=mixed', 'percentage?level=hard', 'decimals?digits=mixed']) {
+            for (const density of ['standard', 'compact']) {
+                await page.emulateMedia({ media: 'screen' });
+                await page.goto(`${locale}/${url}`);
+                await expect(page.locator('.worksheet-problem').first()).toBeVisible();
+                await page.locator('button[aria-pressed]').click();
+                await page.locator('.worksheet-settings-fields select').selectOption('0');
+                await page.locator('.worksheet-settings-options select').selectOption(density);
+                await page.emulateMedia({ media: 'print' });
+                await page.evaluate(() => document.fonts.ready);
+                const issues = await page.locator('.worksheet-page').evaluateAll(sheets => sheets.flatMap(sheet => {
+                    const footer = sheet.querySelector('footer')!.getBoundingClientRect();
+                    return [...sheet.querySelectorAll('.worksheet-problem')].filter(card => {
+                        const bounds = card.getBoundingClientRect();
+                        return card.scrollWidth > card.clientWidth + 2 || card.scrollHeight > card.clientHeight + 2 || bounds.bottom > footer.top;
+                    }).map(card => card.textContent);
+                }));
+                expect(issues, `${url} ${density}`).toEqual([]);
+                const pdf = await page.pdf({ preferCSSPageSize: true });
+                expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, url).toBe(await page.locator('.worksheet-page').count());
+            }
+        }
+        expect(errors).toEqual([]);
+    });
+}

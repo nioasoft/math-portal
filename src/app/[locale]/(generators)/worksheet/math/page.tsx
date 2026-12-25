@@ -1,5 +1,5 @@
-import { Suspense } from 'react';
 import WorksheetClient from '@/components/worksheet/WorksheetClient';
+import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -77,9 +77,8 @@ export default async function MathWorksheetPage({ params }: { params: Promise<{ 
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <Suspense fallback={<div className="p-10 text-center animate-pulse">...</div>}>
-                <WorksheetClient />
-            </Suspense>
+            <WorksheetClient />
+            <div className="container-custom py-10 print:hidden"><ReadyWorksheetLinks locale={locale as Locale} generator="/worksheet/math" limit={30} /></div>
             <FeaturedTopicGames locale={locale} topic="arithmetic" />
         </>
     );

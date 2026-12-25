@@ -71,9 +71,12 @@
 }
 
 /* Custom Utilities */
+/* In a layer so that a utility such as max-w-3xl on the same element wins. */
+@layer components {
 .container-custom {
   /* w-full: as a flex item the `mx-auto` disables stretch, so it would size to fit-content and overflow. */
   @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
 }
 
 /* Enhanced Typography */

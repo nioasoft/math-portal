@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import FractionsClient from '@/components/worksheet/FractionsClient';
+import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getOrganizationName, getEducationalLevels, toHreflang, getLocalizedUrl } from '@/lib/seo';
@@ -78,6 +79,7 @@ export default async function FractionsPage({ params }: { params: Promise<{ loca
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
             <FractionsClient />
+            <div className="container-custom py-10 print:hidden"><ReadyWorksheetLinks locale={locale as Locale} generator="/fractions" /></div>
             <FeaturedTopicGames locale={locale} topic="fractions" />
         </>
     );

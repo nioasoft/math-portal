@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import GeometryClient from '@/components/worksheet/GeometryClient';
 import { FeaturedTopicGames } from '@/components/games3d/FeaturedTopicGames';
 import { Metadata } from 'next';
@@ -78,9 +77,7 @@ export default async function GeometryWorksheetPage({ params }: { params: Promis
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalResourceSchema) }}
             />
-            <Suspense fallback={<div className="p-10 text-center animate-pulse">...</div>}>
-                <GeometryClient />
-            </Suspense>
+            <GeometryClient />
             <FeaturedTopicGames locale={locale} topic="geometry" />
         </>
     );

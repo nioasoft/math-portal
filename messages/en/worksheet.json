@@ -2,7 +2,7 @@
   "generator": {
     "title": "Worksheet Generator",
     "defaultWorksheetTitle": "Math Worksheet",
-    "titleFormat": "{operation} in the range of {range}"
+    "titleFormat": "{operation} within {range}"
   },
   "controls": {
     "print": "Print",
@@ -31,7 +31,7 @@
     "division": "Division",
     "mixed": "Mixed",
     "additionWithSymbol": "Addition (+)",
-    "subtractionWithSymbol": "Subtraction (-)",
+    "subtractionWithSymbol": "Subtraction (−)",
     "multiplicationWithSymbol": "Multiplication (×)",
     "divisionWithSymbol": "Division (÷)"
   },
@@ -41,12 +41,52 @@
     "min": "Minimum",
     "max": "Maximum"
   },
+  "arithmetic": {
+    "mixed": {
+      "addSub": "Addition & Subtraction",
+      "addSubWithSymbol": "Addition & subtraction (+, −)",
+      "mulDiv": "Multiplication & Division",
+      "mulDivWithSymbol": "Multiplication & division (×, ÷)"
+    },
+    "carry": {
+      "label": "Regrouping:",
+      "any": "With and without",
+      "no": "Without regrouping",
+      "yes": "With regrouping",
+      "summaryNo": "No exercise needs regrouping.",
+      "summaryYes": "Every exercise needs regrouping at least once."
+    },
+    "table": {
+      "label": "Times table:",
+      "all": "By number range",
+      "low": "Times tables 1 to 5",
+      "one": "{table} times table",
+      "summary": "Facts from: {table}."
+    },
+    "remainder": {
+      "label": "Remainder:",
+      "no": "No remainder",
+      "yes": "With remainder",
+      "answer": "<quotient></quotient> <rest>R <remainder></remainder></rest>",
+      "instruction": "Write the quotient and the remainder (R).",
+      "summary": "The dividend is between {min} and {max}. Every division leaves a remainder."
+    },
+    "format": {
+      "label": "Format:",
+      "standard": "Standard",
+      "missing": "Missing number",
+      "instruction": "Fill in the missing number in each exercise."
+    },
+    "titleWithOption": "{title} – {option}"
+  },
   "content": {
     "title": "Printable Math Worksheets - Addition, Subtraction, Multiplication & Division",
     "description": "Our smart generator lets you create custom math worksheets quickly and easily. Perfect for students in grades 1-6 and home practice.",
     "features": [
       "Practice all 4 operations: addition, subtraction, multiplication, and division",
       "Customize difficulty level and number range (up to one million!)",
+      "Addition and subtraction with or without regrouping",
+      "Practice a single times table (2 to 10), division with remainders and missing-number exercises",
       "Create unlimited worksheets - each click generates new problems",
       "Clean, clear design optimized for economical printing (A4)",
       "Suitable for teachers, parents, and students alike"
@@ -91,7 +131,7 @@
       "level2": "Adding & Subtracting Fractions - Different Denominators",
       "level3": "Mixed Numbers",
       "level4": "Multiplying & Dividing Fractions",
-      "level5": "Simplifying Fractions"
+      "level5": "Simplifying & Expanding Fractions"
     },
     "content": {
       "title": "Fractions Worksheets - The Complete Guide",
@@ -127,7 +167,10 @@
     "grades": {
       "grade1": "Grade 1",
       "grade2": "Grade 2",
-      "grade3": "Grade 3"
+      "grade3": "Grade 3",
+      "grade4": "Grade 4",
+      "grade5": "Grade 5",
+      "grade6": "Grade 6"
     },
     "exercise": "Equation:",
     "answer": "Answer:",
@@ -135,9 +178,8 @@
       "title": "Math Word Problems - Practicing Real Life",
       "description": "Word problems bridge the gap between numbers and reality. They help children understand why we learn math and how to use it in everyday life.",
       "features": [
-        "Variety of real-life questions: shopping, sharing candy, games, and more",
-        "Gender-balanced: names of boys and girls, proper phrasing",
-        "Varying difficulty levels: from simple addition and subtraction to multi-step problems (coming soon)",
+        "Everyday stories: shopping, sharing equally, travel, sports and more",
+        "Six levels: from adding and subtracting in grade 1 to two-step problems, fractions, percentages and ratios in grades 5–6",
         "Space for writing the equation and answer neatly"
       ],
       "benefits": {
@@ -159,19 +201,95 @@
     "engine": {
       "addition": [
         "A box has {a} pencils. We add {b} more pencils. How many pencils are in the box now?",
-        "There are {a} books on a shelf. We add {b} more. How many books are on the shelf now?"
+        "There are {a} books on a shelf. We add {b} more. How many books are on the shelf now?",
+        "Emma has {a} stickers and Noah has {b} stickers. How many stickers do they have altogether?",
+        "There are {a} girls and {b} boys in the playground. How many children are there in all?"
       ],
       "subtraction": [
         "A basket has {a} apples. We take out {b} apples. How many apples are left?",
-        "A shop has {a} balls and sells {b}. How many balls are left?"
+        "A shop has {a} balls and sells {b}. How many balls are left?",
+        "Liam had {a} marbles. He gave {b} marbles to Mia. How many marbles does he have left?",
+        "There were {a} passengers on a bus. At the stop, {b} got off. How many passengers are still on the bus?"
       ],
       "multiplication": [
         "There are {b} boxes with {a} pencils in each box. How many pencils are there altogether?",
-        "A ticket costs {a} coins. How many coins do {b} tickets cost?"
+        "A ticket costs ${a}. How much do {b} tickets cost?",
+        "Each row in the hall has {a} chairs. How many chairs are there in {b} rows?",
+        "Ava reads {a} pages every day. How many pages does she read in {b} days?"
       ],
       "division": [
         "We share {a} stickers equally among {b} children. How many stickers does each child get?",
-        "We put {a} books equally on {b} shelves. How many books are on each shelf?"
+        "We put {a} books equally on {b} shelves. How many books are on each shelf?",
+        "Leo lines up {a} toy cars in {b} equal rows. How many cars are in each row?",
+        "We divide {a} cookies equally among {b} plates. How many cookies are on each plate?"
+      ],
+      "largeSum": [
+        "A museum had {a} visitors in July and {b} visitors in August. How many visitors did it have in the two months together?",
+        "The town library has {a} children’s books and {b} books for adults. How many books does it have in total?"
+      ],
+      "largeDifference": [
+        "A stadium has {a} seats, and {b} of them are already taken. How many seats are free?",
+        "A factory made {a} notebooks and has already sent {b} of them to shops. How many notebooks are still at the factory?"
+      ],
+      "largeProduct": [
+        "A warehouse has {b} crates with {a} oranges in each crate. How many oranges are there in the warehouse?",
+        "A machine packs {a} parcels per hour. How many parcels does it pack in {b} hours?"
+      ],
+      "largeQuotient": [
+        "A farmer packs {a} tomatoes into {b} crates, with the same number in each. How many tomatoes are in each crate?",
+        "A school shares {a} notebooks equally among {b} classes. How many notebooks does each class get?"
+      ],
+      "multiplyAdd": [
+        "A library receives {b} boxes with {a} books in each box, plus {c} single books. How many books does it receive in total?",
+        "Sophie buys {b} books for ${a} each and a bag for ${c}. How much does she pay in total?"
+      ],
+      "multiplySubtract": [
+        "Omar buys {b} tickets for ${a} each and pays with ${c}. How much change does he get?",
+        "Chloe has ${c}. She buys {b} comics for ${a} each. How much money does she have left?"
+      ],
+      "addDivide": [
+        "A summer camp has {a} girls and {b} boys. They are split into {c} equal groups. How many children are in each group?",
+        "We pick {a} red apples and {b} green apples and share them all equally among {c} baskets. How many apples are in each basket?"
+      ],
+      "fractionOf": [
+        "A school has {a} students, and {f} of them come by bus. How many students come by bus?",
+        "A book has {a} pages. Ben has read {f} of the book. How many pages has he read?"
+      ],
+      "fractionLeft": [
+        "A pack had {a} sheets of paper. We used {f} of them. How many sheets are left?",
+        "A bakery made {a} rolls and sold {f} of them. How many rolls are left?"
+      ],
+      "decimalSum": [
+        "One watermelon weighs {a} kg and another weighs {b} kg. How many kilograms do they weigh together?",
+        "Lily ran {a} km on Monday and {b} km on Tuesday. How many kilometers did she run on the two days together?"
+      ],
+      "decimalDifference": [
+        "A rope is {a} m long. We cut off a piece that is {b} m long. How many meters of rope are left?",
+        "A crate held {a} kg of apples, and {b} kg were sold. How many kilograms of apples are left?"
+      ],
+      "decimalProduct": [
+        "Each sack holds {a} kg of rice. How many kilograms of rice are there in {b} sacks?",
+        "A running trail is {a} km long. Zoe runs it {b} times. How many kilometers does she run?"
+      ],
+      "percentOf": [
+        "A school has {a} students, and {p} of them belong to a club. How many students belong to a club?",
+        "A parking lot has {a} spaces, and {p} of them are taken. How many spaces are taken?"
+      ],
+      "percentDiscount": [
+        "A coat costs ${a}. In the sale there is a {p} discount. How much does the coat cost after the discount?",
+        "There were {a} people in a theater. At the break, {p} of them left. How many people stayed?"
+      ],
+      "ratioShare": [
+        "A box holds {a} blue and red beads. The ratio of blue beads to red beads is {m}:{n}. How many blue beads are in the box?",
+        "We mix {a} spoonfuls of paint: for every {m} spoonfuls of yellow we add {n} spoonfuls of blue. How many spoonfuls of yellow are in the mixture?"
+      ],
+      "average": [
+        "Jack scored {a}, {b} and {c} points in three games. What was his average score per game?",
+        "A cinema sold {a}, {b} and {c} tickets on three days. How many tickets did it sell per day on average?"
+      ],
+      "proportion": [
+        "{b} notebooks cost ${a}. How much do {c} of these notebooks cost?",
+        "A cyclist rides {a} km in {b} hours at a constant speed. How many kilometers does she ride in {c} hours?"
       ]
     }
   },
@@ -219,7 +337,8 @@
         "Check if the difference holds for subsequent pairs. If not, try multiplication or division.",
         "In descending sequences, the pattern is usually subtraction or division."
       ]
-    }
+    },
+    "worksheetTitleHard": "Complete the Sequences"
   },
   "units": {
     "title": "Unit Conversion Generator",
@@ -228,12 +347,14 @@
     "types": {
       "length": "Length",
       "weight": "Weight",
-      "time": "Time"
+      "time": "Time",
+      "mixed": "Mixed"
     },
     "worksheetTitles": {
       "length": "Length Unit Conversions",
       "weight": "Weight Unit Conversions",
-      "time": "Time Unit Conversions"
+      "time": "Time Unit Conversions",
+      "mixed": "Mixed Unit Conversions"
     },
     "unitNames": {
       "cm": "cm",
@@ -348,6 +469,13 @@
         "You can add zeros at the end of a number to 'align' the lengths (e.g., 0.5 becomes 0.50).",
         "In subtraction, if a digit is missing on top, you must add 0 to avoid mistakes in borrowing."
       ]
+    },
+    "operationLabel": "Operation:",
+    "digits": {
+      "label": "Decimal places:",
+      "one": "One",
+      "two": "Two",
+      "mixed": "Mixed"
     }
   },
   "percentage": {
@@ -441,7 +569,8 @@
         "For angles: use the corner of a sheet of paper to check if the angle is greater or less than 90 degrees.",
         "For circles: remember that the diameter is exactly twice the radius."
       ]
-    }
+    },
+    "unitSquared": "cm²"
   },
   "ready": {
     "hint": "Your worksheet is ready — scroll down or print it"

@@ -145,10 +145,10 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'proportion': '/ratio',
         'word-problems': '/word-problems',
         'word problems': '/word-problems',
-        'multiplication': '/worksheet/math?op=mul',
-        'multiplication table': '/worksheet/math?op=mul',
-        'division': '/worksheet/math?op=div',
-        'long division': '/worksheet/math?op=div',
+        'multiplication': '/worksheet/math?op=mul&range=100',
+        'multiplication table': '/worksheet/math?op=mul&range=100',
+        'division': '/worksheet/math?op=div&range=100',
+        'long division': '/worksheet/math?op=div&range=100',
         'addition': '/worksheet/math?op=add',
         'subtraction': '/worksheet/math?op=sub',
         // Hebrew
@@ -163,9 +163,9 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'יחס': '/ratio',
         'פרופורציה': '/ratio',
         'בעיות מילוליות': '/word-problems',
-        'כפל': '/worksheet/math?op=mul',
-        'לוח הכפל': '/worksheet/math?op=mul',
-        'חילוק': '/worksheet/math?op=div',
+        'כפל': '/worksheet/math?op=mul&range=100',
+        'לוח הכפל': '/worksheet/math?op=mul&range=100',
+        'חילוק': '/worksheet/math?op=div&range=100',
         'חיבור': '/worksheet/math?op=add',
         'חיסור': '/worksheet/math?op=sub',
         // Arabic
@@ -178,8 +178,8 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'نسبة': '/ratio',
         'تناسب': '/ratio',
         'مسائل كلامية': '/word-problems',
-        'ضرب': '/worksheet/math?op=mul',
-        'قسمة': '/worksheet/math?op=div',
+        'ضرب': '/worksheet/math?op=mul&range=100',
+        'قسمة': '/worksheet/math?op=div&range=100',
         'جمع': '/worksheet/math?op=add',
         'طرح': '/worksheet/math?op=sub',
         // German
@@ -191,7 +191,7 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'zahlenreihen': '/series',
         'verhältnis': '/ratio',
         'textaufgaben': '/word-problems',
-        'multiplikation': '/worksheet/math?op=mul',
+        'multiplikation': '/worksheet/math?op=mul&range=100',
         'subtraktion': '/worksheet/math?op=sub',
         // Spanish
         'fracciones': '/fractions',
@@ -203,8 +203,8 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'razón': '/ratio',
         'proporción': '/ratio',
         'problemas': '/word-problems',
-        'multiplicación': '/worksheet/math?op=mul',
-        'división': '/worksheet/math?op=div',
+        'multiplicación': '/worksheet/math?op=mul&range=100',
+        'división': '/worksheet/math?op=div&range=100',
         'suma': '/worksheet/math?op=add',
         'resta': '/worksheet/math?op=sub',
         // Russian
@@ -216,9 +216,9 @@ function getRelatedGeneratorPath(tags: string[]): string | null {
         'последовательности': '/series',
         'пропорции': '/ratio',
         'текстовые задачи': '/word-problems',
-        'умножение': '/worksheet/math?op=mul',
-        'таблица умножения': '/worksheet/math?op=mul',
-        'деление': '/worksheet/math?op=div',
+        'умножение': '/worksheet/math?op=mul&range=100',
+        'таблица умножения': '/worksheet/math?op=mul&range=100',
+        'деление': '/worksheet/math?op=div&range=100',
         'сложение': '/worksheet/math?op=add',
         'вычитание': '/worksheet/math?op=sub',
     };
@@ -527,17 +527,8 @@ export default async function BlogPostPage({ params }: Props) {
                             <span>{commonT('blog.backToBlog')}</span>
                         </Link>
                         <article className="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100">
-                            <Image
-                                src={post.image}
-                                alt={post.imageAlt ?? ''}
-                                width={1200}
-                                height={675}
-                                sizes="(max-width: 800px) 100vw, 768px"
-                                priority
-                                className="w-full h-auto"
-                            />
                             <div className="p-6 md:p-12">
-                            <header className="mb-8 border-b border-slate-100 pb-8">
+                            <header className="mb-8">
                                 <div className="flex items-center gap-2 mb-6">
                                     <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-sky-600 text-white text-xs font-bold shadow-sm">
                                         {post.categoryLabel}
@@ -553,6 +544,15 @@ export default async function BlogPostPage({ params }: Props) {
                                     <span className="flex items-center gap-2"><Clock size={16} /> {post.readTime} {commonT('blog.readingTime')}</span>
                                 </div>
                             </header>
+                            <Image
+                                src={post.image}
+                                alt={post.imageAlt ?? ''}
+                                width={1200}
+                                height={675}
+                                sizes="(max-width: 800px) 100vw, 768px"
+                                priority
+                                className="mb-8 h-auto w-full rounded-2xl"
+                            />
 
                             <div
                                 className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-a:text-sky-600 prose-strong:text-slate-800"

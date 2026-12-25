@@ -104,7 +104,7 @@
       "metaTitle": "Juegos de matemáticas para 6.º: razones y porcentajes",
       "metaDescription": "Juegos de sexto de primaria para trabajar razones y proporciones, descuentos, secuencias geométricas, divisibilidad y ecuaciones sencillas antes de secundaria.",
       "answer": "En 6.º de primaria los juegos preparan el paso a secundaria con razones, porcentajes, divisibilidad y ecuaciones sencillas. Son retos sin límite de tiempo en los que importa el razonamiento. Se accede gratis desde el navegador y el progreso queda en el dispositivo.",
-      "body": "Mezclador de razones propone preparar una bebida con dos zumos en la proporción indicada y descubre que 2 a 3 sabe igual que 4 a 6. Escalar receta y Tabla de razones llevan esa idea a los números. Descuento de tienda pide el precio final, no solo la rebaja; los precios están en séqueles, aunque el cálculo no cambia con otra moneda. Orden con diagrama de Venn clasifica números según sus divisores. A esta edad resulta útil anotar en un cuaderno la operación que justifica cada respuesta y revisar juntos solo las que fallaron.",
+      "body": "Mezclador de razones propone preparar una bebida con dos zumos en la proporción indicada y descubre que 2 a 3 sabe igual que 4 a 6. Escalar receta y Tabla de razones llevan esa idea a los números. Descuento de tienda pide el precio final, no solo la rebaja; los precios están en euros, aunque el cálculo no cambia con otra moneda. Orden con diagrama de Venn clasifica números según sus divisores. A esta edad resulta útil anotar en un cuaderno la operación que justifica cada respuesta y revisar juntos solo las que fallaron.",
       "faqs": [
         {
           "q": "¿Qué juegos preparan para el álgebra?",
@@ -124,7 +124,7 @@
       "metaTitle": "Juegos de sumas online para niños de primaria",
       "metaDescription": "Juegos de sumas gratis, desde completar 10 con canicas hasta sumar llevando con dos cifras. Para 1.º a 4.º de primaria, sin cronómetro y desde cualquier equipo.",
       "answer": "Los juegos de sumas van desde juntar canicas en un marco de diez hasta sumar números de dos cifras con llevadas. Están indicados sobre todo para 1.º, 2.º y 3.º de primaria. Cada uno muestra las cantidades con objetos, de modo que se ve de dónde sale el resultado.",
-      "body": "Conviene seguir un orden. Primero, Destello de puntos y Marco de diez, para reconocer cantidades sin contar de uno en uno. Después, Descomponer el número y Salto en la recta numérica, con totales pequeños. Cuando aparecen las decenas, Constructor de valor posicional y Puntos que explotan explican por qué diez unidades se convierten en una decena. Mina de Sumas reúne todo eso en una suma con llevadas. Tienda de Monedas pide pagar una cantidad exacta combinando monedas y billetes; usa séqueles, y sirve igual para practicar cualquier moneda.",
+      "body": "Conviene seguir un orden. Primero, Destello de puntos y Marco de diez, para reconocer cantidades sin contar de uno en uno. Después, Descomponer el número y Salto en la recta numérica, con totales pequeños. Cuando aparecen las decenas, Constructor de valor posicional y Puntos que explotan explican por qué diez unidades se convierten en una decena. Mina de Sumas reúne todo eso en una suma con llevadas. Tienda de Monedas pide pagar una cantidad exacta combinando monedas y billetes; usa euros, y sirve igual para practicar cualquier otra moneda.",
       "faqs": [
         {
           "q": "¿Con qué juego empezar si aún cuenta con los dedos?",
@@ -218,7 +218,7 @@
       "metaTitle": "Juegos de decimales y porcentajes | 4.º a 6.º",
       "metaDescription": "Juegos para comprender décimas, centésimas y tantos por ciento: frascos de arena, un tren sobre la recta, una grada que se llena y descuentos en una tienda.",
       "answer": "Los decimales y los porcentajes son dos maneras de hablar de partes de la unidad, y aquí se practican con frascos, rectas y barras. Hay juegos para construir un decimal, situarlo entre 0 y 1, sumar y calcular descuentos. Corresponden a los cursos de 4.º a 6.º de primaria.",
-      "body": "Los tres de decimales forman una secuencia: construir el número cifra a cifra, colocarlo en la recta con un tren y sumar dos cantidades con llevada. Los de porcentajes avanzan igual, primero llenar una grada hasta el tanto por ciento pedido, luego hallar el porcentaje de una cantidad y por último obtener el precio rebajado. En la tienda los precios aparecen en séqueles; se puede imaginar cualquier otra moneda. Un buen puente entre ambos grupos es preguntar qué decimal corresponde a una grada llena al 25 %: la respuesta es 0,25.",
+      "body": "Los tres de decimales forman una secuencia: construir el número cifra a cifra, colocarlo en la recta con un tren y sumar dos cantidades con llevada. Los de porcentajes avanzan igual, primero llenar una grada hasta el tanto por ciento pedido, luego hallar el porcentaje de una cantidad y por último obtener el precio rebajado. En la tienda los precios aparecen en euros; se puede imaginar cualquier otra moneda. Un buen puente entre ambos grupos es preguntar qué decimal corresponde a una grada llena al 25 %: la respuesta es 0,25.",
       "faqs": [
         {
           "q": "¿Qué se aprende antes, decimales o porcentajes?",
@@ -362,7 +362,7 @@
       "faqs": [
         {
           "q": "¿Los resultados son siempre enteros?",
-          "a": "Casi siempre, pero no todos: el 75 % de 10 es 7,5. En el juego, la parte decimal se escribe con la tecla del punto."
+          "a": "Casi siempre, pero no todos: el 75 % de 10 es 7,5. En el juego, la parte decimal se escribe con la tecla de la coma, que aparece en el teclado de la pantalla."
         },
         {
           "q": "¿Se puede cambiar la dificultad?",

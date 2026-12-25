@@ -34,7 +34,7 @@
   ],
   "commonMistakes": [
     "Confundir las unidades de longitud y no saber si de metros a centímetros se multiplica por 10 o por 100.",
-    "Olvidar que el tiempo va de sesenta en sesenta y no de diez en diez, calculando dos horas como 100 minutos.",
+    "Olvidar que el tiempo va de sesenta en sesenta y no de cien en cien, y calcular dos horas como 200 minutos en lugar de 120.",
     "Multiplicar cuando hay que dividir o al revés, porque no se detuvieron a pensar en qué dirección van.",
     "No revisar si la respuesta tiene sentido y terminar con una persona de 100 metros de alto sin notarlo."
   ],

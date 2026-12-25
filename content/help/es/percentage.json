@@ -33,7 +33,7 @@
     }
   ],
   "commonMistakes": [
-    "Dividir entre 100 y olvidar multiplicar por el porcentaje, de modo que el 25 por ciento de 80 sale diminuto en lugar de 20.",
+    "Dividir entre 100 y olvidar multiplicar por el porcentaje, de modo que el 25 por ciento de 80 sale 0,8 en lugar de 20.",
     "Olvidar convertir el porcentaje en fracción o decimal antes de calcular y meter por error el número 25 tal cual.",
     "Dar el monto del descuento cuando la pregunta pide el precio nuevo, respondiendo 18 en vez del 72 final.",
     "Confundir el porcentaje de un número con el de otro, por ejemplo hallar el 20 por ciento del precio ya rebajado en lugar del original."

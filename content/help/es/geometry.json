@@ -1,7 +1,7 @@
 {
   "slug": "geometry",
   "title": "Geometría",
-  "shortDescription": "Guía para padres sobre la geometría: distinguir el área del perímetro, las fórmulas del rectángulo, el triángulo y el círculo, y las confusiones que atrapan a la mayoría de los niños.",
+  "shortDescription": "Guía para padres sobre la geometría: distinguir el área del perímetro, las fórmulas del rectángulo, el triángulo y el círculo, y las confusiones más comunes.",
   "importance": "La geometría es la forma en que los niños aprenden a pensar en figuras, tamaño y espacio, y entrena el razonamiento espacial que luego se usa en el diseño, la arquitectura, la navegación y la ingeniería. También es la matemática más visible del día a día, ya que las habitaciones, ventanas, jardines y cajas de pizza son figuras que el niño puede medir y comparar. Las dos grandes ideas, el perímetro como la distancia alrededor y el área como el espacio interior, le dan herramientas para responder preguntas prácticas.",
   "howToTeach": [
     "Empieza buscando figuras en casa, como ventanas cuadradas, relojes redondos y techos triangulares, para que la geometría se sienta familiar.",
@@ -42,7 +42,7 @@
     "Midan juntos habitaciones o muebles de la casa para que el niño vea el área y el perímetro resolviendo una pregunta real.",
     "Dibujen figuras en papel cuadriculado y cuenten los cuadros de adentro, lo que hace que la fórmula del área se sienta ganada y no memorizada.",
     "Usen cajas, baldosas y piezas de Lego para construir figuras que el niño pueda sostener, volviendo la geometría algo físico.",
-    "Pregunten si la respuesta es una longitud o un espacio, porque esa sola pregunta evita la mayoría de las confusiones entre área y perímetro.",
+    "Pregunten si la respuesta es una longitud o un espacio, porque esa sola pregunta evita muchas confusiones entre área y perímetro.",
     "Caminen por la cuadra o el jardín y estimen el perímetro, y luego comprueben, para conectar la idea con el exterior."
   ],
   "relatedGeneratorHref": "/geometry",

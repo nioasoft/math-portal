@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import {
   createPlaceValueGenerator,
@@ -75,6 +76,7 @@ export const placeValueBuilderGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.5 });
     // Slightly raised orbit so the three stacks have depth and a carry pop reads.
     ctx.presets.camera.orbit(new THREE.Vector3(0, 1.2, 0), 13);
 
@@ -89,7 +91,7 @@ export const placeValueBuilderGame: Game3D = {
     // Difficulty by grade band: grade 2 stays at tens+ones (target ≤ 99), grades
     // 3–4 use full hundreds (≤ 999). The shell doesn't pass a grade, so we use a
     // fixed mid-range here (12..999) and let the column controls cap each place.
-    const generator = createPlaceValueGenerator(12, 999);
+    const generator = withoutRepeats(createPlaceValueGenerator(12, 999));
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -415,8 +417,6 @@ export const placeValueBuilderGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -427,7 +427,6 @@ export const placeValueBuilderGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         pendingTimeouts.forEach((t) => clearTimeout(t));
         pendingTimeouts.clear();
         stopAllTweens();

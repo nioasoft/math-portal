@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -107,6 +108,7 @@ export const numberLineJumpGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 7.1, halfHeight: 2.8 });
     // Straight-on locked camera in front of the XY-plane track so "right" on
     // screen is +X (larger position) and the line reads horizontally.
     ctx.presets.camera.locked(new THREE.Vector3(0, 0, CAM_DIST), new THREE.Vector3(0, 0, 0));
@@ -121,7 +123,7 @@ export const numberLineJumpGame: Game3D = {
       fog: false,
     });
 
-    const generator = createNumberLineJumpGenerator();
+    const generator = withoutRepeats(createNumberLineJumpGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -152,7 +154,7 @@ export const numberLineJumpGame: Game3D = {
     for (let n = 0; n <= MAX; n++) {
       const tex = makeNumberTexture(n);
       labelTextures.push(tex);
-      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
     }
 
     // Car parts (one geo+mat per kind; wheels share a geo+mat).
@@ -169,7 +171,7 @@ export const numberLineJumpGame: Game3D = {
     const poleMat = new THREE.MeshStandardMaterial({ color: FLAG_POLE_COLOR, roughness: 0.7, metalness: 0.05 });
     const clothGeo = roundedBox(FLAG_CLOTH_W, FLAG_CLOTH_H, 0.06, 0.02, 1);
     const flagTex = makeCheckerTexture();
-    const clothMat = new THREE.MeshBasicMaterial({ map: flagTex });
+    const clothMat = new THREE.MeshBasicMaterial({ map: flagTex, toneMapped: false });
 
     // ---- Assemble the scene graph ----
     const root = new THREE.Group();
@@ -502,7 +504,7 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -524,6 +526,6 @@ function makeCheckerTexture(): THREE.CanvasTexture {
     }
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

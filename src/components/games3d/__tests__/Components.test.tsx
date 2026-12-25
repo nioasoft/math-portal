@@ -20,6 +20,7 @@ const messages = {
     frameRateLowNotice: 'Reducing quality',
     stars: '{count} Stars',
     bestScore: 'Best score',
+    loadingTips: Array.from({ length: 10 }, (_, i) => `Tip ${i}`),
     canary: { title: 'Tap the Cube', description: 'Dev test' },
   },
 };

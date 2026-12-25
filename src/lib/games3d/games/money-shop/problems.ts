@@ -1,11 +1,10 @@
 import type { ProblemGenerator } from '@/lib/games3d/quiz/types';
 
 /**
- * Israeli shekel denominations the child can place on the tray. Whole-shekel,
- * grade-appropriate: coins ₪1/₪2/₪5/₪10 and bills ₪20/₪50. Ascending so the UI
- * can lay out controls in a stable order. ₪1 is always present, which guarantees
- * EVERY target in [MIN_TARGET, MAX_TARGET] is reachable (worst case: target ₪1
- * coins), so no problem is ever degenerate/unsolvable.
+ * Values the child can place on the tray, in whole units of the locale's currency
+ * (kit/currency.ts decides which are coins). Ascending so the UI can lay out controls
+ * in a stable order. 1 is always present, which guarantees EVERY target in
+ * [MIN_TARGET, MAX_TARGET] is reachable (worst case: all 1-unit coins), so no problem is ever degenerate/unsolvable.
  */
 export const DENOMINATIONS = [1, 2, 5, 10, 20, 50] as const;
 export type Denomination = (typeof DENOMINATIONS)[number];
@@ -14,7 +13,7 @@ export const MIN_TARGET = 1;
 export const MAX_TARGET = 99;
 
 export interface MoneyShopProblem {
-  /** The exact amount (in ₪) the child must pay. */
+  /** The exact amount (whole currency units) the child must pay. */
   target: number;
 }
 
@@ -45,8 +44,8 @@ function isMoneyShopAnswer(a: unknown): a is MoneyShopAnswer {
 }
 
 /**
- * Generator for "pay exactly ₪N". The target is a whole number in
- * [MIN_TARGET, MAX_TARGET]; because ₪1 coins exist, every target is reachable
+ * Generator for "pay exactly N". The target is a whole number in
+ * [MIN_TARGET, MAX_TARGET]; because 1-unit coins exist, every target is reachable
  * with the available denominations. The child does NOT need the minimal-coins
  * solution — ANY combination summing to the target is correct.
  */

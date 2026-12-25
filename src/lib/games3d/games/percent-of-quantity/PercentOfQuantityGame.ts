@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -56,6 +57,7 @@ export const percentOfQuantityGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.1, halfHeight: 2.5 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(3.2, 0, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -70,7 +72,7 @@ export const percentOfQuantityGame: Game3D = {
       fog: false,
     });
 
-    const generator = createPercentOfQuantityGenerator();
+    const generator = withoutRepeats(createPercentOfQuantityGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -103,8 +105,8 @@ export const percentOfQuantityGame: Game3D = {
     signCanvas.width = signTexSize.w;
     signCanvas.height = signTexSize.h;
     const signTex = new THREE.CanvasTexture(signCanvas);
-    signTex.needsUpdate = true;
-    const signTextMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+    signTex.colorSpace = THREE.SRGBColorSpace;
+    const signTextMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false });
     const signTextGeo = new THREE.PlaneGeometry(SIGN_W - 0.4, SIGN_H - 0.3);
 
     // Answer display
@@ -112,8 +114,8 @@ export const percentOfQuantityGame: Game3D = {
     ansCanvas.width = 256;
     ansCanvas.height = 128;
     const ansTex = new THREE.CanvasTexture(ansCanvas);
-    ansTex.needsUpdate = true;
-    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true });
+    ansTex.colorSpace = THREE.SRGBColorSpace;
+    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true, toneMapped: false });
     const ansGeo = roundedBox(2.2, 1.0, 0.15, 0.1, 2);
     const ansBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -152,12 +154,13 @@ export const percentOfQuantityGame: Game3D = {
 
     // Answer display
     const ansBg = new THREE.Mesh(ansGeo, ansBgMat);
-    ansBg.position.set(0, -0.1, 0.1);
+    ansBg.position.set(0, 0.18, 0.1);
     ansBg.castShadow = true;
     root.add(ansBg);
 
-    const ansText = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.8), ansMat);
-    ansText.position.set(0, -0.1, 0.2);
+    const ansTextGeo = new THREE.PlaneGeometry(2.0, 0.8);
+    const ansText = new THREE.Mesh(ansTextGeo, ansMat);
+    ansText.position.set(0, 0.18, 0.2);
     root.add(ansText);
 
     // ---- State ----
@@ -177,7 +180,9 @@ export const percentOfQuantityGame: Game3D = {
       g.font = 'bold 72px sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(`${state.problem.percent}%  של  ${state.problem.total}`, signTexSize.w / 2, signTexSize.h / 2);
+      g.direction = ctx.isRTL ? 'rtl' : 'ltr';
+      const text = ctx.t('percentOfQuantity.sign', { percent: state.problem.percent, total: state.problem.total });
+      g.fillText(text, signTexSize.w / 2, signTexSize.h / 2, signTexSize.w - 24);
       signTex.needsUpdate = true;
     }
 
@@ -220,6 +225,11 @@ export const percentOfQuantityGame: Game3D = {
     function setControls(): void {
       const buttons: ControlButton[] = [
         {
+          id: 'ans-dec10',
+          label: '−10',
+          onPress: () => setAnswer(state.answer - 10),
+        },
+        {
           id: 'ans-dec',
           label: '−',
           onPress: () => setAnswer(state.answer - ANSWER_STEP),
@@ -228,6 +238,11 @@ export const percentOfQuantityGame: Game3D = {
           id: 'ans-inc',
           label: '+',
           onPress: () => setAnswer(state.answer + ANSWER_STEP),
+        },
+        {
+          id: 'ans-inc10',
+          label: '+10',
+          onPress: () => setAnswer(state.answer + 10),
         },
         {
           id: 'reset',
@@ -354,6 +369,7 @@ export const percentOfQuantityGame: Game3D = {
         ansTex.dispose();
         ansMat.dispose();
         ansGeo.dispose();
+        ansTextGeo.dispose();
         ansBgMat.dispose();
       },
     };

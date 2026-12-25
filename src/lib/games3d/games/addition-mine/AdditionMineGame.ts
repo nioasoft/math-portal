@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -84,6 +85,7 @@ export const additionMineGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.2 });
     // Raised orbit so the three shafts have depth and the carry cart's travel reads.
     ctx.presets.camera.orbit(new THREE.Vector3(0, 1.0, 0), 13);
 
@@ -96,7 +98,7 @@ export const additionMineGame: Game3D = {
       fog: true,
     });
 
-    const generator = createAdditionGenerator();
+    const generator = withoutRepeats(createAdditionGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -488,8 +490,6 @@ export const additionMineGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -500,7 +500,6 @@ export const additionMineGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         pendingTimeouts.forEach((t) => clearTimeout(t));
         pendingTimeouts.clear();
         stopAllTweens();

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import { fitDistance } from '@/lib/games3d/kit/camera';
 import { createAreaPerimeterGenerator, MAX_SIDE, type AreaPerimeterProblem } from './problems';
@@ -49,6 +50,7 @@ export const areaPerimeterGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.3, halfHeight: 5.3 });
     // Top-down view centered on the buildable grid so width/height are unambiguous.
     const GRID_HALF_W = 5; // 10x10 grid ≈ 10 units wide
     function reframe(): void {
@@ -67,7 +69,7 @@ export const areaPerimeterGame: Game3D = {
       fog: false,
     });
 
-    const generator = createAreaPerimeterGenerator();
+    const generator = withoutRepeats(createAreaPerimeterGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -343,8 +345,6 @@ export const areaPerimeterGame: Game3D = {
     const offDrag = ctx.input.on('drag', (p) => {
       setSize(pointerToSide(p.x), pointerToSide(-p.y), false);
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     setSize(state.width, state.height, true);
     setControls();
@@ -354,7 +354,6 @@ export const areaPerimeterGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

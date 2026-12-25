@@ -10,7 +10,7 @@ import { computeStars } from '@/lib/games3d/kit/rewards';
  * localStorage, so it is read after mount; the chip is absolutely positioned so
  * unplayed cards don't shift when it appears.
  */
-export function GameProgressBadge({ gameId }: { gameId: string }): React.ReactElement | null {
+export function GameProgressBadge({ gameId, className = 'end-2 top-2' }: { gameId: string; className?: string }): React.ReactElement | null {
   const t = useTranslations('games3d');
   const [record, setRecord] = useState<Game3DRecord | null>(null);
 
@@ -25,7 +25,7 @@ export function GameProgressBadge({ gameId }: { gameId: string }): React.ReactEl
   return (
     <div
       data-testid="game-progress"
-      className="absolute end-2 top-2 z-20 flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 shadow-sm"
+      className={`absolute z-20 flex whitespace-nowrap items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 shadow-sm ${className}`}
     >
       <span className="flex" aria-hidden="true">
         {Array.from({ length: 3 }, (_, i) => (

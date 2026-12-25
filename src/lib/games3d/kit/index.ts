@@ -21,9 +21,21 @@ export { tweenGroup, popIn, punch, tweenTo, shake, clearAllTweens, spinTo, slide
 // Confetti
 export { celebrate, bigCelebrate } from './confetti';
 
+// Locale number formatting
+export { formatHundredths } from './decimal';
+
+// Right-to-left text
+export { isolateMath } from './bidi';
+
 // Rewards (pure)
 export { computeStars } from './rewards';
 export type { ComputeStarsOptions } from './rewards';
 
 // Camera helpers
-export { fitDistance, lockedCameraFrame } from './camera';
+export { fitDistance, lockedCameraFrame, pointerWorld } from './camera';
+
+// Money
+export { formatMoney, isCoin } from './currency';
+
+// Canvas text
+export { wrapCanvasText } from './canvasText';

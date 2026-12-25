@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   popIn,
@@ -12,7 +13,7 @@ import {
   computeStars,
   PALETTE,
 } from '@/lib/games3d/kit';
-import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
+import { lockedCameraFrame, pointerWorld } from '@/lib/games3d/kit/camera';
 import { tweenTo } from '@/lib/games3d/kit/juice';
 import {
   createAngleGenerator,
@@ -83,6 +84,7 @@ export const angleBuilderGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.6, halfHeight: 3.4 });
     // Front-facing scene: lock the camera in front of the XY plane looking at a
     // point lifted to y≈1.2 (the content lives in the upper half as the movable
     // ray sweeps from +X up to −X). Straight-on so drag-x → world-x is monotonic.
@@ -102,7 +104,7 @@ export const angleBuilderGame: Game3D = {
       fog: false,
     });
 
-    const generator = createAngleGenerator();
+    const generator = withoutRepeats(createAngleGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -425,20 +427,19 @@ export const angleBuilderGame: Game3D = {
      * the nearest 15°, clamped to 0..180. Dragging counter-clockwise (up/left)
      * increases the angle — never inverted.
      */
-    function pointerToAngle(ndcX: number, ndcY: number): number {
-      let theta = (Math.atan2(ndcY, ndcX) * 180) / Math.PI; // −180..180, CCW from +X
-      if (theta < 0) theta = 0; // below the baseline reads as 0°
-      return theta; // setAngle clamps to 0..180 and snaps to 15°
+    function pointerToAngle(p: { x: number; y: number }): number {
+      // Measured around the vertex (world origin), which is not the screen centre.
+      const { x, y } = pointerWorld(p, ctx.camera);
+      if (y < 0) return x < 0 ? 180 : 0; // below the baseline: the nearer end
+      return (Math.atan2(y, x) * 180) / Math.PI; // setAngle clamps to 0..180 and snaps to 15°
     }
 
     const offDrag = ctx.input.on('drag', (p) => {
-      const newAngle = Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, Math.round(pointerToAngle(p.x, p.y) / STEP_DEGREES) * STEP_DEGREES));
+      const newAngle = Math.max(MIN_ANGLE, Math.min(MAX_ANGLE, Math.round(pointerToAngle(p) / STEP_DEGREES) * STEP_DEGREES));
       if (newAngle === state.angle) return;
       state.angle = newAngle;
       renderRay(false); // track the finger instantly while dragging
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: beam at 0°, prompt + status + controls up.
     setAngle(0, false);
@@ -450,7 +451,6 @@ export const angleBuilderGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

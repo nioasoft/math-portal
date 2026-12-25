@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -124,6 +125,7 @@ export const subitizeDotsGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.4, halfHeight: 5.4 });
     // Front-facing locked camera: the tray faces the viewer so the dot pattern
     // is fully readable; "up" on screen is +Y. Distance sized to fit the rim's
     // diameter (~10 units wide) with margin in the central viewport.
@@ -140,7 +142,7 @@ export const subitizeDotsGame: Game3D = {
       fog: false,
     });
 
-    const generator = createSubitizeGenerator();
+    const generator = withoutRepeats(createSubitizeGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })

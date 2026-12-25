@@ -7,7 +7,9 @@ import type {
 } from '../types';
 
 const TAP_MAX_MOVE_PX = 8;
-const TAP_MAX_HOLD_MS = 200;
+/** Young children press slowly; without a long-press gesture there is nothing to
+ * tell a tap apart from, so only a really long hold is ignored. */
+const TAP_MAX_HOLD_MS = 800;
 
 interface ActivePointer {
   id: number;
@@ -71,9 +73,16 @@ export function createInputAdapter(
     ndcVec.set(ndc.x, ndc.y);
     raycaster.setFromCamera(ndcVec, camera);
     const intersects = raycaster.intersectObjects(scene.children, true);
+    // The raycast needs canvas coordinates; games think in the unobstructed view,
+    // which is smaller when the engine reserved room for the HUD (camera.view).
+    const view = camera.view?.enabled ? camera.view : null;
+    const height = canvas.getBoundingClientRect().height;
+    const y = view && height > 0
+      ? 1 - (2 * ((px.y / height) * view.height + view.offsetY)) / view.fullHeight
+      : ndc.y;
     return {
       x: ndc.x,
-      y: ndc.y,
+      y,
       pixelX: px.x,
       pixelY: px.y,
       picked: intersects[0]?.object ?? null,

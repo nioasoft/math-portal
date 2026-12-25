@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
-import { applyClayLook, roundedBox, punch, shake, celebrate, bigCelebrate, computeStars, tweenTo } from '@/lib/games3d/kit';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
+import { applyClayLook, roundedBox, punch, shake, celebrate, bigCelebrate, computeStars, tweenTo, formatHundredths } from '@/lib/games3d/kit';
 import { fitDistance } from '@/lib/games3d/kit/camera';
 import {
   createDecimalGenerator,
-  formatHundredths,
   MAX_PER_PLACE,
   type DecimalDigits,
   type DecimalProblem,
@@ -72,6 +72,7 @@ export const decimalPlaceValueGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.9, halfHeight: 5.6 });
     const JARS_HALF_W = 5.1; // 3 jars at ~3.4 spacing ≈ 10.2 total
     const pitch = Math.PI / 6;
     function reframe(): void {
@@ -90,7 +91,7 @@ export const decimalPlaceValueGame: Game3D = {
 
     // grades 4–5: full hundredths range (0.01 .. 9.99). The shell doesn't pass a
     // grade; the jar controls cap each place at 9 so the build can't exceed 9.99.
-    const generator = createDecimalGenerator();
+    const generator = withoutRepeats(createDecimalGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -187,7 +188,7 @@ export const decimalPlaceValueGame: Game3D = {
 
     function showPrompt(): void {
       // TASK ONLY — the target decimal string; never the live built value.
-      ctx.prompt.set(ctx.t('decimalBuilder.prompt', { target: formatHundredths(state.problem.targetHundredths) }));
+      ctx.prompt.set(ctx.t('decimalBuilder.prompt', { target: formatHundredths(state.problem.targetHundredths, ctx.locale) }));
     }
 
     function showStatus(): void {
@@ -273,7 +274,7 @@ export const decimalPlaceValueGame: Game3D = {
 
     function onCorrect(): void {
       ctx.audio.play('success');
-      ctx.feedback.correct(ctx.t('decimalBuilder.correct', { target: formatHundredths(state.problem.targetHundredths) }));
+      ctx.feedback.correct(ctx.t('decimalBuilder.correct', { target: formatHundredths(state.problem.targetHundredths, ctx.locale) }));
       track(punch(jars.ones.sandGroup, 0.16));
       track(punch(jars.tenths.sandGroup, 0.16));
       track(punch(jars.hundredths.sandGroup, 0.16));
@@ -362,8 +363,6 @@ export const decimalPlaceValueGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    // dragEnd is a secondary submit path; the Check button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -374,7 +373,6 @@ export const decimalPlaceValueGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

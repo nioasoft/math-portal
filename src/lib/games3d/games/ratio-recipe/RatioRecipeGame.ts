@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -55,6 +56,7 @@ export const ratioRecipeGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.2, halfHeight: 2.7 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(3.8, 0.3, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -69,7 +71,7 @@ export const ratioRecipeGame: Game3D = {
       fog: false,
     });
 
-    const generator = createRecipeGenerator();
+    const generator = withoutRepeats(createRecipeGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -97,8 +99,8 @@ export const ratioRecipeGame: Game3D = {
     signCanvas.width = 384;
     signCanvas.height = 128;
     const signTex = new THREE.CanvasTexture(signCanvas);
-    signTex.needsUpdate = true;
-    const signTextMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+    signTex.colorSpace = THREE.SRGBColorSpace;
+    const signTextMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false });
     const signTextGeo = new THREE.PlaneGeometry(SIGN_W - 0.3, SIGN_H - 0.2);
 
     // Recipe text canvas
@@ -106,8 +108,8 @@ export const ratioRecipeGame: Game3D = {
     recipeCanvas.width = 400;
     recipeCanvas.height = 300;
     const recipeTex = new THREE.CanvasTexture(recipeCanvas);
-    recipeTex.needsUpdate = true;
-    const recipeMat = new THREE.MeshBasicMaterial({ map: recipeTex, transparent: true });
+    recipeTex.colorSpace = THREE.SRGBColorSpace;
+    const recipeMat = new THREE.MeshBasicMaterial({ map: recipeTex, transparent: true, toneMapped: false });
     const recipeTextGeo = new THREE.PlaneGeometry(CARD_W - 0.4, CARD_H - 0.3);
 
     // Answer display
@@ -115,8 +117,8 @@ export const ratioRecipeGame: Game3D = {
     ansCanvas.width = 256;
     ansCanvas.height = 128;
     const ansTex = new THREE.CanvasTexture(ansCanvas);
-    ansTex.needsUpdate = true;
-    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true });
+    ansTex.colorSpace = THREE.SRGBColorSpace;
+    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true, toneMapped: false });
     const ansGeo = roundedBox(2.2, 1.0, 0.15, 0.1, 2);
     const ansBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -163,7 +165,8 @@ export const ratioRecipeGame: Game3D = {
     ansBg.castShadow = true;
     root.add(ansBg);
 
-    const ansText = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.8), ansMat);
+    const ansTextGeo = new THREE.PlaneGeometry(2.0, 0.8);
+    const ansText = new THREE.Mesh(ansTextGeo, ansMat);
     ansText.position.set(1.5, 0.3, 0.2);
     root.add(ansText);
 
@@ -171,7 +174,8 @@ export const ratioRecipeGame: Game3D = {
     const jars: THREE.Mesh[] = [];
     for (let i = 0; i < 5; i++) {
       const jar = new THREE.Mesh(jarGeo, jarMats[i]);
-      jar.position.set(-3.5 + i * 0.8, COUNTER_Y + COUNTER_H / 2 + 0.4, 1.0);
+      // Right of the card, so none of its lines is hidden.
+      jar.position.set(0.1 + i * 0.75, COUNTER_Y + COUNTER_H / 2 + 0.4, 1.0);
       jar.castShadow = true;
       root.add(jar);
       jars.push(jar);
@@ -186,40 +190,22 @@ export const ratioRecipeGame: Game3D = {
       answered: 0,
     };
 
-    const INGREDIENT_NAMES_HE = ['קמח', 'סוכר', 'חמאה', 'ביצים', 'חלב'];
-    const INGREDIENT_NAMES_EN = ['Flour', 'Sugar', 'Butter', 'Eggs', 'Milk'];
-
-    function getIngredientName(index: number): string {
-      if (ctx.locale === 'he') return INGREDIENT_NAMES_HE[index % INGREDIENT_NAMES_HE.length];
-      return INGREDIENT_NAMES_EN[index % INGREDIENT_NAMES_EN.length];
-    }
-
     function renderRecipe(): void {
       const g = recipeCanvas.getContext('2d');
       if (!g) return;
       g.clearRect(0, 0, 400, 300);
+      g.direction = ctx.isRTL ? 'rtl' : 'ltr';
       g.fillStyle = '#2a1f14';
-      g.font = 'bold 28px sans-serif';
+      g.font = 'bold 34px sans-serif';
       g.textAlign = 'center';
-      g.fillText(ctx.locale === 'he' ? `מתכון ל-${state.problem.baseServings} מנות` : `Recipe for ${state.problem.baseServings} servings`, 200, 35);
+      g.fillText(ctx.t('ratioRecipe.card', { n: state.problem.baseServings }), 200, 40, 380);
 
-      g.font = '24px sans-serif';
-      g.textAlign = 'right';
-      const isRTL = ctx.isRTL;
-      const xBase = isRTL ? 350 : 300;
+      g.textAlign = 'start';
       for (let i = 0; i < 5; i++) {
-        const name = getIngredientName(i);
-        const amount = state.problem.baseAmount + i;
-        const y = 80 + i * 40;
         g.fillStyle = i === 0 ? '#cc2222' : '#2a1f14';
-        g.font = i === 0 ? 'bold 24px sans-serif' : '24px sans-serif';
-        if (isRTL) {
-          g.textAlign = 'right';
-          g.fillText(`${amount} — ${name}`, xBase, y);
-        } else {
-          g.textAlign = 'left';
-          g.fillText(`${name}: ${amount}`, 50, y);
-        }
+        g.font = i === 0 ? 'bold 32px sans-serif' : '30px sans-serif';
+        const line = `${ctx.t(`ratioRecipe.ingredient${i}`)}: ${state.problem.baseAmount + i}`;
+        g.fillText(line, ctx.isRTL ? 360 : 40, 98 + i * 44);
       }
       recipeTex.needsUpdate = true;
     }
@@ -232,10 +218,8 @@ export const ratioRecipeGame: Game3D = {
       g.font = 'bold 48px sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      const text = ctx.locale === 'he'
-        ? `${state.problem.targetServings} מנות!`
-        : `${state.problem.targetServings} servings!`;
-      g.fillText(text, 192, 64);
+      g.direction = ctx.isRTL ? 'rtl' : 'ltr';
+      g.fillText(ctx.t('ratioRecipe.sign', { n: state.problem.targetServings }), 192, 64, 368);
       signTex.needsUpdate = true;
     }
 
@@ -254,7 +238,7 @@ export const ratioRecipeGame: Game3D = {
     function showPrompt(): void {
       ctx.prompt.set(ctx.t('ratioRecipe.prompt', {
         servings: state.problem.targetServings,
-        ingredient: getIngredientName(0),
+        ingredient: ctx.t('ratioRecipe.asked'),
         baseAmount: state.problem.baseAmount,
       }));
     }
@@ -316,7 +300,7 @@ export const ratioRecipeGame: Game3D = {
       ctx.audio.play('success');
       const expected = state.problem.baseAmount * (state.problem.targetServings / state.problem.baseServings);
       ctx.feedback.correct(ctx.t('ratioRecipe.correct', {
-        ingredient: getIngredientName(0),
+        ingredient: ctx.t('ratioRecipe.asked'),
         amount: expected,
       }));
       track(punch(root, 0.1));
@@ -417,6 +401,7 @@ export const ratioRecipeGame: Game3D = {
         ansTex.dispose();
         ansMat.dispose();
         ansGeo.dispose();
+        ansTextGeo.dispose();
         ansBgMat.dispose();
         jarGeo.dispose();
         jarMats.forEach((m) => m.dispose());

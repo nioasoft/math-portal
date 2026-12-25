@@ -71,6 +71,11 @@ function simplify(n: number, d: number): { n: number; d: number; whole: number }
     return { n: sn, d: sd, whole };
 }
 
+/** A fraction below 1 with a small numerator: 4/2 or 5/5 would be a trick, not practice. */
+function properFraction(d: number): Fraction {
+    return { n: Math.floor(Math.random() * Math.min(4, d - 1)) + 1, d, whole: 0 };
+}
+
 // Generate a single fraction problem
 function generateFractionProblem(difficulty: FractionDifficulty): FractionProblem {
     let f1: Fraction = { n: 1, d: 2, whole: 0 };
@@ -88,8 +93,8 @@ function generateFractionProblem(difficulty: FractionDifficulty): FractionProble
 
         case 'level2': { // Related Denominators (+/-)
             const base = Math.floor(Math.random() * 4) + 2; // 2-5
-            f1 = { n: Math.floor(Math.random() * 4) + 1, d: base, whole: 0 };
-            f2 = { n: Math.floor(Math.random() * 4) + 1, d: base * 2, whole: 0 };
+            f1 = properFraction(base);
+            f2 = properFraction(base * 2);
             if (Math.random() > 0.5) [f1, f2] = [f2, f1];
             op = Math.random() > 0.5 ? '+' : '-';
             break;
@@ -104,8 +109,8 @@ function generateFractionProblem(difficulty: FractionDifficulty): FractionProble
         }
 
         case 'level4': { // Mul/Div - simpler
-            f1 = { n: Math.floor(Math.random() * 4) + 1, d: Math.floor(Math.random() * 5) + 2, whole: 0 };
-            f2 = { n: Math.floor(Math.random() * 4) + 1, d: Math.floor(Math.random() * 5) + 2, whole: 0 };
+            f1 = properFraction(Math.floor(Math.random() * 5) + 2);
+            f2 = properFraction(Math.floor(Math.random() * 5) + 2);
             op = Math.random() > 0.5 ? '*' : ':';
             break;
         }
@@ -115,6 +120,9 @@ function generateFractionProblem(difficulty: FractionDifficulty): FractionProble
     if (op === '-') {
         const val1 = (f1.whole || 0) + f1.n / f1.d;
         const val2 = (f2.whole || 0) + f2.n / f2.d;
+        if (f1.n * f2.d === f2.n * f1.d && (f1.whole || 0) === (f2.whole || 0)) {
+            return generateFractionProblem(difficulty); // equal terms: the answer would be 0
+        }
         if (val2 > val1) [f1, f2] = [f2, f1];
     }
 
@@ -199,7 +207,9 @@ function formatFractionAnswer(f: { n: number; d: number; whole: number }): strin
 
 export class GameEngine {
     private state: GameState;
+    /** What the child has already seen in this game, by `display`. */
     private usedProblems: Set<string> = new Set();
+    private bonusSeconds = 0;
 
     constructor() {
         this.state = this.createInitialState('practice', 'math');
@@ -229,14 +239,14 @@ export class GameEngine {
         return { ...this.state };
     }
 
-    // Start a new game
+    /** Start a new game. Call {@link nextProblem} for the first problem. */
     startGame(mode: GameMode, topic: GameTopic, quizDuration: number = 60): GameState {
         this.usedProblems.clear();
+        this.bonusSeconds = 0;
         this.state = this.createInitialState(mode, topic);
         this.state.quizDuration = quizDuration;
         this.state.timeRemaining = mode === 'quiz' ? quizDuration : null;
         this.state.isActive = true;
-        this.state.currentProblem = this.generateProblem(topic);
         return this.snapshot();
     }
 
@@ -245,6 +255,7 @@ export class GameEngine {
         let problem: GameProblem;
         let attempts = 0;
         const maxAttempts = 50;
+        const previous = this.state.currentProblem?.display;
 
         do {
             attempts++;
@@ -274,7 +285,7 @@ export class GameEngine {
                         id: fractionProblem.id,
                         type: 'fractions',
                         display: `${formatFraction(fractionProblem.f1)} ${fractionProblem.op} ${formatFraction(fractionProblem.f2)}`,
-                        answer: Math.round(numericAnswer * 1000) / 1000, // Round to avoid floating point issues
+                        answer: numericAnswer,
                         fractionAnswer,
                         fractionProblem
                     };
@@ -283,7 +294,7 @@ export class GameEngine {
 
                 case 'percentage': {
                     const percentProblem = generatePercentProblem();
-                    const answer = (percentProblem.percent / 100) * percentProblem.total;
+                    const answer = (percentProblem.percent * percentProblem.total) / 100;
                     problem = {
                         id: percentProblem.id,
                         type: 'percentage',
@@ -296,9 +307,12 @@ export class GameEngine {
                     break;
                 }
             }
-        } while (this.usedProblems.has(problem!.id) && attempts < maxAttempts);
+            // A small range can run out of new problems. Then start over, still never
+            // asking the same thing twice in a row.
+            if (attempts === maxAttempts) this.usedProblems = new Set(previous ? [previous] : []);
+        } while (this.usedProblems.has(problem!.display) && attempts < 2 * maxAttempts);
 
-        this.usedProblems.add(problem!.id);
+        this.usedProblems.add(problem!.display);
         return problem!;
     }
 
@@ -325,8 +339,8 @@ export class GameEngine {
         }
 
         const correctAnswer = this.state.currentProblem.answer;
-        // Allow small margin for floating point errors
-        const correct = Math.abs(userAnswer - correctAnswer) < 0.01;
+        // Only floating point noise is forgiven: 0.33 is not 1/3.
+        const correct = Math.abs(userAnswer - correctAnswer) < 1e-9;
 
         if (correct) {
             this.state.score += 10 + this.state.streak; // Bonus for streak
@@ -375,10 +389,12 @@ export class GameEngine {
         return this.snapshot();
     }
 
-    // Add time bonus for quiz mode (on correct answer)
+    /** Extra quiz time for a correct answer, at most doubling the quiz so that it ends. */
     addTimeBonus(seconds: number = 2): void {
         if (this.state.mode === 'quiz' && this.state.timeRemaining !== null) {
-            this.state.timeRemaining += seconds;
+            const granted = Math.min(seconds, this.state.quizDuration - this.bonusSeconds);
+            this.bonusSeconds += granted;
+            this.state.timeRemaining += granted;
         }
     }
 }

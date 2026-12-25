@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -13,7 +14,7 @@ import {
   computeStars,
   PALETTE,
 } from '@/lib/games3d/kit';
-import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
+import { lockedCameraFrame, pointerWorld } from '@/lib/games3d/kit/camera';
 import { tweenTo } from '@/lib/games3d/kit/juice';
 import {
   createFractionNumberLineGenerator,
@@ -71,15 +72,10 @@ function valueToX(value: number): number {
 }
 
 /** NDC-x (−1..1) of the pointer → nearest numerator (0..den) at the current den. */
-function pointerToNumerator(ndcX: number, den: number): number {
-  // Map the visible ribbon span to NDC. The locked camera looks straight down −Z
-  // with no roll, so world-x increases monotonically with NDC-x (no mirror).
-  // Approximate value from NDC by treating the ribbon as filling most of the view;
-  // we convert via the world-x the bead would need, using the camera-independent
-  // fact that value is linear in x. We clamp to 0..1, then snap to k/den.
-  const value = (ndcX + 1) / 2; // 0..1 across the screen → matches drag-right = up
-  const clamped = Math.max(0, Math.min(1, value));
-  return Math.round(clamped * den); // nearest subdivision = numerator
+/** Nearest subdivision of the ribbon to a world x, as a numerator. */
+function worldXToNumerator(x: number, den: number): number {
+  const value = Math.max(0, Math.min(1, (x + LINE_HALF) / LINE_SPAN));
+  return Math.round(value * den);
 }
 
 export const fractionNumberLineGame: Game3D = {
@@ -93,6 +89,7 @@ export const fractionNumberLineGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.8, halfHeight: 1.2 });
     // The ribbon faces the viewer: lock the camera in front of the XY plane so
     // "right" on screen is +X (larger value) and the line reads horizontally.
     function reframe(): void {
@@ -112,7 +109,7 @@ export const fractionNumberLineGame: Game3D = {
     });
 
     // Grade band 3–4 → allow denominators up to 8 (grade 4 end of the spec).
-    const generator = createFractionNumberLineGenerator({ grade: 4 });
+    const generator = withoutRepeats(createFractionNumberLineGenerator({ grade: 4 }));
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -383,13 +380,11 @@ export const fractionNumberLineGame: Game3D = {
      * subdivision (= the numerator). Never inverted.
      */
     const offDrag = ctx.input.on('drag', (p) => {
-      const newNum = pointerToNumerator(p.x, state.den);
+      const newNum = worldXToNumerator(pointerWorld(p, ctx.camera).x, state.den);
       if (newNum === state.num) return;
       // Snap instantly while dragging so the bead tracks the finger.
       setNumerator(newNum, false);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: 2 subdivisions, marker at 0, prompt + status + controls up.
     retick();
@@ -402,7 +397,6 @@ export const fractionNumberLineGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

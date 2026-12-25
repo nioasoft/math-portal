@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createDecimalLineGenerator, MIN_TARGET, MAX_TARGET, formatDecimal } from '../problems';
+import { createDecimalLineGenerator, MIN_TARGET, MAX_TARGET } from '../problems';
 
 describe('decimal-number-line generator', () => {
   it('produces targets in valid range', () => {
@@ -10,15 +10,6 @@ describe('decimal-number-line generator', () => {
       expect(p.targetHundredths).toBeLessThanOrEqual(MAX_TARGET);
       expect(Number.isInteger(p.targetHundredths)).toBe(true);
     }
-  });
-
-  it('formatDecimal formats correctly', () => {
-    expect(formatDecimal(37)).toBe('0.37');
-    expect(formatDecimal(50)).toBe('0.5');
-    expect(formatDecimal(5)).toBe('0.05');
-    expect(formatDecimal(10)).toBe('0.1');
-    expect(formatDecimal(99)).toBe('0.99');
-    expect(formatDecimal(1)).toBe('0.01');
   });
 
   it('check() accepts answers within tolerance', () => {

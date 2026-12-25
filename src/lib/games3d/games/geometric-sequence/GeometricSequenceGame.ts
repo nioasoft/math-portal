@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -47,6 +48,7 @@ export const geometricSequenceGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 6.4, halfHeight: 3 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(4.5, -0.5, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -61,7 +63,7 @@ export const geometricSequenceGame: Game3D = {
       fog: false,
     });
 
-    const generator = createGeometricSequenceGenerator();
+    const generator = withoutRepeats(createGeometricSequenceGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -106,9 +108,9 @@ export const geometricSequenceGame: Game3D = {
       canvas.height = 240;
       stoneCanvases.push(canvas);
       const tex = new THREE.CanvasTexture(canvas);
-      tex.needsUpdate = true;
+      tex.colorSpace = THREE.SRGBColorSpace;
       stoneTextures.push(tex);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
       stoneTextMats.push(mat);
 
       const stone = new THREE.Mesh(stoneGeo, stoneMat);
@@ -119,7 +121,7 @@ export const geometricSequenceGame: Game3D = {
       stones.push(stone);
 
       const textMesh = new THREE.Mesh(stoneTextGeo, mat);
-      textMesh.position.set(x, y, 0.05);
+      textMesh.position.set(x, y, STONE_D / 2 + 0.01); // on the front face, not inside the stone
       root.add(textMesh);
     }
 
@@ -142,14 +144,14 @@ export const geometricSequenceGame: Game3D = {
         stones[i].material = isMissing ? activeStoneMat : stoneMat;
 
         if (isMissing) {
-          g.fillStyle = '#8a5a1a';
-          g.font = 'bold 80px sans-serif';
+          g.fillStyle = '#3a2c14';
+          g.font = 'bold 96px sans-serif';
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText('?', 96, 120);
         } else {
           g.fillStyle = '#3a2c14';
-          g.font = 'bold 56px sans-serif';
+          g.font = 'bold 84px sans-serif';
           g.textAlign = 'center';
           g.textBaseline = 'middle';
           g.fillText(String(state.problem.terms[i]), 96, 120);
@@ -180,8 +182,8 @@ export const geometricSequenceGame: Game3D = {
       const g = stoneCanvases[state.problem.missingIndex].getContext('2d');
       if (g) {
         g.clearRect(0, 0, 192, 240);
-        g.fillStyle = '#8a5a1a';
-        g.font = 'bold 56px sans-serif';
+        g.fillStyle = '#3a2c14';
+        g.font = 'bold 84px sans-serif';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
         g.fillText(String(state.answer), 96, 120);
@@ -192,6 +194,11 @@ export const geometricSequenceGame: Game3D = {
     function setControls(): void {
       const buttons: ControlButton[] = [
         {
+          id: 'ans-dec10',
+          label: '−10',
+          onPress: () => setAnswer(state.answer - 10),
+        },
+        {
           id: 'ans-dec',
           label: '−',
           onPress: () => setAnswer(state.answer - ANSWER_STEP),
@@ -200,6 +207,11 @@ export const geometricSequenceGame: Game3D = {
           id: 'ans-inc',
           label: '+',
           onPress: () => setAnswer(state.answer + ANSWER_STEP),
+        },
+        {
+          id: 'ans-inc10',
+          label: '+10',
+          onPress: () => setAnswer(state.answer + 10),
         },
         {
           id: 'reset',

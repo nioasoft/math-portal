@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
+import { getMathNotation } from '@/lib/math-notation';
+import type { Locale } from '@/i18n/config';
 import {
   applyClayLook,
   roundedBox,
@@ -12,6 +15,7 @@ import {
   bigCelebrate,
   computeStars,
   PALETTE,
+  formatMoney,
 } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import {
@@ -19,7 +23,7 @@ import {
   type PercentDiscountProblem,
 } from './problems';
 
-// Theme: SHOP SHELF. Three product boxes sit on a shelf. A "SALE −X%" banner
+// Theme: SHOP SHELF. Three product boxes sit on a shelf. A "−X%" banner
 // hangs above. The child dials the sale price with −/+ buttons. The original
 // price is shown on a price tag attached to each product.
 
@@ -43,7 +47,7 @@ const BOX_GAP = 1.8;
 // Banner
 const BANNER_W = 5;
 const BANNER_H = 1.2;
-const BANNER_Y = 1.8;
+const BANNER_Y = 2.5; // clear of the price tags
 
 // Price tag
 const TAG_W = 1.0;
@@ -62,8 +66,9 @@ export const percentDiscountGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 3.4, halfHeight: 3.1 });
     function reframe() {
-      const { position, lookAt } = lockedCameraFrame(3.5, 0.2, ctx.camera.aspect);
+      const { position, lookAt } = lockedCameraFrame(3.5, 0.35, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
     }
     reframe();
@@ -76,7 +81,7 @@ export const percentDiscountGame: Game3D = {
       fog: false,
     });
 
-    const generator = createPercentDiscountGenerator();
+    const generator = withoutRepeats(createPercentDiscountGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -106,8 +111,8 @@ export const percentDiscountGame: Game3D = {
     bannerCanvas.width = 512;
     bannerCanvas.height = 128;
     const bannerTex = new THREE.CanvasTexture(bannerCanvas);
-    bannerTex.needsUpdate = true;
-    const bannerTextMat = new THREE.MeshBasicMaterial({ map: bannerTex, transparent: true });
+    bannerTex.colorSpace = THREE.SRGBColorSpace;
+    const bannerTextMat = new THREE.MeshBasicMaterial({ map: bannerTex, transparent: true, toneMapped: false });
     const bannerTextGeo = new THREE.PlaneGeometry(BANNER_W - 0.4, BANNER_H - 0.2);
 
     // Price tags
@@ -121,8 +126,8 @@ export const percentDiscountGame: Game3D = {
     ansCanvas.width = 256;
     ansCanvas.height = 128;
     const ansTex = new THREE.CanvasTexture(ansCanvas);
-    ansTex.needsUpdate = true;
-    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true });
+    ansTex.colorSpace = THREE.SRGBColorSpace;
+    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true, toneMapped: false });
     const ansGeo = roundedBox(2.4, 1.0, 0.15, 0.1, 2);
     const ansBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -154,9 +159,9 @@ export const percentDiscountGame: Game3D = {
       tagCanvas.height = 80;
       tagCanvases.push(tagCanvas);
       const tagTex = new THREE.CanvasTexture(tagCanvas);
-      tagTex.needsUpdate = true;
+      tagTex.colorSpace = THREE.SRGBColorSpace;
       tagTextures.push(tagTex);
-      const tagMat = new THREE.MeshBasicMaterial({ map: tagTex, transparent: true });
+      const tagMat = new THREE.MeshBasicMaterial({ map: tagTex, transparent: true, toneMapped: false });
       tagMats.push(tagMat);
       const tag = new THREE.Mesh(tagGeo, tagMat);
       tag.position.set(x, SHELF_Y + SHELF_H / 2 + BOX_H + 0.4, 0.1);
@@ -179,7 +184,8 @@ export const percentDiscountGame: Game3D = {
     ansBg.castShadow = true;
     root.add(ansBg);
 
-    const ansText = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.8), ansMat);
+    const ansTextGeo = new THREE.PlaneGeometry(2.2, 0.8);
+    const ansText = new THREE.Mesh(ansTextGeo, ansMat);
     ansText.position.set(0, -2.0, 0.2);
     root.add(ansText);
 
@@ -197,10 +203,10 @@ export const percentDiscountGame: Game3D = {
       if (!g) return;
       g.clearRect(0, 0, 512, 128);
       g.fillStyle = '#ffffff';
-      g.font = 'bold 56px sans-serif';
+      g.font = 'bold 84px sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(`SALE  −${state.problem.discount}%`, 256, 64);
+      g.fillText(`−${state.problem.discount}${getMathNotation(ctx.locale as Locale).percentGap}%`, 256, 64);
       bannerTex.needsUpdate = true;
     }
 
@@ -217,7 +223,7 @@ export const percentDiscountGame: Game3D = {
         g.font = 'bold 32px sans-serif';
         g.textAlign = 'center';
         g.textBaseline = 'middle';
-        g.fillText(`₪${state.problem.original}`, 64, 40);
+        g.fillText(formatMoney(state.problem.original, ctx.locale), 64, 40);
         tagTextures[i].needsUpdate = true;
       }
     }
@@ -230,7 +236,7 @@ export const percentDiscountGame: Game3D = {
       g.font = 'bold 56px sans-serif';
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText(`₪${state.answer}`, 128, 64);
+      g.fillText(formatMoney(state.answer, ctx.locale), 128, 64);
       ansTex.needsUpdate = true;
     }
 
@@ -261,6 +267,11 @@ export const percentDiscountGame: Game3D = {
     function setControls(): void {
       const buttons: ControlButton[] = [
         {
+          id: 'ans-dec10',
+          label: '−10',
+          onPress: () => setAnswer(state.answer - 10),
+        },
+        {
           id: 'ans-dec',
           label: '−',
           onPress: () => setAnswer(state.answer - ANSWER_STEP),
@@ -269,6 +280,11 @@ export const percentDiscountGame: Game3D = {
           id: 'ans-inc',
           label: '+',
           onPress: () => setAnswer(state.answer + ANSWER_STEP),
+        },
+        {
+          id: 'ans-inc10',
+          label: '+10',
+          onPress: () => setAnswer(state.answer + 10),
         },
         {
           id: 'reset',
@@ -392,6 +408,7 @@ export const percentDiscountGame: Game3D = {
         ansTex.dispose();
         ansMat.dispose();
         ansGeo.dispose();
+        ansTextGeo.dispose();
         ansBgMat.dispose();
       },
     };

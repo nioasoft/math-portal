@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   popIn,
@@ -63,6 +64,7 @@ export const fractionSliceGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.1, halfHeight: 4.1 });
     // The pizza faces the viewer: lock the camera straight in front of the XY
     // plane looking at the origin, so "up" on screen is +Y and dragging up reads
     // naturally as "shade one more". Distance fits the full plate with margin.
@@ -78,7 +80,7 @@ export const fractionSliceGame: Game3D = {
       fog: false,
     });
 
-    const generator = createFractionSliceGenerator();
+    const generator = withoutRepeats(createFractionSliceGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -322,8 +324,6 @@ export const fractionSliceGame: Game3D = {
       if (newShaded === state.shaded) return;
       setShaded(newShaded);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: 2 slices, 0 shaded (never already solved). popIn the whole
     // pie group ONCE (uniform scale; engine-driven). stopAllTweens stays in
@@ -337,7 +337,6 @@ export const fractionSliceGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

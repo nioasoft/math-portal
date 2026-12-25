@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import { createNumberSequenceGenerator, MAX_VALUE, type NumberSequenceProblem } from './problems';
@@ -63,6 +64,7 @@ export const numberSequenceGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.7, halfHeight: 3.7 });
     // Straight-on front camera; distance sized so a 5-tablet row (the widest case)
     // fills the viewport. Width of 5 tablets ≈ 5*PITCH - GAP ≈ 10.7; at 60° FOV the
     // half-height visible at distance D is D*tan(30°); with aspect ~1.4 the
@@ -83,7 +85,7 @@ export const numberSequenceGame: Game3D = {
       fog: false,
     });
 
-    const generator = createNumberSequenceGenerator();
+    const generator = withoutRepeats(createNumberSequenceGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -118,10 +120,10 @@ export const numberSequenceGame: Game3D = {
     for (const key of TEX_KEYS) {
       const tl = makeGlyphTexture(key, TEXT_BG_LIGHT, key === 'q' ? TEXT_Q : TEXT_FG);
       texLight.set(key, tl);
-      matLight.set(key, new THREE.MeshBasicMaterial({ map: tl }));
+      matLight.set(key, new THREE.MeshBasicMaterial({ map: tl, toneMapped: false }));
       const ta = makeGlyphTexture(key, TEXT_BG_ACTIVE, key === 'q' ? TEXT_Q : TEXT_FG);
       texActive.set(key, ta);
-      matActive.set(key, new THREE.MeshBasicMaterial({ map: ta }));
+      matActive.set(key, new THREE.MeshBasicMaterial({ map: ta, toneMapped: false }));
     }
 
     // Plinth: a long dark base course under the tablets (catches the shadow,
@@ -352,8 +354,6 @@ export const numberSequenceGame: Game3D = {
       const t = (p.y + 1) / 2; // 0 (bottom) .. 1 (top)
       setGuess(Math.round(t * MAX_VALUE));
     });
-    // dragEnd is a secondary submit; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     buildTablets();
     showPrompt();
@@ -364,7 +364,6 @@ export const numberSequenceGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -424,6 +423,6 @@ function makeGlyphTexture(key: number | 'q', bg: string, fg: string): THREE.Canv
     g.fillText(key === 'q' ? '?' : String(key), size / 2, size / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import {
   createMultiplicationFactorTreeGenerator,
@@ -83,7 +84,7 @@ function makeGlyphTexture(text: string, bg: string, fg: string): THREE.CanvasTex
     g.fillText(text, w / 2, h / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -98,6 +99,7 @@ export const multiplicationFactorTreeGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.8, halfHeight: 3.8 });
     // Straight-on front camera. The tree spans ~2*CHILD_DX + NODE_W ≈ 9.2 wide and
     // ~ (TOP_Y - CHILD_Y) + NODE_H ≈ 7.2 tall, centered on the origin. At 60° FOV the
     // half-height at distance D is D*tan(30°); to fit half-height ~3.6 with margin →
@@ -114,7 +116,7 @@ export const multiplicationFactorTreeGame: Game3D = {
       fog: false,
     });
 
-    const generator = createMultiplicationFactorTreeGenerator();
+    const generator = withoutRepeats(createMultiplicationFactorTreeGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -218,7 +220,7 @@ export const multiplicationFactorTreeGame: Game3D = {
       if (topTex) topTex.dispose();
       if (topMat) topMat.dispose();
       topTex = makeGlyphTexture(String(state.problem.n), TRUNK_BG, TEXT_FG);
-      topMat = new THREE.MeshBasicMaterial({ map: topTex });
+      topMat = new THREE.MeshBasicMaterial({ map: topTex, toneMapped: false });
       (topNode.material as THREE.Material[])[4] = topMat;
     }
 
@@ -236,7 +238,7 @@ export const multiplicationFactorTreeGame: Game3D = {
       if (aTex) aTex.dispose();
       if (aMat) aMat.dispose();
       aTex = makeGlyphTexture(String(a), FACTOR_BG, TEXT_FG);
-      aMat = new THREE.MeshBasicMaterial({ map: aTex });
+      aMat = new THREE.MeshBasicMaterial({ map: aTex, toneMapped: false });
       (aNode.material as THREE.Material[])[4] = aMat;
 
       // Right (b) node — green b when `a` is a proper factor of N (the SAME rule
@@ -249,7 +251,7 @@ export const multiplicationFactorTreeGame: Game3D = {
       } else {
         bTex = makeGlyphTexture('?', INVALID_BG, TEXT_FG_DIM);
       }
-      bMat = new THREE.MeshBasicMaterial({ map: bTex });
+      bMat = new THREE.MeshBasicMaterial({ map: bTex, toneMapped: false });
       // Swap the whole side material so the body color (green vs red) tracks validity.
       const bMats = bNode.material as THREE.Material[];
       const bodyMat = divides ? validSideMat : invalidSideMat;
@@ -393,8 +395,6 @@ export const multiplicationFactorTreeGame: Game3D = {
     const offDrag = ctx.input.on('drag', (p) => {
       setA(pointerToA(p.x));
     });
-    // dragEnd is a secondary submit; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial build (static props get scale.setScalar(1) implicitly — we DON'T
     // popIn static bodies; popIn the whole tree once for a gentle entrance, which
@@ -411,7 +411,6 @@ export const multiplicationFactorTreeGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

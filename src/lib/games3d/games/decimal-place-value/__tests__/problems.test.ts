@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   createDecimalGenerator,
   valueOfHundredths,
-  formatHundredths,
   MIN_HUNDREDTHS,
   MAX_HUNDREDTHS,
 } from '../problems';
@@ -68,22 +67,5 @@ describe('valueOfHundredths', () => {
     expect(valueOfHundredths({ ones: 3, tenths: 4, hundredths: 7 })).toBe(347);
     expect(valueOfHundredths({ ones: 0, tenths: 6, hundredths: 0 })).toBe(60);
     expect(valueOfHundredths({ ones: 9, tenths: 9, hundredths: 9 })).toBe(999);
-  });
-});
-
-describe('formatHundredths', () => {
-  it('formats with trailing zeros trimmed and the point after ones', () => {
-    expect(formatHundredths(347)).toBe('3.47');
-    expect(formatHundredths(60)).toBe('0.6'); // trailing zero trimmed
-    expect(formatHundredths(508)).toBe('5.08'); // inner zero kept
-    expect(formatHundredths(500)).toBe('5'); // both trailing zeros trimmed
-    expect(formatHundredths(1)).toBe('0.01');
-    expect(formatHundredths(999)).toBe('9.99');
-    expect(formatHundredths(0)).toBe('0');
-  });
-
-  it('floors and clamps defensively', () => {
-    expect(formatHundredths(347.9)).toBe('3.47');
-    expect(formatHundredths(-50)).toBe('0');
   });
 });

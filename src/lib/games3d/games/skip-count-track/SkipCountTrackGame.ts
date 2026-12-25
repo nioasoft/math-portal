@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -101,6 +102,7 @@ export const skipCountTrackGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 8.2, halfHeight: 3.8 });
     // Camera distance sized to fit the LARGEST possible grid (40 tiles → 5 rows ×
     // 8 cols). Width-bound for the 8-col row; chosen so even the full track fits
     // the central viewport with margin.
@@ -120,7 +122,7 @@ export const skipCountTrackGame: Game3D = {
       fog: false,
     });
 
-    const generator = createSkipCountGenerator();
+    const generator = withoutRepeats(createSkipCountGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -163,7 +165,7 @@ export const skipCountTrackGame: Game3D = {
     for (let n = 0; n <= MAX_TARGET; n++) {
       const tex = makeNumberTexture(n);
       plateTextures.push(tex);
-      plateMats.push(new THREE.MeshBasicMaterial({ map: tex }));
+      plateMats.push(new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
     }
 
     // Glowing paw-stone: an emissive amber sphere (one geo + one mat, reused).
@@ -584,6 +586,6 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 3);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

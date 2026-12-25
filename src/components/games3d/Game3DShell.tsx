@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import GameShell from '@/components/game/GameShell';
@@ -13,10 +13,12 @@ import { LoadingScene } from './LoadingScene';
 import { GameLoadError } from './GameLoadError';
 import { ModePicker } from './ModePicker';
 import { recordCompletion } from './completion';
+import { rankNextGames } from './nextGames';
 import { computeStars } from '@/lib/games3d/kit';
 import type { CompleteSummary, ControlButton, FeedbackEvent, Game3D, GameMeta, GameMode3D, GameStatus } from '@/lib/games3d/types';
 import { gameLoaders } from '@/lib/games3d/games/loaders';
 import { getAudioPrefs, getServerAudioPrefs, setAudioPrefs, subscribeAudioPrefs } from '@/lib/game/storage';
+import type { ViewInsets } from '@/lib/games3d/engine/SceneEngine';
 import { hasWebGL } from '@/lib/games3d/engine/WebGLCheck';
 import { isRtlLocale } from '@/i18n/config';
 import { trackGameStart, trackGameComplete } from '@/lib/analytics';
@@ -53,6 +55,10 @@ const neverSubscribe = (): (() => void) => noop;
  * overlay up instead of flashing the wrong branch before the browser is asked. */
 const webGLUnknown = (): boolean | null => null;
 
+/** `?mode=quiz` deep link. Read in the browser, so the page itself can stay static. */
+const readModeParam = (): string | null => new URLSearchParams(window.location.search).get('mode');
+const noModeParam = (): string | null => null;
+
 export function Game3DShell({
   gameId, meta, title, webGLAvailable, breadcrumbItems, instructions, initialMode, gameLoader, relatedGames, onComplete, onExit,
 }: Props): React.ReactElement {
@@ -71,15 +77,20 @@ export function Game3DShell({
   const probedWebGL = useSyncExternalStore<boolean | null>(neverSubscribe, hasWebGL, webGLUnknown);
   const webGLOk = webGLAvailable ?? probedWebGL;
   const supportedModes = meta.supportedModes;
-  const [mode, setMode] = useState<GameMode3D | null>(
-    initialMode ?? (supportedModes.length === 1 ? supportedModes[0] : null)
-  );
+  const modeParam = useSyncExternalStore(neverSubscribe, readModeParam, noModeParam);
+  const [pickedMode, setPickedMode] = useState<GameMode3D | null>(null);
+  const mode: GameMode3D | null =
+    pickedMode ??
+    initialMode ??
+    supportedModes.find((supported) => supported === modeParam) ??
+    (supportedModes.length === 1 ? supportedModes[0] : null);
   const [summary, setSummary] = useState<ShellSummary | null>(null);
   const [score, setScore] = useState<number>(0);
   const [feedback, setFeedback] = useState<FeedbackEvent | null>(null);
   const [prompt, setPrompt] = useState<string>('');
   const [controls, setControls] = useState<ControlButton[]>([]);
   const [status, setStatus] = useState<GameStatus>({});
+  const [insets, setInsets] = useState<ViewInsets>({ top: 0, bottom: 0 });
   const [progress, setProgress] = useState<number>(0);
   const [loaded, setLoaded] = useState<boolean>(false);
   const [error, setError] = useState<boolean>(false);
@@ -110,7 +121,8 @@ export function Game3DShell({
     return () => {
       cancelled = true;
     };
-  }, [gameId, mode, game, gameLoader, webGLOk]);
+    // `reloadKey`: "Retry" after a failed download has to download again.
+  }, [gameId, mode, game, gameLoader, webGLOk, reloadKey]);
 
   useEffect(() => {
     if (!feedback) return;
@@ -182,6 +194,13 @@ export function Game3DShell({
     setReloadKey((k) => k + 1);
   }, []);
 
+  /** The mode the finished round was not played in, offered as a change of pace. */
+  const otherMode = supportedModes.find((supported) => supported !== mode);
+  const nextGames = useMemo(
+    () => (summary && relatedGames ? rankNextGames(relatedGames) : []),
+    [summary, relatedGames]
+  );
+
   const topBar = webGLOk === false ? undefined : (
     <MuteButton
       muted={muted}
@@ -200,7 +219,7 @@ export function Game3DShell({
       ) : (
         <div className="relative flex-1 min-h-0 bg-[linear-gradient(to_bottom,#cfe8ff,#fef6e4)]">
           {mode === null ? (
-            <ModePicker supportedModes={supportedModes} onPick={setMode} instructions={instructions} />
+            <ModePicker supportedModes={supportedModes} onPick={setPickedMode} instructions={instructions} gameId={gameId} />
           ) : (
             <>
               {(webGLOk === null || !game || !loaded) && (
@@ -219,6 +238,7 @@ export function Game3DShell({
                   gameTitle={title}
                   muted={muted}
                   volume={volume}
+                  insets={insets}
                   onScore={setScore}
                   onFeedback={setFeedback}
                   onPrompt={setPrompt}
@@ -229,7 +249,7 @@ export function Game3DShell({
                   onError={handleError}
                 />
               )}
-              <OverlayHUD score={score} feedback={feedback} prompt={prompt} instructions={instructions} controls={controls} status={status} />
+              <OverlayHUD score={score} feedback={feedback} prompt={prompt} instructions={instructions} controls={controls} status={status} onInsets={setInsets} />
               {summary && (() => {
                 // Trust the game's own star count when it published one; only fall
                 // back to the accuracy mapping for games that don't.
@@ -271,7 +291,7 @@ export function Game3DShell({
                           {tg('summary.accuracy')}: <span className="font-semibold tabular-nums">{Math.round(summary.accuracy * 100)}%</span>
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{Math.round(summary.durationSec)}s</span>
+                        <span className="tabular-nums">{tg('setup.seconds', { duration: Math.round(summary.durationSec) })}</span>
                         {summary.streak && summary.streak > 1 && (
                           <>
                             <span aria-hidden="true">·</span>
@@ -292,17 +312,34 @@ export function Game3DShell({
                       >
                         ↻ {t('playAgain')}
                       </button>
-                      {relatedGames && relatedGames.length > 0 && (
+                      {otherMode && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playAgain();
+                            setPickedMode(otherMode);
+                          }}
+                          className="min-h-11 rounded-2xl border border-slate-500 px-6 py-2 font-semibold text-slate-100 hover:bg-slate-800 active:scale-95"
+                        >
+                          {t(`modes.${otherMode}`)}
+                        </button>
+                      )}
+                      {nextGames.length > 0 && (
                         <div className="mt-3 w-full max-w-md">
                           <p className="mb-2 text-center text-xs font-bold uppercase tracking-wide text-slate-400">
                             {t('relatedTitle')}
                           </p>
                           <div className="flex flex-wrap justify-center gap-2">
-                            {relatedGames.map((related) => (
+                            {nextGames.map((related, i) => (
                               <Link
                                 key={related.id}
                                 href={`/play/${related.id}`}
-                                className="inline-flex min-h-11 items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-indigo-400 hover:bg-slate-700"
+                                className={
+                                  // One clear next step; the rest stay quieter alternatives.
+                                  i === 0
+                                    ? 'inline-flex min-h-11 w-full items-center justify-center rounded-2xl bg-emerald-600 px-4 text-base font-bold text-white transition-colors hover:bg-emerald-500'
+                                    : 'inline-flex min-h-11 items-center rounded-full border border-slate-600 bg-slate-800 px-4 text-sm font-semibold text-slate-100 transition-colors hover:border-indigo-400 hover:bg-slate-700'
+                                }
                               >
                                 {related.title}
                               </Link>

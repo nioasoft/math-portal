@@ -35,22 +35,6 @@ export function valueOfHundredths(d: DecimalDigits): number {
   return d.ones * 100 + d.tenths * 10 + d.hundredths;
 }
 
-/**
- * Format an integer count of hundredths as a decimal STRING with the point
- * after the ones place. Trailing zeros are TRIMMED for a natural read
- * (347→"3.47", 60→"0.6", 500→"5", 508→"5.08", 0→"0"). Digits stay LTR.
- * Pure + deterministic so it can be unit-tested.
- */
-export function formatHundredths(h: number): string {
-  const n = Math.max(0, Math.floor(h));
-  const ones = Math.floor(n / 100);
-  const tenths = Math.floor((n % 100) / 10);
-  const hundredths = n % 10;
-  if (hundredths > 0) return `${ones}.${tenths}${hundredths}`;
-  if (tenths > 0) return `${ones}.${tenths}`;
-  return `${ones}`;
-}
-
 function isDecimalDigits(a: unknown): a is DecimalDigits {
   if (typeof a !== 'object' || a === null) return false;
   const c = a as Record<string, unknown>;

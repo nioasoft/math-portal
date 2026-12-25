@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createDecimalAdditionGenerator, formatHundredths, valueOfHundredths } from '../problems';
+import { createDecimalAdditionGenerator, valueOfHundredths } from '../problems';
 
 describe('decimal-addition generator', () => {
   it('produces problems with sums <= MAX_SUM', () => {
@@ -41,10 +41,7 @@ describe('decimal-addition generator', () => {
     expect(g.check(p, { ones: 5, tenths: 7 })).toBe(false); // missing hundredths
   });
 
-  it('valueOfHundredths and formatHundredths work correctly', () => {
+  it('valueOfHundredths combines the digits', () => {
     expect(valueOfHundredths({ ones: 5, tenths: 7, hundredths: 9 })).toBe(579);
-    expect(formatHundredths(579)).toBe('5.79');
-    expect(formatHundredths(50)).toBe('0.5');
-    expect(formatHundredths(500)).toBe('5');
   });
 });

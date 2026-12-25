@@ -48,6 +48,7 @@
     "mistake": "טעות אופיינית"
   },
   "play": {
+    "gameMetaTitle": "{title}: משחק חשבון לכיתות {from}–{to}",
     "worksheets": "דפי עבודה להדפסה באותו נושא",
     "byGrade": "משחקים לפי כיתה",
     "byTopic": "משחקים לפי נושא",

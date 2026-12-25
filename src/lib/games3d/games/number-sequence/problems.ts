@@ -15,7 +15,7 @@ import type { ProblemGenerator } from '@/lib/games3d/quiz/types';
  *   - the missing value (answer) is ≥ 1 and ≤ MAX_VALUE (~24), kept small so a
  *     young child can reach it with the −/+ buttons
  *   - arithmetic: first 1..8, common difference d in 1..5, length 4 or 5
- *   - geometric: ratio 2 or 3 with small terms (e.g. 1,2,4,8 / 3,6,12,24 / 2,6,18),
+ *   - geometric: ratio 2 with small terms (e.g. 1,2,4,8 / 3,6,12,24),
  *     last term ≤ MAX_VALUE
  */
 export interface NumberSequenceProblem {
@@ -53,16 +53,18 @@ function makeArithmetic(): number[] {
 }
 
 /**
- * Build a valid geometric sequence. We pick a ratio (2 or 3) and a first term so
+ * Build a valid geometric sequence. The ratio is 2 and the first term is small, so
  * the last term stays ≤ MAX_VALUE and all terms are positive integers.
- *   ratio 2 → 1,2,4,8,16 / 2,4,8,16 / 1,2,4,8 / 3,6,12,24
- *   ratio 3 → 1,3,9 (extended) / 2,6,18 / 1,3,9,27(>24 rejected)
+ *   1,2,4,8 / 1,2,4,8,16 / 2,4,8,16 / 3,6,12,24
+ *
+ * Never fewer than {@link MIN_LENGTH} terms: `2, ?, 18` has no single answer (6 when
+ * multiplying, 10 when adding). That also rules out ratio 3, whose fourth term is
+ * already above MAX_VALUE.
  */
 function makeGeometric(): number[] {
+  const ratio = 2;
   for (;;) {
-    const ratio = Math.random() < 0.5 ? 2 : 3;
-    // Length 3 or 4 — geometric grows fast, so keep it short to stay ≤ MAX_VALUE.
-    const length = randInt(3, 4);
+    const length = randInt(MIN_LENGTH, MAX_LENGTH);
     // Small first terms only.
     const first = randInt(1, 3);
     const last = first * ratio ** (length - 1);

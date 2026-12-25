@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import type { Locale } from '@/i18n/config';
+import { formatNumber, operatorSymbol } from '@/lib/math-notation';
 import { MathOperation } from '@/lib/math-engine';
 import { GameEngine, GameMode, GameState } from '@/lib/game/game-engine';
 import { getHighScore, updateHighScore } from '@/lib/game/storage';
@@ -18,6 +20,7 @@ type GamePhase = 'setup' | 'playing' | 'feedback' | 'summary';
 
 export default function MathGameClient() {
     const t = useTranslations('games');
+    const locale = useLocale() as Locale;
     const metaT = useTranslations('meta');
     const [gameEngine] = useState(() => new GameEngine());
 
@@ -87,7 +90,7 @@ export default function MathGameClient() {
         setGameState(state);
 
         // Check for high score
-        const isNew = updateHighScore('math', state.mode, state.score, state.bestStreak, state.correctCount);
+        const isNew = updateHighScore('math', state.mode, state.score, state.bestStreak, state.correctCount, state.wrongCount);
         setIsNewHighScore(isNew);
         setPhase('summary');
     }, [gameEngine]);
@@ -144,6 +147,7 @@ export default function MathGameClient() {
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => handleModeChange('practice')}
+                                    aria-pressed={selectedMode === 'practice'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'practice'
                                             ? 'border-green-500 bg-green-500/20'
@@ -156,6 +160,7 @@ export default function MathGameClient() {
                                 </button>
                                 <button
                                     onClick={() => handleModeChange('quiz')}
+                                    aria-pressed={selectedMode === 'quiz'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'quiz'
                                             ? 'border-orange-500 bg-orange-500/20'
@@ -178,6 +183,7 @@ export default function MathGameClient() {
                                         <button
                                             key={duration}
                                             onClick={() => setSelectedDuration(duration)}
+                                            aria-pressed={selectedDuration === duration}
                                             className={`p-3 rounded-xl border-2 transition ${
                                                 selectedDuration === duration
                                                     ? 'border-orange-500 bg-orange-500/20'
@@ -197,14 +203,15 @@ export default function MathGameClient() {
                             <div className="grid grid-cols-5 gap-2">
                                 {[
                                     { op: '+', label: '+' },
-                                    { op: '-', label: '-' },
-                                    { op: '*', label: '×' },
-                                    { op: ':', label: ':' },
+                                    { op: '-', label: operatorSymbol('-', locale) },
+                                    { op: '*', label: operatorSymbol('*', locale) },
+                                    { op: ':', label: operatorSymbol(':', locale) },
                                     { op: 'mixed', label: t('setup.mixed') },
                                 ].map(({ op, label }) => (
                                     <button
                                         key={op}
                                         onClick={() => setSelectedOperation(op as MathOperation | 'mixed')}
+                                        aria-pressed={selectedOperation === op}
                                         className={`p-3 rounded-xl border-2 transition text-xl font-bold ${
                                             selectedOperation === op
                                                 ? 'border-blue-500 bg-blue-500/20 text-blue-400'
@@ -225,13 +232,14 @@ export default function MathGameClient() {
                                     <button
                                         key={range}
                                         onClick={() => setSelectedRange(range)}
+                                        aria-pressed={selectedRange === range}
                                         className={`p-3 rounded-xl border-2 transition font-bold ${
                                             selectedRange === range
                                                 ? 'border-purple-500 bg-purple-500/20 text-purple-400'
                                                 : 'border-slate-600 bg-slate-800/50 hover:border-slate-500'
                                         }`}
                                     >
-                                        {t('setup.upTo', { range })}
+                                        {t('setup.upTo', { range: formatNumber(range, locale) })}
                                     </button>
                                 ))}
                             </div>

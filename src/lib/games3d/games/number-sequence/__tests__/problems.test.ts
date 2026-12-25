@@ -104,3 +104,10 @@ describe('number-sequence generator', () => {
     expect(g.check(problem, 2.5)).toBe(false); // non-integer
   });
 });
+
+describe('number-sequence ambiguity', () => {
+  it('shows at least three terms besides the gap, so only one rule fits', () => {
+    const g = createNumberSequenceGenerator();
+    for (let i = 0; i < 500; i++) expect(g.next().terms.length).toBeGreaterThanOrEqual(4);
+  });
+});

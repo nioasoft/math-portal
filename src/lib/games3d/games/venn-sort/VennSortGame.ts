@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
+import { operatorSymbol } from '@/lib/math-notation';
+import type { Locale } from '@/i18n/config';
 import {
   applyClayLook,
   roundedBox,
@@ -22,8 +25,7 @@ import { createVennGenerator, type VennProblem, type VennRegion } from './proble
 const QUIZ_LENGTH = 10;
 const POINTS_PER_CORRECT = 10;
 
-const REGION_LABELS_HE = ['אף אחד', 'שמאל בלבד', 'ימין בלבד', 'שניהם'];
-const REGION_LABELS_EN = ['Neither', 'Left only', 'Right only', 'Both'];
+const REGION_KEYS = ['neither', 'leftOnly', 'rightOnly', 'both'] as const;
 
 export const vennSortGame: Game3D = {
   meta: {
@@ -36,6 +38,7 @@ export const vennSortGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 2.6, halfHeight: 2.9 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(4, 0, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -50,7 +53,7 @@ export const vennSortGame: Game3D = {
       fog: false,
     });
 
-    const generator = createVennGenerator();
+    const generator = withoutRepeats(createVennGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -70,8 +73,8 @@ export const vennSortGame: Game3D = {
     vennCanvas.width = 512;
     vennCanvas.height = 400;
     const vennTex = new THREE.CanvasTexture(vennCanvas);
-    vennTex.needsUpdate = true;
-    const vennMat = new THREE.MeshBasicMaterial({ map: vennTex, transparent: true });
+    vennTex.colorSpace = THREE.SRGBColorSpace;
+    const vennMat = new THREE.MeshBasicMaterial({ map: vennTex, transparent: true, toneMapped: false });
     const vennGeo = new THREE.PlaneGeometry(5, 4);
 
     // Number display
@@ -79,8 +82,8 @@ export const vennSortGame: Game3D = {
     numCanvas.width = 256;
     numCanvas.height = 200;
     const numTex = new THREE.CanvasTexture(numCanvas);
-    numTex.needsUpdate = true;
-    const numMat = new THREE.MeshBasicMaterial({ map: numTex, transparent: true });
+    numTex.colorSpace = THREE.SRGBColorSpace;
+    const numMat = new THREE.MeshBasicMaterial({ map: numTex, transparent: true, toneMapped: false });
     const numGeo = roundedBox(2, 1.5, 0.15, 0.1, 2);
     const numBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -93,7 +96,8 @@ export const vennSortGame: Game3D = {
     numBg.castShadow = true;
     root.add(numBg);
 
-    const numText = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.3), numMat);
+    const numTextGeo = new THREE.PlaneGeometry(1.8, 1.3);
+    const numText = new THREE.Mesh(numTextGeo, numMat);
     numText.position.set(0, 2, 0.2);
     root.add(numText);
 
@@ -128,7 +132,7 @@ export const vennSortGame: Game3D = {
 
       // Left circle
       g.strokeStyle = '#cc4444';
-      g.lineWidth = 3;
+      g.lineWidth = 7;
       g.beginPath();
       g.arc(200, 200, 120, 0, Math.PI * 2);
       g.stroke();
@@ -140,13 +144,14 @@ export const vennSortGame: Game3D = {
       g.stroke();
 
       // Labels
+      const divide = operatorSymbol(':', ctx.locale as Locale);
       g.fillStyle = '#cc4444';
-      g.font = 'bold 36px sans-serif';
+      g.font = 'bold 52px sans-serif';
       g.textAlign = 'center';
-      g.fillText(`÷${state.problem.divisorA}`, 160, 100);
+      g.fillText(`${divide}${state.problem.divisorA}`, 160, 60);
 
       g.fillStyle = '#4488cc';
-      g.fillText(`÷${state.problem.divisorB}`, 352, 100);
+      g.fillText(`${divide}${state.problem.divisorB}`, 352, 60);
 
       vennTex.needsUpdate = true;
     }
@@ -172,7 +177,7 @@ export const vennSortGame: Game3D = {
     }
 
     function getRegionLabel(region: VennRegion): string {
-      return ctx.locale === 'he' ? REGION_LABELS_HE[region] : REGION_LABELS_EN[region];
+      return ctx.t(`vennSort.${REGION_KEYS[region]}`);
     }
 
     function setControls(): void {
@@ -292,6 +297,7 @@ export const vennSortGame: Game3D = {
         numTex.dispose();
         numMat.dispose();
         numGeo.dispose();
+        numTextGeo.dispose();
         numBgMat.dispose();
       },
     };

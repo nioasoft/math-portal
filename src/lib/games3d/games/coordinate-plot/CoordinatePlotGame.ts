@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -16,6 +17,7 @@ import {
 // `tweenTo` drives a numeric proxy on the kit's shared, engine-updated tween
 // group — we adapt it to slide the marker's x/y position (the kit's
 // popIn/punch/shake only touch scale, never position-to-a-target).
+import { pointerWorld } from '@/lib/games3d/kit/camera';
 import { tweenTo } from '@/lib/games3d/kit/juice';
 import {
   createCoordinatePlotGenerator,
@@ -88,6 +90,7 @@ export const coordinatePlotGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.5, halfHeight: 5.5 });
     // The graph paper faces the viewer: lock the camera in front of the XY plane
     // looking at the grid center, so screen-up is +Y and screen-right is +X.
     // Distance sized to fit the grid WIDTH (the larger framing constraint) with
@@ -105,7 +108,7 @@ export const coordinatePlotGame: Game3D = {
       fog: false,
     });
 
-    const generator = createCoordinatePlotGenerator();
+    const generator = withoutRepeats(createCoordinatePlotGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -143,7 +146,7 @@ export const coordinatePlotGame: Game3D = {
     for (let n = 0; n <= GRID_MAX; n++) {
       const tex = makeNumberTexture(n);
       labelTextures.push(tex);
-      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      labelMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
     }
 
     // Marker: a glowing pin = a bright head + a soft warm halo behind it. Both
@@ -401,30 +404,17 @@ export const coordinatePlotGame: Game3D = {
       }
     }
 
-    /**
-     * Drag = grab the pin and slide it across the paper. The locked camera looks
-     * straight down −Z at the grid center, so NDC (x,y) map MONOTONICALLY to world
-     * (x,y). Convert the pointer's NDC to a world point on the z≈0 plane, then snap
-     * to the nearest integer grid node (right = +x, up = +y — never inverted).
-     */
-    const raycaster = new THREE.Raycaster();
-    const ndc = new THREE.Vector2();
-    const planeZ = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0); // z=0 plane
-    const hit = new THREE.Vector3();
-    function pointerToCell(p: { x: number; y: number }): { gx: number; gy: number } | null {
-      ndc.set(p.x, p.y);
-      raycaster.setFromCamera(ndc, ctx.camera);
-      const point = raycaster.ray.intersectPlane(planeZ, hit);
-      if (!point) return null;
-      // world → grid coordinate (inverse of gridToWorld), then snap + clamp.
-      const gx = clampCoord((point.x + HALF) / CELL);
-      const gy = clampCoord((point.y + HALF) / CELL);
-      return { gx, gy };
+    /** Drag = grab the pin and slide it across the paper; snaps to the nearest node. */
+    function pointerToCell(p: { x: number; y: number }): { gx: number; gy: number } {
+      const point = pointerWorld(p, ctx.camera);
+      return {
+        gx: clampCoord((point.x + HALF) / CELL),
+        gy: clampCoord((point.y + HALF) / CELL),
+      };
     }
 
     const offDrag = ctx.input.on('drag', (p) => {
       const cell = pointerToCell(p);
-      if (!cell) return;
       if (cell.gx === state.x && cell.gy === state.y) return;
       state.x = cell.gx;
       state.y = cell.gy;
@@ -432,8 +422,6 @@ export const coordinatePlotGame: Game3D = {
       renderMarker(false);
       setControls();
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: marker at the origin (0,0), prompt + status + controls up.
     renderMarker(false);
@@ -445,7 +433,6 @@ export const coordinatePlotGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -509,6 +496,6 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -73,7 +74,7 @@ export const longDivisionTowerGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
-    const generator = createLongDivisionTowerGenerator();
+    const generator = withoutRepeats(createLongDivisionTowerGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -415,8 +416,6 @@ export const longDivisionTowerGame: Game3D = {
     const offDrag = ctx.input.on('drag', (p) => {
       setPerTower(pointerToPerTower(p.y), true);
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Construction-site ambience. Ground disabled — content (bases at y≥0, pool a
     // gap below) is framed by the gradient backdrop + the engine's soft shadow;
@@ -446,7 +445,6 @@ export const longDivisionTowerGame: Game3D = {
       onResize() { frameCamera(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

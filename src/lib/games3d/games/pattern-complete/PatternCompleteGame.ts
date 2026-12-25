@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -72,6 +73,7 @@ export const patternCompleteGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.2 });
     // Front-facing locked camera. The row is `SEQUENCE_LENGTH` towers wide and up
     // to `MAX_HEIGHT` cubes tall — frame both with margin. Distance derived from
     // the larger of width/height extents under the ~60° vertical FOV.
@@ -85,7 +87,7 @@ export const patternCompleteGame: Game3D = {
     function reframe(): void {
       const aspect = ctx.camera.aspect;
       const distW = fitDistance(HALF_W, aspect, 3);
-      const distH = fitDistance(HALF_H, 1 / aspect, 3);
+      const distH = fitDistance(HALF_H, 1, 3);
       const dist = Math.max(distW, distH, 12);
       ctx.presets.camera.locked(new THREE.Vector3(0, lookY, dist), new THREE.Vector3(0, lookY, 0));
     }
@@ -101,7 +103,7 @@ export const patternCompleteGame: Game3D = {
       fog: false,
     });
 
-    const generator = createPatternCompleteGenerator();
+    const generator = withoutRepeats(createPatternCompleteGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -142,7 +144,7 @@ export const patternCompleteGame: Game3D = {
     // texture, billboarded toward the camera by sitting in the z=0 plane).
     const markerTex = makeQuestionTexture();
     const markerGeo = new THREE.PlaneGeometry(1.4, 1.4);
-    const markerMat = new THREE.MeshBasicMaterial({ map: markerTex, transparent: true });
+    const markerMat = new THREE.MeshBasicMaterial({ map: markerTex, transparent: true, toneMapped: false });
 
     // ---- Scene graph (everything lives under sceneRoot, added to the scene) ----
     const sceneRoot = new THREE.Group();
@@ -357,8 +359,6 @@ export const patternCompleteGame: Game3D = {
       const t = (p.y + 1) / 2; // 0..1 (bottom→top of screen)
       setBuilt(Math.round(t * MAX_BUILD), false);
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     startNewProblem();
     setControls();
@@ -368,7 +368,6 @@ export const patternCompleteGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -409,6 +408,6 @@ function makeQuestionTexture(): THREE.CanvasTexture {
   g.textBaseline = 'middle';
   g.fillText('?', size / 2, size / 2 + 8);
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

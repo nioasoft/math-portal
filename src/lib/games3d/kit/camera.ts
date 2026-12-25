@@ -35,3 +35,24 @@ export function lockedCameraFrame(
     lookAt: new THREE.Vector3(0, lookY, 0),
   };
 }
+
+/**
+ * World point under a pointer, on the plane facing a locked (straight-on) camera.
+ * Dragged pieces have to follow the finger, so convert through the camera instead of
+ * assuming the board fills the screen: its margin changes with the screen shape.
+ *
+ * @param pointer  `x`/`y` of a {@link PointerInfo} (−1..1 across the free view).
+ * @param camera   The scene camera, looking straight down −Z.
+ * @param planeZ   Z of the plane the dragged piece sits on (default 0).
+ */
+export function pointerWorld(
+  pointer: { x: number; y: number },
+  camera: THREE.PerspectiveCamera,
+  planeZ = 0,
+): { x: number; y: number } {
+  const halfHeight = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (camera.position.z - planeZ);
+  return {
+    x: camera.position.x + pointer.x * halfHeight * camera.aspect,
+    y: camera.position.y + pointer.y * halfHeight,
+  };
+}

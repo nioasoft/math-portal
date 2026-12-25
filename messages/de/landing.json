@@ -48,6 +48,7 @@
     "mistake": "Ein typischer Fehler"
   },
   "play": {
+    "gameMetaTitle": "{title}: Mathespiel für Klasse {from}–{to}",
     "worksheets": "Arbeitsblätter zu diesem Thema",
     "byGrade": "Spiele nach Klasse",
     "byTopic": "Spiele nach Thema",

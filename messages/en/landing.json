@@ -48,6 +48,7 @@
     "mistake": "A typical mistake"
   },
   "play": {
+    "gameMetaTitle": "{title}: Math Game for Grades {from}–{to}",
     "worksheets": "Printable worksheets on this topic",
     "byGrade": "Games by grade",
     "byTopic": "Games by topic",

@@ -88,7 +88,7 @@ export default function FractionsGameClient() {
         const state = gameEngine.endGame();
         setGameState(state);
 
-        const isNew = updateHighScore('fractions', state.mode, state.score, state.bestStreak, state.correctCount);
+        const isNew = updateHighScore('fractions', state.mode, state.score, state.bestStreak, state.correctCount, state.wrongCount);
         setIsNewHighScore(isNew);
         setPhase('summary');
     }, [gameEngine]);
@@ -149,6 +149,7 @@ export default function FractionsGameClient() {
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => handleModeChange('practice')}
+                                    aria-pressed={selectedMode === 'practice'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'practice'
                                             ? 'border-green-500 bg-green-500/20'
@@ -161,6 +162,7 @@ export default function FractionsGameClient() {
                                 </button>
                                 <button
                                     onClick={() => handleModeChange('quiz')}
+                                    aria-pressed={selectedMode === 'quiz'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'quiz'
                                             ? 'border-orange-500 bg-orange-500/20'
@@ -183,6 +185,7 @@ export default function FractionsGameClient() {
                                         <button
                                             key={duration}
                                             onClick={() => setSelectedDuration(duration)}
+                                            aria-pressed={selectedDuration === duration}
                                             className={`p-3 rounded-xl border-2 transition ${
                                                 selectedDuration === duration
                                                     ? 'border-orange-500 bg-orange-500/20'
@@ -204,6 +207,7 @@ export default function FractionsGameClient() {
                                     <button
                                         key={level}
                                         onClick={() => setSelectedDifficulty(level)}
+                                        aria-pressed={selectedDifficulty === level}
                                         className={`p-3 rounded-xl border-2 transition text-right ${
                                             selectedDifficulty === level
                                                 ? 'border-purple-500 bg-purple-500/20'
@@ -297,7 +301,7 @@ export default function FractionsGameClient() {
                 {/* Feedback overlay */}
                 <Feedback
                     correct={feedbackResult?.correct ?? null}
-                    correctAnswer={feedbackResult?.answer}
+                    correctAnswer={feedbackResult?.displayAnswer}
                     onComplete={handleFeedbackComplete}
                 />
             </GameShell>

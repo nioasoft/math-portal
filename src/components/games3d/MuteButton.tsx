@@ -42,7 +42,8 @@ export function MuteButton({ muted, onToggle, volume = 1, onVolumeChange }: Prop
           value={muted ? 0 : volume}
           onChange={handleSliderChange}
           aria-label={t('volume')}
-          className="h-11 w-24 accent-toy-sky cursor-pointer"
+          // Phones have volume keys, and long titles need the room.
+          className="hidden h-11 w-24 accent-toy-sky cursor-pointer sm:block"
         />
       )}
     </div>

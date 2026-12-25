@@ -48,6 +48,7 @@
     "mistake": "典型错误"
   },
   "play": {
+    "gameMetaTitle": "{title}：{from}–{to}年级数学游戏",
     "worksheets": "同主题的可打印练习题",
     "byGrade": "按年级选游戏",
     "byTopic": "按主题选游戏",

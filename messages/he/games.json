@@ -10,24 +10,24 @@
   "feedback": {
     "correct": "נכון!",
     "incorrect": "לא נכון",
-    "tryAgain": "נסה שוב",
+    "tryAgain": "נסו שוב",
     "theAnswer": "התשובה:"
   },
   "summary": {
     "title": "סיום משחק",
     "score": "ניקוד",
-    "maxStreak": "סטריק מקסימלי",
+    "maxStreak": "רצף מרבי",
     "accuracy": "דיוק",
     "correctWrong": "נכון / שגוי",
     "newRecord": "שיא חדש!",
-    "brokeRecord": "שברת את השיא הקודם של {points} נקודות",
+    "brokeRecord": "שברתם את השיא הקודם של {points} נקודות",
     "greatJob": "כל הכבוד על התרגול!",
-    "playAgain": "שחק שוב",
+    "playAgain": "שחקו שוב",
     "backToMenu": "חזרה לתפריט"
   },
   "score": {
     "score": "ניקוד",
-    "streak": "סטריק",
+    "streak": "רצף",
     "correctWrong": "נכון/שגוי"
   },
   "problem": {
@@ -43,17 +43,17 @@
     "seconds": "שניות"
   },
   "ui": {
-    "start": "התחל",
-    "pause": "השהה",
-    "resume": "המשך",
-    "quit": "סיים"
+    "start": "התחילו",
+    "pause": "השהיה",
+    "resume": "המשיכו",
+    "quit": "סיום"
   },
   "input": {
     "placeholder": "הקלידו תשובה",
-    "backspace": "מחק",
-    "clear": "נקה",
-    "check": "בדוק",
-    "checkAnswer": "בדוק תשובה",
+    "backspace": "מחיקה",
+    "clear": "ניקוי",
+    "check": "בדקו",
+    "checkAnswer": "בדקו תשובה",
     "numerator": "מונה",
     "denominator": "מכנה",
     "whole": "שלם"
@@ -105,8 +105,8 @@
     "numberRange": "טווח מספרים",
     "upTo": "עד {range}",
     "previousHighScore": "שיא קודם:",
-    "startPlaying": "התחל לשחק",
-    "endGame": "סיים משחק",
+    "startPlaying": "התחילו לשחק",
+    "endGame": "סיום המשחק",
     "difficulty": "רמת קושי",
     "whatWePractice": "מה נתרגל?",
     "percentageInfo": "חישוב אחוז מתוך שלם. למשל: כמה זה 25% מתוך 80?",

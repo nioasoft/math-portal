@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Trophy, Check, X, Lightbulb, HelpCircle } from 'lucide-react';
+import { HudControlButton } from './HudControlButton';
 import type { ControlButton, FeedbackEvent, GameStatus } from '@/lib/games3d/types';
 
 interface Props {
@@ -16,6 +17,8 @@ interface Props {
   controls?: ControlButton[];
   /** Reward/progress snapshot (stars, streak, progress) shown in the top status bar. */
   status?: GameStatus;
+  /** Reports how many pixels the prompt and the buttons cover, so the scene can avoid them. */
+  onInsets?: (insets: { top: number; bottom: number }) => void;
 }
 
 /** Instructions auto-collapse after this long so the playfield stays visible. */
@@ -37,13 +40,45 @@ const FEEDBACK_STYLES = {
   hint:    { Icon: Lightbulb, bg: 'bg-amber-400/90', text: 'text-slate-900' },
 } as const;
 
-const CONTROL_VARIANT_STYLES = {
-  default: 'bg-indigo-600 text-white hover:bg-indigo-500 active:scale-95',
-  confirm: 'bg-emerald-600 text-white hover:bg-emerald-500 active:scale-95',
-  reset:   'bg-slate-600 text-white border border-white/25 hover:bg-slate-500 active:scale-95',
-} as const;
+function FeedbackIcon({ kind }: { kind: FeedbackEvent['kind'] }): React.ReactElement {
+  const { Icon } = FEEDBACK_STYLES[kind];
+  return <Icon className="w-5 h-5" aria-hidden="true" />;
+}
 
-export function OverlayHUD({ score, feedback, prompt, instructions, controls, status }: Props): React.ReactElement {
+export function OverlayHUD({ score, feedback, prompt, instructions, controls, status, onInsets }: Props): React.ReactElement {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
+  const hasPrompt = Boolean(prompt);
+  const hasControls = Boolean(controls && controls.length > 0);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !onInsets || typeof ResizeObserver === 'undefined') return;
+    // Keep the largest cover seen at this width: a one-line prompt after a two-line
+    // one must not make the scene jump.
+    let width = 0;
+    let top = 0;
+    let bottom = 0;
+    const measure = (): void => {
+      const box = root.getBoundingClientRect();
+      if (box.height === 0) return;
+      if (box.width !== width) {
+        width = box.width;
+        top = 0;
+        bottom = 0;
+      }
+      const prompt = promptRef.current?.getBoundingClientRect();
+      const bar = controlsRef.current?.getBoundingClientRect();
+      if (prompt) top = Math.max(top, Math.round(prompt.bottom - box.top));
+      if (bar) bottom = Math.max(bottom, Math.round(box.bottom - bar.top));
+      onInsets({ top, bottom });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    if (promptRef.current) observer.observe(promptRef.current);
+    if (controlsRef.current) observer.observe(controlsRef.current);
+    return () => observer.disconnect();
+  }, [onInsets, hasControls, hasPrompt]);
   const t = useTranslations('games');
   const [helpOpen, setHelpOpen] = useState(true);
   const [trackedInstructions, setTrackedInstructions] = useState(instructions);
@@ -64,7 +99,7 @@ export function OverlayHUD({ score, feedback, prompt, instructions, controls, st
   }, [instructions]);
 
   return (
-    <div className="pointer-events-none absolute inset-0 flex flex-col items-stretch p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div ref={rootRef} className="pointer-events-none absolute inset-0 flex flex-col items-stretch p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div className="flex items-start justify-between gap-2">
         {showStatus ? (
           <div
@@ -129,6 +164,7 @@ export function OverlayHUD({ score, feedback, prompt, instructions, controls, st
         <div className="mx-auto mt-2 flex w-full max-w-[min(92%,34rem)] flex-col items-center gap-1.5">
           {prompt && (
             <div
+              ref={promptRef}
               data-testid="prompt-banner"
               className="w-full rounded-xl bg-slate-900 px-5 py-2 text-center text-2xl font-bold tabular-nums text-white shadow-lg md:text-3xl"
               dir="auto"
@@ -161,36 +197,32 @@ export function OverlayHUD({ score, feedback, prompt, instructions, controls, st
         </div>
       )}
 
-      {feedback && (
-        <div
-          data-testid="feedback-toast"
-          className={`self-center mb-4 px-4 py-2 rounded-full flex items-center gap-2 shadow-lg text-base font-semibold animate-[toastIn_200ms_ease-out] ${FEEDBACK_STYLES[feedback.kind].bg} ${FEEDBACK_STYLES[feedback.kind].text} ${controls && controls.length > 0 ? 'mt-2' : 'mt-auto'}`}
-          role="status"
-          aria-live="polite"
-        >
-          {(() => {
-            const Icon = FEEDBACK_STYLES[feedback.kind].Icon;
-            return <Icon className="w-5 h-5" aria-hidden="true" />;
-          })()}
-          {feedback.message && <span>{feedback.message}</span>}
-        </div>
-      )}
+      {/* The live region stays mounted: screen readers skip one that appears together
+          with its text. */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`flex justify-center ${controls && controls.length > 0 ? '' : 'mt-auto'}`}
+      >
+        {feedback && (
+          <div
+            data-testid="feedback-toast"
+            className={`mb-4 mt-2 px-4 py-2 rounded-full flex items-center gap-2 shadow-lg text-base font-semibold animate-[toastIn_200ms_ease-out] ${FEEDBACK_STYLES[feedback.kind].bg} ${FEEDBACK_STYLES[feedback.kind].text}`}
+          >
+            <FeedbackIcon kind={feedback.kind} />
+            <span>{feedback.message || (feedback.kind === 'correct' ? t('feedback.correct') : t('feedback.incorrect'))}</span>
+          </div>
+        )}
+      </div>
 
       {controls && controls.length > 0 && (
         <div
+          ref={controlsRef}
           data-testid="controls-bar"
           className="pointer-events-auto mt-auto flex flex-wrap items-center justify-center gap-2 pt-3"
         >
           {controls.map((btn) => (
-            <button
-              key={btn.id}
-              type="button"
-              onClick={btn.onPress}
-              disabled={btn.disabled}
-              className={`min-h-[44px] min-w-[44px] rounded-xl px-4 py-2.5 text-base font-bold shadow-lg backdrop-blur transition-transform ${CONTROL_VARIANT_STYLES[btn.variant ?? 'default']} ${btn.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}
-            >
-              {btn.label}
-            </button>
+            <HudControlButton key={btn.id} button={btn} />
           ))}
         </div>
       )}

@@ -24,9 +24,15 @@
   "topicGamesSubtitle": "Práctica interactiva antes o después de la hoja de trabajo",
   "topicGamesAll": "Todos los juegos 3D",
   "loadingTips": [
-    "¿Sabías? ¡El cero es par y no positivo!",
+    "¿Sabías que el cero es par y no es positivo?",
     "¡Un arcoíris siempre es redondo — porque es parte de un círculo!",
-    "¡El número más grande con nombre es googolplex — 10 elevado a un googol!",
+    "¡Si pudieras doblar una hoja de papel 42 veces, llegaría hasta la Luna!",
+    "¡El minutero da 24 vueltas completas al día: 8.760 vueltas al año!",
+    "¡Los puntos de las caras opuestas de un dado siempre suman 7!",
+    "¡Una figura de 100 lados se llama hectógono!",
+    "¡La tabla del 9 tiene un truco mágico: suma las cifras del resultado hasta que quede una sola y siempre será 9!",
+    "¡La celda de un panal es un hexágono perfecto — una de las formas más resistentes para su tamaño!",
+    "¡Un gúgol es un 1 seguido de 100 ceros, y un gúgolplex es un 1 seguido de un gúgol de ceros!",
     "¡Las matemáticas son la única ciencia donde puedes estar 100% seguro de la respuesta!"
   ],
   "webglNotSupported": "Tu navegador no admite gráficos 3D. Prueba un navegador o dispositivo más moderno.",
@@ -392,7 +398,7 @@
     }
   },
   "balanceScale": {
-    "title": "Balanza",
+    "title": "Balanza y ecuaciones",
     "description": "Construye el plato derecho con pesas numeradas para que iguale al plato izquierdo",
     "instructions": "Lee las pesas de los cubos del plato izquierdo y súmalas. Añade pesas numeradas al plato derecho con los botones de más y menos (1, 2, 5, 10) hasta que la barra quede nivelada: cuando está nivelada, ambos lados son iguales. Luego pulsa Comprobar",
     "prompt": "Equilibra la balanza",
@@ -418,10 +424,10 @@
   },
   "moneyShop": {
     "title": "Tienda de Monedas",
-    "description": "Paga la cantidad exacta en séqueles en un puesto del mercado",
-    "instructions": "Arrastra hacia arriba sobre la bandeja para añadir una moneda de ₪1, o usa los botones − / + de cada moneda y billete (₪1, ₪2, ₪5, ₪10, ₪20, ₪50). Añade monedas y billetes hasta alcanzar la cantidad y luego pulsa Comprobar",
-    "prompt": "Paga ₪{amount}",
-    "correct": "¡Genial! Pagaste exactamente ₪{amount}",
+    "description": "Paga la cantidad exacta en euros en un puesto del mercado",
+    "instructions": "Arrastra hacia arriba sobre la bandeja para añadir una moneda de 1 €, o usa los botones − / + de cada moneda y billete (1 €, 2 €, 5 €, 10 €, 20 €, 50 €). Añade monedas y billetes hasta alcanzar la cantidad y luego pulsa Comprobar",
+    "prompt": "Paga {amount} €",
+    "correct": "¡Genial! Pagaste exactamente {amount} €",
     "wrong": "¡Casi! Revisa la cantidad en la bandeja y corrígela",
     "seo": {
       "intro": "En la Tienda de Monedas los alumnos se sitúan en un puesto de mercado y pagan cantidades exactas con monedas y billetes. Arrastran dinero real a la bandeja y ven cómo el total sube hasta coincidir con el precio, convirtiendo el valor abstracto de las monedas en una compra real.",
@@ -432,7 +438,7 @@
         "Cuando la bandeja coincida exactamente con el precio, pulsa Comprobar para completar la compra."
       ],
       "skills": "La Tienda de Monedas desarrolla la fluidez con las denominaciones de monedas y billetes y la suma de varios valores. Los alumnos aprenden a elegir el menor número de monedas para un precio y a calcular el cambio como diferencia entre el importe entregado y el precio.",
-      "example": "Para pagar ₪17, un alumno puede poner un billete de ₪10, una moneda de ₪5 y dos monedas de ₪1. La bandeja muestra 10+5+1+1=17, confirmando la combinación antes de pulsar Comprobar.",
+      "example": "Para pagar 17 €, un alumno puede poner un billete de 10 €, un billete de 5 € y dos monedas de 1 €. La bandeja muestra 10+5+1+1=17, confirmando la combinación antes de pulsar Comprobar.",
       "mistakes": "Los alumnos suelen acumular demasiadas monedas pequeñas en lugar de elegir denominaciones mayores. El total inmediato de la bandeja los anima a cambiar monedas pequeñas por un billete cuando el total supera el precio.",
       "faqs": [
         {
@@ -444,8 +450,8 @@
           "a": "Cursos 2.°–4.°, desde el reconocimiento básico de monedas en 2.° hasta cálculos de cambio en múltiples pasos en 4.°."
         },
         {
-          "q": "¿Usa el juego las denominaciones reales del séquel israelí?",
-          "a": "Sí. Las monedas y billetes son ₪1, ₪2, ₪5, ₪10, ₪20 y ₪50, las denominaciones con las que los alumnos tratan en su vida diaria en Israel."
+          "q": "¿Usa el juego monedas y billetes de euro reales?",
+          "a": "Sí, en cuanto a los valores: hay monedas de 1 € y 2 €, y billetes de 5 €, 10 €, 20 € y 50 €. No hay céntimos, para que todas las cantidades sean números enteros."
         }
       ]
     }
@@ -615,7 +621,7 @@
   "decimalNumberLine": {
     "title": "Decimal en la recta numérica",
     "description": "Coloca un número decimal en la recta numérica — práctica de orden y magnitud de decimales",
-    "instructions": "Arrastra el tren a la posición correcta en la recta (0 a 1) y luego pulsa Comprobar",
+    "instructions": "Arrastra el tren a la posición correcta en la recta (0 a 1) o muévelo con los botones − / +, y luego pulsa Comprobar",
     "prompt": "Coloca {decimal} en la recta",
     "correct": "¡Correcto! {decimal} está en la posición correcta",
     "wrong": "¡Casi! Revisa la posición e inténtalo de nuevo",
@@ -909,6 +915,7 @@
     "prompt": "¿Cuánto es el {percent}% de {total}?",
     "correct": "¡Correcto! El {percent}% de {total} es {result}",
     "wrong": "No es exacto — intenta calcular de nuevo",
+    "sign": "{percent}% de {total}",
     "seo": {
       "intro": "Porcentaje de una cantidad presenta un letrero con un porcentaje y una cantidad, y los alumnos ajustan la respuesta numérica con botones. El juego entrena el cálculo mental en dos pasos: convertir el porcentaje a fracción o decimal y luego multiplicar por el total, haciendo que la aritmética de porcentajes sea fluida y rápida.",
       "howToPlay": [
@@ -940,8 +947,8 @@
     "title": "Descuento de tienda",
     "description": "Calcula el precio de venta tras un descuento — porcentajes en la vida real",
     "instructions": "Lee el precio original y el porcentaje de descuento, ajusta el precio de venta con los botones − / + y luego pulsa Comprobar",
-    "prompt": "Un artículo cuesta ₪{original} con un {discount}% de descuento. ¿Cuál es el precio de venta?",
-    "correct": "¡Correcto! El precio de venta es ₪{salePrice}",
+    "prompt": "Un artículo cuesta {original} € con un {discount}% de descuento. ¿Cuál es el precio de venta?",
+    "correct": "¡Correcto! El precio de venta es {salePrice} €",
     "wrong": "No es exacto — calcula el monto del descuento y réstalo del precio original",
     "seo": {
       "intro": "Descuento de tienda sitúa a los alumnos en una tienda virtual donde deben calcular el precio de venta final tras un descuento porcentual. Al trabajar con una transacción de compra realista, los alumnos practican el proceso de dos etapas: calcular el importe del descuento y luego restarlo del precio original.",
@@ -1008,9 +1015,17 @@
     "title": "Escalar receta",
     "description": "Escala una receta a un número diferente de porciones — práctica de multiplicar cantidades por una razón",
     "instructions": "Lee la receta original, ajusta la cantidad del ingrediente con los botones − / + y luego pulsa Comprobar",
-    "prompt": "Escala la receta a {servings} porciones. ¿Cuánto {ingredient} se necesita?",
+    "prompt": "Escala la receta a {servings} porciones. ¿Qué cantidad de {ingredient} se necesita?",
     "correct": "¡Correcto! Necesitas {amount} de {ingredient}",
     "wrong": "¡Casi! Multiplica la cantidad original por la razón de porciones",
+    "card": "Receta para {n} porciones",
+    "sign": "¡{n} porciones!",
+    "asked": "harina",
+    "ingredient0": "Harina",
+    "ingredient1": "Azúcar",
+    "ingredient2": "Mantequilla",
+    "ingredient3": "Huevos",
+    "ingredient4": "Leche",
     "seo": {
       "intro": "Escalar receta muestra una tarjeta de receta para un número fijo de porciones y pide a los alumnos que recalculen cada ingrediente para un número diferente de porciones. Triplicar 200 g de harina a 600 g da al pensamiento proporcional un propósito real que el ejercicio abstracto no puede igualar.",
       "howToPlay": [
@@ -1272,9 +1287,13 @@
     "title": "Orden con diagrama de Venn",
     "description": "Clasifica un número por propiedades de divisibilidad — pensamiento lógico con círculos superpuestos",
     "instructions": "Lee el número y las dos propiedades, luego pulsa la región correcta: solo izquierda, solo derecha, ambos o ninguno",
-    "prompt": "Clasifica {value}: ÷{a} y ÷{b}",
+    "prompt": "Clasifica {value}: ¿es divisible entre {a}? ¿Y entre {b}?",
     "correct": "¡Correcto! {value} está bien clasificado",
     "wrong": "¡Casi! Comprueba si el número es divisible por cada propiedad por separado",
+    "neither": "Ninguno",
+    "leftOnly": "Solo izquierda",
+    "rightOnly": "Solo derecha",
+    "both": "Ambos",
     "seo": {
       "intro": "El Diagrama de Venn presenta dos círculos, cada uno con una regla de divisibilidad. Se da un número al alumno y debe decidir dónde pertenece: solo círculo izquierdo, solo derecho, la zona de intersección (ambos) o completamente fuera (ninguno). Cada elección requiere evaluar dos condiciones independientes a la vez, la competencia fundamental de la teoría de conjuntos. Cursos 4.º–6.º.",
       "howToPlay": [
@@ -1630,8 +1649,8 @@
     "title": "Modelo de barras",
     "description": "Modela un problema verbal con un diagrama de barras y halla la respuesta",
     "instructions": "Usa los botones de valor −/+ o arrastra hacia la derecha para alargar tu barra a la longitud correcta, luego pulsa Comprobar",
-    "promptAdd": "{name} tenía {a} {item}, luego obtuvo {b} más — ¿cuántos hay ahora?",
-    "promptSub": "{name} tenía {whole} {item}, regaló {a} — ¿cuántos quedan?",
+    "promptAdd": "{name} tenía {a} {item}, luego recibió {b} más — ¿qué cantidad hay ahora?",
+    "promptSub": "{name} tenía {whole} {item}, regaló {a} — ¿qué cantidad queda?",
     "correct": "¡Genial! La respuesta es {answer}",
     "wrong": "¡Casi! Revisa el modelo y corrige la longitud de la barra",
     "name0": "Dana",
@@ -1680,6 +1699,10 @@
     "prompt": "Resuelve el problema en dos pasos",
     "correct": "¡Correcto! La respuesta es {result}",
     "wrong": "¡Casi! Calcula cada paso por separado y luego el resultado final",
+    "start": "{name} tenía {n} {item}.",
+    "add": "Luego recibió {n} más.",
+    "sub": "Luego regaló {n}.",
+    "question": "¿Qué cantidad hay ahora?",
     "seo": {
       "intro": "El Problema en dos pasos presenta un problema verbal que no puede resolverse con una sola operación. Los alumnos deben identificar dos operaciones en el orden correcto, ejecutar cada paso y usar el resultado intermedio para llegar a la respuesta final. El diseño de plano mantiene el problema completo en pantalla mientras se trabaja. Cursos 3.º–5.º.",
       "howToPlay": [

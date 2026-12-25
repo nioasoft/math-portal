@@ -30,7 +30,10 @@ export async function generateMetadata({
   if (!meta) return {};
   const t = await getTranslations({ locale, namespace: meta.i18nKey });
   const games3dT = await getTranslations({ locale, namespace: 'games3d' });
-  const title = t('title');
+  const landingT = await getTranslations({ locale, namespace: 'landing.play' });
+  const [from, to] = meta.gradeRange;
+  // A bare "Factris" says nothing in a search result: add what it is and for whom.
+  const title = landingT('gameMetaTitle', { title: t('title'), from, to });
   const uiDescription = t('description');
 
   const seoRaw = (() => {
@@ -50,7 +53,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords: [title, description, games3dT(`topics.${meta.topic}`)],
+    keywords: [t('title'), description, games3dT(`topics.${meta.topic}`)],
     alternates: generateAlternates(`/play/${gameId}`, locale as Locale),
     openGraph: generateOpenGraphMeta(locale as Locale, title, description, `/play/${gameId}`),
     twitter: generateTwitterMeta(title, description),

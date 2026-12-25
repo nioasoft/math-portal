@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -12,11 +13,12 @@ import {
   bigCelebrate,
   computeStars,
   PALETTE,
+  formatHundredths,
+  pointerWorld,
 } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import {
   createDecimalLineGenerator,
-  formatDecimal,
   type DecimalLineProblem,
 } from './problems';
 
@@ -48,6 +50,7 @@ export const decimalNumberLineGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.5, halfHeight: 1.7 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(4.5, 0, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -62,7 +65,7 @@ export const decimalNumberLineGame: Game3D = {
       fog: false,
     });
 
-    const generator = createDecimalLineGenerator();
+    const generator = withoutRepeats(createDecimalLineGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -115,9 +118,9 @@ export const decimalNumberLineGame: Game3D = {
       root.add(tick);
 
       // Label
-      const tex = makeLabelTexture(i / 10);
+      const tex = makeLabelTexture(i === 10 ? '1' : i === 0 ? '0' : formatHundredths(i * 10, ctx.locale));
       labelTextures.push(tex);
-      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+      const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
       labelMats.push(mat);
       const label = new THREE.Mesh(labelGeo, mat);
       label.position.set(x, LABEL_Y, 0.05);
@@ -154,14 +157,19 @@ export const decimalNumberLineGame: Game3D = {
       state.answerHundredths = Math.round(hundredths);
     }
 
-    function ndcToHundredths(ndcX: number): number {
-      const t = (ndcX + 1) / 2; // 0..1
+    /** Hundredths under the finger: the train has to stop where the child drops it. */
+    function hundredthsAt(p: { x: number; y: number }): number {
+      const t = (pointerWorld(p, ctx.camera).x + halfW) / TRACK_W;
       return Math.max(0, Math.min(100, Math.round(t * 100)));
+    }
+
+    function nudge(hundredths: number): void {
+      setMarkerPosition(Math.max(0, Math.min(100, state.answerHundredths + hundredths)));
     }
 
     function showPrompt(): void {
       ctx.prompt.set(ctx.t('decimalNumberLine.prompt', {
-        decimal: formatDecimal(state.problem.targetHundredths),
+        decimal: formatHundredths(state.problem.targetHundredths, ctx.locale),
       }));
     }
 
@@ -178,7 +186,13 @@ export const decimalNumberLineGame: Game3D = {
     }
 
     function setControls(): void {
+      const tenth = formatHundredths(10, ctx.locale);
+      const hundredth = formatHundredths(1, ctx.locale);
       const buttons: ControlButton[] = [
+        { id: 'tenth-dec', label: `−${tenth}`, onPress: () => nudge(-10) },
+        { id: 'tenth-inc', label: `+${tenth}`, onPress: () => nudge(10) },
+        { id: 'hundredth-dec', label: `−${hundredth}`, onPress: () => nudge(-1) },
+        { id: 'hundredth-inc', label: `+${hundredth}`, onPress: () => nudge(1) },
         {
           id: 'check',
           label: ctx.t('controls.check'),
@@ -198,7 +212,7 @@ export const decimalNumberLineGame: Game3D = {
     function onCorrect(): void {
       ctx.audio.play('success');
       ctx.feedback.correct(ctx.t('decimalNumberLine.correct', {
-        decimal: formatDecimal(state.problem.targetHundredths),
+        decimal: formatHundredths(state.problem.targetHundredths, ctx.locale),
       }));
       track(punch(root, 0.1));
       celebrate();
@@ -259,8 +273,7 @@ export const decimalNumberLineGame: Game3D = {
 
     // Drag input
     const offDrag = ctx.input.on('drag', (p) => {
-      const hundredths = ndcToHundredths(p.x);
-      setMarkerPosition(hundredths);
+      setMarkerPosition(hundredthsAt(p));
     });
 
     // Initial render
@@ -297,7 +310,7 @@ export const decimalNumberLineGame: Game3D = {
   },
 };
 
-function makeLabelTexture(value: number): THREE.CanvasTexture {
+function makeLabelTexture(text: string): THREE.CanvasTexture {
   const w = 128;
   const h = 80;
   const canvas = document.createElement('canvas');
@@ -310,9 +323,9 @@ function makeLabelTexture(value: number): THREE.CanvasTexture {
     g.font = 'bold 36px sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    g.fillText(value.toFixed(1), w / 2, h / 2);
+    g.fillText(text, w / 2, h / 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

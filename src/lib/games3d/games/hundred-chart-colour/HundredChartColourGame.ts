@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import {
   createHundredChartGenerator,
@@ -68,7 +69,7 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -83,6 +84,7 @@ export const hundredChartColourGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 3.8, halfHeight: 3.3 });
     // Straight-on locked camera: drag-x → world-x and drag-y → world-y are both
     // monotonic (natural, no inversion). The chart's binding extent is its WIDTH
     // (COLS·CELL ≈ 7 units); D fits that with margin (60° FOV vertical, ~1.4 aspect).
@@ -101,7 +103,7 @@ export const hundredChartColourGame: Game3D = {
       fog: false,
     });
 
-    const generator = createHundredChartGenerator();
+    const generator = withoutRepeats(createHundredChartGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -146,7 +148,7 @@ export const hundredChartColourGame: Game3D = {
     for (let k = 1; k <= MAX; k++) {
       const tex = makeNumberTexture(k);
       numTextures.push(tex);
-      numMats.push(new THREE.MeshBasicMaterial({ map: tex }));
+      numMats.push(new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
     }
 
     // The whole chart lives in ONE group added to the scene (paranoid visibility).

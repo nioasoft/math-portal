@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import { createArrayMultiplyGenerator, MAX_SIDE, type ArrayMultiplyProblem } from './problems';
 
@@ -57,6 +58,7 @@ export const arrayMultiplySliceGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 3.7, halfHeight: 3.7 });
     // Straight-on front camera (like clock-builder): keeps drag-x → world-x and
     // drag-y → world-y monotonic so "up = more" is natural, and frames the array.
     ctx.presets.camera.locked(new THREE.Vector3(0, 0, CAMERA_DISTANCE), new THREE.Vector3(0, 0, 0));
@@ -71,7 +73,7 @@ export const arrayMultiplySliceGame: Game3D = {
       fog: false,
     });
 
-    const generator = createArrayMultiplyGenerator();
+    const generator = withoutRepeats(createArrayMultiplyGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -340,8 +342,6 @@ export const arrayMultiplySliceGame: Game3D = {
       const target = Math.round(t * MAX_COUNT);
       if (target !== state.count) setCount(target);
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     layoutForProblem();
     setControls();
@@ -351,7 +351,6 @@ export const arrayMultiplySliceGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

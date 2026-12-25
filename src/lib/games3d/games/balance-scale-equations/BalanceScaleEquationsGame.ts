@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -132,7 +133,7 @@ function makeDigitTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
@@ -147,6 +148,7 @@ export const balanceScaleEquationsGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 7.2, halfHeight: 2.6 });
     // Front-facing locked camera: "up" on screen is +Y so the tilt reads naturally
     // and drag-x → world-x stays monotonic. Distance sized to FILL the viewport
     // with the full scale (≈8.6 wide incl. pans, ≈5 tall from pans to beam top).
@@ -167,7 +169,7 @@ export const balanceScaleEquationsGame: Game3D = {
       fog: false,
     });
 
-    const generator = createBalanceScaleGenerator();
+    const generator = withoutRepeats(createBalanceScaleGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -539,7 +541,7 @@ export const balanceScaleEquationsGame: Game3D = {
 
     // Drag = fast build: dragging UP adds a +1 weight, down removes one (natural:
     // up = more, never inverted). Precise control + bigger denoms are the −/+
-    // buttons. dragEnd is a SECONDARY submit path; the Check button is primary.
+    // buttons.
     let lastDragY = 0;
     const offDragStart = ctx.input.on('dragStart', (p) => {
       lastDragY = p.y;
@@ -554,7 +556,6 @@ export const balanceScaleEquationsGame: Game3D = {
         lastDragY = p.y;
       }
     });
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial build.
     track(popIn(beamPivot, { scale: 1 }));
@@ -566,7 +567,6 @@ export const balanceScaleEquationsGame: Game3D = {
       dispose() {
         offDragStart();
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

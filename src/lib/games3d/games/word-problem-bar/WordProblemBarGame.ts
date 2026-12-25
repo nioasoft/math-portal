@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -13,6 +14,7 @@ import {
   computeStars,
   PALETTE,
 } from '@/lib/games3d/kit';
+import { pointerWorld } from '@/lib/games3d/kit/camera';
 import { createWordProblemBarGenerator, MAX_VALUE, type WordProblemBarProblem } from './problems';
 
 // Theme: a BAR MODEL on a chalk/paper board. A word problem is shown as a
@@ -92,6 +94,7 @@ export const wordProblemBarGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.9, halfHeight: 2.9 });
     // Straight-on locked camera in front of the XY board: drag-right → world +x
     // (longer bar = more), drag is never inverted. Distance fits BOARD_W width.
     ctx.presets.camera.locked(new THREE.Vector3(0, 0, 11.5), new THREE.Vector3(0, 0, 0));
@@ -106,7 +109,7 @@ export const wordProblemBarGame: Game3D = {
       fog: false,
     });
 
-    const generator = createWordProblemBarGenerator();
+    const generator = withoutRepeats(createWordProblemBarGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -147,7 +150,7 @@ export const wordProblemBarGame: Game3D = {
     for (let n = 0; n <= MAX_VALUE; n++) {
       const tex = makeNumberTexture(n);
       digitTextures.push(tex);
-      digitMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      digitMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
     }
 
     // ---- Scene graph (everything under one root that we add to the scene) ----
@@ -413,18 +416,16 @@ export const wordProblemBarGame: Game3D = {
      * bar longer — never inverted (the locked camera has no roll, so NDC +x is
      * world +x is "more / longer").
      */
-    function pointerToValue(ndcX: number): number {
-      const t = (ndcX + 1) / 2; // 0..1 left→right
-      return Math.max(0, Math.min(MAX_VALUE, Math.round(t * MAX_VALUE)));
+    function pointerToValue(p: { x: number; y: number }): number {
+      const units = (pointerWorld(p, ctx.camera).x - FRAME_LEFT) / UNIT_W;
+      return Math.max(0, Math.min(MAX_VALUE, Math.round(units)));
     }
 
     const offDrag = ctx.input.on('drag', (p) => {
-      const next = pointerToValue(p.x);
+      const next = pointerToValue(p);
       if (next === state.value) return;
       setValue(next, false); // snap instantly so the bar tracks the finger
     });
-    // dragEnd is a SECONDARY submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     // Initial render: given diagram + empty answer bar + prompt/status/controls.
     buildGiven();
@@ -438,7 +439,6 @@ export const wordProblemBarGame: Game3D = {
       onResize() {},
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -502,6 +502,6 @@ function makeNumberTexture(n: number): THREE.CanvasTexture {
     g.fillText(String(n), size / 2, size / 2 + 4);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -12,11 +13,13 @@ import {
   bigCelebrate,
   computeStars,
   PALETTE,
+  formatHundredths,
 } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
+import { getMathNotation } from '@/lib/math-notation';
+import type { Locale } from '@/i18n/config';
 import {
   createDecimalAdditionGenerator,
-  formatHundredths,
   type DecimalAdditionProblem,
   type DecimalDigits,
 } from './problems';
@@ -44,6 +47,7 @@ export const decimalAdditionGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 2.6, halfHeight: 2.5 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(4, 0.3, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -58,7 +62,7 @@ export const decimalAdditionGame: Game3D = {
       fog: false,
     });
 
-    const generator = createDecimalAdditionGenerator();
+    const generator = withoutRepeats(createDecimalAdditionGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -86,8 +90,8 @@ export const decimalAdditionGame: Game3D = {
     signCanvas.width = 512;
     signCanvas.height = 256;
     const signTex = new THREE.CanvasTexture(signCanvas);
-    signTex.needsUpdate = true;
-    const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true });
+    signTex.colorSpace = THREE.SRGBColorSpace;
+    const signMat = new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false });
     const signGeo = new THREE.PlaneGeometry(5, 2.5);
 
     // ---- Scene graph ----
@@ -113,8 +117,8 @@ export const decimalAdditionGame: Game3D = {
       if (!g) return;
       g.clearRect(0, 0, 512, 256);
 
-      const aStr = formatHundredths(state.problem.aHundredths);
-      const bStr = formatHundredths(state.problem.bHundredths);
+      const aStr = formatHundredths(state.problem.aHundredths, ctx.locale);
+      const bStr = formatHundredths(state.problem.bHundredths, ctx.locale);
 
       g.fillStyle = '#2a1f14';
       g.font = 'bold 64px sans-serif';
@@ -130,9 +134,9 @@ export const decimalAdditionGame: Game3D = {
 
       // Re-render sign with answer
       g.clearRect(0, 0, 512, 256);
-      const aStr = formatHundredths(state.problem.aHundredths);
-      const bStr = formatHundredths(state.problem.bHundredths);
-      const ansStr = `${state.answer.ones}.${state.answer.tenths}${state.answer.hundredths}`;
+      const aStr = formatHundredths(state.problem.aHundredths, ctx.locale);
+      const bStr = formatHundredths(state.problem.bHundredths, ctx.locale);
+      const ansStr = `${state.answer.ones}${getMathNotation(ctx.locale as Locale).decimal}${state.answer.tenths}${state.answer.hundredths}`;
 
       g.fillStyle = '#2a1f14';
       g.font = 'bold 48px sans-serif';
@@ -146,8 +150,8 @@ export const decimalAdditionGame: Game3D = {
 
     function showPrompt(): void {
       ctx.prompt.set(ctx.t('decimalAddition.prompt', {
-        a: formatHundredths(state.problem.aHundredths),
-        b: formatHundredths(state.problem.bHundredths),
+        a: formatHundredths(state.problem.aHundredths, ctx.locale),
+        b: formatHundredths(state.problem.bHundredths, ctx.locale),
       }));
     }
 
@@ -222,7 +226,9 @@ export const decimalAdditionGame: Game3D = {
       ctx.audio.play('success');
       const expected = state.problem.aHundredths + state.problem.bHundredths;
       ctx.feedback.correct(ctx.t('decimalAddition.correct', {
-        result: formatHundredths(expected),
+        a: formatHundredths(state.problem.aHundredths, ctx.locale),
+        b: formatHundredths(state.problem.bHundredths, ctx.locale),
+        result: formatHundredths(expected, ctx.locale),
       }));
       track(punch(root, 0.1));
       celebrate();

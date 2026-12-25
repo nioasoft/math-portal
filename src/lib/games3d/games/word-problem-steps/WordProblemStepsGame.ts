@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import {
   applyClayLook,
   roundedBox,
@@ -11,9 +12,10 @@ import {
   celebrate,
   bigCelebrate,
   computeStars,
+  wrapCanvasText,
 } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
-import { createMultiStepGenerator, type MultiStepProblem } from './problems';
+import { answerOf, createMultiStepGenerator, type MultiStepProblem } from './problems';
 
 // Theme: CONSTRUCTION SITE. A two-part word problem is displayed on a blueprint.
 // Step 1 result is shown as blocks on a platform. The child dials the final
@@ -23,11 +25,6 @@ const QUIZ_LENGTH = 10;
 const POINTS_PER_CORRECT = 10;
 const ANSWER_STEP = 1;
 const MAX_DIAL = 30;
-
-const NAMES_HE = ['דני', 'שרה', 'יוסי', 'מיכל', 'אבי'];
-const ITEMS_HE = ['תפוחים', 'ספרים', 'כדורים', 'מדבקות', 'פרחים'];
-const NAMES_EN = ['Danny', 'Sarah', 'Yossi', 'Michal', 'Avi'];
-const ITEMS_EN = ['apples', 'books', 'balls', 'stickers', 'flowers'];
 
 export const wordProblemStepsGame: Game3D = {
   meta: {
@@ -40,6 +37,7 @@ export const wordProblemStepsGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 2.6, halfHeight: 2.4 });
     function reframe() {
       const { position, lookAt } = lockedCameraFrame(3.5, 0, ctx.camera.aspect);
       ctx.presets.camera.locked(position, lookAt);
@@ -54,7 +52,7 @@ export const wordProblemStepsGame: Game3D = {
       fog: false,
     });
 
-    const generator = createMultiStepGenerator();
+    const generator = withoutRepeats(createMultiStepGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -74,8 +72,8 @@ export const wordProblemStepsGame: Game3D = {
     blueprintCanvas.width = 512;
     blueprintCanvas.height = 320;
     const blueprintTex = new THREE.CanvasTexture(blueprintCanvas);
-    blueprintTex.needsUpdate = true;
-    const blueprintMat = new THREE.MeshBasicMaterial({ map: blueprintTex, transparent: true });
+    blueprintTex.colorSpace = THREE.SRGBColorSpace;
+    const blueprintMat = new THREE.MeshBasicMaterial({ map: blueprintTex, transparent: true, toneMapped: false });
     const blueprintGeo = new THREE.PlaneGeometry(5, 3);
 
     // Answer display
@@ -83,8 +81,8 @@ export const wordProblemStepsGame: Game3D = {
     ansCanvas.width = 256;
     ansCanvas.height = 128;
     const ansTex = new THREE.CanvasTexture(ansCanvas);
-    ansTex.needsUpdate = true;
-    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true });
+    ansTex.colorSpace = THREE.SRGBColorSpace;
+    const ansMat = new THREE.MeshBasicMaterial({ map: ansTex, transparent: true, toneMapped: false });
     const ansGeo = roundedBox(2.2, 1.0, 0.15, 0.1, 2);
     const ansBgMat = new THREE.MeshStandardMaterial({ color: 0xf5eed8, roughness: 0.7, metalness: 0.02 });
 
@@ -101,7 +99,8 @@ export const wordProblemStepsGame: Game3D = {
     ansBg.castShadow = true;
     root.add(ansBg);
 
-    const ansText = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.8), ansMat);
+    const ansTextGeo = new THREE.PlaneGeometry(2.0, 0.8);
+    const ansText = new THREE.Mesh(ansTextGeo, ansMat);
     ansText.position.set(0, -1.2, 0.2);
     root.add(ansText);
 
@@ -114,58 +113,41 @@ export const wordProblemStepsGame: Game3D = {
       answered: 0,
     };
 
-    function getName(index: number): string {
-      return ctx.locale === 'he' ? NAMES_HE[index % NAMES_HE.length] : NAMES_EN[index % NAMES_EN.length];
-    }
-
-    function getItem(index: number): string {
-      return ctx.locale === 'he' ? ITEMS_HE[index % ITEMS_HE.length] : ITEMS_EN[index % ITEMS_EN.length];
-    }
-
     function renderBlueprint(): void {
       const g = blueprintCanvas.getContext('2d');
       if (!g) return;
-      g.clearRect(0, 0, 512, 320);
+      const { stepA, op1, stepB, op2, stepC, storyIndex } = state.problem;
+      const story = [
+        ctx.t('wordProblemSteps.start', {
+          name: ctx.t(`wordProblemBar.name${storyIndex}`),
+          n: stepA,
+          item: ctx.t(`wordProblemBar.item${storyIndex}`),
+        }),
+        ctx.t(`wordProblemSteps.${op1}`, { n: stepB }),
+        ctx.t(`wordProblemSteps.${op2}`, { n: stepC }),
+      ];
 
-      // Background
-      g.fillStyle = '#e8f4f8';
+      g.clearRect(0, 0, 512, 320);
+      g.fillStyle = '#f5eed8';
       g.beginPath();
       g.roundRect(10, 10, 492, 300, 12);
       g.fill();
 
-      const name = getName(state.problem.storyIndex);
-      const item = getItem(state.problem.storyIndex);
-
       g.fillStyle = '#2a1f14';
-      g.font = '24px sans-serif';
+      g.direction = ctx.isRTL ? 'rtl' : 'ltr';
       g.textAlign = 'center';
-      g.textBaseline = 'top';
-
-      if (ctx.locale === 'he') {
-        const op1Text = state.problem.op1 === 'add'
-          ? `${name} התחיל/ה עם ${state.problem.stepA} ${item} וקיבל/ה עוד ${state.problem.stepB}`
-          : `${name} התחיל/ה עם ${state.problem.stepA} ${item} ונתן/ה ${state.problem.stepB} לחבר/ה`;
-        const op2Text = state.problem.op2 === 'add'
-          ? `ואז קיבל/ה עוד ${state.problem.stepB} ${item}`
-          : `ואז נתן/ה ${state.problem.stepB} לחבר/ה אחר/ת`;
-
-        g.fillText(op1Text, 256, 60);
-        g.fillText(op2Text, 256, 120);
-        g.font = 'bold 32px sans-serif';
-        g.fillText('כמה יש בסוף?', 256, 200);
-      } else {
-        const op1Text = state.problem.op1 === 'add'
-          ? `${name} started with ${state.problem.stepA} ${item} and received ${state.problem.stepB} more`
-          : `${name} started with ${state.problem.stepA} ${item} and gave ${state.problem.stepB} to a friend`;
-        const op2Text = state.problem.op2 === 'add'
-          ? `then received ${state.problem.stepB} more`
-          : `then gave ${state.problem.stepB} to another friend`;
-
-        g.fillText(op1Text, 256, 60);
-        g.fillText(op2Text, 256, 120);
-        g.font = 'bold 32px sans-serif';
-        g.fillText('How many at the end?', 256, 200);
+      g.textBaseline = 'middle';
+      const lineHeight = 42;
+      const question = ctx.t('wordProblemSteps.question');
+      g.font = '32px sans-serif';
+      const lines = story.flatMap((text) => wrapCanvasText((t) => g.measureText(t).width, text, 460));
+      let y = 160 - (lines.length * lineHeight) / 2;
+      for (const line of lines) {
+        g.fillText(line, 256, y, 470);
+        y += lineHeight;
       }
+      g.font = 'bold 34px sans-serif';
+      g.fillText(question, 256, y + 6, 470);
 
       blueprintTex.needsUpdate = true;
     }
@@ -240,14 +222,7 @@ export const wordProblemStepsGame: Game3D = {
 
     function onCorrect(): void {
       ctx.audio.play('success');
-      const expected = (() => {
-        let r = state.problem.stepA;
-        if (state.problem.op1 === 'add') r += state.problem.stepB;
-        else r -= state.problem.stepB;
-        if (state.problem.op2 === 'add') r += state.problem.stepB;
-        else r -= state.problem.stepB;
-        return r;
-      })();
+      const expected = answerOf(state.problem);
       ctx.feedback.correct(ctx.t('wordProblemSteps.correct', { result: expected }));
       track(punch(root, 0.1));
       celebrate();
@@ -330,6 +305,7 @@ export const wordProblemStepsGame: Game3D = {
         ansTex.dispose();
         ansMat.dispose();
         ansGeo.dispose();
+        ansTextGeo.dispose();
         ansBgMat.dispose();
       },
     };

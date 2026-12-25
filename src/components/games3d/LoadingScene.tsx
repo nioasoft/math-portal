@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 
 interface Props {
@@ -11,12 +11,16 @@ const TIPS_COUNT = 10;
 const TIP_ROTATE_MS = 3000;
 const TIP_FADE_MS = 300;
 
+const neverSubscribe = (): (() => void) => () => undefined;
+
 export function LoadingScene({ progress }: Props): React.ReactElement {
   const t = useTranslations('games3d');
   const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
 
   const [tipIndex, setTipIndex] = useState(() => Math.floor(Math.random() * TIPS_COUNT));
   const [tipVisible, setTipVisible] = useState(true);
+  // The random start differs between server and browser, so the tip waits for hydration.
+  const hydrated = useSyncExternalStore(neverSubscribe, () => true, () => false);
 
   useEffect(() => {
     let swapTimer: ReturnType<typeof setTimeout> | undefined;
@@ -35,7 +39,7 @@ export function LoadingScene({ progress }: Props): React.ReactElement {
 
   let tipText = '';
   try {
-    tipText = t(`loadingTips.${tipIndex}`);
+    if (hydrated) tipText = t(`loadingTips.${tipIndex}`);
   } catch {
     // Tips may not be translated in all locales yet
   }

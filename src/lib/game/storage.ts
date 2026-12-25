@@ -28,6 +28,24 @@ function getDefaultStats(): GameStats {
     };
 }
 
+const count = (value: unknown): number => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0);
+
+/** Stored data may be old or hand-edited; keep what is usable instead of crashing. */
+function sanitizeStats(raw: unknown): GameStats {
+    if (typeof raw !== 'object' || raw === null) return getDefaultStats();
+    const stats = raw as Partial<GameStats>;
+    const highScores: GameStats['highScores'] = {};
+    for (const [key, value] of Object.entries(stats.highScores ?? {})) {
+        if (typeof value === 'object' && value !== null && Number.isFinite(value.score)) highScores[key] = value;
+    }
+    return {
+        totalGamesPlayed: count(stats.totalGamesPlayed),
+        totalCorrect: count(stats.totalCorrect),
+        totalWrong: count(stats.totalWrong),
+        highScores,
+    };
+}
+
 // Load stats from localStorage
 export function loadStats(): GameStats {
     if (typeof window === 'undefined') {
@@ -37,7 +55,7 @@ export function loadStats(): GameStats {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-            return JSON.parse(stored);
+            return sanitizeStats(JSON.parse(stored));
         }
     } catch (e) {
         console.error('Failed to load game stats:', e);
@@ -70,13 +88,14 @@ export function updateHighScore(
     mode: GameMode,
     score: number,
     streak: number,
-    correctCount: number
+    correctCount: number,
+    wrongCount: number = 0
 ): boolean {
     const stats = loadStats();
     const key = `${topic}-${mode}`;
     const current = stats.highScores[key];
 
-    const isNewHighScore = !current || score > current.score;
+    const isNewHighScore = score > (current?.score ?? 0);
 
     if (isNewHighScore) {
         stats.highScores[key] = {
@@ -90,6 +109,7 @@ export function updateHighScore(
     // Update total stats
     stats.totalGamesPlayed++;
     stats.totalCorrect += correctCount;
+    stats.totalWrong += wrongCount;
 
     saveStats(stats);
     return isNewHighScore;

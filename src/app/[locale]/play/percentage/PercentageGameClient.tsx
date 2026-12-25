@@ -77,7 +77,7 @@ export default function PercentageGameClient() {
         const state = gameEngine.endGame();
         setGameState(state);
 
-        const isNew = updateHighScore('percentage', state.mode, state.score, state.bestStreak, state.correctCount);
+        const isNew = updateHighScore('percentage', state.mode, state.score, state.bestStreak, state.correctCount, state.wrongCount);
         setIsNewHighScore(isNew);
         setPhase('summary');
     }, [gameEngine]);
@@ -131,6 +131,7 @@ export default function PercentageGameClient() {
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => handleModeChange('practice')}
+                                    aria-pressed={selectedMode === 'practice'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'practice'
                                             ? 'border-green-500 bg-green-500/20'
@@ -143,6 +144,7 @@ export default function PercentageGameClient() {
                                 </button>
                                 <button
                                     onClick={() => handleModeChange('quiz')}
+                                    aria-pressed={selectedMode === 'quiz'}
                                     className={`p-4 rounded-xl border-2 transition ${
                                         selectedMode === 'quiz'
                                             ? 'border-orange-500 bg-orange-500/20'
@@ -165,6 +167,7 @@ export default function PercentageGameClient() {
                                         <button
                                             key={duration}
                                             onClick={() => setSelectedDuration(duration)}
+                                            aria-pressed={selectedDuration === duration}
                                             className={`p-3 rounded-xl border-2 transition ${
                                                 selectedDuration === duration
                                                     ? 'border-orange-500 bg-orange-500/20'

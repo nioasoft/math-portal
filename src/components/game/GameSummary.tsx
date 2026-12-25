@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { Trophy, Star, Flame, Target, RotateCcw, Home, Award } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -24,11 +25,13 @@ export default function GameSummary({
     onPlayAgain
 }: GameSummaryProps) {
     const t = useTranslations('games');
+    const dialogRef = useRef<HTMLDivElement>(null);
+    useEffect(() => dialogRef.current?.focus(), []);
     const totalProblems = correctCount + wrongCount;
     const accuracy = totalProblems > 0 ? Math.round((correctCount / totalProblems) * 100) : 0;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/95 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="game-summary-title">
+        <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/95 backdrop-blur-sm p-4 outline-none" role="dialog" aria-modal="true" aria-labelledby="game-summary-title">
             <div className="w-full max-w-md bg-gradient-to-b from-slate-800 to-slate-900 rounded-3xl p-8 shadow-2xl border border-slate-700">
                 {/* Header */}
                 <div className="text-center mb-8">
@@ -39,7 +42,9 @@ export default function GameSummary({
                             </div>
                             <h2 id="game-summary-title" className="text-3xl font-bold text-yellow-400 mb-2">{t('summary.newRecord')}</h2>
                             <p className="text-slate-400">
-                                {t('summary.brokeRecord', { points: previousHighScore || 0 })}
+                                {previousHighScore
+                                    ? t('summary.brokeRecord', { points: previousHighScore })
+                                    : t('summary.greatJob')}
                             </p>
                         </>
                     ) : (

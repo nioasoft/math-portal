@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import { createNumberBondGenerator, MAX_TARGET, type NumberBondProblem } from './problems';
 
@@ -71,7 +72,7 @@ export const numberBondSplitGame: Game3D = {
       fog: false,
     });
 
-    const generator = createNumberBondGenerator();
+    const generator = withoutRepeats(createNumberBondGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -189,6 +190,8 @@ export const numberBondSplitGame: Game3D = {
       const outerHalf = halfGap() + PLATFORM_W; // X of each platform's outer edge
       // Size by half-width through the (approx) horizontal half-FOV, plus padding.
       const distance = outerHalf / 1.3 / Math.tan((60 * Math.PI) / 180 / 2) + 3;
+      // The river and one unit of each bank have to stay visible on a narrow phone.
+      ctx.presets.camera.fit({ halfWidth: halfGap() + 1 });
       ctx.presets.camera.locked(
         new THREE.Vector3(0, 0, distance),
         new THREE.Vector3(0, 0, 0)
@@ -238,8 +241,11 @@ export const numberBondSplitGame: Game3D = {
     function setParts(a: number, b: number): void {
       const prevA = state.a;
       const prevB = state.b;
-      state.a = Math.max(0, Math.min(state.problem.target, a));
-      state.b = Math.max(0, Math.min(state.problem.target, b));
+      // One part alone never fills the gap: dragging to the end would otherwise be
+      // the whole solution, every time.
+      const most = state.problem.target - 1;
+      state.a = Math.max(0, Math.min(most, a));
+      state.b = Math.max(0, Math.min(most, b));
       buildBridge(prevA, prevB);
       showPrompt();
     }
@@ -373,8 +379,6 @@ export const numberBondSplitGame: Game3D = {
         setParts(state.a, b);
       }
     });
-    // dragEnd is a secondary submit path; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     layoutPlatforms();
     track(popIn(leftPlatform));
@@ -388,7 +392,6 @@ export const numberBondSplitGame: Game3D = {
       onResize() { fitCamera(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();

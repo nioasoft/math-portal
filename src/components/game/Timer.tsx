@@ -24,8 +24,18 @@ export default function Timer({ timeRemaining, onTick, isActive }: TimerProps) {
 
     useEffect(() => {
         if (!isActive) return;
-        const interval = setInterval(() => onTickRef.current(), 1000);
-        return () => clearInterval(interval);
+        let interval: ReturnType<typeof setInterval> | undefined;
+        // The clock waits while the child is in another tab or the screen is locked.
+        const sync = () => {
+            clearInterval(interval);
+            interval = document.hidden ? undefined : setInterval(() => onTickRef.current(), 1000);
+        };
+        sync();
+        document.addEventListener('visibilitychange', sync);
+        return () => {
+            clearInterval(interval);
+            document.removeEventListener('visibilitychange', sync);
+        };
     }, [isActive]);
 
     // Format time as MM:SS

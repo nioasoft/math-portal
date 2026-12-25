@@ -41,16 +41,6 @@ export function valueOfHundredths(d: DecimalDigits): number {
   return d.ones * 100 + d.tenths * 10 + d.hundredths;
 }
 
-export function formatHundredths(h: number): string {
-  const n = Math.max(0, Math.floor(h));
-  const ones = Math.floor(n / 100);
-  const tenths = Math.floor((n % 100) / 10);
-  const hundredths = n % 10;
-  if (hundredths > 0) return `${ones}.${tenths}${hundredths}`;
-  if (tenths > 0) return `${ones}.${tenths}`;
-  return `${ones}`;
-}
-
 export function createDecimalAdditionGenerator(): ProblemGenerator<DecimalAdditionProblem> {
   return {
     next(): DecimalAdditionProblem {

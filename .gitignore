@@ -47,3 +47,6 @@ next-env.d.ts
 
 # SDD scratch dir (tracked plans live in docs/superpowers/, not here)
 .superpowers/
+
+# written by `next dev`
+/AGENTS.md

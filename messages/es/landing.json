@@ -48,6 +48,7 @@
     "mistake": "Un error típico"
   },
   "play": {
+    "gameMetaTitle": "{title}: juego de matemáticas, grados {from}–{to}",
     "worksheets": "Fichas para imprimir sobre este tema",
     "byGrade": "Juegos por curso",
     "byTopic": "Juegos por tema",

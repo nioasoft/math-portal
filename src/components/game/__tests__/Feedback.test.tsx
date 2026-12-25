@@ -49,7 +49,7 @@ afterEach(() => {
 describe('Feedback', () => {
   it('renders nothing until there is an answer to report', () => {
     renderFeedback({ correct: null });
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('shows the success mark and clears it after the short reveal', () => {
@@ -69,7 +69,7 @@ describe('Feedback', () => {
 
     advance(1200);
     expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('keeps a wrong answer up long enough to read the correct value', () => {
@@ -88,11 +88,11 @@ describe('Feedback', () => {
 
     advance(1200);
     expect(onComplete).not.toHaveBeenCalled();
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('status')).not.toBeEmptyDOMElement();
 
     advance(2800 - 1200);
     expect(onComplete).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('does not fire onComplete after unmount', () => {
@@ -129,7 +129,25 @@ describe('Feedback', () => {
       </NextIntlClientProvider>
     );
     advance(5000);
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
     expect(onComplete).not.toHaveBeenCalled();
+  });
+
+  it('writes a decimal the way the language does, and a fraction as given', () => {
+    const show = (correctAnswer: number | string) => {
+      const ui = (correct: boolean | null) => (
+        <NextIntlClientProvider locale="de" messages={messages}>
+          <Feedback correct={correct} correctAnswer={correctAnswer} />
+        </NextIntlClientProvider>
+      );
+      const { rerender, unmount } = render(ui(null));
+      rerender(ui(false));
+      flushFrame();
+      const text = screen.getByRole('status').textContent;
+      unmount();
+      return text;
+    };
+    expect(show(7.5)).toContain('7,5');
+    expect(show('1 1/3')).toContain('1 1/3');
   });
 });

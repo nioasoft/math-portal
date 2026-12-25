@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars, PALETTE } from '@/lib/games3d/kit';
 import { lockedCameraFrame } from '@/lib/games3d/kit/camera';
 import { createBarGraphGenerator, MAX_COUNT, type BarGraphProblem } from './problems';
@@ -60,6 +61,7 @@ export const barGraphBuilderGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 4.7, halfHeight: 4.7 });
     // STRAIGHT-ON front camera (look horizontally — eye y == lookAt y), so there is
     // NO downward tilt. Bar tops and gridlines both sit on the z=0 plane, so a bar of
     // value N projects to EXACTLY the N gridline regardless of camera height — the
@@ -84,7 +86,7 @@ export const barGraphBuilderGame: Game3D = {
       fog: false,
     });
 
-    const generator = createBarGraphGenerator();
+    const generator = withoutRepeats(createBarGraphGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, { length: QUIZ_LENGTH, pointsPerCorrect: POINTS_PER_CORRECT })
@@ -139,7 +141,7 @@ export const barGraphBuilderGame: Game3D = {
     for (const value of AXIS_TICKS) {
       const tex = makeLabelTexture(String(value), TICK_BG, TICK_FG, 'bold 64px Arial, sans-serif');
       tickTextures.push(tex);
-      tickMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+      tickMats.push(new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
       // tick stub
       const stub = new THREE.Mesh(tickGeo, axisMat);
       stub.position.set(AXIS_X + 0.27, BASE_Y + value * UNIT_H, 0.0);
@@ -190,7 +192,7 @@ export const barGraphBuilderGame: Game3D = {
       if (!mat) {
         const tex = makeLabelTexture(String(count), TICK_BG, TICK_FG, 'bold 64px Arial, sans-serif');
         valueTextures.set(count, tex);
-        mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+        mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
         valueMats.set(count, mat);
       }
       return mat;
@@ -265,7 +267,7 @@ export const barGraphBuilderGame: Game3D = {
         if (!emojiTextures[i]) {
           const tex = makeLabelTexture(data[i].emoji, 'rgba(0,0,0,0)', '#000', '80px "Apple Color Emoji","Noto Color Emoji",sans-serif');
           emojiTextures[i] = tex;
-          emojiMats[i] = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
+          emojiMats[i] = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
         }
         const plate = new THREE.Mesh(emojiGeo, emojiMats[i]);
         plate.position.set(barX(i), BASE_Y - 0.85, 0.2);
@@ -418,8 +420,6 @@ export const barGraphBuilderGame: Game3D = {
       const t = (p.y + 1) / 2; // 0 (bottom) .. 1 (top)
       setAnswer(Math.round(t * MAX_COUNT));
     });
-    // dragEnd is a secondary submit; the בדוק button is the primary one.
-    const offDragEnd = ctx.input.on('dragEnd', confirm);
 
     buildChart();
     showPrompt();
@@ -430,7 +430,6 @@ export const barGraphBuilderGame: Game3D = {
       onResize() { reframe(); },
       dispose() {
         offDrag();
-        offDragEnd();
         stopAllTweens();
         ctx.controls.clear();
         ctx.prompt.clear();
@@ -501,6 +500,6 @@ function makeLabelTexture(text: string, bg: string, fg: string, font: string): T
     g.fillText(text, size / 2, size / 2 + 2);
   }
   const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { Tween } from '@tweenjs/tween.js';
 import type { ControlButton, Game3D } from '@/lib/games3d/types';
 import { createQuizController } from '@/lib/games3d/quiz/controller';
+import { withoutRepeats } from '@/lib/games3d/quiz/withoutRepeats';
 import { applyClayLook, roundedBox, popIn, punch, shake, celebrate, bigCelebrate, computeStars } from '@/lib/games3d/kit';
 import { fitDistance } from '@/lib/games3d/kit/camera';
 import { createMultiplicationGenerator, type MultiplicationProblem } from './problems';
@@ -43,6 +44,7 @@ export const multiplicationArrayGame: Game3D = {
     supportedModes: ['practice', 'quiz'],
   },
   init(ctx) {
+    ctx.presets.camera.fit({ halfWidth: 5.1, halfHeight: 5.1 });
     // Top-down view over a flat grid so rows/columns are unambiguous.
     function reframe(): void {
       const dist = fitDistance(4.75, ctx.camera.aspect);
@@ -61,7 +63,7 @@ export const multiplicationArrayGame: Game3D = {
       fog: false,
     });
 
-    const generator = createMultiplicationGenerator();
+    const generator = withoutRepeats(createMultiplicationGenerator());
     const quiz =
       ctx.mode === 'quiz'
         ? createQuizController(generator, {

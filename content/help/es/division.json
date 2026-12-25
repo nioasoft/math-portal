@@ -1,50 +1,50 @@
 {
   "slug": "division",
-  "title": "Division",
-  "shortDescription": "Guia para padres sobre la division: desde repartir caramelos de forma justa hasta la division larga, como se conecta con la multiplicacion y los puntos donde mas se traban los ninos.",
-  "importance": "La division es la forma en que los ninos aprenden a separar una cantidad en partes iguales, y es la operacion detras del reparto justo, los promedios y las fracciones y porcentajes que vienen despues. Un nino comodo dividiendo puede responder preguntas reales como cuantas galletas le toca a cada amigo o como repartir una cuenta. Como la division es el reflejo de la multiplicacion, unas tablas flojas la vuelven dificilisima, asi que conviene aprender ambas de la mano y no como temas separados.",
+  "title": "División",
+  "shortDescription": "Guía para padres sobre la división: desde repartir caramelos de forma justa hasta la división larga, cómo se conecta con la multiplicación y los puntos donde más se traban los niños.",
+  "importance": "La división es la forma en que los niños aprenden a separar una cantidad en partes iguales, y es la operación detrás del reparto justo, los promedios y las fracciones y porcentajes que vienen después. Un niño cómodo dividiendo puede responder preguntas reales como cuántas galletas le toca a cada amigo o cómo repartir una cuenta. Como la división es el reflejo de la multiplicación, unas tablas flojas la vuelven dificilísima, así que conviene aprender ambas de la mano y no como temas separados.",
   "howToTeach": [
-    "Empieza con reparto fisico, como dividir 12 caramelos en partes iguales entre 3 ninos, para que el nino vea la division como separar en grupos iguales.",
-    "Muestra el vinculo estrecho con la multiplicacion senalando que si 3 por 4 es 12, entonces 12 dividido entre 3 tiene que ser 4.",
-    "Domina primero la division sin residuo y solo despues introduce el residuo, para que la idea nueva no caiga sobre una base inestable.",
-    "Ensena la division larga paso a paso, con numeros amigables antes de pasar a los mas grandes o complicados.",
-    "Termina siempre comprobando la respuesta con la multiplicacion, lo que convierte la verificacion en un habito y no en algo opcional."
+    "Empieza con reparto físico, como dividir 12 caramelos en partes iguales entre 3 niños, para que el niño vea la división como separar en grupos iguales.",
+    "Muestra el vínculo estrecho con la multiplicación señalando que si 3 por 4 es 12, entonces 12 dividido entre 3 tiene que ser 4.",
+    "Domina primero la división sin residuo y solo después introduce el residuo, para que la idea nueva no caiga sobre una base inestable.",
+    "Enseña la división larga paso a paso, con números amigables antes de pasar a los más grandes o complicados.",
+    "Termina siempre comprobando la respuesta con la multiplicación, lo que convierte la verificación en un hábito y no en algo opcional."
   ],
   "examples": [
     {
-      "problem": "24 : 6 = ?",
+      "problem": "24 ÷ 6 = ?",
       "solution": "4",
-      "explanation": "Pregunta cuantas veces cabe el 6 en el 24. Como 6 por 4 es 24, la respuesta es 4, y lo puedes confirmar multiplicando 6 por 4 para volver a 24."
+      "explanation": "Pregunta cuántas veces cabe el 6 en el 24. Como 6 por 4 es 24, la respuesta es 4, y lo puedes confirmar multiplicando 6 por 4 para volver a 24."
     },
     {
-      "problem": "15 : 4 = ?",
+      "problem": "15 ÷ 4 = ?",
       "solution": "3 con residuo 3",
-      "explanation": "El 4 cabe 3 veces en el 15, porque 4 por 3 es 12, y eso deja 15 menos 12 que es 3. Asi que la respuesta es 3 con residuo 3."
+      "explanation": "El 4 cabe 3 veces en el 15, porque 4 por 3 es 12, y eso deja 15 menos 12 que es 3. Así que la respuesta es 3 con residuo 3."
     },
     {
-      "problem": "84 : 7 = ?",
+      "problem": "84 ÷ 7 = ?",
       "solution": "12",
-      "explanation": "Con division larga, el 7 cabe una vez en el 8 y sobra 1. Bajas el 4 para formar 14, y el 7 cabe dos veces en el 14. Al leer las cifras queda 12."
+      "explanation": "Con división larga, el 7 cabe una vez en el 8 y sobra 1. Bajas el 4 para formar 14, y el 7 cabe dos veces en el 14. Al leer las cifras queda 12."
     },
     {
-      "problem": "96 : 4 = ?",
+      "problem": "96 ÷ 4 = ?",
       "solution": "24",
-      "explanation": "El 4 cabe dos veces en el 9, porque 4 por 2 es 8, y sobra 1. Bajas el 6 para formar 16, y el 4 cabe cuatro veces en el 16, asi que la respuesta es 24."
+      "explanation": "El 4 cabe dos veces en el 9, porque 4 por 2 es 8, y sobra 1. Bajas el 6 para formar 16, y el 4 cabe cuatro veces en el 16, así que la respuesta es 24."
     }
   ],
   "commonMistakes": [
-    "Confundir el dividendo con el divisor, de modo que el nino divide 6 entre 24 en lugar de 24 entre 6 y obtiene una respuesta confusa.",
-    "Olvidar comprobar el resultado multiplicando, que es la forma mas rapida de detectar un error antes de seguir.",
-    "Cometer errores en la division larga por saltarse el paso de bajar la cifra o perder de vista en que numero esta trabajando.",
+    "Confundir el dividendo con el divisor, de modo que el niño divide 6 entre 24 en lugar de 24 entre 6 y obtiene una respuesta confusa.",
+    "Olvidar comprobar el resultado multiplicando, que es la forma más rápida de detectar un error antes de seguir.",
+    "Cometer errores en la división larga por saltarse el paso de bajar la cifra o perder de vista en qué número está trabajando.",
     "Descartar el residuo o escribirlo pegado al cociente, de manera que 15 entre 4 sale 33 en vez de 3 con residuo 3."
   ],
   "parentTips": [
-    "Comprueben siempre juntos con la multiplicacion, porque si 24 entre 6 es 4, entonces 6 por 4 tiene que dar 24.",
-    "Practiquen con objetos reales como caramelos, monedas o juguetes para que el nino los reparta fisicamente en montones iguales.",
-    "En la division larga, vayan despacio y trabajen paso a paso, porque la prisa es donde se cuelan casi todos los errores.",
-    "Conecten la division con las tablas que el nino ya conoce, tratando cada division como una multiplicacion con un numero que falta.",
-    "Aprovechen momentos cotidianos, como partir una pizza o repartir un snack, para mostrar que dividir es algo que hacemos de verdad."
+    "Comprueben siempre juntos con la multiplicación, porque si 24 entre 6 es 4, entonces 6 por 4 tiene que dar 24.",
+    "Practiquen con objetos reales como caramelos, monedas o juguetes para que el niño los reparta físicamente en montones iguales.",
+    "En la división larga, vayan despacio y trabajen paso a paso, porque la prisa es donde se cuelan casi todos los errores.",
+    "Conecten la división con las tablas que el niño ya conoce, tratando cada división como una multiplicación con un número que falta.",
+    "Aprovechen momentos cotidianos, como partir una pizza o repartir una merienda, para mostrar que dividir es algo que hacemos de verdad."
   ],
   "relatedGeneratorHref": "/worksheet/math?op=div",
-  "relatedGeneratorTitle": "Generador de Hojas de Division"
+  "relatedGeneratorTitle": "Generador de Hojas de División"
 }

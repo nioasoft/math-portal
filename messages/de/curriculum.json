@@ -1,15 +1,5 @@
 {
   "grade": {
-    "meta": {
-      "titleTemplate": "Mathematik {gradeTitle} - Lehrplan & Themenübersicht",
-      "descriptionTemplate": "Mathe-Lehrplan für {gradeTitle}: {gradeDescription} Entdecken Sie {count} Kernthemen: {topicNames} und mehr. Was lernt man in {gradeTitle}?",
-      "keywords": {
-        "worksheets": "Lehrplan {gradeTitle}",
-        "math": "Mathe-Themen {gradeTitle}",
-        "printable": "Lernen nach Klassenstufe",
-        "exercises": "Was lernt man in {gradeTitle}"
-      }
-    },
     "breadcrumb": {
       "home": "Startseite"
     },
@@ -49,7 +39,7 @@
       "topics": {
         "add-1000": { "title": "Addition bis 1.000", "description": "Schriftliche Addition" },
         "sub-1000": { "title": "Subtraktion bis 1.000", "description": "Schriftliche Subtraktion" },
-        "mul-100": { "title": "Großes Einmaleins", "description": "Multiplikation bis 100" },
+        "mul-100": { "title": "Kleines Einmaleins", "description": "Multiplikation bis 100" },
         "div-basic": { "title": "Division ohne Rest", "description": "Einführung in die Division" },
         "units-length": { "title": "Längenumrechnung", "description": "Meter, cm, mm" },
         "word-3": { "title": "Textaufgaben", "description": "Mit Division" },

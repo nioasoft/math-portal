@@ -1,0 +1,261 @@
+{
+  "hub": {
+    "name": "Tablas de multiplicar",
+    "title": "Tablas de multiplicar para imprimir, del 1 al 10",
+    "metaTitle": "Tablas de multiplicar para imprimir del 1 al 10",
+    "metaDescription": "Tabla de multiplicar para imprimir en A4, completa o en blanco para rellenar, con práctica en pantalla y una página para cada tabla del 2 al 10. Gratis.",
+    "answer": "La tabla de multiplicar de doble entrada reúne en una sola hoja los productos desde 1 × 1 hasta 10 × 10. Hay una versión completa para consultar y otra en blanco para rellenar, ambas en A4. Se usa sobre todo en 2.º y 3.º de primaria, y como apoyo en 4.º al aprender a dividir.",
+    "howTo": [
+      "Localizar el primer factor en la columna de la izquierda.",
+      "Buscar el segundo factor en la fila de arriba.",
+      "Avanzar por la fila y bajar por la columna hasta que se crucen: ahí está el producto.",
+      "Tapar un resultado con el dedo, decirlo en voz alta y destaparlo.",
+      "Rellenar la tabla en blanco empezando por las filas del 1, el 2, el 5 y el 10."
+    ],
+    "faqs": [
+      {
+        "q": "¿Cómo aprender las tablas de multiplicar rápido?",
+        "a": "Con ratos de cinco minutos casi todos los días y pocas multiplicaciones nuevas cada vez. Recordar sin mirar funciona mejor que leer la tabla entera muchas veces."
+      },
+      {
+        "q": "¿Cuántas multiplicaciones hay que memorizar de verdad?",
+        "a": "Menos de las cien que muestra la hoja. Como 3 × 8 y 8 × 3 coinciden, y las del 1 y el 10 son inmediatas, quedan 36 productos entre el 2 y el 9."
+      },
+      {
+        "q": "¿Por qué hay una diagonal destacada?",
+        "a": "Porque contiene los cuadrados: 1, 4, 9, 16 y así hasta 100. A un lado y otro de esa diagonal los resultados se repiten como en un espejo."
+      },
+      {
+        "q": "¿Qué tabla es la más difícil?",
+        "a": "Suele ser la del 7, seguida de la del 8, porque tienen pocas regularidades fáciles de ver. Si las otras ya se saben, de la del 7 solo queda 7 × 7 como producto nuevo."
+      },
+      {
+        "q": "¿Se debe dejar la tabla a la vista al hacer deberes?",
+        "a": "Sí, mientras se aprende un procedimiento nuevo, como la división larga. Para practicar las propias tablas es mejor guardarla y consultarla solo al comprobar."
+      }
+    ]
+  },
+  "2": {
+    "name": "Tabla del 2",
+    "title": "Tabla del 2 para imprimir y practicar",
+    "metaTitle": "Tabla del 2 para imprimir: ejercicios y trucos",
+    "metaDescription": "Tabla del 2 completa y ficha con multiplicaciones, huecos y divisiones para imprimir. Los dobles explicados con parejas de calcetines y práctica en pantalla.",
+    "answer": "La tabla del 2 es la de los dobles: 2, 4, 6, 8, 10, 12, 14, 16, 18 y 20. Suele ser la primera que se estudia, en 2.º de primaria, porque muchos niños y niñas ya conocen sumas como 6 + 6. Todos sus resultados son números pares.",
+    "tricks": [
+      "Convertir cada multiplicación en una suma doble: 2 × 7 es 7 + 7 = 14.",
+      "Contar de dos en dos cosas que van por parejas, como calcetines, zapatos o ruedas de bicicleta.",
+      "Revisar la última cifra: solo puede ser 0, 2, 4, 6 u 8. Si sale 15, hay un error seguro."
+    ],
+    "mistake": "En 2 × 3 se contesta 5, porque se suma en vez de multiplicar. Con 2 y 2 el resultado es igual, y eso refuerza la confusión. Conviene decir «dos veces tres» y colocar dos filas de tres botones: se ven 6.",
+    "faqs": [
+      {
+        "q": "¿Cómo explicar la tabla del 2 a un niño de 7 años?",
+        "a": "Con parejas reales. Cinco bicicletas tienen 10 ruedas, y eso se escribe 2 × 5 = 10."
+      },
+      {
+        "q": "¿Qué tabla estudiar después de la del 2?",
+        "a": "La del 10 y la del 5 son las más agradecidas. La del 4 llega enseguida, porque consiste en doblar otra vez."
+      }
+    ]
+  },
+  "3": {
+    "name": "Tabla del 3",
+    "title": "Tabla del 3: resultados, trucos y ficha para imprimir",
+    "metaTitle": "Tabla del 3 para imprimir, con ejercicios variados",
+    "metaDescription": "La tabla del 3 con todos sus resultados, una ficha de veinte ejercicios desordenados y consejos para recordarla sin cantarla desde el principio. Con soluciones.",
+    "answer": "Los resultados de la tabla del 3 son 3, 6, 9, 12, 15, 18, 21, 24, 27 y 30. Alternan número impar y número par, y las cifras de cada uno suman 3, 6 o 9. Se aprende entre 2.º y 3.º de primaria, después de las tablas del 2, el 5 y el 10.",
+    "tricks": [
+      "Sumar uno más al doble: 3 × 6 es el doble de 6 más otro 6, o sea, 12 + 6 = 18.",
+      "Comprobar las cifras: en 27 se hace 2 + 7 = 9, así que 27 sí pertenece a la tabla.",
+      "Contar dando palmada cada tres números: uno, dos, TRES, cuatro, cinco, SEIS."
+    ],
+    "mistake": "Tras 3 × 6 = 18 se dice que 3 × 7 es 20. Al cruzar de una decena a otra el salto se acorta sin querer. Volver a apoyarse en 18 y contar tres, «diecinueve, veinte, veintiuno», deja fijado el 21.",
+    "faqs": [
+      {
+        "q": "¿Cómo saber si un número es de la tabla del 3?",
+        "a": "Sumando sus cifras. Si la suma es múltiplo de 3, el número también lo es; por eso 24 lo es y 25 no."
+      },
+      {
+        "q": "¿Qué objetos sirven para practicarla?",
+        "a": "Los triángulos, los triciclos y los tréboles. Preguntar cuántas ruedas tienen 8 triciclos lleva a 3 × 8 = 24."
+      },
+      {
+        "q": "¿Conviene cantar la tabla?",
+        "a": "Cantarla ayuda los primeros días. Después hay que preguntar salteado, o solo se sabrá responder empezando desde el principio."
+      }
+    ]
+  },
+  "4": {
+    "name": "Tabla del 4",
+    "title": "Tabla del 4 para imprimir: el doble del doble",
+    "metaTitle": "Tabla del 4 para imprimir | Trucos y ejercicios",
+    "metaDescription": "Cómo aprender la tabla del 4 doblando dos veces. Incluye la lista completa, una ficha con números mezclados, factor desconocido y divisiones, y su corrección.",
+    "answer": "La tabla del 4 va de 4 en 4: 4, 8, 12, 16, 20, 24, 28, 32, 36 y 40. Cada resultado es el doble del que tiene la tabla del 2, y por eso quien domina los dobles la aprende en pocos días. Se trabaja en 2.º o 3.º de primaria.",
+    "tricks": [
+      "Doblar dos veces: para 4 × 7, el doble de 7 es 14 y el doble de 14 es 28.",
+      "Salir de 4 × 5 = 20 y sumar cuatros: 4 × 6 = 24 y 4 × 7 = 28.",
+      "Pensar en patas: 9 sillas tienen 4 × 9 = 36 patas."
+    ],
+    "mistake": "En 4 × 8 se responde 16 y se da por terminado. Se ha doblado una sola vez. Preguntar «¿eso son dos ochos o cuatro ochos?» invita a doblar de nuevo: 16 + 16 = 32.",
+    "faqs": [
+      {
+        "q": "¿Qué relación hay entre la tabla del 4 y la del 2?",
+        "a": "La del 4 es exactamente el doble. Si 2 × 6 = 12, entonces 4 × 6 = 24."
+      },
+      {
+        "q": "¿Cómo reconocer un múltiplo de 4?",
+        "a": "Dividiéndolo por la mitad dos veces: si no sobra nada, lo es. Con 36 se pasa a 18 y luego a 9."
+      }
+    ]
+  },
+  "5": {
+    "name": "Tabla del 5",
+    "title": "Tabla del 5 para imprimir, con práctica del reloj",
+    "metaTitle": "Tabla del 5 para imprimir | Ficha con soluciones",
+    "metaDescription": "La tabla del 5 en una hoja A4 y una ficha de ejercicios desordenados. Con el truco de la mitad de 10 y la relación con los minutos del reloj. Para 2.º y 3.º.",
+    "answer": "En la tabla del 5 todos los resultados acaban en 5 o en 0: 5, 10, 15, 20, 25, 30, 35, 40, 45 y 50. Se aprende pronto, normalmente en 2.º de primaria, y es la que se usa para leer los minutos en un reloj de agujas. También sirve de punto de apoyo para la del 6 y la del 4.",
+    "tricks": [
+      "Calcular la mitad de la tabla del 10: 10 × 8 = 80, luego 5 × 8 = 40.",
+      "Mirar el factor: si es par, el resultado acaba en 0; si es impar, acaba en 5.",
+      "Leer el reloj: cuando la aguja larga está en el 7, son 5 × 7 = 35 minutos."
+    ],
+    "mistake": "En 5 × 7 se dice 30 o 40, porque al contar de cinco en cinco se pierde un salto. Llevar la cuenta con una mano, un dedo por salto, lo evita. También ayuda recordar que 7 es impar, de modo que el resultado tiene que acabar en 5.",
+    "faqs": [
+      {
+        "q": "¿Por qué la tabla del 5 es tan fácil?",
+        "a": "Porque solo hay dos terminaciones posibles y coincide con los dedos de la mano. Además, contar de cinco en cinco suele practicarse desde 1.º."
+      },
+      {
+        "q": "¿Cómo se usa para enseñar la hora?",
+        "a": "Cada número del reloj vale cinco minutos. Se multiplica por 5 el número que señala la aguja larga: en el 4 son 20 minutos."
+      }
+    ]
+  },
+  "6": {
+    "name": "Tabla del 6",
+    "title": "Tabla del 6: cómo aprenderla, con ficha para imprimir",
+    "metaTitle": "Tabla del 6 para imprimir: cómo aprenderla",
+    "metaDescription": "Aprender la tabla del 6 a partir de la del 5 y la del 3. Lista de resultados para imprimir, ejercicios al azar con hoja de respuestas y repaso en la pantalla.",
+    "answer": "La tabla del 6 es 6, 12, 18, 24, 30, 36, 42, 48, 54 y 60. Se estudia en 3.º de primaria, y a esas alturas casi la mitad ya se conoce por las tablas del 2, el 3 y el 5. Los productos que piden más práctica son 6 × 7, 6 × 8 y 6 × 9.",
+    "tricks": [
+      "Añadir un grupo a la tabla del 5: 6 × 8 es 40 y otro 8, es decir, 48.",
+      "Doblar la tabla del 3: como 3 × 7 = 21, resulta que 6 × 7 = 42.",
+      "Con factor par, el resultado repite su última cifra: 6 × 4 = 24, 6 × 8 = 48."
+    ],
+    "mistake": "En 6 × 9 se contesta 56. Se mezclan 54 y 56, que suenan muy parecido y pertenecen a tablas distintas. Partir de 6 × 10 = 60 y quitar 6 da 54, y permite decidir sin depender del oído.",
+    "faqs": [
+      {
+        "q": "¿Cuál es el truco de la tabla del 6 con los pares?",
+        "a": "Al multiplicar 6 por 2, 4, 6 u 8, la última cifra del resultado es ese mismo número. Así salen 12, 24, 36 y 48."
+      },
+      {
+        "q": "¿Cuánto se tarda en aprenderla?",
+        "a": "Una o dos semanas de repasos cortos suelen bastar si las tablas del 5 y del 3 están claras. Conviene volver a ella un mes después."
+      },
+      {
+        "q": "¿Con qué objetos se practica?",
+        "a": "Con cartones de seis huevos o paquetes de seis latas. Cuatro cartones son 6 × 4 = 24 huevos."
+      }
+    ]
+  },
+  "7": {
+    "name": "Tabla del 7",
+    "title": "Tabla del 7 para imprimir: trucos para la más difícil",
+    "metaTitle": "Tabla del 7: trucos y ejercicios para imprimir",
+    "metaDescription": "La tabla del 7 sin misterio: qué productos ya se conocen, cómo sacar los demás y una ficha para practicarla en desorden. Hoja de resultados y respuestas aparte.",
+    "answer": "La tabla del 7 da 7, 14, 21, 28, 35, 42, 49, 56, 63 y 70. Tiene fama de ser la más difícil porque sus terminaciones no siguen un patrón evidente. Quien ya sabe las demás tablas solo debe aprender un producto nuevo, 7 × 7 = 49, y por eso conviene dejarla para el final de 3.º de primaria.",
+    "tricks": [
+      "Partir el 7 en 5 y 2: 7 × 6 se calcula como 30 + 12 = 42.",
+      "Memorizar la serie 5, 6, 7, 8 para recordar que 56 = 7 × 8.",
+      "Usar las semanas: 3 semanas son 21 días y 4 semanas, 28."
+    ],
+    "mistake": "En 7 × 8 aparece 54, 58 o 63. Es el producto que más se tambalea y a menudo se responde por aproximación. Apoyarse en 7 × 7 = 49 y añadir 7 da 56. Al practicarlo aislado unos días, deja de confundirse con sus vecinos.",
+    "faqs": [
+      {
+        "q": "¿Cómo aprender la tabla del 7 fácilmente?",
+        "a": "Tachando primero lo que ya se sabe por otras tablas. Suelen quedar 7 × 6, 7 × 7 y 7 × 8, y con tres productos el reto parece mucho menor."
+      },
+      {
+        "q": "¿Existe un truco con los dedos para el 7?",
+        "a": "Sí, hay uno para multiplicar números del 6 al 10 con las dos manos, pero es largo de explicar. Para la mayoría resulta más rápido usar la tabla del 5 más la del 2."
+      }
+    ]
+  },
+  "8": {
+    "name": "Tabla del 8",
+    "title": "Tabla del 8 para imprimir: doblar tres veces",
+    "metaTitle": "Tabla del 8 para imprimir | Ejercicios de 3.º",
+    "metaDescription": "Tabla del 8 completa, truco de doblar tres veces y ficha con ejercicios salteados, incluidas divisiones como 56 ÷ 8. Página de respuestas para corregir en casa.",
+    "answer": "Los múltiplos de la tabla del 8 son 8, 16, 24, 32, 40, 48, 56, 64, 72 y 80. Todos son pares y su última cifra va bajando de dos en dos: 8, 6, 4, 2, 0. Se aprende en 3.º de primaria y se apoya en la tabla del 4.",
+    "tricks": [
+      "Doblar tres veces: para 8 × 6 se pasa por 12, 24 y 48.",
+      "Restar a la tabla del 10: 8 × 7 es 70 menos dos sietes, 70 − 14 = 56.",
+      "Vigilar las terminaciones 8, 6, 4, 2, 0, que se repiten dos veces en la tabla."
+    ],
+    "mistake": "En 8 × 6 se contesta 46. La persona sabe que ronda los cuarenta y pico, pero no fija las unidades. Preguntar «¿cuánto es 4 × 6?» da 24, y al doblarlo aparece 48. Tener un camino propio para comprobar tranquiliza.",
+    "faqs": [
+      {
+        "q": "¿Cuál es la forma más fácil de recordar 8 × 8?",
+        "a": "Doblar 4 × 8 = 32, que da 64. A muchos les ayuda pensar en el tablero de ajedrez, que tiene 8 filas de 8 casillas."
+      },
+      {
+        "q": "¿Qué hay que saber antes de la tabla del 8?",
+        "a": "La del 4 con seguridad y saber doblar números de dos cifras, como 28 o 36. Sin eso, el método de doblar se vuelve lento."
+      },
+      {
+        "q": "¿Hay divisiones en la ficha?",
+        "a": "Sí, mezcladas con multiplicaciones y con ejercicios en los que falta un factor. Así la tabla se recuerda en las dos direcciones."
+      }
+    ]
+  },
+  "9": {
+    "name": "Tabla del 9",
+    "title": "Tabla del 9: el truco de los dedos y ficha para imprimir",
+    "metaTitle": "Tabla del 9: truco de los dedos y ficha para imprimir",
+    "metaDescription": "Aprender la tabla del 9 con los dedos o restando a la del 10. Resultados listos para colgar en la pared, ejercicios en desorden y hoja para corregirlos.",
+    "answer": "La tabla del 9 es 9, 18, 27, 36, 45, 54, 63, 72, 81 y 90. Las dos cifras de cada resultado suman siempre 9, y mientras las decenas suben de una en una, las unidades bajan igual. Con esas regularidades se aprende antes de lo que parece, por lo general en 3.º de primaria.",
+    "tricks": [
+      "Bajar el dedo que indica el factor con las dos manos abiertas. Para 9 × 4 se baja el cuarto: quedan 3 dedos a la izquierda y 6 a la derecha, 36.",
+      "Restar una vez el número a su décuplo: 9 × 7 es 70 − 7 = 63.",
+      "Escribir las decenas como uno menos que el factor: en 9 × 8 empiezan por 7, y falta 2 para sumar 9, así que es 72."
+    ],
+    "mistake": "En 9 × 6 se responde 45, el resultado de 9 × 5. Al usar los dedos se ha empezado a contar por el lado equivocado o se ha bajado otro dedo. La comprobación consiste en mirar la primera cifra: para el 6 tiene que ser un 5, y el producto es 54.",
+    "faqs": [
+      {
+        "q": "¿Cómo funciona el truco de los dedos para la tabla del 9?",
+        "a": "Se numeran los dedos del 1 al 10 y se dobla el que corresponde al factor. Los que quedan antes son las decenas y los de después, las unidades."
+      },
+      {
+        "q": "¿El truco sirve para 9 × 12?",
+        "a": "No, solo llega hasta 9 × 10. A partir de ahí conviene restar: 120 − 12 = 108."
+      }
+    ]
+  },
+  "10": {
+    "name": "Tabla del 10",
+    "title": "Tabla del 10 para imprimir: la base del sistema decimal",
+    "metaTitle": "Tabla del 10 para imprimir | Ejercicios de 2.º",
+    "metaDescription": "Tabla del 10 para imprimir con ficha de veinte ejercicios. Explica por qué aparece el cero y cómo usarla para sacar las tablas del 5 y del 9. Con respuestas.",
+    "answer": "En la tabla del 10 los resultados son las decenas completas: 10, 20, 30, 40, 50, 60, 70, 80, 90 y 100. Se domina en pocos días, casi siempre en 2.º de primaria. Su valor está en que permite deducir la tabla del 5, que es la mitad, y la del 9, que es un grupo menos.",
+    "tricks": [
+      "Leer el número y añadir la palabra «decenas»: 10 × 6 son seis decenas, 60.",
+      "Contar con monedas de 10: siete monedas son 70.",
+      "Aprovecharla para dividir: 80 ÷ 10 = 8, porque en 80 hay ocho decenas."
+    ],
+    "mistake": "En 10 × 10 se escribe 1.000 o se repite 10. La regla de poner un cero se aplica a ojo cuando los dos números ya lo llevan. Contar diez grupos de diez palillos muestra que son 100. Conviene explicar que el cero indica que cada unidad se ha convertido en una decena.",
+    "faqs": [
+      {
+        "q": "¿Por qué al multiplicar por 10 aparece un cero?",
+        "a": "Porque las unidades pasan a ocupar el lugar de las decenas y su sitio queda vacío. El 0 marca ese hueco."
+      },
+      {
+        "q": "¿Sirve la misma idea para multiplicar por 100?",
+        "a": "Sí, cada cifra avanza dos lugares. Por ejemplo, 7 × 100 = 700."
+      },
+      {
+        "q": "¿Merece la pena practicar una tabla tan fácil?",
+        "a": "Sí, unos minutos, sobre todo en su forma inversa. Responder al instante a 90 ÷ 10 facilita después los porcentajes y las medidas."
+      }
+    ]
+  }
+}

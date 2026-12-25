@@ -1,7 +1,6 @@
-import { getBlogPost, getBlogSlugs } from '@/lib/content';
-import { HELP_TOPICS } from '@/lib/help-data';
+import { getBlogPost, getBlogSlugs, getHelpTopics } from '@/lib/content';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { ArrowRight, Calendar, Clock, BookOpen, GraduationCap, ArrowLeft } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -9,12 +8,12 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { defaultLocale, localeConfig, type Locale } from '@/i18n/config';
-import { generateAlternates, getOrganizationName, CONTENT_FALLBACK_LOCALE, toHreflang } from '@/lib/seo';
+import { generateAlternates, getOrganizationName, CONTENT_FALLBACK_LOCALE, toHreflang, getLocalizedUrl } from '@/lib/seo';
 import { getBlogContentLocales, hasLocalizedBlogContent } from '@/lib/content';
 import { isSubstantialBlogPost } from '@/lib/contentQuality';
 
 // Map blog post tags to related help topics
-function getRelatedHelpTopics(tags: string[], content: string) {
+function getRelatedHelpSlugs(tags: string[], content: string): Set<string> {
     const tagMap: Record<string, string[]> = {
         // Hebrew
         'לוח הכפל': ['multiplication', 'division'],
@@ -124,7 +123,7 @@ function getRelatedHelpTopics(tags: string[], content: string) {
         }
     });
 
-    return HELP_TOPICS.filter(topic => relatedSlugs.has(topic.slug)).slice(0, 3);
+    return relatedSlugs;
 }
 
 // Map blog post tags to related generator paths for SEO hints
@@ -371,6 +370,9 @@ export default async function BlogPostPage({ params }: Props) {
         notFound();
     }
 
+    const relatedSlugs = getRelatedHelpSlugs(post.tags, post.content);
+    const relatedTopics = (await getHelpTopics(locale as Locale)).filter((topic) => relatedSlugs.has(topic.slug)).slice(0, 3);
+
     const organizationName = getOrganizationName(locale as Locale);
 
     // Handle date format - support both DD/MM/YYYY and YYYY-MM-DD formats
@@ -441,7 +443,7 @@ export default async function BlogPostPage({ params }: Props) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": t('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
@@ -571,7 +573,7 @@ export default async function BlogPostPage({ params }: Props) {
 
                             {/* Related Help Topics */}
                             {(() => {
-                                const relatedTopics = getRelatedHelpTopics(post.tags, post.content);
+                                
                                 if (relatedTopics.length === 0) return null;
                                 return (
                                     <div className="mt-10 pt-8 border-t border-slate-100">

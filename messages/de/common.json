@@ -48,7 +48,8 @@
     "fractions": "Brüche",
     "percentage": "Prozentrechnung",
     "geometry": "Geometrie",
-    "units": "Einheitenumrechnung"
+    "units": "Einheitenumrechnung",
+    "timesTables": "Einmaleins"
   },
   "feedback": {
     "modalTitle": "Senden Sie uns Feedback",
@@ -146,25 +147,5 @@
     "readyToPractice": "Bereit zum Üben?",
     "practiceCta": "Gehen Sie zu unseren Generatoren und erstellen Sie individuelle Arbeitsblätter",
     "allGenerators": "Alle Generatoren"
-  },
-  "testimonials": {
-    "title": "Was Eltern sagen",
-    "items": [
-      {
-        "quote": "Diese Arbeitsblätter haben meiner Tochter geholfen, sich in Mathe deutlich zu verbessern. Einfach zu bedienen und abwechslungsreich!",
-        "author": "Maria K.",
-        "role": "Mutter einer Drittklässlerin"
-      },
-      {
-        "quote": "Endlich eine Seite mit Übungen, die zum Lehrplan passen. Sehr empfehlenswert.",
-        "author": "Thomas R.",
-        "role": "Vater von zwei Kindern"
-      },
-      {
-        "quote": "Die verschiedenen Schwierigkeitsstufen ermöglichen mir, mich an das Lerntempo jedes Kindes anzupassen.",
-        "author": "Anna T.",
-        "role": "Private Mathenachhilfe"
-      }
-    ]
   }
 }

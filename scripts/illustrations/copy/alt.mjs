@@ -79,7 +79,7 @@ export const alt = {
     de: 'Vollständig gelöste schriftliche Division auf Karopapier: 752 : 4 = 188, daneben die vier Schritte Teilen, Multiplizieren, Subtrahieren, Herunterholen.',
     es: 'División larga resuelta paso a paso en papel cuadriculado, 752 ÷ 4 = 188, junto a los cuatro pasos: dividir, multiplicar, restar y bajar.',
     ru: 'Полностью решённый пример на деление уголком в тетради в клетку: 752 ÷ 4 = 188, рядом четыре шага: делим, умножаем, вычитаем, сносим.',
-    zh: '方格纸上完整的长除法竖式：752 ÷ 4 = 188，旁边列出除、乘、减、落四个步骤。',
+    zh: '方格纸上完整的除法竖式：752 ÷ 4 = 188，旁边列出除、乘、减、落四个步骤。',
   },
   'math-anxiety-tips': {
     he: 'ילדה יושבת בעיניים עצומות ונושמת ברוגע, וקשקוש סבוך של דאגה הופך לידה לקו רגוע עם כוכבים.',

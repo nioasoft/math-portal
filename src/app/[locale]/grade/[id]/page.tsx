@@ -5,45 +5,23 @@ import { Footer } from '@/components/layout/Footer';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft, GraduationCap, Sparkles, Gamepad2 } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { MathText } from '@/components/landing/MathText';
+import { JsonLd } from '@/components/JsonLd';
+import { FaqSection, ItemList, LinkGrid, Prose, Section } from '@/components/landing/Landing';
+import { getLandingCopy, LANDING_UPDATED } from '@/lib/landing/content';
+import { landingMetadata } from '@/lib/landing/metadata';
+import { worksheetTopicsForGrade } from '@/lib/landing/worksheets';
+import { buildBreadcrumbJsonLd, buildLearningResourceJsonLd } from '@/lib/structuredData';
 import type { Locale } from '@/i18n/config';
 import { GameCard } from '@/components/games3d/GameCard';
 import { getGameCards } from '@/components/games3d/gameCards';
 import { ScrollRow } from '@/components/games3d/ScrollRow';
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string; locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ id: string; locale: Locale }> }): Promise<Metadata> {
     const { id, locale } = await params;
-    const t = await getTranslations({ locale, namespace: 'curriculum' });
-
-    const gradeData = GRADE_TOPICS[id];
-    if (!gradeData) return {};
-
-    const gradeTitle = t(`grades.${id}.title`);
-    const gradeDescription = t(`grades.${id}.description`);
-    const topicNames = gradeData.slice(0, 3).map(topicId => t(`grades.${id}.topics.${topicId}.title`)).join(', ');
-
-    const title = t('grade.meta.titleTemplate', { gradeTitle });
-    const description = t('grade.meta.descriptionTemplate', {
-        gradeDescription,
-        gradeTitle,
-        count: gradeData.length,
-        topicNames
-    });
-
-    return {
-        title,
-        description,
-        keywords: [
-            t('grade.meta.keywords.worksheets', { gradeTitle }),
-            t('grade.meta.keywords.math', { gradeTitle }),
-            t('grade.meta.keywords.printable'),
-            t('grade.meta.keywords.exercises', { gradeTitle })
-        ],
-        alternates: generateAlternates(`/grade/${id}`, locale as Locale),
-        openGraph: generateOpenGraphMeta(locale as Locale, title, description, `/grade/${id}`),
-        twitter: generateTwitterMeta(title, description),
-    };
+    const copy = getLandingCopy(locale, 'grades')[id];
+    return copy ? landingMetadata(locale, `/grade/${id}`, copy) : {};
 }
 
 const gradeColors: Record<string, { gradient: string; bg: string; iconBg: string; shadow: string }> = {
@@ -61,8 +39,9 @@ export function generateStaticParams() {
     }));
 }
 
-export default async function GradePage({ params }: { params: Promise<{ id: string; locale: string }> }) {
+export default async function GradePage({ params }: { params: Promise<{ id: string; locale: Locale }> }) {
     const { id, locale } = await params;
+    setRequestLocale(locale);
     const t = await getTranslations({ locale, namespace: 'curriculum' });
 
     const topicIds = GRADE_TOPICS[id];
@@ -93,33 +72,16 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
         (card) => card.grades[0] <= gradeNum && gradeNum <= card.grades[1]
     );
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": t('grade.breadcrumb.home'),
-                "item": "https://www.tirgul.net"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": gradeTitle,
-                "item": `https://www.tirgul.net${locale !== 'he' ? `/${locale}` : ''}/grade/${id}`
-            }
-        ]
-    };
+    const path = `/grade/${id}`;
+    const copy = getLandingCopy(locale, 'grades')[id];
+    const sheets = getLandingCopy(locale, 'worksheets');
+    const play = getLandingCopy(locale, 'play');
+    const tLanding = await getTranslations({ locale, namespace: 'landing' });
 
     return (
         <div className="min-h-screen flex flex-col bg-[#fffbf5]">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(breadcrumbSchema)
-                }}
-            />
+            <JsonLd data={buildBreadcrumbJsonLd(locale, [{ label: t('grade.breadcrumb.home'), path: '/' }, { label: gradeTitle, path }])} />
+            <JsonLd data={buildLearningResourceJsonLd({ locale, path, name: copy.title, description: copy.metaDescription, type: 'Guide', grades: [gradeNum, gradeNum], teaches: gradeDescription, dateModified: LANDING_UPDATED })} />
             <Header />
 
             <main className="flex-1">
@@ -153,12 +115,18 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
                                         {t('grade.topics.countTemplate', { count: topics.length })}
                                     </span>
                                 </div>
-                                <h1 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">{gradeTitle}</h1>
-                                <p className="text-lg text-slate-600">{gradeDescription}</p>
+                                <h1 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">{copy.title}</h1>
+                                <p className="max-w-3xl text-lg leading-relaxed text-slate-700"><MathText>{copy.answer}</MathText></p>
                             </div>
                         </div>
                     </div>
                 </section>
+
+                <div className="container-custom">
+                    <Section title={tLanding('grade.ready')} className="!mt-0">
+                        <LinkGrid source="grade" links={worksheetTopicsForGrade(gradeNum).map((topic) => ({ href: `/worksheet/${topic.slug}`, label: sheets[topic.slug].name }))} />
+                    </Section>
+                </div>
 
                 {/* Topics Grid */}
                 <section className="py-12">
@@ -201,10 +169,10 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
                                     {tGames('gradeGamesTitle')}
                                 </h2>
                                 <Link
-                                    href="/play"
+                                    href={`/play/grade/${id}`}
                                     className="group flex items-center gap-1 text-sm font-bold text-purple-600 transition-colors hover:text-purple-700"
                                 >
-                                    {tGames('gradeGamesAll')}
+                                    {play.grade[id].name}
                                     <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5 ltr:-scale-x-100" />
                                 </Link>
                             </div>
@@ -217,6 +185,12 @@ export default async function GradePage({ params }: { params: Promise<{ id: stri
                         </div>
                     </section>
                 )}
+
+                <div className="container-custom pb-16">
+                    <Section title={tLanding('grade.goals')}><ItemList items={copy.goals} /></Section>
+                    <Section title={tLanding('grade.routine')}><Prose>{copy.routine}</Prose></Section>
+                    <FaqSection title={tLanding('page.faq')} faqs={copy.faqs} />
+                </div>
 
                 {/* Other Grades */}
                 <section className="py-12 bg-white">

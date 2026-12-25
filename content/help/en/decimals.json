@@ -1,7 +1,7 @@
 {
   "slug": "decimals",
   "title": "Decimals",
-  "shortDescription": "A parent's guide to teaching decimals through money and measurement, lining up the decimal point, and fixing the mistake almost every child makes.",
+  "shortDescription": "A parent's guide to teaching decimals through money and measurement, lining up the decimal point, and fixing the most common mistake.",
   "importance": "Decimals show up everywhere in a child's world, especially money with dollars and cents, and measurements like meters and centimeters. They are really just fractions wearing a different outfit, since one half is the same as 0.5. A child who sees that a decimal and a fraction describe the same value makes a big leap forward. Money is the perfect entry point because every child already understands it, and from there the whole topic feels concrete instead of abstract.",
   "howToTeach": [
     "Start with money, because dollars and cents are decimals your child already meets every day at the store.",
@@ -17,7 +17,7 @@
       "explanation": "Line up the points. The part after the point: 5 + 3 = 8. The whole part: 2 + 1 = 3. So the answer is 3.8."
     },
     {
-      "problem": "5.00 - 2.75 = ?",
+      "problem": "5.00 − 2.75 = ?",
       "solution": "2.25",
       "explanation": "Think of it as money: 5 dollars minus 2 dollars and 75 cents leaves 2 dollars and 25 cents, which is 2.25."
     },

@@ -3,8 +3,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { FileText } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
+import { Link } from '@/i18n/navigation';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, getLocalizedUrl } from '@/lib/seo';
 import type { Locale } from '@/i18n/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -36,7 +36,7 @@ export default async function EditorialGuidelinesPage({ params }: { params: Prom
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",

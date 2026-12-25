@@ -3,11 +3,11 @@ import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { getHelpContentLocales, getHelpTopics, hasLocalizedHelpContent } from '@/lib/content';
 import { Locale } from '@/i18n/config';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { ArrowLeft, GraduationCap, Sparkles } from 'lucide-react';
 import { HelpIndexClient } from './HelpIndexClient';
 import { getTranslations } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE, getLocalizedUrl } from '@/lib/seo';
 
 interface PageProps {
     params: Promise<{ locale: string }>;
@@ -50,7 +50,7 @@ export default async function HelpIndexPage({ params }: PageProps) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",

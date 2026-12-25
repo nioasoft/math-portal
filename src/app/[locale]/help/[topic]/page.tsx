@@ -1,4 +1,6 @@
+import { buildLearningResourceJsonLd } from '@/lib/structuredData';
 import { Header } from '@/components/layout/Header';
+import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { getHelpContentLocales, getHelpTopic, getHelpTopics, getHelpSlugs, hasLocalizedHelpContent } from '@/lib/content';
@@ -8,7 +10,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, BookOpen, AlertTriangle, Lightbulb, CheckCircle, ExternalLink, GraduationCap } from 'lucide-react';
 import { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE } from '@/lib/seo';
+import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta, CONTENT_FALLBACK_LOCALE, getLocalizedUrl } from '@/lib/seo';
 import { isSubstantialHelpTopic } from '@/lib/contentQuality';
 
 interface PageProps {
@@ -102,45 +104,15 @@ export default async function HelpTopicPage({ params }: PageProps) {
     // Get all topics for "other topics" section
     const allTopics = await getHelpTopics(locale as Locale);
 
-    // Generate FAQ Schema structured data
-    const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": t('topic.sections.whyImportant'),
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": topic.importance
-                }
-            },
-            {
-                "@type": "Question",
-                "name": t('topic.sections.howToTeach'),
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": topic.howToTeach.join(" ")
-                }
-            },
-            {
-                "@type": "Question",
-                "name": t('topic.sections.commonMistakes'),
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": topic.commonMistakes.join(" ")
-                }
-            },
-            {
-                "@type": "Question",
-                "name": t('topic.sections.parentTips'),
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": topic.parentTips.join(" ")
-                }
-            }
-        ]
-    };
+    const guideSchema = buildLearningResourceJsonLd({
+        locale: locale as Locale,
+        path: `/help/${topicSlug}`,
+        name: t('topic.howToTeachTitle', { title: topic.title }),
+        description: topic.shortDescription,
+        type: 'Guide',
+        grades: [1, 6],
+        teaches: topic.title,
+    });
 
     const metaT = await getTranslations({ locale, namespace: 'meta' });
 
@@ -152,7 +124,7 @@ export default async function HelpTopicPage({ params }: PageProps) {
                 "@type": "ListItem",
                 "position": 1,
                 "name": metaT('breadcrumb.home'),
-                "item": "https://www.tirgul.net"
+                "item": getLocalizedUrl('/', locale as Locale)
             },
             {
                 "@type": "ListItem",
@@ -174,7 +146,7 @@ export default async function HelpTopicPage({ params }: PageProps) {
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(faqSchema)
+                    __html: JSON.stringify(guideSchema)
                 }}
             />
             <script
@@ -334,6 +306,8 @@ export default async function HelpTopicPage({ params }: PageProps) {
                         </div>
                     </div>
                 </section>
+
+                <div className="container-custom max-w-4xl pb-14 [&>section]:mt-0"><ReadyWorksheetLinks locale={locale as Locale} help={topic.slug} /></div>
 
                 {/* Other topics */}
                 <section className="py-16 bg-white">

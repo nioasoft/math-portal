@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Tirgul",
-    "title": "Math Worksheets & Games for Kids | Tirgul",
+    "title": "Free Math Worksheets & Games for Grades 1-6 | Tirgul",
     "description": "Free printable math worksheets and interactive 3D math games for grades 1-6. Generate custom worksheets for arithmetic, fractions, geometry, and more. No registration required!",
     "keywords": "math worksheets, printable math worksheets, math worksheets for kids, free math worksheet generator, math games, interactive math games, 3D math games, multiplication worksheets, fractions worksheets, geometry worksheets, math practice"
   },
@@ -27,60 +27,60 @@
   },
   "pages": {
     "home": {
-      "title": "Math Worksheets & Games for Kids",
-      "description": "Free printable math worksheets and interactive 3D math games for grades 1-6. Create custom practice sheets and play educational games."
+      "title": "Free Math Worksheets and Games for Grades 1-6",
+      "description": "Free printable math worksheets and online math games for grades 1 to 6. Addition, times tables, division, fractions and percents, with answers and no sign-up."
     },
     "fractions": {
-      "title": "Create Printable Fractions Worksheet - Free Generator",
-      "description": "Generate fractions worksheets for instant printing. Set operation type (add/subtract/multiply/divide), difficulty, and problem count. Grades 3-6."
+      "title": "Fractions Worksheets With Answers: Printable, 5 Levels",
+      "description": "Printable fractions worksheets at five levels: like denominators, unlike denominators, mixed numbers, multiplying and dividing, and simplifying. Answers optional."
     },
     "geometry": {
-      "title": "Create Printable Geometry Worksheet - Free Generator",
-      "description": "Generate geometry worksheets for instant printing. Area and perimeter problems for rectangles, triangles, and circles. Print now."
+      "title": "Geometry Worksheets: Area, Perimeter, Angles and Circles",
+      "description": "Free printable geometry worksheets with labeled drawings: area and perimeter of rectangles, area of triangles, types of angles, and circles. Answer page optional."
     },
     "percentage": {
-      "title": "Create Printable Percentage Worksheet - Free Generator",
-      "description": "Generate percentage worksheets for instant printing. Calculate percent of a number, find the whole, discount problems. Grade 6+."
+      "title": "Percentage Worksheets: Percent of a Number Generator",
+      "description": "Print as many percentage worksheets as you need. Questions like 25% of 80 with new numbers each time, plus an optional answer page. For grades 5 and 6."
     },
     "decimals": {
-      "title": "Create Printable Decimals Worksheet - Free Generator",
-      "description": "Generate decimal worksheets for instant printing. Addition, subtraction, and fraction conversion. Set precision and print now."
+      "title": "Decimal Worksheets: Add and Subtract to Hundredths",
+      "description": "Printable decimal worksheets with vertical addition and subtraction to two decimal places. Good for grades 5 and 6, with new problems on demand and an answer page."
     },
     "games": {
-      "title": "Interactive Math Games for Kids",
-      "description": "Online math games for practicing addition, subtraction, multiplication, division, fractions, geometry and more."
+      "title": "Math Games by Topic: Arithmetic, Fractions, Geometry",
+      "description": "Browse online math games by topic: addition, subtraction, multiplication, division, fractions and geometry. Free for grades 1 to 6 on phone, tablet or computer."
     },
     "series": {
-      "title": "Create Printable Number Sequences Worksheet - Free Generator",
-      "description": "Generate number sequence worksheets for instant printing. Pattern recognition and sequence completion. Set difficulty and print."
+      "title": "Number Sequence Worksheets: Find the Missing Number",
+      "description": "Printable number pattern worksheets at three levels. Children find the rule, adding, subtracting or multiplying, and fill in the missing number. Answers included."
     },
     "ratio": {
-      "title": "Create Printable Ratio & Proportion Worksheet - Free Generator",
-      "description": "Generate ratio and proportion worksheets for instant printing. Find missing values, multiplicative relationships. Grade 6."
+      "title": "Ratio Worksheets for Grade 6: Find the Missing Value",
+      "description": "Equivalent ratio worksheets to print. One number in each proportion is missing, and the scale factor stays between 2 and 6. New problems and an answer page."
     },
     "units": {
-      "title": "Create Printable Unit Conversion Worksheet - Free Generator",
-      "description": "Generate unit conversion worksheets for instant printing. Length (m/cm), weight (kg/g), and time units. Select and print."
+      "title": "Metric Unit Conversion Worksheets: Length, Weight, Time",
+      "description": "Printable conversion worksheets for metric length and weight and for time: km to m, m to cm, kg to g, hours to minutes. Pick a unit type, print and check answers."
     },
     "wordProblems": {
-      "title": "Create Printable Word Problems Worksheet - Free Generator",
-      "description": "Generate word problem worksheets for instant printing. Shopping, distances, real-life scenarios. Choose topic and level."
+      "title": "Math Word Problems Worksheets for Grades 1, 2 and 3",
+      "description": "Short one-step word problems to print, with space for the equation and the answer. Grade 1 adds and subtracts, Grade 2 adds multiplication, Grade 3 adds division."
     },
     "worksheet": {
-      "title": "Create Printable Math Worksheet - Add Subtract Multiply Divide",
-      "description": "Generate math worksheets for instant printing. Set operation (add/subtract/multiply/divide), number range, and quantity. Free!"
+      "title": "Math Worksheet Generator: Choose Operation and Range",
+      "description": "Make your own math worksheet: pick addition, subtraction, multiplication or division, set the number range and the number of problems, then print it with answers."
     },
     "about": {
       "title": "About Us",
       "description": "About Tirgul - interactive math games and smart printable worksheets for kids in grades 1-6."
     },
     "blog": {
-      "title": "Blog - Tips for Parents",
-      "description": "Practical tips for parents: helping kids with math homework, dealing with struggles, building math confidence and motivation."
+      "title": "Math Tips for Parents: Homework, Times Tables, Confidence",
+      "description": "Articles for parents on math homework, times tables, fractions, word problems and math anxiety, with games and activities to try at home with children in grades 1-6."
     },
     "help": {
-      "title": "Parent Teaching Guides - How to Teach Math at Home",
-      "description": "Practical guides for parents: simple explanations of math concepts, common mistakes children make, and tips for effective learning at home."
+      "title": "How to Teach Math at Home: Guides for Parents",
+      "description": "Step-by-step guides to explaining addition, multiplication, long division, fractions, decimals and percents, with worked examples and the mistakes children make."
     },
     "privacy": {
       "title": "Privacy Policy",
@@ -91,20 +91,20 @@
       "description": "Contact the Tirgul team - feedback, suggestions, and bug reports."
     },
     "play": {
-      "title": "Online Math Games for Kids",
-      "description": "A collection of interactive 3D math games for kids - choose a topic and start playing for free."
+      "title": "Free Online Math Games for Grades 1-6, No Login",
+      "description": "Play free math games in the browser, sorted by grade and topic. Build arrays, slice fractions, fold nets and balance scales, with a practice mode that has no timer."
     },
     "playMath": {
-      "title": "Math Game - Addition, Subtraction, Multiplication & Division",
-      "description": "Interactive math game for practicing basic arithmetic operations."
+      "title": "Mental Math Quiz: Add, Subtract, Multiply and Divide",
+      "description": "A quick arithmetic quiz for kids. Choose one operation or a mix, numbers up to 20, 50, 100 or 1,000, and free practice or a 60 to 120 second timer. Free to play."
     },
     "playFractions": {
-      "title": "Fractions Game",
-      "description": "Interactive game for practicing fractions - addition, subtraction, and more."
+      "title": "Fractions Quiz Online: Add, Subtract, Multiply, Divide",
+      "description": "Practice fractions online at four levels, from like denominators to mixed numbers and division. Type the answer, see the correction, with or without a clock."
     },
     "playPercentage": {
-      "title": "Percentage Game",
-      "description": "Interactive game for practicing percentage calculations."
+      "title": "Percentage Quiz Online: Find the Percent of a Number",
+      "description": "Mental math practice with percents: 10%, 25%, 50% and more of numbers up to 200. Free practice or a timed quiz, with your best score kept on the device."
     },
     "editorial": {
       "title": "Editorial Guidelines",

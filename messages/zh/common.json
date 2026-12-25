@@ -48,7 +48,8 @@
     "fractions": "分数",
     "percentage": "百分数",
     "geometry": "几何",
-    "units": "单位换算"
+    "units": "单位换算",
+    "timesTables": "乘法口诀表"
   },
   "feedback": {
     "modalTitle": "给我们留言",
@@ -146,25 +147,5 @@
     "readyToPractice": "准备好练习了吗？",
     "practiceCta": "到我们的生成器创建自定义练习纸",
     "allGenerators": "全部生成器"
-  },
-  "testimonials": {
-    "title": "家长们怎么说",
-    "items": [
-      {
-        "quote": "这些练习纸让女儿的数学进步很大。好用又多样！",
-        "author": "Sarah M.",
-        "role": "三年级学生的妈妈"
-      },
-      {
-        "quote": "终于有一个练习与课程匹配的网站了。强烈推荐。",
-        "author": "David R.",
-        "role": "两个孩子的爸爸"
-      },
-      {
-        "quote": "不同的难度等级让我能适应每个孩子的学习节奏。",
-        "author": "Lisa T.",
-        "role": "数学私教老师"
-      }
-    ]
   }
 }

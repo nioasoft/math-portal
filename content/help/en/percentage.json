@@ -22,9 +22,9 @@
       "explanation": "Find 10 percent of 200 by dividing by 10, which is 20. Half of that is 5 percent, which is 10. Add them: 20 plus 10 is 30."
     },
     {
-      "problem": "A 90 shirt has a 20% discount. What is the new price?",
-      "solution": "72",
-      "explanation": "10 percent of 90 is 9, so 20 percent is 18. Subtract the discount from the original: 90 minus 18 equals 72."
+      "problem": "A $90 shirt has a 20% discount. What is the new price?",
+      "solution": "$72",
+      "explanation": "10 percent of $90 is $9, so 20 percent is $18. Subtract the discount from the original: $90 minus $18 equals $72."
     },
     {
       "problem": "Maya scored 18 out of 20 on a test. What percent is that?",
@@ -33,9 +33,9 @@
     }
   ],
   "commonMistakes": [
-    "Dividing by 100 when they should multiply by the percentage, so 25 percent of 80 comes out tiny instead of 20.",
+    "Dividing by 100 and stopping there, so 25 percent of 80 comes out as 0.8, which is only 1 percent, instead of 20.",
     "Forgetting to convert the percentage into a fraction or decimal before calculating, and plugging in the raw number 25 by mistake.",
-    "Giving the discount amount when the question asks for the new price, answering 18 instead of the final 72.",
+    "Giving the discount amount when the question asks for the new price, answering $18 instead of the final $72.",
     "Confusing percent of one number with percent of another, for example finding 20 percent of the discounted price instead of the original."
   ],
   "parentTips": [

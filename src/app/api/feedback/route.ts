@@ -1,65 +1,51 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
+import { buildFeedbackEmail, parseFeedback } from '@/lib/feedback';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const RECIPIENT = process.env.FEEDBACK_EMAIL ?? 'benatia.asaf@gmail.com';
 
 function generateFeedbackId(): string {
-    const now = new Date();
-    const date = now.toISOString().slice(2, 10).replace(/-/g, '');
+    const date = new Date().toISOString().slice(2, 10).replace(/-/g, '');
     const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
     return `FB-${date}-${random}`;
 }
 
+/** Errors are codes, not sentences: the form shows its own localized message. */
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+
 export async function POST(request: Request) {
+    let body: unknown;
     try {
-        const body = await request.json();
-        const { type, message, email } = body;
+        body = await request.json();
+    } catch {
+        return fail('invalid', 400);
+    }
+    const feedback = parseFeedback(body);
+    if (!feedback) return fail('invalid', 400);
 
-        if (!type || !message) {
-            return NextResponse.json(
-                { error: 'סוג הפנייה והתיאור הם שדות חובה' },
-                { status: 400 }
-            );
-        }
+    // Read per request: constructing Resend at module scope without a key made
+    // `next build` fail in every environment that lacks the secret.
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+        console.error('Feedback received but RESEND_API_KEY is not configured');
+        return fail('unavailable', 503);
+    }
 
+    try {
         const feedbackId = generateFeedbackId();
-
-        const typeLabels: Record<string, string> = {
-            general: 'משוב כללי',
-            bug: 'דיווח על תקלה',
-            suggestion: 'הצעה לשיפור',
-        };
-
-        const { error } = await resend.emails.send({
+        const { error } = await new Resend(apiKey).emails.send({
             from: 'תרגול <onboarding@resend.dev>',
-            to: 'benatia.asaf@gmail.com',
-            subject: `[${feedbackId}] משוב חדש: ${typeLabels[type] || type}`,
-            html: `
-                <div dir="rtl" style="font-family: Arial, sans-serif; padding: 20px;">
-                    <h2 style="color: #f97316;">משוב חדש מהאתר</h2>
-                    <p style="background: #fef3c7; padding: 10px; border-radius: 8px; display: inline-block;"><strong>מספר פנייה:</strong> ${feedbackId}</p>
-                    <p><strong>סוג הפנייה:</strong> ${typeLabels[type] || type}</p>
-                    <p><strong>תיאור:</strong></p>
-                    <p style="background: #f3f4f6; padding: 15px; border-radius: 8px;">${message}</p>
-                    ${email ? `<p><strong>אימייל לחזרה:</strong> ${email}</p>` : '<p><em>לא צוין אימייל לחזרה</em></p>'}
-                </div>
-            `,
+            to: RECIPIENT,
+            ...(feedback.email ? { replyTo: feedback.email } : {}),
+            ...buildFeedbackEmail(feedback, feedbackId),
         });
-
         if (error) {
             console.error('Resend error:', error);
-            return NextResponse.json(
-                { error: 'שגיאה בשליחת המייל' },
-                { status: 500 }
-            );
+            return fail('send_failed', 502);
         }
-
         return NextResponse.json({ success: true, feedbackId });
     } catch (error) {
         console.error('Feedback API error:', error);
-        return NextResponse.json(
-            { error: 'שגיאה בשרת' },
-            { status: 500 }
-        );
+        return fail('send_failed', 500);
     }
 }

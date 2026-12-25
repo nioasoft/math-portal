@@ -24,7 +24,7 @@
     {
       "problem": "20, 17, 14, 11, ?",
       "solution": "8",
-      "explanation": "This is a descending sequence, and the rule is subtract 3 each time. So 11 - 3 = 8."
+      "explanation": "This is a descending sequence, and the rule is subtract 3 each time. So 11 − 3 = 8."
     },
     {
       "problem": "1, 4, 9, 16, ?",

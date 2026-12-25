@@ -8,7 +8,7 @@ export const copy = {
     'grade-1-math-goals': { headline: ['一年级', '数学'] },
     'grade-4-fractions': { headline: ['四年级的', '大跨越'] },
     'homework-struggles': { headline: ['写作业，', '不吵架'] },
-    'long-division-steps': { headline: ['长除法', '四步走'], steps: ['除', '乘', '减', '落'] },
+    'long-division-steps': { headline: ['除法竖式', '四步走'], steps: ['除', '乘', '减', '落'] },
     'math-anxiety-tips': { headline: ['深呼吸，', '再试一次'] },
     'math-games-at-home': { headline: ['超市里的', '数学课'] },
     'metric-system-guide': { headline: ['长度单位', '小阶梯'], units: ['千米', '米', '厘米', '毫米'] },

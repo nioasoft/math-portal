@@ -109,8 +109,8 @@
     "endGame": "Terminar juego",
     "difficulty": "Nivel de dificultad",
     "whatWePractice": "¿Qué practicaremos?",
-    "percentageInfo": "Calcula el porcentaje de un total. Ejemplo: ¿Cuánto es 25% de 80?",
-    "percentageTip": "Consejo: ¡10% siempre es dividir entre 10!"
+    "percentageInfo": "Calcula el porcentaje de un total. Ejemplo: ¿Cuánto es el 25 % de 80?",
+    "percentageTip": "Consejo: ¡calcular el 10 % siempre es dividir entre 10!"
   },
   "gameTitle": {
     "math": "Juego de matemáticas",

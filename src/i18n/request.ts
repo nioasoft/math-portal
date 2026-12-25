@@ -25,6 +25,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const privacy = (await import(`../../messages/${locale}/privacy.json`)).default;
   const cookies = (await import(`../../messages/${locale}/cookies.json`)).default;
   const editorial = (await import(`../../messages/${locale}/editorial.json`)).default;
+  const landing = (await import(`../../messages/${locale}/landing.json`)).default;
 
   return {
     locale,
@@ -43,6 +44,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       privacy,
       cookies,
       editorial,
+      landing,
     },
   };
 });

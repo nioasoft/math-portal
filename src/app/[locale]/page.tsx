@@ -7,9 +7,11 @@ import {
   Calculator, ArrowLeft, Percent, Divide,
   Shapes, Scale, Star, BookOpen, GraduationCap, Printer, Zap, Gamepad2
 } from 'lucide-react';
+import { WorksheetIndex } from '@/components/landing/WorksheetIndex';
+import { getLandingCopy } from '@/lib/landing/content';
 import { FeaturedPosts } from '@/components/FeaturedPosts';
 import { getBlogPosts, getHelpTopics } from '@/lib/content';
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Locale, scriptTypography } from '@/i18n/config';
 import { generateAlternates, generateOpenGraphMeta, generateTwitterMeta } from '@/lib/seo';
 
@@ -105,8 +107,10 @@ function MathSymbol({ symbol, className }: { symbol: string; className: string }
   );
 }
 
-export default async function Home() {
-  const locale = await getLocale() as Locale;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = (await params).locale as Locale;
+  const landing = await getTranslations({ locale, namespace: 'landing.grade' });
+  setRequestLocale(locale);
   const t = await getTranslations('home');
   const tCommon = await getTranslations('common');
   const generators = getGenerators(t);
@@ -295,7 +299,19 @@ export default async function Home() {
           </div>
         </section>
 
-        <GamesHub />
+        <section className="border-t border-slate-100 bg-white py-10 md:py-14">
+          <div className="container-custom">
+            <h2 className="text-2xl font-black text-slate-800 md:text-3xl">{landing('catalogTitle')}</h2>
+            <p className="mb-6 mt-2 max-w-2xl text-slate-600">{landing('catalogIntro')}</p>
+            <WorksheetIndex locale={locale} limit={4} source="home" />
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-bold text-orange-800">
+              <Link href="/worksheet" className="inline-flex min-h-11 items-center underline underline-offset-4">{landing('all')}</Link>
+              <Link href="/multiplication-table" className="inline-flex min-h-11 items-center underline underline-offset-4">{getLandingCopy(locale, 'tables').hub.name}</Link>
+            </div>
+          </div>
+        </section>
+
+        <GamesHub locale={locale} />
 
         {/* How it works - quick-start so first-timers know the flow (choose → customize → print/play) */}
         <section className="py-12 bg-white border-y border-slate-100">

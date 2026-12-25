@@ -6,6 +6,18 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
+  async redirects() {
+    // Older bookmarks opened the arithmetic generator at /worksheet?op=…; the query
+    // string is carried over. Doing it here keeps the catalogue page static.
+    return ["op", "range"].flatMap((key) =>
+      ["", "/:locale(en|ar|de|es|ru|zh)"].map((prefix) => ({
+        source: `${prefix}/worksheet`,
+        has: [{ type: "query" as const, key }],
+        destination: `${prefix.replace(/\(.*\)/, "")}/worksheet/math`,
+        permanent: true,
+      })),
+    );
+  },
   async headers() {
     return [
       {

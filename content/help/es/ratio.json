@@ -1,50 +1,50 @@
 {
   "slug": "ratio",
-  "title": "Razon y Proporcion",
-  "shortDescription": "Una guia para que los padres ensenen la razon y la proporcion con recetas y mapas, encuentren el termino que falta y eviten el desliz de sumar en vez de multiplicar.",
-  "importance": "La razon aparece en las recetas cuando ajustas las cantidades, en los mapas cuando interpretas una escala y en las ciencias. Tambien es preparacion directa para el algebra, porque la idea de mantener dos lados en equilibrio vuelve una y otra vez. El nino que entiende la razon aprende una forma importante de pensar: las cosas pueden crecer juntas sin perder la relacion entre ellas. La mejor manera de ensenarla es con recetas, donde la razon es concreta: cada dos huevos por cierta cantidad de harina, y cuando duplicas la receta, duplicas ambos.",
+  "title": "Razón y Proporción",
+  "shortDescription": "Una guía para que los padres enseñen la razón y la proporción con recetas y mapas, encuentren el término que falta y eviten el desliz de sumar en vez de multiplicar.",
+  "importance": "La razón aparece en las recetas cuando ajustas las cantidades, en los mapas cuando interpretas una escala y en las ciencias. También es preparación directa para el álgebra, porque la idea de mantener dos lados en equilibrio vuelve una y otra vez. El niño que entiende la razón aprende una forma importante de pensar: las cosas pueden crecer juntas sin perder la relación entre ellas. La mejor manera de enseñarla es con recetas, donde la razón es concreta: cada dos huevos por cierta cantidad de harina, y cuando duplicas la receta, duplicas ambos.",
   "howToTeach": [
-    "Empieza con ejemplos concretos, como por cada 2 manzanas hay 3 platanos, y muestralo con fruta de verdad.",
-    "Explica que la razon se mantiene igual cuando multiplicas o divides ambos lados por el mismo numero.",
-    "Practica encontrando el termino que falta, preguntando que debe ir en lugar del signo de interrogacion para conservar la razon.",
-    "Muestra el metodo de los productos cruzados cuando avance, pero solo despues de que la comprension basica este afianzada.",
-    "Conecta siempre con una receta o un mapa, para que la razon sea algo real y no un ejercicio abstracto."
+    "Empieza con ejemplos concretos, como por cada 2 manzanas hay 3 plátanos, y muéstralo con fruta de verdad.",
+    "Explica que la razón se mantiene igual cuando multiplicas o divides ambos lados por el mismo número.",
+    "Practica encontrando el término que falta, preguntando qué debe ir en lugar del signo de interrogación para conservar la razón.",
+    "Muestra el método de los productos cruzados cuando avance, pero solo después de que la comprensión básica esté afianzada.",
+    "Conecta siempre con una receta o un mapa, para que la razón sea algo real y no un ejercicio abstracto."
   ],
   "examples": [
     {
       "problem": "2 : 3 = 6 : ?",
       "solution": "9",
-      "explanation": "De 2 a 6 multiplicamos por 3. Para conservar la razon, el 3 tambien debe multiplicarse por 3, asi que 3 x 3 = 9."
+      "explanation": "De 2 a 6 multiplicamos por 3. Para conservar la razón, el 3 también debe multiplicarse por 3, así que 3 × 3 = 9."
     },
     {
       "problem": "4 : 5 = ? : 15",
       "solution": "12",
-      "explanation": "De 5 a 15 multiplicamos por 3. Entonces el 4 tambien debe multiplicarse por 3, lo que da 4 x 3 = 12."
+      "explanation": "De 5 a 15 multiplicamos por 3. Entonces el 4 también debe multiplicarse por 3, lo que da 4 × 3 = 12."
     },
     {
-      "problem": "Una receta para 4 personas lleva 2 huevos. Cuantos huevos para 8 personas?",
+      "problem": "Una receta para 4 personas lleva 2 huevos. ¿Cuántos huevos para 8 personas?",
       "solution": "4",
-      "explanation": "De 4 personas a 8 multiplicamos por 2, asi que los huevos tambien se duplican. 2 x 2 = 4 huevos."
+      "explanation": "De 4 personas a 8 multiplicamos por 2, así que los huevos también se duplican. 2 × 2 = 4 huevos."
     },
     {
-      "problem": "En un mapa, 1 cm representa 100 m. Cuanto representan 3 cm?",
+      "problem": "En un mapa, 1 cm representa 100 m. ¿Cuánto representan 3 cm?",
       "solution": "300 m",
-      "explanation": "De 1 a 3 multiplicamos por 3, asi que la distancia real tambien se multiplica por 3. 100 x 3 = 300 m."
+      "explanation": "De 1 a 3 multiplicamos por 3, así que la distancia real también se multiplica por 3. 100 × 3 = 300 m."
     }
   ],
   "commonMistakes": [
-    "Sumar en vez de multiplicar, de modo que para una razon que se duplica, el nino le agrega un numero fijo a ambos lados.",
-    "Cambiar solo un lado y olvidar que la razon se mantiene igual solo cuando ambos lados cambian juntos.",
-    "Confundir cual numero cambio y no calcular cuantas veces crecio la razon.",
-    "Recurrir a un metodo complicado cuando la razon es simple y clara."
+    "Sumar en vez de multiplicar, de modo que para una razón que se duplica, el niño le agrega un número fijo a ambos lados.",
+    "Cambiar solo un lado y olvidar que la razón se mantiene igual solo cuando ambos lados cambian juntos.",
+    "Confundir qué número cambió y no calcular cuántas veces creció la razón.",
+    "Recurrir a un método complicado cuando la razón es simple y clara."
   ],
   "parentTips": [
-    "Practica con recetas: si necesitas 2 huevos para 4 personas, cuantos para 8 y cuantos para 6?",
-    "Usa objetos o cartas para mostrar una razon de forma concreta y manipulable.",
-    "Insiste en el principio de que la razon se mantiene fija mientras las cantidades crecen juntas.",
-    "Conecta con los mapas, ya que una escala es una gran razon que los ninos disfrutan.",
-    "Recuerdale comprobar: si multiplicamos un lado por tres, el otro lado tambien debe multiplicarse por tres."
+    "Practica con recetas: si necesitas 2 huevos para 4 personas, ¿cuántos para 8 y cuántos para 6?",
+    "Usa objetos o cartas para mostrar una razón de forma concreta y manipulable.",
+    "Insiste en el principio de que la razón se mantiene fija mientras las cantidades crecen juntas.",
+    "Conecta con los mapas, ya que una escala es una gran razón que los niños disfrutan.",
+    "Recuérdale comprobar: si multiplicamos un lado por tres, el otro lado también debe multiplicarse por tres."
   ],
   "relatedGeneratorHref": "/ratio",
-  "relatedGeneratorTitle": "Generador de Hojas de Razon"
+  "relatedGeneratorTitle": "Generador de Hojas de Razón"
 }

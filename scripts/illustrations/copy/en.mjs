@@ -15,7 +15,7 @@ export const copy = {
     'my-child-hates-math': { headline: ['The Power', 'of “Yet”'], say: 'I haven’t learned it… yet!' },
     'overcoming-multiplication-fear': { headline: ['Half the Table', 'Comes Free'] },
     'percentage-shopping': { headline: ['30% Off?', 'Easy Math'] },
-    'prep-for-junior-high': { headline: ['Ready for', 'Junior High'] },
+    'prep-for-junior-high': { headline: ['Ready for', 'Middle School'] },
     'summer-vacation-math': { headline: ['10 Minutes,', 'Then the Beach'] },
     'table-multiplication-hacks': { headline: ['The 9 Times', 'Finger Trick'], tens: '3 tens', ones: '6 ones' },
     'word-problems-strategies': { headline: ['Word Problems', 'in 3 Steps'], steps: ['Read', 'Mark', 'Draw'], problem: ['A class has [[28]] students', 'They form groups of [[4]]', '__How many groups?__'] },

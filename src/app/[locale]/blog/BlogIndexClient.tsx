@@ -106,7 +106,7 @@ export function BlogIndexClient({ posts, categories }: Props) {
                                     <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
                                         <Link href={`/blog/${post.slug}`} className="text-sky-600 font-bold text-sm flex items-center gap-1 group/btn hover:gap-2 transition-all">
                                             {t('readArticle')}
-                                            <ArrowLeft size={16} className="transition-transform" />
+                                            <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                                         </Link>
                                         <div className="flex gap-2">
                                             {post.tags.slice(0, 2).map(tag => (

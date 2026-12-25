@@ -50,7 +50,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                         <p className="text-slate-600">{t('featuredPosts.subtitle')}</p>
                     </div>
                     <Link href="/blog" className="hidden sm:flex items-center gap-1 font-bold text-blue-600 hover:gap-2 transition-all">
-                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" />
+                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                     </Link>
                 </div>
 
@@ -88,7 +88,7 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
 
                 <div className="mt-8 text-center sm:hidden">
                     <Link href="/blog" className="inline-flex items-center gap-2 font-bold text-blue-600">
-                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" />
+                        {t('featuredPosts.allArticles')} <ArrowLeft size={16} aria-hidden="true" className="ltr:rotate-180" />
                     </Link>
                 </div>
             </div>

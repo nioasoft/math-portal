@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight, Calendar, Clock, BookOpen, GraduationCap, ArrowLeft } from 'lucide-react';
 import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
+import { renderArticleHtml } from '@/lib/articleHtml';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
@@ -15,7 +16,7 @@ import { getBlogContentLocales, hasLocalizedBlogContent } from '@/lib/content';
 import { isSubstantialBlogPost } from '@/lib/contentQuality';
 
 // Map blog post tags to related help topics
-function getRelatedHelpSlugs(tags: string[], content: string): Set<string> {
+function getRelatedHelpSlugs(tags: string[], content: string): string[] {
     const tagMap: Record<string, string[]> = {
         // Hebrew
         'לוח הכפל': ['multiplication', 'division'],
@@ -109,127 +110,18 @@ function getRelatedHelpSlugs(tags: string[], content: string): Set<string> {
         'таблица умножения': ['multiplication'],
     };
 
-    const relatedSlugs = new Set<string>();
-
-    // Match by tags
-    tags.forEach(tag => {
-        const tagLower = tag.toLowerCase();
-        const matches = tagMap[tag] || tagMap[tagLower];
-        if (matches) matches.forEach(slug => relatedSlugs.add(slug));
-    });
-
-    // Match by content keywords
+    // Tags name the subject; keywords in the text only break ties and fill gaps.
+    const scores = new Map<string, number>();
+    const add = (slug: string, points: number) => scores.set(slug, (scores.get(slug) ?? 0) + points);
+    tags.forEach((tag) => (tagMap[tag] ?? tagMap[tag.toLowerCase()])?.forEach((slug) => add(slug, 1000)));
     Object.entries(tagMap).forEach(([keyword, slugs]) => {
-        if (content.includes(keyword)) {
-            slugs.forEach(slug => relatedSlugs.add(slug));
-        }
+        const mentions = content.split(keyword).length - 1;
+        if (mentions) slugs.forEach((slug) => add(slug, mentions));
     });
 
-    return relatedSlugs;
+    return [...scores].sort((a, b) => b[1] - a[1]).map(([slug]) => slug);
 }
 
-// Map blog post tags to related generator paths for SEO hints
-function getRelatedGeneratorPath(tags: string[]): string | null {
-    const tagToGenerator: Record<string, string> = {
-        // English
-        'fractions': '/fractions',
-        'percentage': '/percentage',
-        'percentages': '/percentage',
-        'geometry': '/geometry',
-        'decimals': '/decimals',
-        'units': '/units',
-        'measurements': '/units',
-        'conversions': '/units',
-        'series': '/series',
-        'ratio': '/ratio',
-        'proportion': '/ratio',
-        'word-problems': '/word-problems',
-        'word problems': '/word-problems',
-        'multiplication': '/worksheet/math?op=mul&range=100',
-        'multiplication table': '/worksheet/math?op=mul&range=100',
-        'division': '/worksheet/math?op=div&range=100',
-        'long division': '/worksheet/math?op=div&range=100',
-        'addition': '/worksheet/math?op=add',
-        'subtraction': '/worksheet/math?op=sub',
-        // Hebrew
-        'שברים': '/fractions',
-        'אחוזים': '/percentage',
-        'גיאומטריה': '/geometry',
-        'הנדסה': '/geometry',
-        'עשרוניים': '/decimals',
-        'מדידות': '/units',
-        'המרות': '/units',
-        'סדרות': '/series',
-        'יחס': '/ratio',
-        'פרופורציה': '/ratio',
-        'בעיות מילוליות': '/word-problems',
-        'כפל': '/worksheet/math?op=mul&range=100',
-        'לוח הכפל': '/worksheet/math?op=mul&range=100',
-        'חילוק': '/worksheet/math?op=div&range=100',
-        'חיבור': '/worksheet/math?op=add',
-        'חיסור': '/worksheet/math?op=sub',
-        // Arabic
-        'كسور': '/fractions',
-        'نسب مئوية': '/percentage',
-        'هندسة': '/geometry',
-        'أعداد عشرية': '/decimals',
-        'وحدات': '/units',
-        'متسلسلات': '/series',
-        'نسبة': '/ratio',
-        'تناسب': '/ratio',
-        'مسائل كلامية': '/word-problems',
-        'ضرب': '/worksheet/math?op=mul&range=100',
-        'قسمة': '/worksheet/math?op=div&range=100',
-        'جمع': '/worksheet/math?op=add',
-        'طرح': '/worksheet/math?op=sub',
-        // German
-        'brüche': '/fractions',
-        'prozent': '/percentage',
-        'geometrie': '/geometry',
-        'dezimalzahlen': '/decimals',
-        'einheiten': '/units',
-        'zahlenreihen': '/series',
-        'verhältnis': '/ratio',
-        'textaufgaben': '/word-problems',
-        'multiplikation': '/worksheet/math?op=mul&range=100',
-        'subtraktion': '/worksheet/math?op=sub',
-        // Spanish
-        'fracciones': '/fractions',
-        'porcentajes': '/percentage',
-        'geometría': '/geometry',
-        'decimales': '/decimals',
-        'unidades': '/units',
-        'secuencias': '/series',
-        'razón': '/ratio',
-        'proporción': '/ratio',
-        'problemas': '/word-problems',
-        'multiplicación': '/worksheet/math?op=mul&range=100',
-        'división': '/worksheet/math?op=div&range=100',
-        'suma': '/worksheet/math?op=add',
-        'resta': '/worksheet/math?op=sub',
-        // Russian
-        'дроби': '/fractions',
-        'проценты': '/percentage',
-        'геометрия': '/geometry',
-        'десятичные дроби': '/decimals',
-        'единицы измерения': '/units',
-        'последовательности': '/series',
-        'пропорции': '/ratio',
-        'текстовые задачи': '/word-problems',
-        'умножение': '/worksheet/math?op=mul&range=100',
-        'таблица умножения': '/worksheet/math?op=mul&range=100',
-        'деление': '/worksheet/math?op=div&range=100',
-        'сложение': '/worksheet/math?op=add',
-        'вычитание': '/worksheet/math?op=sub',
-    };
-
-    for (const tag of tags) {
-        const tagLower = tag.toLowerCase();
-        if (tagToGenerator[tag]) return tagToGenerator[tag];
-        if (tagToGenerator[tagLower]) return tagToGenerator[tagLower];
-    }
-    return null;
-}
 
 /**
  * Extracts FAQ pairs from a post's HTML content for FAQPage JSON-LD.
@@ -287,11 +179,6 @@ export async function generateMetadata(
     const baseUrl = 'https://www.tirgul.net';
     const localePath = resolvedLocale !== defaultLocale ? `/${resolvedLocale}` : '';
 
-    // Find related generator for SEO hint to avoid cannibalization
-    // Blog posts target informational/long-tail intent
-    // while generators target transactional intent
-    const relatedGenerator = getRelatedGeneratorPath(post.tags);
-
     // Construct absolute image URL
     const imageUrl = post.image.startsWith('http')
         ? post.image
@@ -335,13 +222,6 @@ export async function generateMetadata(
         },
     };
 
-    // Add related generator hint if found
-    if (relatedGenerator) {
-        metadata.other = {
-            'x-related-generator': `${baseUrl}${localePath}${relatedGenerator}`,
-        };
-    }
-
     return metadata;
 }
 
@@ -373,7 +253,8 @@ export default async function BlogPostPage({ params }: Props) {
     }
 
     const relatedSlugs = getRelatedHelpSlugs(post.tags, post.content);
-    const relatedTopics = (await getHelpTopics(locale as Locale)).filter((topic) => relatedSlugs.has(topic.slug)).slice(0, 3);
+    const helpTopics = await getHelpTopics(locale as Locale);
+    const relatedTopics = relatedSlugs.flatMap((slug) => helpTopics.filter((topic) => topic.slug === slug)).slice(0, 3);
 
     const organizationName = getOrganizationName(locale as Locale);
 
@@ -555,8 +436,8 @@ export default async function BlogPostPage({ params }: Props) {
                             />
 
                             <div
-                                className="prose prose-lg prose-slate max-w-none prose-headings:font-bold prose-a:text-sky-600 prose-strong:text-slate-800"
-                                dangerouslySetInnerHTML={{ __html: post.content }}
+                                className="prose"
+                                dangerouslySetInnerHTML={{ __html: renderArticleHtml(post.content, locale as Locale) }}
                             />
 
                             {/* Tags */}

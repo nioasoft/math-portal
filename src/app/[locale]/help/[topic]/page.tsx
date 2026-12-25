@@ -1,4 +1,5 @@
 import { buildLearningResourceJsonLd } from '@/lib/structuredData';
+import { MathText } from '@/components/landing/MathText';
 import { Header } from '@/components/layout/Header';
 import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { Footer } from '@/components/layout/Footer';
@@ -183,7 +184,7 @@ export default async function HelpTopicPage({ params }: PageProps) {
                             href="/help"
                             className="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-bold mb-6 transition-colors"
                         >
-                            <ArrowRight size={18} />
+                            <ArrowRight size={18} aria-hidden="true" className="ltr:rotate-180" />
                             <span>{t('topic.backToAll')}</span>
                         </Link>
 
@@ -206,15 +207,15 @@ export default async function HelpTopicPage({ params }: PageProps) {
                 {/* Content */}
                 <section className="py-12">
                     <div className="container-custom max-w-4xl">
-                        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 md:p-12">
+                        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-5 md:p-12">
                             {/* Why it's important */}
                             <div className="mb-12">
                                 <h2 className="text-2xl font-bold text-slate-800 mb-4 flex items-center gap-3">
                                     <span className="w-10 h-10 bg-gradient-to-br from-sky-400 to-sky-500 text-white rounded-xl flex items-center justify-center text-lg font-black shadow-md shadow-sky-200">1</span>
                                     {t('topic.sections.whyImportant')}
                                 </h2>
-                                <p className="text-slate-600 text-lg leading-relaxed ps-13">
-                                    {topic.importance}
+                                <p className="text-slate-600 text-lg leading-relaxed sm:ps-13">
+                                    <MathText>{topic.importance}</MathText>
                                 </p>
                             </div>
 
@@ -224,11 +225,11 @@ export default async function HelpTopicPage({ params }: PageProps) {
                                     <span className="w-10 h-10 bg-gradient-to-br from-violet-400 to-violet-500 text-white rounded-xl flex items-center justify-center text-lg font-black shadow-md shadow-violet-200">2</span>
                                     {t('topic.sections.howToTeach')}
                                 </h2>
-                                <ul className="space-y-3 ps-13">
+                                <ul className="space-y-3 sm:ps-13">
                                     {topic.howToTeach.map((step, index) => (
                                         <li key={index} className="flex items-start gap-3 text-slate-600 bg-violet-50/50 p-4 rounded-xl border border-violet-100">
-                                            <CheckCircle size={20} className="text-emerald-500 mt-0.5 flex-shrink-0" />
-                                            <span>{step}</span>
+                                            <CheckCircle size={20} aria-hidden="true" className="text-emerald-500 mt-0.5 flex-shrink-0" />
+                                            <span><MathText>{step}</MathText></span>
                                         </li>
                                     ))}
                                 </ul>
@@ -240,17 +241,17 @@ export default async function HelpTopicPage({ params }: PageProps) {
                                     <span className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-500 text-white rounded-xl flex items-center justify-center text-lg font-black shadow-md shadow-orange-200">3</span>
                                     {t('topic.sections.examples')}
                                 </h2>
-                                <div className="space-y-6 ps-13">
+                                <div className="space-y-6 sm:ps-13">
                                     {topic.examples.map((example, index) => (
-                                        <div key={index} className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-6 border border-orange-100">
-                                            <div className="flex items-center justify-between mb-4">
-                                                <span className="text-2xl font-bold font-mono text-slate-800 bg-white px-4 py-2 rounded-lg shadow-sm">{example.problem}</span>
+                                        <div key={index} className="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-4 sm:p-6 border border-orange-100">
+                                            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                                <span className="text-lg sm:text-2xl font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-sm"><MathText>{example.problem}</MathText></span>
                                                 <span className="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-5 py-2 rounded-full font-bold shadow-md shadow-emerald-200">
-                                                    {example.solution}
+                                                    <MathText>{example.solution}</MathText>
                                                 </span>
                                             </div>
                                             <p className="text-slate-600 bg-white p-4 rounded-xl border border-orange-100">
-                                                <strong className="text-slate-800">{t('topic.explanation')}</strong> {example.explanation}
+                                                <strong className="text-slate-800">{t('topic.explanation')}</strong> <MathText>{example.explanation}</MathText>
                                             </p>
                                         </div>
                                     ))}
@@ -263,11 +264,11 @@ export default async function HelpTopicPage({ params }: PageProps) {
                                     <span className="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-500 text-white rounded-xl flex items-center justify-center text-lg font-black shadow-md shadow-amber-200">4</span>
                                     {t('topic.sections.commonMistakes')}
                                 </h2>
-                                <ul className="space-y-3 ps-13">
+                                <ul className="space-y-3 sm:ps-13">
                                     {topic.commonMistakes.map((mistake, index) => (
                                         <li key={index} className="flex items-start gap-3 text-slate-600 bg-gradient-to-r from-amber-50 to-orange-50 p-4 rounded-xl border border-amber-200">
-                                            <AlertTriangle size={20} className="text-amber-500 mt-0.5 flex-shrink-0" />
-                                            <span>{mistake}</span>
+                                            <AlertTriangle size={20} aria-hidden="true" className="text-amber-500 mt-0.5 flex-shrink-0" />
+                                            <span><MathText>{mistake}</MathText></span>
                                         </li>
                                     ))}
                                 </ul>
@@ -279,11 +280,11 @@ export default async function HelpTopicPage({ params }: PageProps) {
                                     <span className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-500 text-white rounded-xl flex items-center justify-center text-lg font-black shadow-md shadow-emerald-200">5</span>
                                     {t('topic.sections.parentTips')}
                                 </h2>
-                                <ul className="space-y-3 ps-13">
+                                <ul className="space-y-3 sm:ps-13">
                                     {topic.parentTips.map((tip, index) => (
                                         <li key={index} className="flex items-start gap-3 text-slate-600 bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl border border-emerald-200">
-                                            <Lightbulb size={20} className="text-emerald-500 mt-0.5 flex-shrink-0" />
-                                            <span>{tip}</span>
+                                            <Lightbulb size={20} aria-hidden="true" className="text-emerald-500 mt-0.5 flex-shrink-0" />
+                                            <span><MathText>{tip}</MathText></span>
                                         </li>
                                     ))}
                                 </ul>
@@ -337,7 +338,7 @@ export default async function HelpTopicPage({ params }: PageProps) {
                                 className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 px-6 py-3 rounded-xl font-bold hover:bg-emerald-100 transition-colors"
                             >
                                 <span>{t('topic.allTopics')}</span>
-                                <ArrowLeft size={18} />
+                                <ArrowLeft size={18} aria-hidden="true" className="ltr:rotate-180" />
                             </Link>
                         </div>
                     </div>

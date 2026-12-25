@@ -118,7 +118,7 @@ export default async function BlogIndexPage({ params }: Props) {
                             className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-8 py-4 rounded-2xl font-bold hover:shadow-xl hover:shadow-orange-200 hover:-translate-y-0.5 transition-all"
                         >
                             <span>{t('ctaButton')}</span>
-                            <ArrowLeft size={20} />
+                            <ArrowLeft size={20} aria-hidden="true" className="ltr:rotate-180" />
                         </Link>
                     </div>
                 </section>

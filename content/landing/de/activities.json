@@ -1,0 +1,223 @@
+{
+  "workbooks": {
+    "hub": {
+      "name": "Mathe-Übungshefte",
+      "title": "Mathe-Übungshefte zum Ausdrucken, Klasse 1 bis 6",
+      "metaTitle": "Mathe-Übungshefte zum Ausdrucken, Klasse 1 bis 6",
+      "metaDescription": "Kostenlose Mathe-Übungshefte zum Ausdrucken für Klasse 1 bis 6: Übungsseiten, Sachaufgaben, Rätsel, Urkunde und Lösungen. Auch selbst zusammenstellbar.",
+      "answer": "Klasse und Themen wählen, den Namen des Kindes eintragen und ein komplettes Mathe-Übungsheft drucken. Jedes Heft hat ein Deckblatt, Übungsseiten, Sachaufgaben, zwei Rätselseiten, eine Urkunde und Lösungen. Es ist kostenlos und ohne Anmeldung.",
+      "steps": [
+        "Wählen Sie die Klasse. Das Heft füllt sich mit den Themen dieses Schuljahrs.",
+        "Lassen Sie nur die Themen angehakt, die Ihr Kind üben soll, und tragen Sie den Namen ein.",
+        "Drucken Sie auf A4, möglichst beidseitig, und heften Sie die Seiten zusammen."
+      ],
+      "faqs": [
+        {
+          "q": "Wie viele Seiten pro Tag sind sinnvoll?",
+          "a": "Eine Seite am Tag reicht. Zehn Minuten an mehreren Tagen bringen mehr als eine ganze Stunde am Wochenende."
+        },
+        {
+          "q": "Kann ich dasselbe Heft für zwei Kinder drucken?",
+          "a": "Ja. Klicken Sie zwischen den Ausdrucken auf „Neue Aufgaben“, dann bekommt jedes Kind andere Zahlen auf demselben Niveau."
+        },
+        {
+          "q": "Wie speichere ich das Heft als PDF?",
+          "a": "Klicken Sie auf Drucken und wählen Sie „Als PDF speichern“ statt eines Druckers. Die Datei enthält alle Seiten."
+        }
+      ]
+    },
+    "grades": {
+      "1": {
+        "name": "Übungsheft Klasse 1",
+        "title": "Mathe-Übungsheft Klasse 1 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 1 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 1 zum Ausdrucken: Plus und Minus bis 20, Zahlen vergleichen, Platzhalteraufgaben, Rechenbild und Lösungen.",
+        "answer": "Das Heft für Klasse 1 übt Plus und Minus bis 10 und bis 20, das Vergleichen von Zahlen bis 100 und Aufgaben mit fehlender Zahl. Es hat 15 Übungsseiten mit langsam steigender Schwierigkeit und in der Mitte ein Rechenbild zum Ausmalen.",
+        "tip": "In der ersten Klasse genügt eine halbe Seite auf einmal, am besten mit kleinen Gegenständen zum Zählen. Nach jeder Seite malt Ihr Kind einen Stern auf dem Deckblatt aus und sieht, was es geschafft hat."
+      },
+      "2": {
+        "name": "Übungsheft Klasse 2",
+        "title": "Mathe-Übungsheft Klasse 2 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 2 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 2 zum Ausdrucken: Plus und Minus bis 100 mit und ohne Übergang, Sachaufgaben, Rätselseiten und Lösungen.",
+        "answer": "Das Heft für Klasse 2 beginnt mit einer Wiederholung bis 20 und führt dann zu Plus und Minus bis 100, erst ohne und danach mit Zehnerübergang. Es hat 15 Übungsseiten, darunter Sachaufgaben und Zahlenmauern.",
+        "tip": "Ist der Zehnerübergang noch schwierig, bleiben Sie bei den Seiten ohne Übergang, bis sie leichtfallen. Nach langen Ferien sind die Wiederholungsseiten am Anfang ein guter Einstieg."
+      },
+      "3": {
+        "name": "Übungsheft Klasse 3",
+        "title": "Mathe-Übungsheft Klasse 3 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 3 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 3 zum Ausdrucken: Einmaleins, Teilen mit und ohne Rest, Plus und Minus bis 1000, Sachaufgaben und Lösungen.",
+        "answer": "Im Mittelpunkt des Hefts für Klasse 3 stehen das Einmaleins und das Teilen, auch mit Rest. Dazu kommen Plus und Minus bis 1000 und das Malnehmen mit Zehnern und Hundertern. Es hat 15 Übungsseiten, darunter ein Einmaleins-Rechenbild und magische Quadrate.",
+        "tip": "Sagen Sie vor jeder Einmaleins-Seite eine Minute lang eine Reihe gemeinsam auf. Fällt eine Seite zum Teilen schwer, hilft es, erst die passende Reihe zu wiederholen."
+      },
+      "4": {
+        "name": "Übungsheft Klasse 4",
+        "title": "Mathe-Übungsheft Klasse 4 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 4 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 4 zum Ausdrucken: schriftlich malnehmen und teilen, Rechenregeln, Runden und erste Brüche, mit Lösungen.",
+        "answer": "Das Heft für Klasse 4 umfasst schriftliches Malnehmen und Teilen, Punkt vor Strich, Runden und erste Schritte mit Brüchen. Es hat 17 Übungsseiten, darunter Sachaufgaben in zwei Schritten, Zahlenmauern und Sudoku.",
+        "tip": "Auf den Seiten zum schriftlichen Teilen ist Platz für jeden Rechenschritt. Lassen Sie Ihr Kind jedes Ergebnis mit einer Malaufgabe prüfen, bevor es in die Lösungen schaut."
+      },
+      "5": {
+        "name": "Übungsheft Klasse 5",
+        "title": "Mathe-Übungsheft Klasse 5 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 5 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 5 zum Ausdrucken: Brüche mit verschiedenen Nennern, Dezimalzahlen, schriftliches Malnehmen und Lösungen.",
+        "answer": "Das Heft für Klasse 5 wiederholt zuerst das schriftliche Teilen, die Rechenregeln und das Vergleichen von Brüchen. Danach folgen Brüche mit verschiedenen Nennern, Dezimalzahlen und das Malnehmen zweistelliger Zahlen. Es hat 15 Übungsseiten.",
+        "tip": "Die Wiederholungsseiten zeigen, ob aus Klasse 4 noch etwas fehlt. Ist eine davon schwierig, lohnt sich eine weitere Seite zum selben Thema, bevor es mit Brüchen weitergeht."
+      },
+      "6": {
+        "name": "Übungsheft Klasse 6",
+        "title": "Mathe-Übungsheft Klasse 6 zum Ausdrucken",
+        "metaTitle": "Mathe-Übungsheft Klasse 6 zum Ausdrucken",
+        "metaDescription": "Kostenloses Mathe-Übungsheft für Klasse 6 zum Ausdrucken: Brüche malnehmen und teilen, Prozentrechnung, Brüche und Dezimalzahlen umwandeln, Lösungen.",
+        "answer": "Das Heft für Klasse 6 übt das Malnehmen und Teilen von Brüchen, den Prozentwert und das Umwandeln zwischen Bruch, Dezimalzahl und Prozent, nach einer kurzen Wiederholung aus Klasse 5. Die 15 Übungsseiten eignen sich auch zum Auffrischen vor Klasse 7.",
+        "tip": "Mit drei Seiten pro Woche ist das Heft in den Sommerferien gut zu schaffen. Lassen Sie sich von jeder Seite eine Aufgabe laut erklären."
+      }
+    }
+  },
+  "printables": {
+    "hub": {
+      "name": "Mathespiele zum Drucken",
+      "title": "Mathe-Rätsel und Spiele zum Ausdrucken für Kinder",
+      "metaTitle": "Mathe-Rätsel und Spiele zum Ausdrucken für Kinder",
+      "metaDescription": "Kostenlose Mathe-Rätsel zum Ausdrucken: Rechenbilder, Zahlenmauern, Sudoku für Kinder, magische Quadrate, Einmaleins-Bingo, Lernkarten und Urkunden.",
+      "answer": "Diese Seiten üben Rechnen im Spiel: Rechenbilder, Zahlenmauern, Sudoku, magische Quadrate, Einmaleins-Bingo und Lernkarten zum Ausschneiden. Jeder Klick erzeugt eine neue Seite, und zu den Rätseln gibt es Lösungen.",
+      "steps": [
+        "Wählen Sie ein Spiel und eine passende Stufe.",
+        "Drucken Sie die Seite oder klicken Sie auf „Neue Aufgaben“ für eine andere.",
+        "Bei Rätseln können Sie die Lösungsseite dazunehmen, damit Ihr Kind selbst prüft."
+      ],
+      "faqs": [
+        {
+          "q": "Für welches Alter sind die Seiten gedacht?",
+          "a": "Für Klasse 1 bis 6, je nach Stufe. Rechenbilder und leichte Zahlenmauern passen schon in Klasse 1, das Sudoku mit neun Feldern pro Reihe eher in die höheren Klassen."
+        },
+        {
+          "q": "Darf ich die Seiten im Unterricht verwenden?",
+          "a": "Ja, Sie dürfen sie drucken und an Ihre Klasse verteilen. Beim Bingo entstehen bis zu 32 verschiedene Karten auf einmal."
+        }
+      ]
+    },
+    "items": {
+      "color-by-answer": {
+        "name": "Rechenbilder",
+        "title": "Rechenbilder zum Ausdrucken: Rechnen und Ausmalen",
+        "metaTitle": "Rechenbilder zum Ausdrucken: Rechnen und Ausmalen",
+        "metaDescription": "Kostenlose Rechenbilder zum Ausdrucken: Plus, Minus oder Einmaleins rechnen, jedes Feld nach dem Farbschlüssel ausmalen und ein Bild entdecken.",
+        "answer": "In jedem Feld steht eine Aufgabe, und jedes Ergebnis hat eine Farbe. Wer richtig rechnet, sieht am Ende ein Bild, zum Beispiel einen Fisch, ein Haus oder eine Rakete. Zur Wahl stehen Plus, Minus und das Einmaleins.",
+        "steps": [
+          "Rechne die Aufgabe im Feld aus.",
+          "Suche das Ergebnis im Farbschlüssel und male das Feld aus.",
+          "Mach weiter, bis das Bild zu sehen ist. Passt ein Feld nicht dazu, rechne noch einmal nach."
+        ],
+        "tip": "Das Bild muss nicht auf einmal fertig werden. Ihr Kind kann sich eine Farbe aussuchen und nur deren Aufgaben suchen."
+      },
+      "number-pyramids": {
+        "name": "Zahlenmauern",
+        "title": "Zahlenmauern zum Ausdrucken: Plus und Minus",
+        "metaTitle": "Zahlenmauern zum Ausdrucken: Plus und Minus",
+        "metaDescription": "Kostenlose Zahlenmauern zum Ausdrucken in drei Stufen. Jeder Stein ist die Summe der beiden Steine darunter. Üben mit Köpfchen, mit Lösungen.",
+        "answer": "In einer Zahlenmauer ist jeder Stein die Summe der beiden Steine darunter. In der leichten Stufe wird nur addiert, später muss man auch subtrahieren, um einen fehlenden Stein zu finden. Jede Mauer lässt sich ohne Raten lösen.",
+        "steps": [
+          "Suche drei Steine, die sich berühren und von denen zwei bekannt sind.",
+          "Fehlt der obere Stein, rechne plus. Fehlt ein unterer Stein, rechne minus.",
+          "Geh zum nächsten Stein, bis die Mauer voll ist."
+        ],
+        "tip": "Lassen Sie Ihr Kind nach ein paar Mauern selbst eine für Sie erfinden. Dafür muss es die Regel noch besser verstehen als beim Lösen."
+      },
+      "sudoku-for-kids": {
+        "name": "Sudoku für Kinder",
+        "title": "Sudoku für Kinder zum Ausdrucken: 4er, 6er und 9er",
+        "metaTitle": "Sudoku für Kinder zum Ausdrucken: 4er, 6er und 9er",
+        "metaDescription": "Kostenloses Sudoku für Kinder zum Ausdrucken in drei Größen, vom kleinen Gitter für den Einstieg bis zum großen. Jedes Rätsel hat genau eine Lösung.",
+        "answer": "Beim Sudoku kommt jede Zahl in jeder Zeile, jeder Spalte und jedem Block genau einmal vor. Das kleine Gitter mit vier Zahlen ist der beste Einstieg, danach folgen sechs und neun Zahlen. Jedes Gitter hat genau eine Lösung.",
+        "steps": [
+          "Suche eine Zeile, eine Spalte oder einen Block, in dem nur eine Zahl fehlt.",
+          "Passen mehrere Zahlen, schreibe sie klein in die Ecke des Felds.",
+          "Prüfe nach jeder Zahl, was sie über die Felder daneben verrät."
+        ],
+        "tip": "Sudoku trainiert nicht das Rechnen, sondern Logik, Konzentration und Geduld. Es ist eine gute Pause zwischen zwei Übungsseiten."
+      },
+      "magic-squares": {
+        "name": "Magische Quadrate",
+        "title": "Magische Quadrate zum Ausdrucken in drei Stufen",
+        "metaTitle": "Magische Quadrate zum Ausdrucken in drei Stufen",
+        "metaDescription": "Kostenlose magische Quadrate zum Ausdrucken in drei Stufen: Jede Zeile, Spalte und Diagonale hat dieselbe Summe. Mit Lösungen zur Kontrolle.",
+        "answer": "In einem magischen Quadrat ergeben jede Zeile, jede Spalte und beide Diagonalen dieselbe Summe. Sie steht über jedem Quadrat, und Ihr Kind ergänzt die fehlenden Zahlen. In der schweren Stufe sind die Zahlen größer und weniger davon vorgegeben.",
+        "steps": [
+          "Suche eine Zeile, Spalte oder Diagonale mit zwei bekannten Zahlen.",
+          "Addiere sie und ziehe das Ergebnis von der Summe ab. So findest du die fehlende Zahl.",
+          "Mach mit der nächsten Reihe weiter und prüfe am Ende alle Richtungen."
+        ],
+        "tip": "Zeigen Sie Ihrem Kind, dass die Zahl in der Mitte immer ein Drittel der Summe ist. Prüfen Sie das gemeinsam an ein paar Quadraten."
+      },
+      "multiplication-bingo": {
+        "name": "Einmaleins-Bingo",
+        "title": "Einmaleins-Bingo zum Ausdrucken: bis zu 32 Karten",
+        "metaTitle": "Einmaleins-Bingo zum Ausdrucken: bis zu 32 Karten",
+        "metaDescription": "Kostenloses Einmaleins-Bingo zum Ausdrucken: 4 bis 32 verschiedene Karten und Aufgaben zum Ausschneiden. Für die Familie oder die ganze Klasse.",
+        "answer": "Eine Person liest eine Malaufgabe vor, die anderen suchen das Ergebnis auf ihrer Karte. Sie können bis zu 32 verschiedene Karten drucken und zwischen den Reihen bis 5 und bis 10 wählen. Die Aufgaben zum Ausschneiden sind dabei.",
+        "steps": [
+          "Drucken, die Aufgaben ausschneiden und in eine Schachtel legen.",
+          "Eine Aufgabe ziehen und ohne Ergebnis vorlesen.",
+          "Wer das Ergebnis hat, markiert es. Vier in einer Zeile, Spalte oder Diagonale sind Bingo."
+        ],
+        "tip": "Markieren Sie mit Knöpfen oder Papierschnipseln statt mit dem Stift, dann lassen sich die Karten wieder verwenden."
+      },
+      "multiplication-flash-cards": {
+        "name": "Einmaleins-Lernkarten",
+        "title": "Einmaleins-Lernkarten zum Ausdrucken, Reihen 2 bis 10",
+        "metaTitle": "Einmaleins-Lernkarten zum Ausdrucken, Reihen 2 bis 10",
+        "metaDescription": "Kostenlose Einmaleins-Lernkarten zum Ausdrucken für die Reihen 2 bis 10: vorn die Aufgabe, hinten das Ergebnis. Beidseitig drucken und ausschneiden.",
+        "answer": "Für jede Reihe von 2 bis 10 gibt es eine Seite mit zehn Karten. Vorn steht die Aufgabe, genau dahinter das Ergebnis. Beidseitig drucken, ausschneiden und losüben.",
+        "steps": [
+          "Wählen Sie eine Reihe und drucken Sie beidseitig, über die lange Kante gespiegelt.",
+          "Schneiden Sie an den gestrichelten Linien.",
+          "Bilden Sie zwei Stapel, „kann ich“ und „noch nicht“, und wiederholen Sie nur den zweiten."
+        ],
+        "tip": "Beginnen Sie mit ein paar Karten, die Ihr Kind schon kann. Ein früher Erfolg macht das Weiterüben leichter."
+      },
+      "certificate": {
+        "name": "Mathe-Urkunde",
+        "title": "Mathe-Urkunde zum Ausdrucken mit dem Namen des Kindes",
+        "metaTitle": "Mathe-Urkunde zum Ausdrucken mit dem Namen des Kindes",
+        "metaDescription": "Kostenlose Mathe-Urkunde zum Ausdrucken: Namen eintragen, Anlass wählen und drucken. Für ein fertiges Heft, das Einmaleins, Fortschritte oder Ausdauer.",
+        "answer": "Tragen Sie den Namen des Kindes ein, wählen Sie den Anlass und drucken Sie die Urkunde. Sie passt zu einem fertigen Übungsheft, zum Einmaleins, zu Fortschritten oder zu Ausdauer. Der Name bleibt auf Ihrem Gerät und wird nicht an uns gesendet.",
+        "steps": [
+          "Namen eintragen und Anlass wählen.",
+          "Auf A4 drucken, wenn möglich auf festerem Papier.",
+          "Datum und Unterschrift ergänzen und die Urkunde feierlich überreichen."
+        ],
+        "tip": "Loben Sie etwas Bestimmtes, zum Beispiel: „Du hast die 7er-Reihe geübt, bis sie saß.“ So versteht Ihr Kind, was geholfen hat."
+      }
+    }
+  },
+  "daily": {
+    "name": "Tägliche Mathe-Aufgaben",
+    "title": "Tägliche Mathe-Aufgaben für Kinder: 8 neue pro Tag",
+    "metaTitle": "Tägliche Mathe-Aufgaben für Kinder: 8 neue pro Tag",
+    "metaDescription": "Kostenlose tägliche Mathe-Aufgaben für Klasse 1 bis 6: jeden Tag acht neue Aufgaben am Bildschirm, sofort mit Lösung und Tagesserie. Ohne Anmeldung.",
+    "answer": "Jeden Tag warten für jede Klasse acht neue Aufgaben. Kinder lösen sie in wenigen Minuten am Bildschirm, sehen sofort das Ergebnis und wie viele Tage in Folge sie geübt haben. Alle Kinder einer Klassenstufe bekommen dieselben Aufgaben.",
+    "steps": [
+      "Wähle deine Klasse und klicke auf „Los geht’s“.",
+      "Löse acht Aufgaben. Nach einem Fehler siehst du die richtige Lösung.",
+      "Komm morgen wieder und setze deine Serie fort."
+    ],
+    "faqs": [
+      {
+        "q": "Wie lange dauert die Tagesaufgabe?",
+        "a": "Meist fünf bis zehn Minuten. Es läuft keine Uhr, also ist Zeit zum Nachdenken und für einen Notizzettel."
+      },
+      {
+        "q": "Wo wird die Serie gespeichert?",
+        "a": "Nur in dem Browser, in dem gespielt wurde. Es gibt kein Konto und es werden keine Daten an uns gesendet. Auf einem anderen Gerät beginnt die Serie deshalb neu."
+      },
+      {
+        "q": "Welche Themen kommen vor?",
+        "a": "Themen der gewählten Klasse und ab und zu eine Aufgabe aus dem Vorjahr, damit Gelerntes nicht verloren geht."
+      }
+    ]
+  }
+}

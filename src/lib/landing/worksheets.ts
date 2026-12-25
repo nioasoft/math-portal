@@ -61,3 +61,9 @@ export function findWorksheetTopic(slug: string): WorksheetTopic | undefined {
 export function worksheetTopicsForGrade(grade: number): WorksheetTopic[] {
   return WORKSHEET_TOPICS.filter((topic) => topic.grade === grade);
 }
+
+const COMPARE: readonly WorksheetSlug[] = ['comparing-numbers-within-100', 'comparing-fractions'];
+const MISSING: readonly WorksheetSlug[] = ['missing-number-within-20', 'equivalent-fractions'];
+
+/** Key under `landing.sheet` for the line that tells the child what to do. */
+export const sheetInstruction = (slug: WorksheetSlug) => (COMPARE.includes(slug) ? 'compare' : MISSING.includes(slug) ? 'missing' : 'solve');

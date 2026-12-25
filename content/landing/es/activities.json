@@ -1,0 +1,223 @@
+{
+  "workbooks": {
+    "hub": {
+      "name": "Cuadernillos",
+      "title": "Cuadernillos de matemáticas para imprimir, grados 1 a 6",
+      "metaTitle": "Cuadernillos de matemáticas para imprimir, grados 1 a 6",
+      "metaDescription": "Cuadernillos de matemáticas gratis para imprimir, grados 1 a 6: ejercicios, problemas, pasatiempos, diploma y soluciones. También puedes crear el tuyo.",
+      "answer": "Elige el grado y los temas, añade el nombre y a imprimir: tendrás un cuadernillo de matemáticas completo. Cada uno trae portada, páginas de práctica, problemas, dos pasatiempos, diploma y soluciones. Es gratis y sin registro.",
+      "steps": [
+        "Elige el grado. El cuadernillo se llena con los temas de ese curso.",
+        "Marca solo lo que hace falta practicar y añade un nombre para la portada.",
+        "Imprime en A4, a doble cara si puedes, y grapa las hojas o guárdalas en una carpeta."
+      ],
+      "faqs": [
+        {
+          "q": "¿Cuántas páginas conviene hacer al día?",
+          "a": "Con una basta. Diez minutos varios días a la semana funcionan mejor que una hora seguida el fin de semana."
+        },
+        {
+          "q": "¿Puedo imprimir el mismo cuadernillo para dos niños?",
+          "a": "Sí. Pulsa «Nuevos ejercicios» entre una impresión y otra, y cada uno tendrá números distintos del mismo nivel."
+        },
+        {
+          "q": "¿Cómo lo guardo en PDF?",
+          "a": "Pulsa Imprimir y elige «Guardar como PDF» en lugar de una impresora. El archivo incluye todas las páginas."
+        }
+      ]
+    },
+    "grades": {
+      "1": {
+        "name": "Cuadernillo de 1.er grado",
+        "title": "Cuadernillo de matemáticas de 1.er grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 1.er grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de primer grado gratis para imprimir: sumas y restas hasta 20, comparar números, número que falta, colorear y soluciones.",
+        "answer": "El cuadernillo de primer grado practica sumas y restas hasta 10 y hasta 20, la comparación de números hasta 100 y el número que falta. Tiene 15 páginas de práctica que avanzan poco a poco y, a la mitad, un dibujo oculto para colorear.",
+        "tip": "En primer grado basta con media página cada vez, con objetos pequeños a mano para contar. Al terminar cada página se colorea una estrella de la portada, y así se ve todo lo avanzado."
+      },
+      "2": {
+        "name": "Cuadernillo de 2.º grado",
+        "title": "Cuadernillo de matemáticas de 2.º grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 2.º grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de segundo grado gratis para imprimir: sumas y restas hasta 100 con y sin llevadas, problemas, pasatiempos y soluciones.",
+        "answer": "El cuadernillo de segundo grado empieza repasando las sumas hasta 20 y sigue con sumas y restas en columna hasta 100, primero sin llevadas y luego con ellas. Tiene 15 páginas de práctica, con problemas y pirámides de números.",
+        "tip": "Si las llevadas aún cuestan, quédense en las páginas sin llevadas hasta que resulten fáciles. Después de unas vacaciones largas, conviene empezar por el repaso."
+      },
+      "3": {
+        "name": "Cuadernillo de 3.er grado",
+        "title": "Cuadernillo de matemáticas de 3.er grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 3.er grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de tercer grado gratis para imprimir: tablas, división con y sin resto, sumas y restas hasta 1000, problemas y soluciones.",
+        "answer": "El cuadernillo de tercer grado se centra en las tablas de multiplicar y la división, también con resto, junto con sumas y restas hasta 1000 y productos por decenas y centenas. Tiene 15 páginas de práctica, con un dibujo para colorear y cuadrados mágicos.",
+        "tip": "Antes de cada página de multiplicar, repasen una tabla en voz alta durante un minuto. Si cuesta una de dividir, vuelvan a la tabla que corresponde e inténtenlo de nuevo."
+      },
+      "4": {
+        "name": "Cuadernillo de 4.º grado",
+        "title": "Cuadernillo de matemáticas de 4.º grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 4.º grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de cuarto grado gratis para imprimir: multiplicar en columna, división larga, orden de operaciones, redondeo y fracciones.",
+        "answer": "El cuadernillo de cuarto grado incluye multiplicación en columna, división larga, orden de las operaciones, redondeo y primeros pasos con fracciones. Tiene 17 páginas de práctica, con problemas de dos pasos, pirámides de números y sudokus.",
+        "tip": "Las páginas de división larga dejan espacio para cada paso. Conviene comprobar cada resultado multiplicando antes de mirar las soluciones."
+      },
+      "5": {
+        "name": "Cuadernillo de 5.º grado",
+        "title": "Cuadernillo de matemáticas de 5.º grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 5.º grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de quinto grado gratis para imprimir: fracciones con distinto denominador, decimales, multiplicación y soluciones.",
+        "answer": "El cuadernillo de quinto grado empieza repasando la división larga, el orden de las operaciones y la comparación de fracciones. Sigue con sumas de fracciones de distinto denominador, decimales y multiplicación de dos cifras. Tiene 15 páginas de práctica.",
+        "tip": "Las páginas de repaso muestran si quedó algo pendiente de cuarto. Si una resulta difícil, hagan otra del mismo tema antes de pasar a las fracciones."
+      },
+      "6": {
+        "name": "Cuadernillo de 6.º grado",
+        "title": "Cuadernillo de matemáticas de 6.º grado para imprimir",
+        "metaTitle": "Cuadernillo de matemáticas de 6.º grado para imprimir",
+        "metaDescription": "Cuadernillo de matemáticas de sexto grado gratis para imprimir: multiplicar y dividir fracciones, porcentajes, conversiones, problemas y soluciones.",
+        "answer": "El cuadernillo de sexto grado practica multiplicar y dividir fracciones, calcular porcentajes y convertir entre fracción, decimal y porcentaje, tras un breve repaso de quinto. Sus 15 páginas de práctica también sirven para preparar la secundaria.",
+        "tip": "Con tres páginas por semana se termina en el verano anterior a la secundaria. Pídele que te explique en voz alta un ejercicio de cada página."
+      }
+    }
+  },
+  "printables": {
+    "hub": {
+      "name": "Pasatiempos para imprimir",
+      "title": "Pasatiempos de matemáticas para imprimir: sudoku y bingo",
+      "metaTitle": "Pasatiempos de matemáticas para imprimir: sudoku y bingo",
+      "metaDescription": "Pasatiempos de matemáticas gratis para imprimir: colorear por resultado, pirámides, sudoku infantil, cuadrados mágicos, bingo, tarjetas y diplomas.",
+      "answer": "Estas páginas practican el cálculo jugando: colorear por resultado, pirámides de números, sudokus, cuadrados mágicos, bingo de multiplicar y tarjetas para recortar. Cada clic crea una página nueva, y los pasatiempos traen soluciones.",
+      "steps": [
+        "Elige una actividad y un nivel adecuado.",
+        "Imprime la página o pulsa «Nuevos ejercicios» para obtener otra.",
+        "En los pasatiempos puedes añadir las soluciones para la autocorrección."
+      ],
+      "faqs": [
+        {
+          "q": "¿Para qué edades son?",
+          "a": "Para los grados 1 a 6, según el nivel. Colorear y las pirámides fáciles van bien desde primero; el sudoku de nueve por nueve es para los mayores."
+        },
+        {
+          "q": "¿Puedo usarlas en clase?",
+          "a": "Sí, puedes imprimirlas y repartirlas a tus alumnos. El bingo genera hasta 32 cartones distintos de una vez."
+        }
+      ]
+    },
+    "items": {
+      "color-by-answer": {
+        "name": "Colorear por resultado",
+        "title": "Colorear por resultado: fichas de cálculo para imprimir",
+        "metaTitle": "Colorear por resultado: fichas de cálculo para imprimir",
+        "metaDescription": "Fichas de colorear por resultado gratis para imprimir: resuelve sumas, restas o tablas, colorea cada casilla según la clave y descubre el dibujo.",
+        "answer": "En cada casilla hay una operación y cada resultado tiene un color. Al colorear bien aparece un dibujo, como un pez, una casa o un cohete. Puedes elegir sumas, restas o tablas de multiplicar.",
+        "steps": [
+          "Resuelve la operación de una casilla.",
+          "Busca el resultado en la clave y colorea la casilla.",
+          "Sigue hasta que aparezca el dibujo. Si una casilla no encaja, revisa la cuenta."
+        ],
+        "tip": "No hace falta terminar de una vez. Se puede elegir un color y buscar solo sus operaciones."
+      },
+      "number-pyramids": {
+        "name": "Pirámides de números",
+        "title": "Pirámides de números para imprimir: sumas y restas",
+        "metaTitle": "Pirámides de números para imprimir: sumas y restas",
+        "metaDescription": "Pirámides de números gratis para imprimir en tres niveles: cada ladrillo es la suma de los dos de abajo. Sumas, restas y lógica, con soluciones.",
+        "answer": "En una pirámide de números, cada ladrillo es la suma de los dos que tiene debajo. En el nivel fácil solo se suma; en los siguientes también hay que restar para hallar el que falta. Todas se resuelven sin adivinar.",
+        "steps": [
+          "Busca tres ladrillos que se tocan y de los que conoces dos.",
+          "Si falta el de arriba, suma. Si falta uno de abajo, resta.",
+          "Pasa al siguiente hasta completar la pirámide."
+        ],
+        "tip": "Después de varias pirámides, pídele que invente una para ti. Crear el reto exige comprender mejor la regla que resolverlo."
+      },
+      "sudoku-for-kids": {
+        "name": "Sudoku para niños",
+        "title": "Sudoku para niños para imprimir: 4×4, 6×6 y 9×9",
+        "metaTitle": "Sudoku para niños para imprimir: 4×4, 6×6 y 9×9",
+        "metaDescription": "Sudoku para niños gratis para imprimir en tres tamaños, desde una cuadrícula pequeña para empezar hasta la completa. Cada uno tiene una sola solución.",
+        "answer": "En el sudoku, cada número aparece una vez en cada fila, columna y recuadro. Lo mejor es empezar por el de cuatro por cuatro y pasar después al de seis y al de nueve. Cada cuadrícula tiene una única solución.",
+        "steps": [
+          "Busca una fila, columna o recuadro al que le falte un solo número.",
+          "Si caben varios, anótalos en pequeño en la esquina de la casilla.",
+          "Después de cada número, mira qué pistas da a su alrededor."
+        ],
+        "tip": "El sudoku no entrena el cálculo, sino la lógica, la concentración y la paciencia. Es un buen descanso entre dos páginas de práctica."
+      },
+      "magic-squares": {
+        "name": "Cuadrados mágicos",
+        "title": "Cuadrados mágicos para imprimir en tres niveles",
+        "metaTitle": "Cuadrados mágicos para imprimir en tres niveles",
+        "metaDescription": "Cuadrados mágicos gratis para imprimir en tres niveles: cada fila, columna y diagonal suma lo mismo. Sumas y restas con lógica, con soluciones.",
+        "answer": "En un cuadrado mágico, todas las filas, las columnas y las dos diagonales suman lo mismo. La suma aparece encima de cada cuadrado y hay que completar los números que faltan. En el nivel difícil los números son mayores y hay menos pistas.",
+        "steps": [
+          "Busca una fila, columna o diagonal con dos números conocidos.",
+          "Súmalos y resta el resultado de la suma mágica. Ese es el número que falta.",
+          "Sigue con la línea siguiente y, al final, comprueba todas las direcciones."
+        ],
+        "tip": "Muéstrale que el número del centro es siempre un tercio de la suma. Compruébenlo juntos en varios cuadrados."
+      },
+      "multiplication-bingo": {
+        "name": "Bingo de multiplicar",
+        "title": "Bingo de multiplicar para imprimir: hasta 32 cartones",
+        "metaTitle": "Bingo de multiplicar para imprimir: hasta 32 cartones",
+        "metaDescription": "Bingo de las tablas de multiplicar gratis para imprimir: de 4 a 32 cartones distintos y operaciones para recortar. Para la familia o toda la clase.",
+        "answer": "Una persona lee una multiplicación y los demás buscan el resultado en su cartón. Puedes imprimir hasta 32 cartones distintos y elegir tablas hasta el 5 o hasta el 10. Incluye la hoja de operaciones para recortar.",
+        "steps": [
+          "Imprime, recorta las operaciones y mételas en una caja.",
+          "Saca una y léela sin decir el resultado.",
+          "Quien tenga el resultado lo marca. Cuatro en fila, columna o diagonal es bingo."
+        ],
+        "tip": "Marca con botones o papelitos en lugar de bolígrafo y podrán volver a usar los cartones."
+      },
+      "multiplication-flash-cards": {
+        "name": "Tarjetas de multiplicar",
+        "title": "Tarjetas de multiplicar para imprimir, tablas del 2 al 10",
+        "metaTitle": "Tarjetas de multiplicar para imprimir, tablas del 2 al 10",
+        "metaDescription": "Tarjetas de las tablas de multiplicar gratis para imprimir, del 2 al 10: la operación delante y el resultado detrás. Imprime a doble cara y recorta.",
+        "answer": "Cada tabla del 2 al 10 tiene una página con diez tarjetas. La operación va por delante y el resultado justo detrás. Imprime a doble cara, recorta y a practicar.",
+        "steps": [
+          "Elige una tabla e imprime a doble cara, volteando por el borde largo.",
+          "Recorta por las líneas discontinuas.",
+          "Haz dos montones, «ya lo sé» y «todavía no», y repite solo el segundo."
+        ],
+        "tip": "Empieza cada sesión con unas tarjetas que ya domine. Un acierto temprano anima a seguir."
+      },
+      "certificate": {
+        "name": "Diploma de matemáticas",
+        "title": "Diploma de matemáticas para imprimir con nombre",
+        "metaTitle": "Diploma de matemáticas para imprimir con nombre",
+        "metaDescription": "Diploma de matemáticas gratis para imprimir: escribe el nombre, elige el motivo e imprime. Por un cuadernillo, las tablas, el progreso o el esfuerzo.",
+        "answer": "Escribe el nombre, elige el motivo del diploma e imprímelo. Sirve para celebrar un cuadernillo terminado, las tablas aprendidas, el progreso o la constancia. El nombre se queda en tu dispositivo y no se nos envía.",
+        "steps": [
+          "Escribe el nombre y elige el motivo.",
+          "Imprime en A4, mejor en papel grueso si tienes.",
+          "Añade la fecha y la firma, y entrégalo con una pequeña ceremonia."
+        ],
+        "tip": "Elogia algo concreto, como «repasaste la tabla del 7 hasta que te salió». Así se entiende qué fue lo que funcionó."
+      }
+    }
+  },
+  "daily": {
+    "name": "Reto diario",
+    "title": "Reto diario de matemáticas: 8 ejercicios nuevos al día",
+    "metaTitle": "Reto diario de matemáticas: 8 ejercicios nuevos al día",
+    "metaDescription": "Reto diario de matemáticas gratis, grados 1 a 6: ocho ejercicios nuevos cada día, respuesta inmediata y racha de días. En pantalla y sin registro.",
+    "answer": "Cada día hay ocho ejercicios nuevos para cada grado. Se resuelven en pantalla en pocos minutos, con respuesta inmediata y un contador de días seguidos. Todos los niños de un mismo grado reciben los mismos ejercicios.",
+    "steps": [
+      "Elige tu grado y pulsa «Empezar».",
+      "Resuelve ocho ejercicios. Si fallas, verás la respuesta correcta.",
+      "Vuelve mañana para mantener la racha."
+    ],
+    "faqs": [
+      {
+        "q": "¿Cuánto dura el reto?",
+        "a": "Entre cinco y diez minutos, por lo general. No hay reloj, así que se puede pensar con calma y usar papel."
+      },
+      {
+        "q": "¿Dónde se guarda la racha?",
+        "a": "Solo en el navegador en el que se jugó. No hay cuentas ni se nos envían datos, por eso en otro dispositivo empieza de cero."
+      },
+      {
+        "q": "¿Qué temas aparecen?",
+        "a": "Los del grado elegido y, de vez en cuando, un ejercicio del curso anterior para no olvidar lo aprendido."
+      }
+    ]
+  }
+}

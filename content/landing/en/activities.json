@@ -1,0 +1,223 @@
+{
+  "workbooks": {
+    "hub": {
+      "name": "Math workbooks",
+      "title": "Free Printable Math Workbooks for Grades 1–6",
+      "metaTitle": "Free Printable Math Workbooks for Grades 1–6",
+      "metaDescription": "Free printable math workbooks for grades 1–6: cover, practice pages, word problems, puzzles, a certificate and answers. Or build one around your child.",
+      "answer": "Choose a grade and skills, add your child's name and print a complete math workbook. Each one has a cover, practice pages, word problems, two puzzle pages, a certificate and an answer key. It is free and there is nothing to sign up for.",
+      "steps": [
+        "Choose a grade. The workbook fills with that year's topics.",
+        "Tick only the skills your child needs, and add a name for the cover.",
+        "Print on A4, double-sided if you can, then staple it or put it in a folder."
+      ],
+      "faqs": [
+        {
+          "q": "How many pages should a child do each day?",
+          "a": "One page a day is enough. Ten minutes on several days works better than a full hour at the weekend."
+        },
+        {
+          "q": "Can I print the same workbook for two children?",
+          "a": "Yes. Press \"New exercises\" between printouts and each child gets different numbers at the same level."
+        },
+        {
+          "q": "How do I save the workbook as a PDF?",
+          "a": "Press Print and choose \"Save as PDF\" instead of a printer. The file keeps every page."
+        }
+      ]
+    },
+    "grades": {
+      "1": {
+        "name": "Grade 1 workbook",
+        "title": "Free Printable Grade 1 Math Workbook",
+        "metaTitle": "Free Printable Grade 1 Math Workbook",
+        "metaDescription": "Free printable grade 1 math workbook: addition and subtraction to 20, comparing numbers, missing numbers, color by answer and a certificate. With answers.",
+        "answer": "The grade 1 workbook practises addition and subtraction to 10 and to 20, comparing numbers to 100 and finding a missing number. It has 15 practice pages that build up gradually, with a hidden-picture coloring page halfway through.",
+        "tip": "In first grade, half a page at a time is plenty, with small objects nearby for counting. After each page your child colors a star on the cover and can see how far they have come."
+      },
+      "2": {
+        "name": "Grade 2 workbook",
+        "title": "Free Printable Grade 2 Math Workbook",
+        "metaTitle": "Free Printable Grade 2 Math Workbook",
+        "metaDescription": "Free printable grade 2 math workbook: addition and subtraction within 100, with and without regrouping, word problems, puzzles and an answer key.",
+        "answer": "The grade 2 workbook opens with a review of addition to 20, then moves to column addition and subtraction within 100, first without regrouping and then with it. It has 15 practice pages, including word problems and number pyramids.",
+        "tip": "If regrouping is still confusing, stay on the pages without it until they feel easy. After a long break, begin with the review pages at the front."
+      },
+      "3": {
+        "name": "Grade 3 workbook",
+        "title": "Free Printable Grade 3 Math Workbook",
+        "metaTitle": "Free Printable Grade 3 Math Workbook",
+        "metaDescription": "Free printable grade 3 math workbook: times tables, division, remainders, addition and subtraction within 1,000, word problems and an answer key.",
+        "answer": "The grade 3 workbook focuses on times tables and division, including remainders, alongside addition and subtraction within 1,000 and multiplying by tens and hundreds. It has 15 practice pages, with a times-table coloring page and magic squares.",
+        "tip": "Before each multiplication page, say one times table aloud for a minute. If a division page is hard, go back to the matching table and then try again."
+      },
+      "4": {
+        "name": "Grade 4 workbook",
+        "title": "Free Printable Grade 4 Math Workbook",
+        "metaTitle": "Free Printable Grade 4 Math Workbook",
+        "metaDescription": "Free printable grade 4 math workbook: column multiplication, long division, order of operations, rounding and fractions, with word problems and answers.",
+        "answer": "The grade 4 workbook covers column multiplication, long division, order of operations, rounding and first steps with fractions. It has 17 practice pages, including two-step word problems, number pyramids and sudoku.",
+        "tip": "The long division pages leave room for every step. Encourage your child to check each answer by multiplying before turning to the answer key."
+      },
+      "5": {
+        "name": "Grade 5 workbook",
+        "title": "Free Printable Grade 5 Math Workbook",
+        "metaTitle": "Free Printable Grade 5 Math Workbook",
+        "metaDescription": "Free printable grade 5 math workbook: fractions with unlike denominators, decimals, two-digit multiplication and a long division review. With answers.",
+        "answer": "The grade 5 workbook starts with a review of long division, order of operations and comparing fractions. It then moves on to adding fractions with unlike denominators, decimals and two-digit multiplication. It has 15 practice pages.",
+        "tip": "The review pages at the front show whether anything from grade 4 needs another look. If one is hard, do one more page on that topic before starting fractions."
+      },
+      "6": {
+        "name": "Grade 6 workbook",
+        "title": "Free Printable Grade 6 Math Workbook",
+        "metaTitle": "Free Printable Grade 6 Math Workbook",
+        "metaDescription": "Free printable grade 6 math workbook: multiplying and dividing fractions, percentages, converting fractions, decimals and percents, and word problems.",
+        "answer": "The grade 6 workbook practises multiplying and dividing fractions, finding a percentage of a number and converting between fractions, decimals and percents, after a short grade 5 review. Its 15 practice pages also work well as preparation for middle school.",
+        "tip": "Three pages a week is enough to finish it over the summer before middle school. Ask your child to explain one exercise from each page out loud."
+      }
+    }
+  },
+  "printables": {
+    "hub": {
+      "name": "Printable math activities",
+      "title": "Printable Math Activities: Sudoku, Bingo and Coloring",
+      "metaTitle": "Printable Math Activities: Sudoku, Bingo and Coloring",
+      "metaDescription": "Free printable math activities: color by answer, number pyramids, sudoku for kids, magic squares, multiplication bingo, flash cards and certificates.",
+      "answer": "These pages practise math through play: color by answer, number pyramids, sudoku, magic squares, multiplication bingo and cut-out flash cards. Each click makes a new page, and the puzzles come with an answer page.",
+      "steps": [
+        "Choose an activity and a level that suits your child.",
+        "Print it, or press \"New exercises\" for a different page.",
+        "For puzzles, add the answer page so children can check their own work."
+      ],
+      "faqs": [
+        {
+          "q": "Who are these activities for?",
+          "a": "Children in grades 1–6, depending on the level. Easy pyramids and coloring suit first grade, while nine-by-nine sudoku is for older children."
+        },
+        {
+          "q": "Can teachers use them in class?",
+          "a": "Yes, you may print them and hand them out to students. Bingo can make up to 32 different cards at once."
+        }
+      ]
+    },
+    "items": {
+      "color-by-answer": {
+        "name": "Color by answer",
+        "title": "Color by Answer: Printable Math Coloring Pages",
+        "metaTitle": "Color by Answer: Printable Math Coloring Pages",
+        "metaDescription": "Free printable color-by-answer math pages: solve addition, subtraction or multiplication, color each square by the key and reveal a picture.",
+        "answer": "Every square holds an exercise and every answer has a color. Color them correctly and a picture appears, such as a fish, a house or a rocket. Choose addition, subtraction or times tables.",
+        "steps": [
+          "Solve the exercise in a square.",
+          "Find the answer in the color key and color the square.",
+          "Keep going until the picture appears. A square that looks out of place is worth checking."
+        ],
+        "tip": "There is no need to finish in one sitting. Pick one color and look only for its exercises."
+      },
+      "number-pyramids": {
+        "name": "Number pyramids",
+        "title": "Printable Number Pyramids: Addition and Subtraction",
+        "metaTitle": "Printable Number Pyramids: Addition and Subtraction",
+        "metaDescription": "Free printable number pyramids at three levels. Each brick is the sum of the two below it, so children add, subtract and reason. With answers.",
+        "answer": "In a number pyramid, each brick is the sum of the two bricks below it. The easy level only needs addition; later levels also need subtraction to find a missing brick. Every pyramid can be solved without guessing.",
+        "steps": [
+          "Look for three touching bricks where two are known.",
+          "If the top brick is missing, add. If a lower brick is missing, subtract.",
+          "Move to the next brick until the pyramid is full."
+        ],
+        "tip": "After a few pyramids, ask your child to invent one for you. Making a puzzle takes a deeper understanding than solving it."
+      },
+      "sudoku-for-kids": {
+        "name": "Sudoku for kids",
+        "title": "Printable Sudoku for Kids: 4 by 4, 6 by 6 and 9 by 9",
+        "metaTitle": "Printable Sudoku for Kids: 4 by 4, 6 by 6 and 9 by 9",
+        "metaDescription": "Free printable sudoku for kids in three sizes, from a small beginner grid to the full nine-by-nine. Every puzzle has one solution. Answers included.",
+        "answer": "In sudoku, each number appears once in every row, column and box. Begin with the four-by-four grid, then move up to six by six and nine by nine. Every grid has exactly one solution.",
+        "steps": [
+          "Look for a row, column or box with one number missing.",
+          "When several numbers fit, write them small in the corner of the square.",
+          "After each number, check what it tells you about the squares around it."
+        ],
+        "tip": "Sudoku trains logic, focus and patience rather than calculation. It makes a good break between two practice pages."
+      },
+      "magic-squares": {
+        "name": "Magic squares",
+        "title": "Printable Magic Squares for Kids, Three Levels",
+        "metaTitle": "Printable Magic Squares for Kids, Three Levels",
+        "metaDescription": "Free printable magic squares at three levels: every row, column and diagonal has the same sum. Addition and subtraction with logic. With answers.",
+        "answer": "In a magic square, every row, every column and both diagonals have the same sum. The sum is printed above each square and your child fills in the missing numbers. At the hard level the numbers are larger and fewer are given.",
+        "steps": [
+          "Find a row, column or diagonal with two known numbers.",
+          "Add them and subtract from the sum. The difference is the missing number.",
+          "Go on to the next line, then check every direction at the end."
+        ],
+        "tip": "Show your child that the middle number is always one third of the sum. Test it together on a few squares."
+      },
+      "multiplication-bingo": {
+        "name": "Multiplication bingo",
+        "title": "Printable Multiplication Bingo: Up to 32 Cards",
+        "metaTitle": "Printable Multiplication Bingo: Up to 32 Cards",
+        "metaDescription": "Free printable multiplication bingo: 4 to 32 different cards and a page of facts to cut out. For a family or a whole class, with tables to 5 or to 10.",
+        "answer": "The caller reads out a multiplication fact and players look for the answer on their card. Print up to 32 different cards and choose tables up to 5 or up to 10. A page of facts to cut out is included.",
+        "steps": [
+          "Print, cut out the facts and put them in a box.",
+          "Draw one and read it out without the answer.",
+          "Anyone who has the answer marks it. Four in a row, column or diagonal is bingo."
+        ],
+        "tip": "Mark the squares with buttons or scraps of paper instead of a pen, and the cards can be used again."
+      },
+      "multiplication-flash-cards": {
+        "name": "Multiplication flash cards",
+        "title": "Printable Multiplication Flash Cards, Tables 2 to 10",
+        "metaTitle": "Printable Multiplication Flash Cards, Tables 2 to 10",
+        "metaDescription": "Free printable multiplication flash cards for every table from 2 to 10, with the answer on the back. Print double-sided, cut and practise daily.",
+        "answer": "Each table from 2 to 10 has a page of ten cards. The fact is printed on one side and its answer directly behind it. Print on both sides, cut them out and start practising.",
+        "steps": [
+          "Choose a table and print double-sided, flipped on the long edge.",
+          "Cut along the dashed lines.",
+          "Sort into \"know it\" and \"not yet\" piles, and repeat only the second."
+        ],
+        "tip": "Begin each session with a few cards your child already knows. An early success makes it easier to keep going."
+      },
+      "certificate": {
+        "name": "Math certificate",
+        "title": "Printable Math Certificate With Your Child's Name",
+        "metaTitle": "Printable Math Certificate With Your Child's Name",
+        "metaDescription": "Free printable math certificate: type your child's name, choose what it is for and print. For a finished workbook, times tables, progress or effort.",
+        "answer": "Type your child's name, choose what the certificate is for and print it. Give it for finishing a workbook, learning the times tables, making progress or not giving up. The name stays on your device and is not sent to us.",
+        "steps": [
+          "Type a name and choose the reason.",
+          "Print on A4, on thicker paper if you have it.",
+          "Add the date and a signature, and hand it over with a little ceremony."
+        ],
+        "tip": "Praise something specific, such as \"you kept practising the 7s until you had them\". It helps a child see what worked."
+      }
+    }
+  },
+  "daily": {
+    "name": "Daily math challenge",
+    "title": "Daily Math Challenge for Kids: 8 New Questions a Day",
+    "metaTitle": "Daily Math Challenge for Kids: 8 New Questions a Day",
+    "metaDescription": "Free daily math challenge for grades 1–6: eight new questions every day, a few minutes on screen, instant answers and a day streak. No sign-up needed.",
+    "answer": "Eight new questions wait for every grade each day. Children solve them on screen in a few minutes, see the answer straight away and keep track of how many days in a row they have practised. Everyone in a grade gets the same questions.",
+    "steps": [
+      "Choose a grade and press Start.",
+      "Solve eight questions. After a mistake, the correct answer is shown.",
+      "Come back tomorrow to keep the streak going."
+    ],
+    "faqs": [
+      {
+        "q": "How long does the challenge take?",
+        "a": "Usually five to ten minutes. There is no timer, so children can think it through and use scrap paper."
+      },
+      {
+        "q": "Where is the streak saved?",
+        "a": "Only in the browser you played in. There is no account and nothing is sent to us, so a different device starts a new streak."
+      },
+      {
+        "q": "Which topics come up?",
+        "a": "Topics from the grade you chose, plus the occasional question from the year before so that earlier skills stay fresh."
+      }
+    ]
+  }
+}

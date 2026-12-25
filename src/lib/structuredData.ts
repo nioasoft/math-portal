@@ -67,7 +67,7 @@ export function buildLearningResourceJsonLd(args: {
   path: string;
   name: string;
   description: string;
-  type: 'Worksheet' | 'Game' | 'Guide' | 'Reference';
+  type: 'Worksheet' | 'Workbook' | 'Quiz' | 'Game' | 'Guide' | 'Reference';
   grades: readonly [number, number];
   teaches: string;
   dateModified?: string;

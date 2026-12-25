@@ -22,6 +22,8 @@ export function Footer() {
 
     const topics = [
         { label: t('nav.worksheets'), href: '/worksheet' },
+        { label: t('nav.workbooks'), href: '/workbook' },
+        { label: t('nav.printables'), href: '/printables' },
         { label: t('footer.timesTables'), href: '/multiplication-table' },
         { label: t('footer.addSubtract'), href: '/worksheet/math' },
         { label: t('footer.fractions'), href: '/fractions' },
@@ -34,6 +36,7 @@ export function Footer() {
     // worksheet-only, so there was no footer path into the catalog at all.
     const gameLinks = [
         { label: tGames('sectionTitle'), href: '/play' },
+        { label: t('nav.daily'), href: '/daily' },
         { label: tQuiz('math.title'), href: '/play/math' },
         { label: tQuiz('fractions.title'), href: '/play/fractions' },
         { label: tQuiz('percentage.title'), href: '/play/percentage' },

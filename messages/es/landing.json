@@ -62,5 +62,128 @@
     "catalogTitle": "Fichas listas para imprimir por curso",
     "catalogIntro": "Cada ficha trabaja una sola destreza, con un ejemplo resuelto y hoja de respuestas.",
     "all": "Todas las fichas"
+  },
+  "activities": {
+    "how": "Cómo se usa",
+    "sections": "Qué incluye",
+    "otherGrades": "Cuadernillos de otros grados",
+    "buildOwn": "Crear uno con temas de cualquier grado",
+    "readyMade": "Cuadernillos listos por grado",
+    "morePrintables": "Más pasatiempos para imprimir",
+    "level": "Nivel",
+    "levels": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil"
+    },
+    "operation": "Operación",
+    "operations": {
+      "add": "Sumas hasta 20",
+      "sub": "Restas hasta 20",
+      "mul": "Tablas de multiplicar"
+    },
+    "gridSize": "Tamaño",
+    "puzzles": {
+      "pyramids": "Cada ladrillo es la suma de los dos de abajo. Completa los números que faltan.",
+      "magic": "Cada fila, columna y diagonal suma lo mismo. Completa los números que faltan.",
+      "sudoku": "Cada número aparece una vez en cada fila, columna y recuadro marcado.",
+      "color": "Resuelve y colorea cada casilla según el resultado. ¿Qué dibujo se esconde?",
+      "magicSum": "Suma: {sum}",
+      "titles": {
+        "pyramids": "Pirámides de números",
+        "magic": "Cuadrados mágicos",
+        "sudoku": "Sudoku",
+        "color": "Colorear por resultado"
+      }
+    },
+    "colors": {
+      "R": "rojo",
+      "O": "naranja",
+      "Y": "amarillo",
+      "G": "verde",
+      "B": "celeste",
+      "P": "morado",
+      "N": "marrón"
+    },
+    "bingo": {
+      "range": "Tablas",
+      "cards": "Cartones",
+      "cardHint": "Recorta por los marcos. Marca cada resultado que salga; cuatro en línea es bingo.",
+      "calls": "Operaciones para recortar",
+      "callsHint": "Recorta, mezcla y saca una cada vez. Léela sin decir el resultado."
+    },
+    "flash": {
+      "table": "Tabla del",
+      "front": "Cara delantera",
+      "back": "Cara trasera",
+      "frontHint": "Imprime a doble cara volteando por el borde largo y recorta por las líneas.",
+      "backHint": "Los resultados están ordenados para quedar detrás de su operación."
+    },
+    "certificate": {
+      "title": "Diploma",
+      "presented": "Se otorga con orgullo a",
+      "name": "Nombre",
+      "for": "Motivo",
+      "date": "Fecha",
+      "signature": "Firma",
+      "options": {
+        "workbook": "Cuadernillo terminado",
+        "tables": "Tablas de multiplicar",
+        "effort": "Constancia",
+        "progress": "Progreso"
+      },
+      "reasons": {
+        "workbook": "por completar todo un cuadernillo de matemáticas. ¡Bien hecho!",
+        "tables": "por dominar las tablas de multiplicar. ¡Bien hecho!",
+        "effort": "por practicar con constancia y no rendirse cuando era difícil. ¡Bien hecho!",
+        "progress": "por un gran progreso en matemáticas. ¡Bien hecho!"
+      }
+    },
+    "workbook": {
+      "cover": "Cuadernillo de matemáticas, {grade}",
+      "belongsTo": "Este cuadernillo es de",
+      "contents": "Contenido",
+      "contentsHint": "¿Terminaste una página? Colorea una estrella.",
+      "skills": "Temas para practicar",
+      "grade": "Grado",
+      "name": "Nombre en la portada (opcional)",
+      "perSkill": "Páginas por tema",
+      "words": "Problemas",
+      "puzzles": "Pasatiempos",
+      "certificate": "Diploma",
+      "answers": "Soluciones",
+      "pages": "Páginas del cuadernillo: {count}",
+      "expand": "Ver las {count} páginas",
+      "collapse": "Ver solo las primeras páginas"
+    },
+    "daily": {
+      "week": "Los últimos siete días",
+      "doneDay": "Hecho",
+      "chooseGrade": "¿En qué grado estás?",
+      "start": "Empezar",
+      "practiceMore": "Otra ronda de práctica",
+      "streak": "Días seguidos: {count}",
+      "best": "Tu récord: {count}",
+      "tomorrow": "Mañana te espera un reto nuevo.",
+      "result": "{correct} de {total} correctas",
+      "perfect": "Todo correcto. ¡Genial!",
+      "good": "Buen trabajo. Otra ronda corta ayuda con lo más difícil.",
+      "keepGoing": "Cada ejercicio suma. Prueba otra ronda o elige un grado inferior.",
+      "play": "Ir a los juegos",
+      "workbook": "Ver el cuadernillo",
+      "question": "Ejercicio {n} de {total}",
+      "answer": "Respuesta",
+      "correct": "¡Correcto!",
+      "wrong": "Todavía no. Arriba tienes la respuesta correcta.",
+      "check": "Comprobar",
+      "next": "Siguiente",
+      "finish": "Ver resultado"
+    },
+    "home": {
+      "title": "Más formas de practicar en casa",
+      "daily": "Ocho ejercicios nuevos cada día y una racha que mantener.",
+      "workbooks": "Un cuadernillo completo por grado: portada, práctica, pasatiempos y diploma.",
+      "printables": "Colorear por resultado, sudoku, bingo, tarjetas y diplomas."
+    }
   }
 }

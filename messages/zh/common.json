@@ -1,6 +1,9 @@
 {
   "readMore": "阅读更多",
   "nav": {
+    "workbooks": "数学练习册",
+    "printables": "数学趣味题",
+    "daily": "每日一练",
     "home": "首页",
     "byGrade": "按年级",
     "games": "游戏",

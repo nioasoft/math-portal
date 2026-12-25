@@ -9,7 +9,7 @@ import type { WorksheetTopic } from '@/lib/landing/worksheets';
 const isUnknown = (token: Token) => token.t === 'blank' || (token.t === 'frac' && token.n === UNKNOWN);
 
 /** Renders tokens in reading order. `fill` is what goes into the box when answers are shown. */
-function Tokens({ tokens, fill }: { tokens: Token[]; fill?: Token[] }) {
+export function Tokens({ tokens, fill }: { tokens: Token[]; fill?: Token[] }) {
     const locale = useLocale() as Locale;
     const t = useTranslations('landing.sheet');
     const box = fill ? <b className="sheet-answer"><Tokens tokens={fill} /></b> : <i className="sheet-box" />;
@@ -84,4 +84,18 @@ export function ExerciseView({ exercise: { question, answer }, layout, answers }
     }
 
     return <div className="sheet-row" dir="ltr"><Tokens tokens={question} />{result}</div>;
+}
+
+/** Numbered exercises filling the body of a printed page. */
+export function ExerciseList({ exercises, offset = 0, layout, answers }: { exercises: Exercise[]; offset?: number; layout: WorksheetTopic['layout']; answers: boolean }) {
+    return (
+        <ol className="worksheet-grid" start={offset + 1}>
+            {exercises.map((exercise, index) => (
+                <li key={exercise.id} className="worksheet-problem">
+                    <span className="worksheet-number" aria-hidden="true">{offset + index + 1}</span>
+                    <ExerciseView exercise={exercise} layout={layout} answers={answers} />
+                </li>
+            ))}
+        </ol>
+    );
 }

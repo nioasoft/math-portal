@@ -40,22 +40,24 @@ interface SheetPageProps {
     /** Prints the child's name instead of an empty line. */
     name?: string;
     density?: DocumentSettings['density'];
+    /** No heading: covers and certificates draw their own. */
+    bare?: boolean;
     page: number;
     pages: number;
     children: ReactNode;
 }
 
 /** One physical A4 page. */
-export function SheetPage({ title, instruction, kicker, variant, answers = false, personal = !answers, name, density, page, pages, children }: SheetPageProps) {
+export function SheetPage({ title, instruction, kicker, variant, answers = false, personal = !answers, name, density, bare, page, pages, children }: SheetPageProps) {
     const t = useTranslations('worksheet');
     return (
         <section className={`worksheet-page worksheet-${variant}`} data-answers={answers} data-density={density}>
-            <header className="worksheet-page-header">
+            {!bare && <header className="worksheet-page-header">
                 <div className="worksheet-page-kicker"><span>{kicker ?? (answers ? t('print.answerKey') : t('print.title'))}</span><bdi>tirgul.net</bdi></div>
                 <p className="worksheet-page-title">{title}</p>
                 {instruction && <p>{instruction}</p>}
                 {personal && <div className="worksheet-personal"><span>{t('print.name')} {name ? <bdi>{name}</bdi> : <i />}</span><span>{t('print.date')} <i /></span></div>}
-            </header>
+            </header>}
             <div className="worksheet-exercises">{children}</div>
             <footer className="worksheet-page-footer"><span>{t('print.copyright')}</span><span>{t('document.page', { page, pages })}</span></footer>
         </section>

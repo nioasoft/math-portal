@@ -46,6 +46,7 @@ export default async function MultiplicationTablePage({ params }: Props) {
             <Section title={t('play.worksheets')}>
                 <LinkGrid source="times-table" links={[
                     ...PLAY_TOPIC_WORKSHEETS.multiplication.map((slug) => ({ href: `/worksheet/${slug}`, label: worksheets[slug].name })),
+                    ...(['multiplication-flash-cards', 'multiplication-bingo', 'color-by-answer'] as const).map((slug) => ({ href: `/printables/${slug}`, label: getLandingCopy(locale, 'activities').printables.items[slug].name })),
                     { href: '/play/topic/multiplication', label: getLandingCopy(locale, 'play').topic.multiplication.name },
                     { href: '/help/multiplication', label: t('page.guide') },
                 ]} />

@@ -10,7 +10,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { GoogleAdsense } from "@/components/GoogleAdsense";
 import { locales, localeConfig, defaultLocale, type Locale } from "@/i18n/config";
-import { BASE_URL, getSiteName } from "@/lib/seo";
+import { BASE_URL, getShareImage, getSiteName } from "@/lib/seo";
 import { baseClientMessages } from "@/i18n/clientMessages";
 import { buildSiteJsonLd } from "@/lib/structuredData";
 import { JsonLd } from "@/components/JsonLd";
@@ -125,9 +125,9 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: "https://www.tirgul.net/opengraph-image.jpg",
-          width: 1424,
-          height: 752,
+          url: getShareImage(locale as Locale, '/'),
+          width: 1200,
+          height: 630,
           alt: t('site.title'),
         },
       ],
@@ -143,7 +143,6 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: t('site.title'),
       description: t('site.description'),
-      images: ['https://www.tirgul.net/opengraph-image.jpg'],
     },
     other: {
       "mobile-web-app-capable": "yes",

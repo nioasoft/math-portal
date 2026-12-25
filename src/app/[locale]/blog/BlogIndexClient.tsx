@@ -71,10 +71,10 @@ export function BlogIndexClient({ posts, categories }: Props) {
                                 style={{ animationDelay: `${index * 50}ms` }}
                             >
                                 {/* Image */}
-                                <div className="h-48 bg-slate-100 relative overflow-hidden">
+                                <div className="aspect-video bg-slate-100 relative overflow-hidden">
                                     <Image
                                         src={post.image}
-                                        alt={post.title}
+                                        alt=""
                                         fill
                                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                         className="object-cover transform group-hover:scale-105 transition-transform duration-500"

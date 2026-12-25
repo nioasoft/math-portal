@@ -92,6 +92,20 @@ export function getLocalizedUrl(path: string, locale: Locale): string {
   return `${BASE_URL}/${locale}${cleanPath === '/' ? '' : cleanPath}`;
 }
 
+/** Share image for a page, in the page's language. Rendered by `npm run images`. */
+export function getShareImage(locale: Locale, path: string): string {
+  const kind = path.startsWith('/multiplication-table')
+    ? 'times-table'
+    : path.startsWith('/worksheet') || path.startsWith('/grade')
+      ? 'worksheets'
+      : path.startsWith('/play')
+        ? 'games'
+        : path.startsWith('/help')
+          ? 'help'
+          : 'default';
+  return `${BASE_URL}/images/og/${locale}/${kind}.jpg`;
+}
+
 /**
  * Generates OpenGraph metadata for a page
  * @param locale - The current locale
@@ -118,9 +132,9 @@ export function generateOpenGraphMeta(
     type: 'website',
     images: [
       {
-        url: `${BASE_URL}/opengraph-image.jpg`,
-        width: 1424,
-        height: 752,
+        url: getShareImage(locale, path),
+        width: 1200,
+        height: 630,
         alt: title,
       },
     ],
@@ -128,7 +142,8 @@ export function generateOpenGraphMeta(
 }
 
 /**
- * Generates Twitter card metadata for a page
+ * Generates Twitter card metadata for a page.
+ * Next.js copies the image from the page's OpenGraph metadata.
  * @param title - The page title
  * @param description - The page description
  * @returns Twitter metadata object
@@ -141,7 +156,6 @@ export function generateTwitterMeta(
     card: 'summary_large_image',
     title,
     description,
-    images: [`${BASE_URL}/opengraph-image.jpg`],
   };
 }
 

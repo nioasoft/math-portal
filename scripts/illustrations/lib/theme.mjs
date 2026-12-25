@@ -61,13 +61,13 @@ export const LOCALES = ['he', 'en', 'ar', 'de', 'es', 'ru', 'zh'];
 
 /** Same values as `src/lib/math-notation.ts`; render.mjs refuses to run if they drift. */
 export const NOTATION = {
-  he: { division: ':', decimal: '.', thousands: ',' },
-  en: { division: '÷', decimal: '.', thousands: ',' },
-  ar: { division: '÷', decimal: '.', thousands: ',' },
-  de: { division: ':', decimal: ',', thousands: '.' },
-  es: { division: '÷', decimal: ',', thousands: '.' },
-  ru: { division: '÷', decimal: ',', thousands: ' ' },
-  zh: { division: '÷', decimal: '.', thousands: ',' },
+  he: { division: ':', multiplication: '×', decimal: '.', thousands: ',' },
+  en: { division: '÷', multiplication: '×', decimal: '.', thousands: ',' },
+  ar: { division: '÷', multiplication: '×', decimal: '.', thousands: ',' },
+  de: { division: ':', multiplication: '·', decimal: ',', thousands: '.' },
+  es: { division: '÷', multiplication: '×', decimal: ',', thousands: '.' },
+  ru: { division: '÷', multiplication: '·', decimal: ',', thousands: ' ' },
+  zh: { division: '÷', multiplication: '×', decimal: '.', thousands: ',' },
 };
 
 const LATIN = "'Nunito Variable'";

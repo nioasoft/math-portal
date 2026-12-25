@@ -138,3 +138,6 @@ export function makeCtx(locale, copy, W = 1200, H = 675) {
 
 export const document = (inner, W, H) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${DEFS}</defs>${inner}</svg>`;
+
+/** Scenes are drawn with ×; German and Russian schools write a raised dot. */
+export const localizeSigns = (markup, locale) => markup.replaceAll('×', NOTATION[locale].multiplication);

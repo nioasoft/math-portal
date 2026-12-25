@@ -22,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { LOCALES, NOTATION } from './lib/theme.mjs';
-import { document, makeCtx } from './lib/svg.mjs';
+import { document, localizeSigns, makeCtx } from './lib/svg.mjs';
 import { openStudio } from './lib/browser.mjs';
 import { blogScenes } from './scenes/index.mjs';
 
@@ -36,7 +36,7 @@ const OUT = args.out ? path.resolve(args.out) : ROOT;
 // Guard: the notation used in pictures must match the app.
 const src = fs.readFileSync(path.join(ROOT, 'src/lib/math-notation.ts'), 'utf8');
 for (const [l, n] of Object.entries(NOTATION))
-  if (!src.includes(`${l}: { division: '${n.division}', decimal: '${n.decimal}', thousands: '${n.thousands}' }`))
+  if (!src.includes(`${l}: { division: '${n.division}', multiplication: '${n.multiplication}', `) || !src.includes(`decimal: '${n.decimal}', thousands: '${n.thousands}' }`))
     throw new Error(`NOTATION.${l} in scripts/illustrations/lib/theme.mjs is out of sync with src/lib/math-notation.ts`);
 
 const copy = Object.fromEntries(await Promise.all(LOCALES.map(async (l) => [l, (await import(`./copy/${l}.mjs`)).copy])));
@@ -66,7 +66,7 @@ if (only.includes('blog'))
   for (const locale of locales)
     for (const slug of slugs) {
       const ctx = makeCtx(locale, copy[locale].blog[slug]);
-      const { png, issues } = await studio.shoot(document(blogScenes[slug](ctx), 1200, 675));
+      const { png, issues } = await studio.shoot(localizeSigns(document(blogScenes[slug](ctx), 1200, 675), locale));
       report(`${locale}/${slug}`, issues);
       const base = await sharp(png).resize(1200, 675, { kernel: 'lanczos3' }).png().toBuffer();
       const webp = await fit((quality) => sharp(base).webp({ quality, effort: 6, smartSubsample: true }).toBuffer(), 70 * 1024);

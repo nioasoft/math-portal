@@ -57,10 +57,10 @@ export function FeaturedPosts({ posts }: FeaturedPostsProps) {
                 <div className="grid md:grid-cols-3 gap-8">
                     {displayPosts.map((post) => (
                         <Link key={post.slug} href={`/blog/${post.slug}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col h-full">
-                            <div className="h-48 bg-slate-100 relative overflow-hidden group-hover:opacity-90 transition-opacity">
+                            <div className="aspect-video bg-slate-100 relative overflow-hidden group-hover:opacity-90 transition-opacity">
                                 <Image
                                     src={post.image}
-                                    alt={post.title}
+                                    alt=""
                                     fill
                                     sizes="(max-width: 768px) 100vw, 33vw"
                                     className="object-cover transform group-hover:scale-105 transition-transform duration-500"

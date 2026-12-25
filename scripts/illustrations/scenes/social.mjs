@@ -1,7 +1,7 @@
 /** Open Graph cards (1200×630 JPG), app icons and the logo, all built on the orange calculator. */
 import sharp from 'sharp';
 import { C, HAIR, SKIN } from '../lib/theme.mjs';
-import { circle, contact, document, g, line, makeCtx, path, rect } from '../lib/svg.mjs';
+import { circle, contact, document, g, line, localizeSigns, makeCtx, path, rect } from '../lib/svg.mjs';
 import { person, star } from '../lib/people.mjs';
 import { ball, block, books, calculator, clock, die, operators, paper, pencil, plant, sparkle } from '../lib/props.mjs';
 
@@ -95,7 +95,7 @@ export async function renderOg({ studio, copy, locales, save, report, fit }) {
   for (const locale of locales)
     for (const kind of Object.keys(SCENES)) {
       const x = makeCtx(locale, {}, W, H);
-      const { png, issues } = await studio.shoot(document(og(x, copy[locale].og, kind), W, H), { w: W, h: H });
+      const { png, issues } = await studio.shoot(localizeSigns(document(og(x, copy[locale].og, kind), W, H), locale), { w: W, h: H });
       report(`og/${locale}/${kind}`, issues);
       const base = await sharp(png).resize(W, H, { kernel: 'lanczos3' }).png().toBuffer();
       const jpg = await fit((quality) => sharp(base).jpeg({ quality, mozjpeg: true, chromaSubsampling: '4:4:4' }).toBuffer(), 150 * 1024, 90);

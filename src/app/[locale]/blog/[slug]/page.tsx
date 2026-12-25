@@ -2,10 +2,12 @@ import { getBlogPost, getBlogSlugs, getHelpTopics } from '@/lib/content';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight, Calendar, Clock, BookOpen, GraduationCap, ArrowLeft } from 'lucide-react';
+import { ReadyWorksheetLinks } from '@/components/landing/ReadyWorksheetLinks';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { defaultLocale, localeConfig, type Locale } from '@/i18n/config';
 import { generateAlternates, getOrganizationName, CONTENT_FALLBACK_LOCALE, toHreflang, getLocalizedUrl } from '@/lib/seo';
@@ -316,8 +318,8 @@ export async function generateMetadata(
                 {
                     url: imageUrl,
                     width: 1200,
-                    height: 630,
-                    alt: post.title,
+                    height: 675,
+                    alt: post.imageAlt ?? post.title,
                 },
             ],
         },
@@ -502,7 +504,7 @@ export default async function BlogPostPage({ params }: Props) {
             )}
             <Header />
 
-            <main className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1">
                 {/* Breadcrumbs */}
                 <div className="container-custom py-4">
                     <Breadcrumb
@@ -514,30 +516,27 @@ export default async function BlogPostPage({ params }: Props) {
                     />
                 </div>
 
-                {/* Hero Section */}
-                <section className="relative py-12 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-b from-sky-50 to-[#fffbf5]"></div>
-                    <div className="absolute inset-0 dot-pattern opacity-30"></div>
-
-                    {/* Decorative elements */}
-                    <div className="absolute top-10 right-[10%] w-48 h-48 bg-sky-200/30 rounded-full blur-3xl"></div>
-                    <div className="absolute bottom-0 left-[10%] w-32 h-32 bg-orange-200/20 rounded-full blur-2xl"></div>
-
-                    <div className="container-custom max-w-3xl relative z-10">
-                        <Link
-                            href="/blog"
-                            className="inline-flex items-center gap-2 text-sky-600 hover:text-sky-700 font-bold mb-6 transition-colors"
-                        >
-                            <ArrowRight size={18} />
-                            <span>{commonT('blog.backToBlog')}</span>
-                        </Link>
-                    </div>
-                </section>
-
                 {/* Article Content */}
                 <section className="pb-16">
                     <div className="container-custom max-w-3xl">
-                        <article className="bg-white rounded-3xl shadow-sm p-8 md:p-12 border border-slate-100">
+                        <Link
+                            href="/blog"
+                            className="inline-flex items-center gap-2 text-sky-700 hover:text-sky-800 font-bold mb-4 transition-colors"
+                        >
+                            <ArrowRight size={18} aria-hidden="true" className="ltr:rotate-180" />
+                            <span>{commonT('blog.backToBlog')}</span>
+                        </Link>
+                        <article className="bg-white rounded-3xl shadow-sm overflow-hidden border border-slate-100">
+                            <Image
+                                src={post.image}
+                                alt={post.imageAlt ?? ''}
+                                width={1200}
+                                height={675}
+                                sizes="(max-width: 800px) 100vw, 768px"
+                                priority
+                                className="w-full h-auto"
+                            />
+                            <div className="p-6 md:p-12">
                             <header className="mb-8 border-b border-slate-100 pb-8">
                                 <div className="flex items-center gap-2 mb-6">
                                     <span className="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-sky-600 text-white text-xs font-bold shadow-sm">
@@ -549,8 +548,8 @@ export default async function BlogPostPage({ params }: Props) {
                                     {post.title}
                                 </h1>
 
-                                <div className="flex items-center gap-6 text-sm text-slate-400">
-                                    <span className="flex items-center gap-2"><Calendar size={16} /> {post.date}</span>
+                                <div className="flex items-center gap-6 text-sm text-slate-500">
+                                    <time dateTime={isoDate} className="flex items-center gap-2"><Calendar size={16} aria-hidden="true" /> {post.date}</time>
                                     <span className="flex items-center gap-2"><Clock size={16} /> {post.readTime} {commonT('blog.readingTime')}</span>
                                 </div>
                             </header>
@@ -596,7 +595,10 @@ export default async function BlogPostPage({ params }: Props) {
                                     </div>
                                 );
                             })()}
+                            </div>
                         </article>
+
+                        {relatedTopics[0] && <div className="mt-10"><ReadyWorksheetLinks locale={locale as Locale} help={relatedTopics[0].slug} limit={6} /></div>}
 
                         {/* CTA */}
                         <div className="mt-8 bg-gradient-to-br from-orange-500 to-orange-600 text-white p-8 rounded-3xl shadow-xl shadow-orange-200/50">
@@ -605,11 +607,11 @@ export default async function BlogPostPage({ params }: Props) {
                                 {commonT('blog.practiceCta')}
                             </p>
                             <Link
-                                href="/"
+                                href="/worksheet"
                                 className="inline-flex items-center gap-2 bg-white text-orange-600 px-6 py-3 rounded-xl font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all"
                             >
                                 <span>{commonT('blog.allGenerators')}</span>
-                                <ArrowLeft size={18} />
+                                <ArrowLeft size={18} aria-hidden="true" className="ltr:rotate-180" />
                             </Link>
                         </div>
                     </div>

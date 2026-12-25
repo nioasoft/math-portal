@@ -5,6 +5,7 @@ import type { ReactElement } from 'react';
 import en from '../../../../messages/en/games.json';
 import AnswerInput from '../AnswerInput';
 import ProblemDisplay from '../ProblemDisplay';
+import ScoreDisplay from '../ScoreDisplay';
 import Timer from '../Timer';
 import type { GameProblem } from '@/lib/game/game-engine';
 
@@ -20,6 +21,13 @@ describe('ProblemDisplay', () => {
   ] as const)('%s prints %s as %s', (locale, operator, sign) => {
     const { container } = show(<ProblemDisplay problem={math(operator)} />, locale);
     expect(container.textContent?.replace(/\s/g, '')).toContain(`12${sign}3`);
+  });
+});
+
+describe('ScoreDisplay', () => {
+  it('lays correct/wrong out in the direction of its label', () => {
+    show(<ScoreDisplay score={0} streak={0} correctCount={7} wrongCount={2} />);
+    expect(screen.getByText('7').parentElement).toHaveClass('flex');
   });
 });
 

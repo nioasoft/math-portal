@@ -2,7 +2,7 @@
   "slug": "fractions",
   "title": "Brüche",
   "shortDescription": "Ein Elternratgeber zu Brüchen: was Zähler und Nenner wirklich bedeuten, Brüche vergleichen und addieren, gleichwertige Brüche und die klassischen Fehler, die man früh abfangen sollte.",
-  "importance": "Bei Brüchen spüren viele Kinder zum ersten Mal, dass die Mathematik seltsam geworden ist, dabei liegen sie unter Prozenten, Verhältnissen, Dezimalzahlen und fast der gesamten späteren Mathematik. Ein Bruch ist einfach ein Teil eines Ganzen, und wer sich eine halbe Pizza oder drei Viertel einer Tafel Schokolade vorstellt, fasst die Idee weit besser als jemand, der nur Symbole sieht. Brüche leben auch im Alltag, in Rezepten mit einer halben Tasse und überall dort, wo etwas ungleich geteilt wird.",
+  "importance": "Bei Brüchen spüren viele Kinder zum ersten Mal, dass die Mathematik seltsam geworden ist, dabei sind sie die Grundlage von Prozenten, Verhältnissen, Dezimalzahlen und fast der gesamten späteren Mathematik. Ein Bruch beschreibt einen oder mehrere gleich große Teile eines Ganzen, und wer sich eine halbe Pizza oder drei Viertel einer Tafel Schokolade vorstellt, fasst die Idee weit besser als jemand, der nur Symbole sieht. Brüche leben auch im Alltag, in Rezepten mit einer halben Tasse und überall dort, wo etwas gerecht aufgeteilt wird.",
   "howToTeach": [
     "Beginnen Sie mit echten Gegenständen wie einem halben Kuchen oder einem Viertel Pizza, damit das Kind das Symbol mit etwas Sichtbarem verbindet.",
     "Erklären Sie klar, dass die untere Zahl, der Nenner, angibt, in wie viele gleiche Teile das Ganze geschnitten wurde, und die obere Zahl, der Zähler, wie viele dieser Teile wir genommen haben.",
@@ -29,12 +29,12 @@
     {
       "problem": "Kürze 4/8",
       "solution": "1/2",
-      "explanation": "Teilen Sie oben und unten durch dieselbe Zahl. Sowohl 4 als auch 8 lassen sich durch 4 teilen, das ergibt 1 zu 2, also wird 4/8 zu 1/2 gekürzt."
+      "explanation": "Teilen Sie oben und unten durch dieselbe Zahl. Sowohl 4 als auch 8 lassen sich durch 4 teilen, das ergibt oben 1 und unten 2, also ist 4/8 gekürzt 1/2."
     }
   ],
   "commonMistakes": [
     "Die Nenner werden zusammen mit den Zählern addiert, sodass 1/2 plus 1/3 fälschlich als 2/5 statt richtig 5/6 geschrieben wird.",
-    "Das Endergebnis wird nicht gekürzt, sodass 4/8 auf dem Blatt stehen bleibt, obwohl es zu 1/2 vereinfacht gehört.",
+    "Das Endergebnis wird nicht gekürzt, sodass 4/8 auf dem Blatt stehen bleibt, obwohl man es zu 1/2 kürzen kann.",
     "Beim Finden eines gemeinsamen Nenners passieren Fehler, oft weil die untere Zahl geändert, die obere aber vergessen wird.",
     "Ein Bruch mit größerem Nenner wird für stets größer gehalten, sodass ein Kind rät, 1/8 sei mehr als 1/2."
   ],
@@ -43,7 +43,7 @@
     "Zeichnen Sie gemeinsam Kreise oder Balken auf Papier und malen Sie die Teile aus, denn den Anteil zu sehen schlägt das Auswendiglernen der Regel.",
     "Zeigen Sie gleichwertige Brüche nebeneinander, etwa dass 1/2 gleich 2/4 gleich 4/8 ist, um Flexibilität aufzubauen.",
     "Kochen Sie gemeinsam und lassen Sie Ihr Kind halbe und viertel Tassen abmessen, was die Küche zum Bruch-Labor macht.",
-    "Wirkt eine Antwort seltsam, fragen Sie, ob sie als Bild Sinn ergibt, denn ein Halb plus ein wenig mehr kann nicht kleiner als ein Halb sein."
+    "Wirkt eine Antwort seltsam, fragen Sie, ob sie als Bild Sinn ergibt, denn ein Halbes und noch etwas dazu kann nicht kleiner sein als ein Halbes."
   ],
   "relatedGeneratorHref": "/de/fractions",
   "relatedGeneratorTitle": "Bruch-Arbeitsblatt-Generator"

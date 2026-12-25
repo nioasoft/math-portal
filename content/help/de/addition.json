@@ -1,13 +1,13 @@
 {
   "slug": "addition",
   "title": "Addition",
-  "shortDescription": "Ein Elternratgeber, um Addition mit echten Gegenständen beizubringen, wie der Übertrag bei zweistelligen Aufgaben funktioniert und welche Patzer Anfänger stolpern lassen.",
+  "shortDescription": "Ein Elternratgeber, um Addition mit echten Gegenständen beizubringen, wie der Übertrag bei zweistelligen Aufgaben funktioniert und welche Fehler am Anfang häufig passieren.",
   "importance": "Die Addition ist die erste Rechenart, die Kinder kennenlernen, und sie ist das Fundament für alles Weitere, denn Subtraktion, Multiplikation und Division stützen sich alle darauf. Wer sicher addiert, steigt mit dem richtigen Fuß in jedes neue Thema, während ein zögerndes Kind diese Mühe mitnimmt. Sie taucht auch ständig im Alltag auf, etwa beim Zusammenrechnen mehrerer Artikel, beim Punktezählen im Spiel oder beim Abzählen, wie viele Personen zum Essen kommen. Es lohnt sich, hier echtes Verständnis aufzubauen.",
   "howToTeach": [
     "Beginnen Sie mit echten Gegenständen wie Bauklötzen, Stiften oder Bonbons, damit Ihr Kind das Addieren tatsächlich geschehen sieht.",
-    "Erklären Sie, dass Addieren bedeutet, Dinge zusammenzulegen, und dass die Summe immer größer ist als jede der Zahlen.",
+    "Erklären Sie, dass Addieren bedeutet, Dinge zusammenzulegen, und dass es dabei mehr wird, solange man nicht gerade 0 dazulegt.",
     "Üben Sie zuerst kleine Zahlen bis 10 und gehen Sie erst weiter, wenn sich das leicht und automatisch anfühlt.",
-    "Wenn Ihr Kind bereit ist, führen Sie den Übertrag schrittweise ein, bei dem die Einer 10 überschreiten und Sie einen Zehner in die nächste Spalte übertragen.",
+    "Wenn Ihr Kind bereit ist, führen Sie den Übertrag schrittweise ein, bei dem die Einer zusammen 10 oder mehr ergeben und ein Zehner in die nächste Spalte wandert.",
     "Nutzen Sie einen Zahlenstrahl als visuelle Hilfe, indem Sie von einer Stelle vorwärts springen und die Schritte zählen."
   ],
   "examples": [
@@ -33,8 +33,8 @@
     }
   ],
   "commonMistakes": [
-    "Der Übertrag wird vergessen, wenn die Einer 10 überschreiten, sodass 25 plus 38 als 53 statt 63 herauskommt.",
-    "Beim senkrechten Schreiben wird die Reihenfolge der Ziffern vertauscht, statt Einer unter Einer zu stellen.",
+    "Der Übertrag wird vergessen, wenn die Einer zusammen 10 oder mehr ergeben, sodass 25 plus 38 als 53 statt 63 herauskommt.",
+    "Beim Untereinanderschreiben geraten die Stellen durcheinander, statt dass Einer unter Einern und Zehner unter Zehnern stehen.",
     "Beim Vorwärtszählen wird eine Zahl übersprungen, was eine Antwort ergibt, die um eins zu hoch oder zu niedrig ist.",
     "Die Startzahl wird mitgezählt, sodass aus 7 plus 5 fälschlich 11 statt 12 wird."
   ],

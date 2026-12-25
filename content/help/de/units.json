@@ -1,14 +1,14 @@
 {
   "slug": "units",
   "title": "Einheitenumrechnung",
-  "shortDescription": "Ein Elternratgeber, um Einheitenumrechnungen beizubringen, warum Längen in Zehnern, aber die Zeit in Sechzigern läuft, und der Fehler, der die Richtung umkehrt.",
-  "importance": "Einheitenumrechnung wird beim Kochen, Bauen, im Sport und auf Reisen gebraucht, und sie lehrt viel über das Zehnersystem. Es gibt aber eine Falle, die Kinder verwirrt: Manche Einheiten laufen in Zehnern und Hundertern, andere nicht. Länge, Gewicht und Volumen sind alle dezimal und freundlich, doch die Zeit läuft in Sechzigern, und genau hier fallen viele Kinder. Wer die Logik jeder Skala versteht, statt nur eine Tabelle auswendig zu lernen, rechnet sicher um und fängt eigene absurde Antworten ab.",
+  "shortDescription": "Ein Elternratgeber, um Einheitenumrechnungen beizubringen, warum Längen in Zehnerschritten umgerechnet werden, Zeiten aber mit 60, und warum so oft in die falsche Richtung gerechnet wird.",
+  "importance": "Einheitenumrechnung wird beim Kochen, Bauen, im Sport und auf Reisen gebraucht, und sie lehrt viel über das Zehnersystem. Es gibt aber eine Falle, die Kinder verwirrt: Länge, Gewicht und Volumen werden mit 10, 100 oder 1.000 umgerechnet, die Zeit aber mit 60, und genau hier stolpern viele Kinder. Wer die Logik jeder Skala versteht, statt nur eine Tabelle auswendig zu lernen, rechnet sicher um und fängt eigene absurde Antworten ab.",
   "howToTeach": [
     "Beginnen Sie mit den Grundeinheiten und ihren Beziehungen: Millimeter, Zentimeter, Meter und Kilometer.",
     "Erklären Sie, dass das Wort Kilo Tausend bedeutet, sodass ein Kilometer tausend Meter und ein Kilogramm tausend Gramm sind.",
-    "Üben Sie das Multiplizieren und Teilen mit 10, 100 und 1000, denn das ist das Herz jeder dezimalen Umrechnung.",
+    "Üben Sie das Multiplizieren und Teilen mit 10, 100 und 1.000, denn darauf beruht jede dezimale Umrechnung.",
     "Lehren Sie die Richtungsregel: zu einer kleineren Einheit wird die Zahl größer, zu einer größeren Einheit wird die Zahl kleiner.",
-    "Betonen Sie die Ausnahme der Zeit, denn Stunden und Minuten laufen in Sechzigern statt in Zehnern, was verwirrt, wenn man nicht darauf hinweist."
+    "Betonen Sie die Ausnahme der Zeit, denn Stunden, Minuten und Sekunden werden mit 60 umgerechnet, und das verwirrt, wenn man nicht darauf hinweist."
   ],
   "examples": [
     {
@@ -19,22 +19,22 @@
     {
       "problem": "2 Stunden = ? Minuten",
       "solution": "120",
-      "explanation": "Hier läuft die Zeit in Sechzigern, nicht in Zehnern. Eine Stunde sind 60 Minuten, also 2 mal 60 ist 120 Minuten."
+      "explanation": "Bei der Zeit wird mit 60 gerechnet, nicht mit 100. Eine Stunde sind 60 Minuten, also 2 mal 60 ist 120 Minuten."
     },
     {
-      "problem": "2500 g = ? kg",
+      "problem": "2.500 g = ? kg",
       "solution": "2,5",
-      "explanation": "Ein Kilogramm sind tausend Gramm. Wir gehen zu einer größeren Einheit, also teilen wir: 2500 geteilt durch 1000 ist 2,5 kg."
+      "explanation": "Ein Kilogramm sind tausend Gramm. Wir gehen zu einer größeren Einheit, also teilen wir: 2.500 geteilt durch 1.000 ist 2,5 kg."
     },
     {
       "problem": "90 Minuten = ? Stunden",
       "solution": "1,5 Stunden",
-      "explanation": "Wieder Sechziger: 60 Minuten ergeben eine Stunde, und die übrigen 30 Minuten sind eine halbe Stunde. Zusammen sind das eineinhalb Stunden."
+      "explanation": "Auch hier zählt die 60: 60 Minuten ergeben eine Stunde, und die übrigen 30 Minuten sind eine halbe Stunde. Zusammen sind das eineinhalb Stunden."
     }
   ],
   "commonMistakes": [
-    "Die Längeneinheiten werden vermischt, und es ist unklar, ob Meter zu Zentimeter mit 10 oder mit 100 multipliziert werden.",
-    "Es wird vergessen, dass die Zeit in Sechzigern statt in Zehnern läuft, und zwei Stunden werden als 100 Minuten gerechnet.",
+    "Die Längeneinheiten werden vermischt, und es ist unklar, ob beim Umrechnen von Metern in Zentimeter mit 10 oder mit 100 multipliziert wird.",
+    "Es wird vergessen, dass eine Stunde 60 Minuten hat, und zwei Stunden werden als 200 Minuten gerechnet.",
     "Es wird multipliziert, wo geteilt werden müsste, oder umgekehrt, weil nicht über die Richtung nachgedacht wurde.",
     "Es wird nicht geprüft, ob die Antwort Sinn ergibt, und man landet bei einem 100 Meter großen Menschen, ohne es zu bemerken."
   ],
@@ -42,7 +42,7 @@
     "Zeigen Sie ein echtes Lineal und einen Meterstab und lassen Sie Ihr Kind Gegenstände messen und die Ergebnisse umrechnen.",
     "Üben Sie die Zeit an einer echten Uhr: wie viele Minuten bis wir losgehen, wie viele Stunden hat die Fahrt gedauert.",
     "Machen Sie eine bunte Umrechnungstabelle und hängen Sie sie an die Wand beim Schreibtisch.",
-    "Erinnern Sie an die Richtungsregel, bei der eine kleinere Einheit häufiger gebraucht wird, sodass die Zahl wächst.",
+    "Erinnern Sie an die Richtungsregel: Von einer kleineren Einheit braucht man mehr, also wird die Zahl größer.",
     "Üben Sie die Plausibilitätsprüfung, denn wenn eine seltsame Zahl herauskommt, wurde wahrscheinlich die Richtung verkehrt."
   ],
   "relatedGeneratorHref": "/de/units",
